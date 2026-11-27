@@ -25,8 +25,9 @@ void main() {
       'Preview': 'C:/Windows/Fonts/malgun.ttf',
       'PreviewLatin': 'C:/Windows/Fonts/arial.ttf',
       'PreviewJapanese': 'C:/Windows/Fonts/YuGothM.ttc',
-      'MaterialIcons':
-          'C:/Users/yohan/Desktop/project/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+      if (Platform.environment['FLUTTER_ROOT'] case final String flutterRoot)
+        'MaterialIcons':
+            '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     }.entries) {
       await (FontLoader(font.key)..addFont(
             Future.value(
