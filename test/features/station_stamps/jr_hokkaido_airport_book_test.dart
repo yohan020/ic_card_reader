@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -109,6 +110,13 @@ void main() {
   });
 
   test('26 approved WebP assets are bundled without modification', () async {
+    final ledger =
+        jsonDecode(File('$_ledgerDir/asset-check.json').readAsStringSync())
+            as List;
+    final hashes = {
+      for (final row in ledger) row['id'] as String: row['sha256'] as String,
+    };
+    expect(hashes.keys.toSet(), ids);
     expect(jrHokkaidoAirportBookArt.map((a) => a.id).toSet(), ids);
     for (final id in ids) {
       final art = stampBookArtByStation[id]!;
@@ -119,10 +127,7 @@ void main() {
         bytes.offsetInBytes,
         bytes.lengthInBytes,
       );
-      expect(
-        data,
-        File('$_ledgerDir/webp/${art.asset}.webp').readAsBytesSync(),
-      );
+      expect(sha256.convert(data).toString(), hashes[id]);
       final codec = await ui.instantiateImageCodec(data);
       final frame = await codec.getNextFrame();
       expect((frame.image.width, frame.image.height), (512, 344));
