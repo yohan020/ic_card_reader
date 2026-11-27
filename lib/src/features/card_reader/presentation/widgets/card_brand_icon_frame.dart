@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/localization/app_strings.dart';
+
 /// A shared default, not a claim that all real cards use identical gray ink.
 /// Override the painter's cardColor when a reference is visibly different.
 const cardBrandNeutralGray = Color(0xFFE7E7E7);
@@ -43,7 +45,7 @@ class CardBrandIconFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: label,
+    label: usesJapanese(context) ? _japaneseIconLabels[label] ?? label : label,
     image: true,
     child: CardBrandIconBalanceScope.isActive(context)
         ? SizedBox.fromSize(
@@ -70,6 +72,20 @@ class CardBrandIconFrame extends StatelessWidget {
           ),
   );
 }
+
+const _japaneseIconLabels = {
+  '스이카 카드': 'Suicaカード',
+  '파스모 카드': 'PASMOカード',
+  '이코카 카드': 'ICOCAカード',
+  '토이카 카드': 'TOICAカード',
+  '키타카 카드': 'Kitacaカード',
+  '마나카 카드': 'manacaカード',
+  '피타파 카드': 'PiTaPaカード',
+  '스고카 카드': 'SUGOCAカード',
+  '니모카 카드': 'nimocaカード',
+  '하야카켄 카드': 'はやかけん',
+  '아이카 카드': 'ICaカード',
+};
 
 /// Keeps the approved card silhouette, scale and stroke consistent across brands.
 abstract class CardBrandIconPainter extends CustomPainter {

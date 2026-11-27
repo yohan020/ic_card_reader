@@ -1,0 +1,254 @@
+{
+  "checked": "2026-11-20",
+  "id": "N02-26b7e86bee05",
+  "operator": "福岡市交通局",
+  "closed": false,
+  "officialOrder": "https://subway.city.fukuoka.lg.jp/schedule/",
+  "colorSource": "https://subway.city.fukuoka.lg.jp/subway/about/pdf/subway_all.pdf",
+  "icScope": "https://subway.city.fukuoka.lg.jp/hayakaken/",
+  "coordinateSource": "Wikidata P625 (CC0)",
+  "excludedCodes": [
+    "0/6/39",
+    "0/70/100",
+    "0/120/13",
+    "0/128/251",
+    "0/128/252"
+  ],
+  "rows": [
+    {
+      "number": "K01",
+      "id": "stamp:660961645dbcdd89",
+      "japanese": "姪浜",
+      "korean": "메이노하마",
+      "english": "Meinohama",
+      "cardCodes": [
+        "3/231/1"
+      ],
+      "coordinate": {
+        "lat": 33.5836982,
+        "lon": 130.325029,
+        "qid": "Q1039174"
+      },
+      "art": "fukuoka-airport-meinohama",
+      "motifKo": "옛 가라쓰 가도 상가",
+      "motifEn": "Old Karatsu Road townhouse"
+    },
+    {
+      "number": "K02",
+      "id": "stamp:537db909972da4db",
+      "japanese": "室見",
+      "korean": "무로미",
+      "english": "Muromi",
+      "cardCodes": [
+        "3/231/3"
+      ],
+      "coordinate": {
+        "lat": 33.5812,
+        "lon": 130.34,
+        "qid": "Q4357442"
+      },
+      "art": "fukuoka-airport-muromi",
+      "motifKo": "무로미강 시라오와 전통 어살",
+      "motifEn": "Muromi River fish weir"
+    },
+    {
+      "number": "K03",
+      "id": "stamp:5592ffc4f34be661",
+      "japanese": "藤崎",
+      "korean": "후지사키",
+      "english": "Fujisaki",
+      "cardCodes": [
+        "3/231/5"
+      ],
+      "coordinate": {
+        "lat": 33.58138889,
+        "lon": 130.34805556,
+        "qid": "Q4357513"
+      },
+      "art": "fukuoka-airport-fujisaki",
+      "motifKo": "사루타히코 신사의 원숭이 가면에서 착안",
+      "motifEn": "Folk monkey mask"
+    },
+    {
+      "number": "K04",
+      "id": "stamp:61d65ab14a25e118",
+      "japanese": "西新",
+      "korean": "니시진",
+      "english": "Nishijin",
+      "cardCodes": [
+        "3/231/7"
+      ],
+      "coordinate": {
+        "lat": 33.5836,
+        "lon": 130.3588,
+        "qid": "Q4357476"
+      },
+      "art": "fukuoka-airport-nishijin",
+      "motifKo": "상점가 손수레",
+      "motifEn": "Market handcart"
+    },
+    {
+      "number": "K05",
+      "id": "stamp:410926142c151bd2",
+      "japanese": "唐人町",
+      "korean": "도진마치",
+      "english": "Tojinmachi",
+      "cardCodes": [
+        "3/231/9"
+      ],
+      "coordinate": {
+        "lat": 33.5902,
+        "lon": 130.37,
+        "qid": "Q4357468"
+      },
+      "art": "fukuoka-airport-tojinmachi",
+      "motifKo": "돔 경기장과 야구공",
+      "motifEn": "Baseball dome"
+    },
+    {
+      "number": "K06",
+      "id": "stamp:60707ebac81ff8b6",
+      "japanese": "大濠公園",
+      "korean": "오호리공원",
+      "english": "Ohori Koen",
+      "cardCodes": [
+        "3/231/11"
+      ],
+      "coordinate": {
+        "lat": 33.590061179,
+        "lon": 130.37884574,
+        "qid": "Q4357451"
+      },
+      "art": "fukuoka-airport-ohori-koen",
+      "motifKo": "연못 위 우키미도",
+      "motifEn": "Ohori pond pavilion"
+    },
+    {
+      "number": "K07",
+      "id": "stamp:8c4b4f60cffbed4f",
+      "japanese": "赤坂",
+      "korean": "아카사카",
+      "english": "Akasaka",
+      "cardCodes": [
+        "3/231/13"
+      ],
+      "coordinate": {
+        "lat": 33.589117,
+        "lon": 130.390978,
+        "qid": "Q1112740"
+      },
+      "art": "fukuoka-airport-akasaka",
+      "motifKo": "후쿠오카성 돌담에서 착안",
+      "motifEn": "Fukuoka Castle stone wall"
+    },
+    {
+      "number": "K08",
+      "id": "stamp:51e62cfd3f287859",
+      "japanese": "天神",
+      "korean": "텐진",
+      "english": "Tenjin",
+      "cardCodes": [
+        "3/231/15"
+      ],
+      "coordinate": {
+        "lat": 33.59136,
+        "lon": 130.39889,
+        "qid": "Q1039182"
+      },
+      "art": "fukuoka-airport-tenjin",
+      "motifKo": "번화가 쇼핑백",
+      "motifEn": "Tenjin shopping bags"
+    },
+    {
+      "number": "K09",
+      "id": "stamp:1dfe9a087a321722",
+      "japanese": "中洲川端",
+      "korean": "나카스카와바타",
+      "english": "Nakasu-Kawabata",
+      "cardCodes": [
+        "3/231/17",
+        "3/232/1"
+      ],
+      "coordinate": {
+        "lat": 33.594983333,
+        "lon": 130.406602777,
+        "qid": "Q1039189"
+      },
+      "art": "fukuoka-airport-nakasu-kawabata",
+      "motifKo": "나카스의 야타이",
+      "motifEn": "Nakasu yatai"
+    },
+    {
+      "number": "K10",
+      "id": "stamp:cf6d0e210db1f84b",
+      "japanese": "祇園",
+      "korean": "기온",
+      "english": "Gion",
+      "cardCodes": [
+        "3/231/19"
+      ],
+      "coordinate": {
+        "lat": 33.59416667,
+        "lon": 130.41472222,
+        "qid": "Q4357517"
+      },
+      "art": "fukuoka-airport-gion",
+      "motifKo": "하카타 기온 야마카사에서 착안한 가마",
+      "motifEn": "Yamakasa festival float"
+    },
+    {
+      "number": "K11",
+      "id": "stamp:64af5c3c631dfd8d",
+      "japanese": "博多",
+      "korean": "하카타",
+      "english": "Hakata",
+      "cardCodes": [
+        "3/231/21"
+      ],
+      "coordinate": {
+        "lat": 33.590075,
+        "lon": 130.420745,
+        "qid": "Q124368779"
+      },
+      "art": "fukuoka-airport-hakata",
+      "motifKo": "하카타오리 직물과 북",
+      "motifEn": "Hakata weaving shuttle"
+    },
+    {
+      "number": "K12",
+      "id": "stamp:6506d49dedfbefd5",
+      "japanese": "東比恵",
+      "korean": "히가시히에",
+      "english": "Higashi-Hie",
+      "cardCodes": [
+        "3/231/23"
+      ],
+      "coordinate": {
+        "lat": 33.5897,
+        "lon": 130.431,
+        "qid": "Q4357538"
+      },
+      "art": "fukuoka-airport-higashi-hie",
+      "motifKo": "히에 유적에서 착안한 토기",
+      "motifEn": "Hie archaeological clay pot"
+    },
+    {
+      "number": "K13",
+      "id": "stamp:932e1a44c40a7baa",
+      "japanese": "福岡空港",
+      "korean": "후쿠오카공항",
+      "english": "Fukuoka Airport",
+      "cardCodes": [
+        "3/231/25"
+      ],
+      "coordinate": {
+        "lat": 33.597052,
+        "lon": 130.448592,
+        "qid": "Q843397"
+      },
+      "art": "fukuoka-airport-fukuoka-airport",
+      "motifKo": "이륙하는 여객기와 활주로",
+      "motifEn": "Passenger airplane and runway"
+    }
+  ]
+}

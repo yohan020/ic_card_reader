@@ -86,6 +86,17 @@ void main() {
               ),
             );
             await tester.pumpAndSettle();
+            expect(find.byKey(_line), findsNothing);
+            expect(find.byKey(_browse), findsOneWidget);
+            expect(
+              tester
+                  .getSemantics(find.byKey(_toggle))
+                  .getSemanticsData()
+                  .flagsCollection
+                  .isExpanded,
+              ui.Tristate.isFalse,
+            );
+            await tap(tester, _toggle);
             expect(find.byKey(_line), findsOneWidget);
             expect(
               tester.getSize(find.byKey(_toggle)).height,
@@ -229,6 +240,8 @@ void main() {
       );
       await tester.pumpAndSettle();
       final empty = find.text('No lines collected yet.');
+      expect(empty, findsNothing);
+      await tap(tester, _toggle);
       await tester.scrollUntilVisible(empty, 150);
       expect(empty, findsOneWidget);
       await tap(tester, _toggle);
@@ -256,6 +269,8 @@ void main() {
     );
     const chuo = ValueKey('stamp-book-chuo-sobu');
     final empty = find.text('아직 수집한 노선이 없어요.');
+    expect(empty, findsNothing);
+    await tap(tester, _toggle);
     expect(empty, findsOneWidget);
     expect(find.byKey(_line), findsNothing);
     expect(find.byKey(chuo), findsNothing);

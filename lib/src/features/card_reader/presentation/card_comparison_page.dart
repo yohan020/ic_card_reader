@@ -623,7 +623,7 @@ class _ComparisonHistoryPageState extends State<_ComparisonHistoryPage> {
 }
 
 String _cardDisplayName(ComparedCard card, AppLocalizations l10n) {
-  if (card.isNameCustomized || l10n.localeName != 'en') return card.name;
+  if (card.isNameCustomized || l10n.localeName == 'ko') return card.name;
   final brand = card.brandIdentity;
   if (brand == null) {
     return l10n.defaultCardName(card.name.substring('카드 '.length));

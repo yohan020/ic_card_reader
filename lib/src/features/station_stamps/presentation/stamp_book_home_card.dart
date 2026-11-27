@@ -24,18 +24,25 @@ class StampBookHomeCard extends StatelessWidget {
           ? stampBookCollectedCount(session)
           : session.previewCount;
       final total = stampBookStations.length;
-      final title = localized(context, '역 스탬프', 'Station stamps');
-      final action = localized(context, '스탬프 수첩 열기', 'Open stamp book');
+      final title = localized(context, '역 스탬프', 'Station stamps', '駅スタンプ');
+      final action = localized(
+        context,
+        '스탬프 수첩 열기',
+        'Open stamp book',
+        'スタンプ帳を開く',
+      );
       final state = count != null
           ? localized(
               context,
               '전체 $total개 중 $count개 역 수집',
               '$count of $total stations collected',
+              '全$total駅のうち$count駅を収集',
             )
           : localized(
               context,
               '수집 기록을 아직 확인할 수 없어요',
               'Collection is not available yet',
+              '収集状況を表示できません',
             );
       return Semantics(
         button: true,
@@ -89,11 +96,13 @@ class StampBookHomeCard extends StatelessWidget {
                                             context,
                                             '수집 기록 확인 필요',
                                             'Check collection records',
+                                            '収集記録を確認',
                                           )
                                         : localized(
                                             context,
                                             '나의 철도 여행 수첩',
                                             'My railway travel journal',
+                                            '鉄道の旅の記録',
                                           ),
                                     style: TextStyle(
                                       color: c.muted,
@@ -152,7 +161,12 @@ class StampBookHomeCard extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Text(
-                                    localized(context, '수집한 역', 'Collected'),
+                                    localized(
+                                      context,
+                                      '수집한 역',
+                                      'Collected',
+                                      '収集済み',
+                                    ),
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       color: c.muted,

@@ -7,6 +7,8 @@ import '../domain/card_diagnostics.dart';
 import '../domain/card_reader.dart';
 import '../domain/card_scan_result.dart';
 import 'card_brand_picker_page.dart';
+import 'card_diagnostic_japanese.dart';
+import '../../../core/localization/app_strings.dart';
 
 class CardDiagnosticsPage extends StatefulWidget {
   const CardDiagnosticsPage({required this.reader, super.key});
@@ -106,20 +108,23 @@ class _CardDiagnosticsPageState extends State<CardDiagnosticsPage> {
       }
     },
     child: Scaffold(
-      appBar: AppBar(title: const Text('카드 브랜드 진단 (개발용)')),
+      appBar: AppBar(title: Text(diagnosticCopy(context, '카드 브랜드 진단 (개발용)'))),
       body: !cardDiagnosticsEnabled
-          ? const Center(child: Text('개발용 진단이 활성화되지 않았어요.'))
+          ? Center(child: Text(diagnosticCopy(context, '개발용 진단이 활성화되지 않았어요.')))
           : AppPage(
               children: [
                 Text(
-                  '카드 브랜드 판별 테스트',
+                  diagnosticCopy(context, '카드 브랜드 판별 테스트'),
                   style: Theme.of(
                     context,
                   ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 10),
-                const Text(
-                  '브랜드를 선택하지 않아도 바로 스캔할 수 있어요. 실제 브랜드 입력은 결과 대조용 선택 사항이에요.',
+                Text(
+                  diagnosticCopy(
+                    context,
+                    '브랜드를 선택하지 않아도 바로 스캔할 수 있어요. 실제 브랜드 입력은 결과 대조용 선택 사항이에요.',
+                  ),
                 ),
                 const SizedBox(height: 20),
                 AppSurface(
@@ -129,11 +134,18 @@ class _CardDiagnosticsPageState extends State<CardDiagnosticsPage> {
                       OutlinedButton.icon(
                         onPressed: _busy ? null : _chooseBrand,
                         icon: const Icon(Icons.credit_card_rounded),
-                        label: Text(_brand ?? '실제 브랜드 입력 (선택 사항)'),
+                        label: Text(
+                          _brand == null
+                              ? diagnosticCopy(context, '실제 브랜드 입력 (선택 사항)')
+                              : diagnosticSelectedBrand(context, _brand!),
+                        ),
                       ),
                       const SizedBox(height: 12),
-                      const Text(
-                        '시스템 코드·PMm과 일부 서비스의 존재 여부를 확인해요. 서비스 내용은 읽지 않아요. IDm·카드 번호·잔액·이용내역은 출력하거나 서버로 전송하지 않아요. 개발 터미널의 로그는 별도로 남을 수 있어요.',
+                      Text(
+                        diagnosticCopy(
+                          context,
+                          '시스템 코드·PMm과 일부 서비스의 존재 여부를 확인해요. 서비스 내용은 읽지 않아요. IDm·카드 번호·잔액·이용내역은 출력하거나 서버로 전송하지 않아요. 개발 터미널의 로그는 별도로 남을 수 있어요.',
+                        ),
                       ),
                       const SizedBox(height: 8),
                       CheckboxListTile(
@@ -143,17 +155,30 @@ class _CardDiagnosticsPageState extends State<CardDiagnosticsPage> {
                             ? null
                             : (value) =>
                                   setState(() => _consent = value ?? false),
-                        title: const Text('메타데이터를 개발 터미널에 출력하는 데 동의해요.'),
+                        title: Text(
+                          diagnosticCopy(
+                            context,
+                            '메타데이터를 개발 터미널에 출력하는 데 동의해요.',
+                          ),
+                        ),
                       ),
                       const SizedBox(height: 12),
                       FilledButton(
                         onPressed: _busy || !_consent ? null : _scan,
-                        child: Text(_busy ? '카드 확인 중…' : '카드 스캔 및 판별 테스트'),
+                        child: Text(
+                          diagnosticCopy(
+                            context,
+                            _busy ? '카드 확인 중…' : '카드 스캔 및 판별 테스트',
+                          ),
+                        ),
                       ),
                       if (_busy) ...[
                         const SizedBox(height: 12),
                         const LinearProgressIndicator(),
-                        TextButton(onPressed: _cancel, child: const Text('취소')),
+                        TextButton(
+                          onPressed: _cancel,
+                          child: Text(strings(context).cancel),
+                        ),
                       ],
                     ],
                   ),
@@ -161,7 +186,7 @@ class _CardDiagnosticsPageState extends State<CardDiagnosticsPage> {
                 if (_message != null)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    child: Text(_message!),
+                    child: Text(diagnosticCopy(context, _message!)),
                   ),
                 if (_identification case final identification?) ...[
                   AppSurface(
@@ -169,18 +194,31 @@ class _CardDiagnosticsPageState extends State<CardDiagnosticsPage> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         if (_brand != null) ...[
-                          Text('실제 브랜드 (직접 선택): $_brand'),
+                          Text(
+                            usesJapanese(context)
+                                ? '実際のブランド（手動選択）：${diagnosticSelectedBrand(context, _brand!)}'
+                                : '실제 브랜드 (직접 선택): $_brand',
+                          ),
                           const SizedBox(height: 12),
                         ],
                         Text(
-                          '자동 판별 후보: ${identification.label}',
+                          usesJapanese(context)
+                              ? '自動判別の候補：${diagnosisCandidate(context, identification)}'
+                              : '자동 판별 후보: ${identification.label}',
                           style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(fontWeight: FontWeight.w700),
                         ),
                         const SizedBox(height: 8),
-                        Text(identification.explanation),
+                        Text(
+                          diagnosticCopy(context, identification.explanation),
+                        ),
                         const SizedBox(height: 8),
-                        const Text('개발용 후보 표시이며 일반 스캔의 지원 범위와 다를 수 있어요.'),
+                        Text(
+                          diagnosticCopy(
+                            context,
+                            '개발용 후보 표시이며 일반 스캔의 지원 범위와 다를 수 있어요.',
+                          ),
+                        ),
                       ],
                     ),
                   ),

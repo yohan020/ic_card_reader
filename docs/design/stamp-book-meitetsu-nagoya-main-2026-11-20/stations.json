@@ -1,0 +1,1109 @@
+{
+  "checked": "2026-11-20",
+  "id": "N02-b4a8abf8ee4a",
+  "operator": "名古屋鉄道",
+  "closed": false,
+  "officialMap": "https://www.meitetsu.co.jp/train/station_info/rosenzu.pdf",
+  "officialOrder": "https://www.meitetsu.co.jp/train/station_info/line01/",
+  "icSource": "https://www.meitetsu.co.jp/manaca/transportation/area/index.html",
+  "toyohashiSource": "https://www.meitetsu.co.jp/manaca/transportation/wicket/index.html",
+  "coordinateSource": "Wikidata P625 (CC0)",
+  "excludedCodes": [
+    "0/1/112",
+    "0/70/25",
+    "0/1/144",
+    "1/129/58"
+  ],
+  "rows": [
+    {
+      "number": "NH01",
+      "id": "stamp:084e222a983c8bc5",
+      "japanese": "豊橋",
+      "korean": "도요하시",
+      "english": "Toyohashi",
+      "cardCodes": [
+        "1/165/50"
+      ],
+      "coordinate": {
+        "lat": 34.762777777,
+        "lon": 137.381666666,
+        "qid": "Q771465"
+      },
+      "art": "meitetsu-nagoya-main-toyohashi",
+      "motifKo": "역 앞 노면전차",
+      "motifEn": "Station-front streetcar"
+    },
+    {
+      "number": "NH02",
+      "id": "stamp:1b5849144460a90a",
+      "japanese": "伊奈",
+      "korean": "이나",
+      "english": "Ina",
+      "cardCodes": [
+        "1/165/52"
+      ],
+      "coordinate": {
+        "lat": 34.8025,
+        "lon": 137.355,
+        "qid": "Q6013231"
+      },
+      "art": "meitetsu-nagoya-main-ina",
+      "motifKo": "우타리 신사의 토끼",
+      "motifEn": "a small seated shrine rabbit with one raised ear and a low stone plinth, symbolic depiction"
+    },
+    {
+      "number": "NH03",
+      "id": "stamp:92a67d53d52e02c6",
+      "japanese": "小田渕",
+      "korean": "오다부치",
+      "english": "Odabuchi",
+      "cardCodes": [
+        "1/165/54"
+      ],
+      "coordinate": {
+        "lat": 34.8145,
+        "lon": 137.3454,
+        "qid": "Q7077218"
+      },
+      "art": "meitetsu-nagoya-main-odabuchi",
+      "motifKo": "오다부치 공원",
+      "motifEn": "one small swing set with two empty swings and a little shade tree, symbolic not a replica"
+    },
+    {
+      "number": "NH04",
+      "id": "stamp:c5470c455558b243",
+      "japanese": "国府",
+      "korean": "고",
+      "english": "Ko",
+      "cardCodes": [
+        "1/165/56",
+        "1/166/8"
+      ],
+      "coordinate": {
+        "lat": 34.8375872,
+        "lon": 137.328136,
+        "qid": "Q1067597"
+      },
+      "art": "meitetsu-nagoya-main-ko",
+      "motifKo": "히가시미카와 후루사토 공원 전망 언덕",
+      "motifEn": "a hilltop observation deck with a low railing and rolling park hills"
+    },
+    {
+      "number": "NH05",
+      "id": "stamp:eb7165f9f38c2954",
+      "japanese": "御油",
+      "korean": "고유",
+      "english": "Goyu",
+      "cardCodes": [
+        "1/165/58"
+      ],
+      "coordinate": {
+        "lat": 34.846,
+        "lon": 137.3212,
+        "qid": "Q5590215"
+      },
+      "art": "meitetsu-nagoya-main-goyu",
+      "motifKo": "고유 숙장의 소나무 가로수",
+      "motifEn": "two old Japanese pine trees with windswept boughs framing a narrow old road"
+    },
+    {
+      "number": "NH06",
+      "id": "stamp:3571ed309d208132",
+      "japanese": "名電赤坂",
+      "korean": "메이덴아카사카",
+      "english": "Meiden Akasaka",
+      "cardCodes": [
+        "1/165/60"
+      ],
+      "coordinate": {
+        "lat": 34.8595,
+        "lon": 137.3111,
+        "qid": "Q6809963"
+      },
+      "art": "meitetsu-nagoya-main-meiden-akasaka",
+      "motifKo": "아카사카 숙장의 오하시야",
+      "motifEn": "the street facade of the Ohashiya post-town inn, long low tiled roof and lattice doors"
+    },
+    {
+      "number": "NH07",
+      "id": "stamp:c0e473f14ccc82f5",
+      "japanese": "名電長沢",
+      "korean": "메이덴나가사와",
+      "english": "Meiden Nagasawa",
+      "cardCodes": [
+        "1/165/62"
+      ],
+      "coordinate": {
+        "lat": 34.8718,
+        "lon": 137.2882,
+        "qid": "Q6809965"
+      },
+      "art": "meitetsu-nagoya-main-meiden-nagasawa",
+      "motifKo": "나가사와성 터의 우물",
+      "motifEn": "a low ancient stone well rim with a few grasses next to it and a short shadowless curving ditch behind it"
+    },
+    {
+      "number": "NH08",
+      "id": "stamp:a19a3de18760ccc5",
+      "japanese": "本宿",
+      "korean": "모토주쿠",
+      "english": "Motojuku",
+      "cardCodes": [
+        "1/165/64"
+      ],
+      "coordinate": {
+        "lat": 34.8931,
+        "lon": 137.26,
+        "qid": "Q6918020"
+      },
+      "art": "meitetsu-nagoya-main-motojuku",
+      "motifKo": "모토주쿠 옛 숙장의 대관 저택",
+      "motifEn": "a Japanese Edo roadside magistrate house facade with a broad low hipped roof and imposing double timber gate"
+    },
+    {
+      "number": "NH09",
+      "id": "stamp:be4d6ec3c895fce3",
+      "japanese": "名電山中",
+      "korean": "메이덴야마나카",
+      "english": "Meiden Yamanaka",
+      "cardCodes": [
+        "1/165/66"
+      ],
+      "coordinate": {
+        "lat": 34.8996,
+        "lon": 137.2428,
+        "qid": "Q11415824"
+      },
+      "art": "meitetsu-nagoya-main-meiden-yamanaka",
+      "motifKo": "야마나카성 터의 능선과 마른 해자",
+      "motifEn": "a hill-fort earthwork shown as a continuous grassy ridge cut by a deep V-shaped dry moat, no castle building"
+    },
+    {
+      "number": "NH10",
+      "id": "stamp:2b2fc1e7270a73dd",
+      "japanese": "藤川",
+      "korean": "후지카와",
+      "english": "Fujikawa",
+      "cardCodes": [
+        "1/165/68"
+      ],
+      "coordinate": {
+        "lat": 34.9135,
+        "lon": 137.2184,
+        "qid": "Q5507423"
+      },
+      "art": "meitetsu-nagoya-main-fujikawa",
+      "motifKo": "후지카와 숙장의 보리 이삭",
+      "motifEn": "two Japanese purple barley ears with distinct rows of grains and long thin awns"
+    },
+    {
+      "number": "NH11",
+      "id": "stamp:aa0b6d45e0cd893d",
+      "japanese": "美合",
+      "korean": "미아이",
+      "english": "Miai",
+      "cardCodes": [
+        "1/165/70"
+      ],
+      "coordinate": {
+        "lat": 34.9237,
+        "lon": 137.1964,
+        "qid": "Q11608813"
+      },
+      "art": "meitetsu-nagoya-main-miai",
+      "motifKo": "미아이의 반딧불 보전",
+      "motifEn": "two small glowing fireflies over a ribbon of water with a few short rush stems, line art glow marks only"
+    },
+    {
+      "number": "NH12",
+      "id": "stamp:42d57fddb92eae53",
+      "japanese": "男川",
+      "korean": "오토가와",
+      "english": "Otogawa",
+      "cardCodes": [
+        "1/165/72"
+      ],
+      "coordinate": {
+        "lat": 34.9372,
+        "lon": 137.1832,
+        "qid": "Q7108930"
+      },
+      "art": "meitetsu-nagoya-main-otogawa",
+      "motifKo": "오토가와의 물결",
+      "motifEn": "three clean meandering lines of a low river bend around a tiny gravel bar with river grass, no bridge or flowers"
+    },
+    {
+      "number": "NH13",
+      "id": "stamp:761137bf73c13acb",
+      "japanese": "東岡崎",
+      "korean": "히가시오카자키",
+      "english": "Higashi Okazaki",
+      "cardCodes": [
+        "1/165/74"
+      ],
+      "coordinate": {
+        "lat": 34.951858,
+        "lon": 137.167364,
+        "qid": "Q5753801"
+      },
+      "art": "meitetsu-nagoya-main-higashiokazaki",
+      "motifKo": "오카자키성 천수각",
+      "motifEn": "Okazaki Castle keep"
+    },
+    {
+      "number": "NH14",
+      "id": "stamp:6e03b05bf5976e2c",
+      "japanese": "岡崎公園前",
+      "korean": "오카자키코엔마에",
+      "english": "Okazaki-koen-mae",
+      "cardCodes": [
+        "1/165/76"
+      ],
+      "coordinate": {
+        "lat": 34.955,
+        "lon": 137.153,
+        "qid": "Q7081877"
+      },
+      "art": "meitetsu-nagoya-main-okazaki-koen-mae",
+      "motifKo": "핫초 미소 숙성통",
+      "motifEn": "a single huge wooden miso barrel capped with a neat pyramid of heavy rounded stones"
+    },
+    {
+      "number": "NH15",
+      "id": "stamp:02eb41c0a91c6ea5",
+      "japanese": "矢作橋",
+      "korean": "야하기바시",
+      "english": "Yahagibashi",
+      "cardCodes": [
+        "1/165/78"
+      ],
+      "coordinate": {
+        "lat": 34.961111111,
+        "lon": 137.139722222,
+        "qid": "Q8046791"
+      },
+      "art": "meitetsu-nagoya-main-yahagibashi",
+      "motifKo": "야하기바시의 만남 조각",
+      "motifEn": "two compact traditional figures facing each other in side profile, one adult and one youth, simplified as a commemorative statue on a single low plinth, no weapons or detailed faces"
+    },
+    {
+      "number": "NH16",
+      "id": "stamp:9ae66ce0e335249e",
+      "japanese": "宇頭",
+      "korean": "우토",
+      "english": "Uto",
+      "cardCodes": [
+        "1/165/80"
+      ],
+      "coordinate": {
+        "lat": 34.9714,
+        "lon": 137.118,
+        "qid": "Q7903518"
+      },
+      "art": "meitetsu-nagoya-main-uto",
+      "motifKo": "우토 북쪽 오쓰카 공원",
+      "motifEn": "a symbolic low grassy neighborhood park mound with a single bench and slim deciduous tree"
+    },
+    {
+      "number": "NH17",
+      "id": "stamp:b2ff2f83fe8b0525",
+      "japanese": "新安城",
+      "korean": "신안조",
+      "english": "Shin Anjo",
+      "cardCodes": [
+        "1/165/82",
+        "1/167/8"
+      ],
+      "coordinate": {
+        "lat": 34.9870732,
+        "lon": 137.0851868,
+        "qid": "Q7497079"
+      },
+      "art": "meitetsu-nagoya-main-shin-anjo",
+      "motifKo": "메이지 용수 기념 수로",
+      "motifEn": "water rushing through a simple traditional rectangular irrigation sluice, three flowing ink lines"
+    },
+    {
+      "number": "NH18",
+      "id": "stamp:55d703dcc6ddcf49",
+      "japanese": "牛田",
+      "korean": "우시다",
+      "english": "Ushida",
+      "cardCodes": [
+        "1/165/84"
+      ],
+      "coordinate": {
+        "lat": 34.9992,
+        "lon": 137.061,
+        "qid": "Q7901939"
+      },
+      "art": "meitetsu-nagoya-main-ushida",
+      "motifKo": "우시다성 터 산책길의 새우시다교",
+      "motifEn": "a short quiet footbridge with two simple crossed rail braces over a narrow stream and tall grass"
+    },
+    {
+      "number": "NH19",
+      "id": "stamp:e7974b302953e557",
+      "japanese": "知立",
+      "korean": "지류",
+      "english": "Chiryu",
+      "cardCodes": [
+        "1/165/86",
+        "1/168/8",
+        "1/169/8"
+      ],
+      "coordinate": {
+        "lat": 35.0059738,
+        "lon": 137.0403457,
+        "qid": "Q5102035"
+      },
+      "art": "meitetsu-nagoya-main-chiryu",
+      "motifKo": "지류 축제의 가라쿠리 인형",
+      "motifEn": "a clearly articulated festival automaton puppet raising one arm under a small tiered dais, no writing"
+    },
+    {
+      "number": "NH20",
+      "id": "stamp:8d47b5ca457911f0",
+      "japanese": "一ツ木",
+      "korean": "히토쓰기",
+      "english": "Hitotsugi",
+      "cardCodes": [
+        "1/165/88"
+      ],
+      "coordinate": {
+        "lat": 35.0138,
+        "lon": 137.0256,
+        "qid": "Q5872400"
+      },
+      "art": "meitetsu-nagoya-main-hitotsugi",
+      "motifKo": "히토쓰기 후쿠시센터 도서실",
+      "motifEn": "an open book with a single leaf-shaped bookmark at its central fold; simple local reading room symbol"
+    },
+    {
+      "number": "NH21",
+      "id": "stamp:22013975e26f0f70",
+      "japanese": "富士松",
+      "korean": "후지마쓰",
+      "english": "Fujimatsu",
+      "cardCodes": [
+        "1/165/90"
+      ],
+      "coordinate": {
+        "lat": 35.0296,
+        "lon": 137.0163,
+        "qid": "Q5507435"
+      },
+      "art": "meitetsu-nagoya-main-fujimatsu",
+      "motifKo": "후지마쓰 시민센터 도서실",
+      "motifEn": "a neat stack of three closed books and a miniature clock on top, unmistakable compact book spines"
+    },
+    {
+      "number": "NH22",
+      "id": "stamp:e6629649c5796c0f",
+      "japanese": "豊明",
+      "korean": "도요아케",
+      "english": "Toyoake",
+      "cardCodes": [
+        "1/165/92"
+      ],
+      "coordinate": {
+        "lat": 35.0416,
+        "lon": 137.008,
+        "qid": "Q7830639"
+      },
+      "art": "meitetsu-nagoya-main-toyoake",
+      "motifKo": "아노 이치리즈카",
+      "motifEn": "a pair of low rounded roadside milestone mounds framing a narrow path, one tall trunk at the edge"
+    },
+    {
+      "number": "NH23",
+      "id": "stamp:b45b5bde07f00254",
+      "japanese": "前後",
+      "korean": "젠고",
+      "english": "Zengo",
+      "cardCodes": [
+        "1/165/94"
+      ],
+      "coordinate": {
+        "lat": 35.0521,
+        "lon": 136.996,
+        "qid": "Q8069079"
+      },
+      "art": "meitetsu-nagoya-main-zengo",
+      "motifKo": "미사키 물가공원의 연못",
+      "motifEn": "one waterfowl silhouette next to a reed cluster and long pond ripples, no border"
+    },
+    {
+      "number": "NH24",
+      "id": "stamp:b1e05a8897a4c13c",
+      "japanese": "中京競馬場前",
+      "korean": "주쿄케이바조마에",
+      "english": "Chukyo-keibajo-mae",
+      "cardCodes": [
+        "1/165/96"
+      ],
+      "coordinate": {
+        "lat": 35.0614,
+        "lon": 136.9815,
+        "qid": "Q5119023"
+      },
+      "art": "meitetsu-nagoya-main-chukyo-keibajo-mae",
+      "motifKo": "주쿄 경마장과 경주마",
+      "motifEn": "a single galloping horse above two clean arcs representing a racetrack"
+    },
+    {
+      "number": "NH25",
+      "id": "stamp:001cc4d3cc72d55e",
+      "japanese": "有松",
+      "korean": "아리마쓰",
+      "english": "Arimatsu",
+      "cardCodes": [
+        "1/165/98"
+      ],
+      "coordinate": {
+        "lat": 35.0675,
+        "lon": 136.9711,
+        "qid": "Q4790691"
+      },
+      "art": "meitetsu-nagoya-main-arimatsu",
+      "motifKo": "아리마쓰 시보리 염색 천",
+      "motifEn": "Arimatsu shibori textile"
+    },
+    {
+      "number": "NH26",
+      "id": "stamp:36437971e64ed87c",
+      "japanese": "左京山",
+      "korean": "사쿄야마",
+      "english": "Sakyoyama",
+      "cardCodes": [
+        "1/165/100"
+      ],
+      "coordinate": {
+        "lat": 35.0704,
+        "lon": 136.9601,
+        "qid": "Q7403238"
+      },
+      "art": "meitetsu-nagoya-main-sakyoyama",
+      "motifKo": "오다카 녹지의 공룡 미끄럼틀",
+      "motifEn": "a simplified playground dinosaur slide, unmistakable climbing ladder and curved slide chute integrated in one friendly dinosaur silhouette"
+    },
+    {
+      "number": "NH27",
+      "id": "stamp:1b92ddf0f8b6ebff",
+      "japanese": "鳴海",
+      "korean": "나루미",
+      "english": "Narumi",
+      "cardCodes": [
+        "1/165/102"
+      ],
+      "coordinate": {
+        "lat": 35.0785,
+        "lon": 136.9508,
+        "qid": "Q6966454"
+      },
+      "art": "meitetsu-nagoya-main-narumi",
+      "motifKo": "나루미 숙장의 고사쓰 게시판",
+      "motifEn": "an Edo post-town proclamation board under a tiny pitched roof on two posts, blank boards without any writing"
+    },
+    {
+      "number": "NH28",
+      "id": "stamp:859eae45d416442c",
+      "japanese": "本星崎",
+      "korean": "모토호시자키",
+      "english": "Moto Hoshizaki",
+      "cardCodes": [
+        "1/165/104"
+      ],
+      "coordinate": {
+        "lat": 35.0875,
+        "lon": 136.9375,
+        "qid": "Q6917933"
+      },
+      "art": "meitetsu-nagoya-main-moto-hoshizaki",
+      "motifKo": "호시미야샤의 별돌",
+      "motifEn": "one rounded rough stone on a low shrine pedestal topped visually by one four-pointed sparkling star, stylized motif"
+    },
+    {
+      "number": "NH29",
+      "id": "stamp:6e6a3aea881b10e1",
+      "japanese": "本笠寺",
+      "korean": "모토카사데라",
+      "english": "Moto Kasadera",
+      "cardCodes": [
+        "1/165/106"
+      ],
+      "coordinate": {
+        "lat": 35.0993,
+        "lon": 136.9336,
+        "qid": "Q6917937"
+      },
+      "art": "meitetsu-nagoya-main-moto-kasadera",
+      "motifKo": "가사데라 관음의 다보탑",
+      "motifEn": "a single Japanese tahoto pagoda with square lower tier, curved central drum and broad upper roof finial"
+    },
+    {
+      "number": "NH30",
+      "id": "stamp:fda0eb46e75873e0",
+      "japanese": "桜",
+      "korean": "사쿠라",
+      "english": "Sakura",
+      "cardCodes": [
+        "1/165/108"
+      ],
+      "coordinate": {
+        "lat": 35.1064,
+        "lon": 136.935,
+        "qid": "Q7403174"
+      },
+      "art": "meitetsu-nagoya-main-sakura",
+      "motifKo": "사쿠라 신메이샤 고분",
+      "motifEn": "side elevation of a low rounded Japanese burial mound topped by a tiny shrine roof and one tree, emphasize the earth mound"
+    },
+    {
+      "number": "NH31",
+      "id": "stamp:de441f3c643b1113",
+      "japanese": "呼続",
+      "korean": "요비쓰기",
+      "english": "Yobitsugi",
+      "cardCodes": [
+        "1/165/110"
+      ],
+      "coordinate": {
+        "lat": 35.1145,
+        "lon": 136.93,
+        "qid": "Q8054232"
+      },
+      "art": "meitetsu-nagoya-main-yobitsugi",
+      "motifKo": "요비쓰기 공원의 소이케 연못",
+      "motifEn": "a low rocky pond shore with a rounded bank, three little flat stepping stones and open water ripples"
+    },
+    {
+      "number": "NH32",
+      "id": "stamp:522516f3aaf4c87d",
+      "japanese": "堀田",
+      "korean": "호리타",
+      "english": "Horita",
+      "cardCodes": [
+        "1/165/112"
+      ],
+      "coordinate": {
+        "lat": 35.1203,
+        "lon": 136.92,
+        "qid": "Q5903317"
+      },
+      "art": "meitetsu-nagoya-main-horita",
+      "motifKo": "브라더 뮤지엄의 재봉틀",
+      "motifEn": "one vintage handwheel sewing machine, side view with an obvious long arm, needle and small base, no trademarks"
+    },
+    {
+      "number": "NH33",
+      "id": "stamp:efeed098ffc7b89c",
+      "japanese": "神宮前",
+      "korean": "진구마에",
+      "english": "Jingu-mae",
+      "cardCodes": [
+        "1/165/114",
+        "1/172/8"
+      ],
+      "coordinate": {
+        "lat": 35.1257924,
+        "lon": 136.9124794,
+        "qid": "Q6202481"
+      },
+      "art": "meitetsu-nagoya-main-jingumae",
+      "motifKo": "아쓰타 신궁 지붕",
+      "motifEn": "Atsuta Jingu shrine roof"
+    },
+    {
+      "number": "NH34",
+      "id": "stamp:a9a8e9dc4a6eab47",
+      "japanese": "金山",
+      "korean": "가나야마",
+      "english": "Kanayama",
+      "cardCodes": [
+        "1/165/116"
+      ],
+      "coordinate": {
+        "lat": 35.142786,
+        "lon": 136.901418,
+        "qid": "Q101251386"
+      },
+      "art": "meitetsu-nagoya-main-kanayama",
+      "motifKo": "아스나루 가나야마의 야외 무대",
+      "motifEn": "an open event plaza amphitheater, small stage and semicircular tiers of balcony rails, front view"
+    },
+    {
+      "number": "NH35",
+      "id": "stamp:f0afdda54b9492ed",
+      "japanese": "山王",
+      "korean": "산노",
+      "english": "Sanno",
+      "cardCodes": [
+        "1/165/118"
+      ],
+      "coordinate": {
+        "lat": 35.1525,
+        "lon": 136.889,
+        "qid": "Q7418867"
+      },
+      "art": "meitetsu-nagoya-main-sanno",
+      "motifKo": "나고야 구장의 야구 다이아몬드",
+      "motifEn": "a baseball diamond from above, with bases and one small baseball and crossed bat at the bottom, no logos"
+    },
+    {
+      "number": "NH36",
+      "id": "stamp:08916e041f9702ae",
+      "japanese": "名鉄名古屋",
+      "korean": "메이테쓰나고야",
+      "english": "Meitetsu Nagoya",
+      "cardCodes": [
+        "1/165/120"
+      ],
+      "coordinate": {
+        "lat": 35.1695461,
+        "lon": 136.8838763,
+        "qid": "Q911757"
+      },
+      "art": "meitetsu-nagoya-main-nagoya",
+      "motifKo": "행선지별 승차 위치가 표시된 지하 승강장",
+      "motifEn": "Underground platform with boarding queues"
+    },
+    {
+      "number": "NH37",
+      "id": "stamp:50352a7952d7823e",
+      "japanese": "栄生",
+      "korean": "사코",
+      "english": "Sako",
+      "cardCodes": [
+        "1/165/122"
+      ],
+      "coordinate": {
+        "lat": 35.1837,
+        "lon": 136.8729,
+        "qid": "Q7403246"
+      },
+      "art": "meitetsu-nagoya-main-sako",
+      "motifKo": "산업기술기념관의 직기",
+      "motifEn": "an early powered textile loom with a rectangular loom frame, two spools and a short band of woven fabric"
+    },
+    {
+      "number": "NH38",
+      "id": "stamp:6406e5934e106566",
+      "japanese": "東枇杷島",
+      "korean": "히가시비와지마",
+      "english": "Higashi Biwajima",
+      "cardCodes": [
+        "1/165/124"
+      ],
+      "coordinate": {
+        "lat": 35.1896,
+        "lon": 136.8704,
+        "qid": "Q11527364"
+      },
+      "art": "meitetsu-nagoya-main-higashi-biwajima",
+      "motifKo": "비와지마 스포츠센터",
+      "motifEn": "a basketball hoop with net and one basketball; simple indoor arena sport symbol"
+    },
+    {
+      "number": "NH39",
+      "id": "stamp:6e9c7eb98d8aa378",
+      "japanese": "西枇杷島",
+      "korean": "니시비와지마",
+      "english": "Nishibiwajima",
+      "cardCodes": [
+        "1/165/128"
+      ],
+      "coordinate": {
+        "lat": 35.195,
+        "lon": 136.86527778,
+        "qid": "Q7040314"
+      },
+      "art": "meitetsu-nagoya-main-nishibiwajima",
+      "motifKo": "니시비와지마 도매상 가옥",
+      "motifEn": "a historic Japanese vegetable wholesale house with a tiled eave over an open produce shop, two baskets in the entrance"
+    },
+    {
+      "number": "NH40",
+      "id": "stamp:a0b780c341a86a56",
+      "japanese": "二ツ杁",
+      "korean": "후타쓰이리",
+      "english": "Futatsuiri",
+      "cardCodes": [
+        "1/165/130"
+      ],
+      "coordinate": {
+        "lat": 35.1945,
+        "lon": 136.8598,
+        "qid": "Q5510492"
+      },
+      "art": "meitetsu-nagoya-main-futatsuiri",
+      "motifKo": "오와리 니시비와지마 마쓰리의 수레",
+      "motifEn": "a single Nagoya-style festival float with two bold wheels, high elegant tiered roof and one tassel"
+    },
+    {
+      "number": "NH41",
+      "id": "stamp:e284c40a0e115980",
+      "japanese": "新川橋",
+      "korean": "신카와바시",
+      "english": "Shinkawabashi",
+      "cardCodes": [
+        "1/165/132"
+      ],
+      "coordinate": {
+        "lat": 35.1956,
+        "lon": 136.8522,
+        "qid": "Q7497646"
+      },
+      "art": "meitetsu-nagoya-main-shinkawabashi",
+      "motifKo": "옛 신카와바시의 보존 난간",
+      "motifEn": "a pair of thick stone bridge posts joined by a short ornamental railing fragment on a little waterside footing"
+    },
+    {
+      "number": "NH42",
+      "id": "stamp:188be113ba29d7d9",
+      "japanese": "須ケ口",
+      "korean": "스카구치",
+      "english": "Sukaguchi",
+      "cardCodes": [
+        "1/165/134",
+        "1/176/8"
+      ],
+      "coordinate": {
+        "lat": 35.1989,
+        "lon": 136.846,
+        "qid": "Q7635713"
+      },
+      "art": "meitetsu-nagoya-main-sukaguchi",
+      "motifKo": "스카구치역의 쓰시마선 분기",
+      "motifEn": "a schematic hand-drawn railway turnout viewed from above, one track visibly splitting in two, evenly spaced sleepers and one small signal, no map labels"
+    },
+    {
+      "number": "NH43",
+      "id": "stamp:21b92cf623a047a1",
+      "japanese": "丸ノ内",
+      "korean": "마루노우치",
+      "english": "Marunouchi",
+      "cardCodes": [
+        "1/165/136"
+      ],
+      "coordinate": {
+        "lat": 35.2046,
+        "lon": 136.8417,
+        "qid": "Q6777977"
+      },
+      "art": "meitetsu-nagoya-main-marunouchi",
+      "motifKo": "옛 기요스성 토루",
+      "motifEn": "a compact sloping historical earthen rampart, with a small single cluster of trim shrubs and a narrow path at the foot, no castle silhouette"
+    },
+    {
+      "number": "NH44",
+      "id": "stamp:703cc21b09e82a6a",
+      "japanese": "新清洲",
+      "korean": "신키요스",
+      "english": "Shin Kiyosu",
+      "cardCodes": [
+        "1/165/138"
+      ],
+      "coordinate": {
+        "lat": 35.2113,
+        "lon": 136.8358,
+        "qid": "Q7497109"
+      },
+      "art": "meitetsu-nagoya-main-shin-kiyosu",
+      "motifKo": "기요스성 앞 오테바시",
+      "motifEn": "the low curved Ote Bridge as the main subject with a tiny castle roof in the far background, over two lines of river"
+    },
+    {
+      "number": "NH45",
+      "id": "stamp:9bae445ed149d7a6",
+      "japanese": "大里",
+      "korean": "오사토",
+      "english": "Osato",
+      "cardCodes": [
+        "1/165/140"
+      ],
+      "coordinate": {
+        "lat": 35.2265,
+        "lon": 136.818,
+        "qid": "Q8081690"
+      },
+      "art": "meitetsu-nagoya-main-osato",
+      "motifKo": "이나자와의 묘목 재배",
+      "motifEn": "two visibly different nursery seedlings in small root balls, one pine and one broadleaf, tied in cloth, no planters"
+    },
+    {
+      "number": "NH46",
+      "id": "stamp:021e06e009a141c3",
+      "japanese": "奥田",
+      "korean": "오쿠다",
+      "english": "Okuda",
+      "cardCodes": [
+        "1/165/142"
+      ],
+      "coordinate": {
+        "lat": 35.2352,
+        "lon": 136.8109,
+        "qid": "Q7082718"
+      },
+      "art": "meitetsu-nagoya-main-okuda",
+      "motifKo": "오쿠다 공원",
+      "motifEn": "a single seesaw on a triangular pivot with a leafy branch above, generic park recreation symbol"
+    },
+    {
+      "number": "NH47",
+      "id": "stamp:3668b9125c64a961",
+      "japanese": "国府宮",
+      "korean": "고노미야",
+      "english": "Konomiya",
+      "cardCodes": [
+        "1/165/144"
+      ],
+      "coordinate": {
+        "lat": 35.2538419,
+        "lon": 136.8029165,
+        "qid": "Q580707"
+      },
+      "art": "meitetsu-nagoya-main-konomiya",
+      "motifKo": "하다카 마쓰리의 기원 천과 대나무",
+      "motifEn": "a diagonal sprig of bamboo bearing two small cloth strips tied by clear knots"
+    },
+    {
+      "number": "NH48",
+      "id": "stamp:a7ad4085a2592b97",
+      "japanese": "島氏永",
+      "korean": "시마우지나가",
+      "english": "Shimaujinaga",
+      "cardCodes": [
+        "1/165/146"
+      ],
+      "coordinate": {
+        "lat": 35.2709,
+        "lon": 136.8008,
+        "qid": "Q7496798"
+      },
+      "art": "meitetsu-nagoya-main-shimaujinaga",
+      "motifKo": "경계에 놓인 작은 역을 상징하는 길 표식",
+      "motifEn": "a stylized pair of short unlettered roadside boundary posts on either side of a narrow footpath across an imaginary town boundary, no railway scene"
+    },
+    {
+      "number": "NH49",
+      "id": "stamp:eaec42d5d808153f",
+      "japanese": "妙興寺",
+      "korean": "묘코지",
+      "english": "Myokoji",
+      "cardCodes": [
+        "1/165/148"
+      ],
+      "coordinate": {
+        "lat": 35.287,
+        "lon": 136.798,
+        "qid": "Q6949401"
+      },
+      "art": "meitetsu-nagoya-main-myokoji",
+      "motifKo": "묘코지 경내의 선종 산문",
+      "motifEn": "a solemn Zen temple gate between two narrow upright tree trunks, a deep open central doorway, sparse roof strokes"
+    },
+    {
+      "number": "NH50",
+      "id": "stamp:4b453be154a12da4",
+      "japanese": "名鉄一宮",
+      "korean": "메이테쓰이치노미야",
+      "english": "Meitetsu Ichinomiya",
+      "cardCodes": [
+        "1/165/150",
+        "1/177/8",
+        "1/178/8"
+      ],
+      "coordinate": {
+        "lat": 35.301747,
+        "lon": 136.797091,
+        "qid": "Q2856589"
+      },
+      "art": "meitetsu-nagoya-main-meitetsu-ichinomiya",
+      "motifKo": "이치노미야 다나바타 후키나가시 장식",
+      "motifEn": "two hanging Tanabata fukinagashi streamers with small rosettes and long open paper ribbons"
+    },
+    {
+      "number": "NH51",
+      "id": "stamp:8f50e9e2e7d8fc1e",
+      "japanese": "今伊勢",
+      "korean": "이마이세",
+      "english": "Imaise",
+      "cardCodes": [
+        "1/165/152"
+      ],
+      "coordinate": {
+        "lat": 35.3184,
+        "lon": 136.7891,
+        "qid": "Q6002985"
+      },
+      "art": "meitetsu-nagoya-main-imaise",
+      "motifKo": "사카미 신사의 술 문화",
+      "motifEn": "a small traditional sake flask and shallow cup with a single sprig of rice, do not draw a torii or letters"
+    },
+    {
+      "number": "NH52",
+      "id": "stamp:8a9d41a960ab61d0",
+      "japanese": "石刀",
+      "korean": "이와토",
+      "english": "Iwato",
+      "cardCodes": [
+        "1/165/154"
+      ],
+      "coordinate": {
+        "lat": 35.3261,
+        "lon": 136.7855,
+        "qid": "Q11585186"
+      },
+      "art": "meitetsu-nagoya-main-iwato",
+      "motifKo": "이와토 마쓰리의 봉납 말",
+      "motifEn": "a dignified standing ceremonial horse with a simple tasseled saddle, no rider or crest, clear profile"
+    },
+    {
+      "number": "NH53",
+      "id": "stamp:d8be393330bfcc12",
+      "japanese": "新木曽川",
+      "korean": "신키소가와",
+      "english": "Shin Kisogawa",
+      "cardCodes": [
+        "1/165/156"
+      ],
+      "coordinate": {
+        "lat": 35.3418,
+        "lon": 136.7793,
+        "qid": "Q7497108"
+      },
+      "art": "meitetsu-nagoya-main-shin-kisogawa",
+      "motifKo": "구로다성 터의 기념비",
+      "motifEn": "one weathered upright stone monument on a two-step base with two grass blades, no inscription or surrounding castle"
+    },
+    {
+      "number": "NH54",
+      "id": "stamp:42b52d18a75ca4e9",
+      "japanese": "黒田",
+      "korean": "구로다",
+      "english": "Kuroda",
+      "cardCodes": [
+        "1/165/158"
+      ],
+      "coordinate": {
+        "lat": 35.3503,
+        "lon": 136.777,
+        "qid": "Q6446282"
+      },
+      "art": "meitetsu-nagoya-main-kuroda",
+      "motifKo": "구로다의 기소가와 쇼핑몰",
+      "motifEn": "a pair of shopping bags, round unlettered handles and one simple folded bag, no logo, stylized symbol not an exterior"
+    },
+    {
+      "number": "NH55",
+      "id": "stamp:87ee931e363eb07e",
+      "japanese": "木曽川堤",
+      "korean": "기소가와즈쓰미",
+      "english": "Kisogawazutsumi",
+      "cardCodes": [
+        "1/165/160"
+      ],
+      "coordinate": {
+        "lat": 35.365,
+        "lon": 136.7707,
+        "qid": "Q6416840"
+      },
+      "art": "meitetsu-nagoya-main-kisogawazutsumi",
+      "motifKo": "기소가와 제방의 벚꽃길",
+      "motifEn": "a long low river embankment with two blossoming cherry trees leaning in and three petals above water"
+    },
+    {
+      "number": "NH56",
+      "id": "stamp:737bbcc74a105d17",
+      "japanese": "笠松",
+      "korean": "가사마쓰",
+      "english": "Kasamatsu",
+      "cardCodes": [
+        "1/165/164",
+        "1/179/8"
+      ],
+      "coordinate": {
+        "lat": 35.3747,
+        "lon": 136.7645,
+        "qid": "Q6373995"
+      },
+      "art": "meitetsu-nagoya-main-kasamatsu",
+      "motifKo": "가사마쓰 경마장 결승선",
+      "motifEn": "a straight race finish marker tower with stylized lanes converging toward it, no horses, no checkered text or digits"
+    },
+    {
+      "number": "NH57",
+      "id": "stamp:f98b38eecc573e84",
+      "japanese": "岐南",
+      "korean": "기난",
+      "english": "Ginan",
+      "cardCodes": [
+        "1/165/166"
+      ],
+      "coordinate": {
+        "lat": 35.3895,
+        "lon": 136.7689,
+        "qid": "Q5562956"
+      },
+      "art": "meitetsu-nagoya-main-ginan",
+      "motifKo": "기난 지역의 후세야 사자춤",
+      "motifEn": "an original Japanese shishimai lion-dance head with a simple trailing patterned cloth, no human figure"
+    },
+    {
+      "number": "NH58",
+      "id": "stamp:552487acc8c3ec1b",
+      "japanese": "茶所",
+      "korean": "차조",
+      "english": "Chajo",
+      "cardCodes": [
+        "1/165/168"
+      ],
+      "coordinate": {
+        "lat": 35.40225,
+        "lon": 136.768915,
+        "qid": "Q5068168"
+      },
+      "art": "meitetsu-nagoya-main-chajo",
+      "motifKo": "차조의 차 대접 이야기",
+      "motifEn": "a small handleless Japanese tea bowl with one steam wisp and a low old milestone next to it"
+    },
+    {
+      "number": "NH59",
+      "id": "stamp:25bac214aaf76c6e",
+      "japanese": "加納",
+      "korean": "가노",
+      "english": "Kano",
+      "cardCodes": [
+        "1/165/170"
+      ],
+      "coordinate": {
+        "lat": 35.4051,
+        "lon": 136.766,
+        "qid": "Q6365985"
+      },
+      "art": "meitetsu-nagoya-main-kano",
+      "motifKo": "가노 숙장의 기후 와가사",
+      "motifEn": "one opened traditional Japanese paper umbrella, seen slightly from above with clean radiating bamboo spokes, no writing"
+    },
+    {
+      "number": "NH60",
+      "id": "stamp:6735cf79d800899c",
+      "japanese": "名鉄岐阜",
+      "korean": "메이테쓰기후",
+      "english": "Meitetsu Gifu",
+      "cardCodes": [
+        "1/165/172",
+        "1/185/8"
+      ],
+      "coordinate": {
+        "lat": 35.411158,
+        "lon": 136.759918,
+        "qid": "Q1109902"
+      },
+      "art": "meitetsu-nagoya-main-gifu",
+      "motifKo": "긴카산 로프웨이",
+      "motifEn": "Mount Kinka ropeway"
+    }
+  ]
+}

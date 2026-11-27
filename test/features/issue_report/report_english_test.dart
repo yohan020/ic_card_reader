@@ -56,7 +56,7 @@ Future<void> tapText(WidgetTester tester, String text) async {
   await Scrollable.ensureVisible(tester.element(target), alignment: .5);
   await tester.pump(const Duration(milliseconds: 300));
   await tester.tap(target);
-  if (text == 'Send anonymously') {
+  if (text == 'Send anonymously' || text == '匿名で報告する') {
     await tester.pump();
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 30)),
@@ -66,6 +66,16 @@ Future<void> tapText(WidgetTester tester, String text) async {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          InstalledAppVersion.channel,
+          (_) async => '1.0.0 (1)',
+        );
+    // Initialize the process-wide Future outside each widget test's fake zone.
+    await InstalledAppVersion.current;
+  });
   setUp(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
@@ -215,7 +225,6 @@ void main() {
       final history = const TransitHistoryParser().parse([
         _block('050D000F34FC0F3D00002F0700004FC0'),
       ]).single;
-      // Keep all submissions in one fake-async zone because installed version is cached.
       for (final issue in [
         'Missing or incorrect station information',
         'Request an English station name',
@@ -391,6 +400,88 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets('Japanese history report localizes validation and receipt', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(400, 880));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final history = const TransitHistoryParser().parse([
+      _block('050D000F34FC0F3D00002F0700004FC0'),
+    ]).single;
+    final repository = _Repository();
+    await tester.pumpWidget(
+      app(
+        IssueReportPage(history: history, repository: repository),
+        locale: 'ja',
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('問題を報告'), findsOneWidget);
+    await tapText(tester, '駅名の韓国語表記を追加してほしい');
+    await tapText(tester, '次へ');
+    expect(find.text('どの駅の韓国語表記を追加しますか？'), findsOneWidget);
+    expect(repository.reports, isEmpty);
+    await tapText(tester, '確認に進む');
+    expect(find.text('対象の駅を選んでください。'), findsOneWidget);
+    await tapText(tester, '乗車駅または降車駅を選択してください');
+    await tapText(tester, '乗車駅');
+    final field = find.byType(TextFormField).first;
+    await tester.ensureVisible(field);
+    await tester.enterText(field, '덴진');
+    await tapText(tester, '確認に進む');
+    expect(find.text('送信前の確認'), findsOneWidget);
+    await tapText(tester, '上記の情報の送信に同意します。');
+    await tapText(tester, '匿名で報告する');
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 30)),
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(repository.reports, hasLength(1));
+    expect(find.text('報告を受け付けました'), findsOneWidget);
+    expect(repository.reports.single.suggestedKoreanBoardingStationName, '덴진');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Japanese card inquiry localizes consent, retry and receipt', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(375, 812));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final repository = _Repository();
+    final reader = _Reader();
+    await tester.pumpWidget(
+      app(
+        CardSupportPage(reader: reader, repository: repository),
+        locale: 'ja',
+        dark: true,
+        scale: 1.7,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('カード読み取りのお問い合わせ'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('support-category-picker')));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'カードブランドの判別');
+    await tapText(tester, '最小限の診断に同意する');
+    await tapText(tester, '診断用にカードを読み取る');
+    expect(reader.scans, 1);
+    expect(repository.support, isEmpty);
+    await tapText(tester, '送信内容を確認');
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 30)),
+    );
+    await tester.pumpAndSettle();
+    await tapText(tester, '送信するすべての項目を見る');
+    expect(find.textContaining('この画面を開くだけでは送信されません。'), findsOneWidget);
+    await tapText(tester, '閉じる');
+    await tapText(tester, '問い合わせの送信に同意する');
+    await tapText(tester, '同意して送信');
+    expect(find.text('インターネット接続を確認してから、もう一度お試しください。'), findsOneWidget);
+    await tapText(tester, '同意して送信');
+    expect(find.text('お問い合わせを受け付けました'), findsOneWidget);
+    expect(repository.support, hasLength(2));
+    expect(tester.takeException(), isNull);
+  });
 }
 
 RawHistoryBlock _block(String hex) => RawHistoryBlock(

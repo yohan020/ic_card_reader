@@ -60,15 +60,21 @@ class _IcCardReaderAppState extends State<IcCardReaderApp> {
         : AppLanguage.values.asNameMap()[savedLanguage] ?? AppLanguage.system;
     final stationMode = _stationNameModeChanged
         ? _stationNameDisplayMode
-        : StationNameDisplayMode.values.asNameMap()[savedStationMode] ??
-              StationNameDisplayMode.japanese;
-    if (language == _appLanguage && stationMode == _stationNameDisplayMode) {
-      return;
+        : switch (savedStationMode) {
+            'korean' || 'both' => StationNameDisplayMode.korean,
+            'english' || 'japaneseEnglish' => StationNameDisplayMode.english,
+            _ => StationNameDisplayMode.japanese,
+          };
+    if (language != _appLanguage || stationMode != _stationNameDisplayMode) {
+      setState(() {
+        _appLanguage = language;
+        _stationNameDisplayMode = stationMode;
+      });
     }
-    setState(() {
-      _appLanguage = language;
-      _stationNameDisplayMode = stationMode;
-    });
+    if (!_stationNameModeChanged &&
+        (savedStationMode == 'both' || savedStationMode == 'japaneseEnglish')) {
+      await _savePreference(_stationNameModeKey, stationMode.name);
+    }
   }
 
   Future<void> _setAppLanguage(AppLanguage language) async {

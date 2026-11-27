@@ -1,5 +1,6 @@
 import 'contactless_alias.dart';
 import 'contactless_english_names.dart';
+import 'contactless_japanese_names.dart';
 import 'contactless_station_name.dart';
 import '../../station_resolver/domain/english_station_search.dart';
 
@@ -17,6 +18,30 @@ class ContactlessLine {
   String get displayName => withContactlessAliases(name, lineAliases);
   String get operatorDisplayName =>
       withContactlessAliases(operatorName, operatorAliases);
+  String get japaneseName => _withJapaneseAliases(nameJa, lineAliases);
+  String get japaneseOperatorName => _withJapaneseAliases(
+    contactlessJapaneseOperators[operatorId] ?? '事業者不明',
+    operatorAliases,
+  );
+  String get japaneseStatusLabel => switch (status) {
+    'supported' => '全駅対応',
+    'partial' => '一部対応',
+    'unsupported' => '非対応',
+    'inferred' => '非対応と推定',
+    _ => '未確認',
+  };
+  String get japaneseSummaryLabel => switch (status) {
+    'partial' => '利用できる駅',
+    'supported' => '対応範囲',
+    _ => '対応状況',
+  };
+  String get japaneseSummaryValue => switch (status) {
+    'partial' when data['verifiedTotal'] != null && !connectionOnly =>
+      '$eligibleCount / ${data['verifiedTotal']}',
+    'partial' => '$eligibleCount駅',
+    'supported' => '全駅',
+    _ => japaneseStatusLabel,
+  };
   String nameFor({required bool english}) =>
       english ? contactlessEnglishLines[id] ?? nameJa : displayName;
   String operatorNameFor({required bool english}) => english
@@ -81,6 +106,7 @@ class ContactlessLine {
       name,
       nameJa,
       operatorName,
+      contactlessJapaneseOperators[operatorId] ?? '',
       nameFor(english: true),
       operatorNameFor(english: true),
       ...strings('aliases'),
@@ -116,6 +142,15 @@ class ContactlessLine {
           englishStationSearchKey(english).contains(englishQuery);
     });
   }
+}
+
+String _withJapaneseAliases(String name, List<ContactlessAlias> entries) {
+  final aliases = {
+    for (final alias in entries)
+      if (!name.contains(alias.ja))
+        alias.section == null ? alias.ja : '一部：${alias.ja}',
+  };
+  return aliases.isEmpty ? name : '$name（${aliases.join('・')}）';
 }
 
 /// Common-year MLIT ridership is a discoverability proxy, not a popularity score.

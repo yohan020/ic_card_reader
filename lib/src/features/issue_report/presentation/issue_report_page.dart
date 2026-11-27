@@ -496,7 +496,11 @@ class _IssueReportPageState extends State<IssueReportPage> {
                 const Divider(),
                 DetailLine(
                   label: reportText(context, '파서 확인 승차역 노선'),
-                  value: widget.stations?.boarding.station?.lineName ?? 'null',
+                  value:
+                      widget.stations?.boarding.station?.lineName ??
+                      (usesJapanese(context)
+                          ? strings(context).reportNoInput
+                          : 'null'),
                 ),
                 const Divider(),
               ],
@@ -510,7 +514,11 @@ class _IssueReportPageState extends State<IssueReportPage> {
                 const Divider(),
                 DetailLine(
                   label: reportText(context, '파서 확인 하차역 노선'),
-                  value: widget.stations?.alighting.station?.lineName ?? 'null',
+                  value:
+                      widget.stations?.alighting.station?.lineName ??
+                      (usesJapanese(context)
+                          ? strings(context).reportNoInput
+                          : 'null'),
                 ),
                 const Divider(),
               ],

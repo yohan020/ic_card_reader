@@ -1,0 +1,420 @@
+{
+  "checked": "2026-11-20",
+  "id": "N02-a7ae64bea01e",
+  "operator": "名古屋市交通局",
+  "closed": false,
+  "officialMap": "https://www.kotsu.city.nagoya.jp/rp/Jassets/pdf/subway/rosenzu/subwaymap.pdf",
+  "icSource": "https://www.kotsu.city.nagoya.jp/rp/ticket/trp0000780.htm",
+  "coordinateSource": "Wikidata P625 (CC0)",
+  "excludedCodes": [
+    "0/1/144",
+    "0/70/31",
+    "0/95/68",
+    "0/3/146",
+    "1/128/182",
+    "1/140/1",
+    "1/143/1"
+  ],
+  "rows": [
+    {
+      "number": "H01",
+      "id": "stamp:636535a7dde0ce44",
+      "japanese": "高畑",
+      "korean": "다카바타",
+      "english": "Takabata",
+      "cardCodes": [
+        "1/129/40"
+      ],
+      "coordinate": {
+        "lat": 35.1392,
+        "lon": 136.854,
+        "qid": "Q851002"
+      },
+      "art": "nagoya-higashiyama-takabata",
+      "motifKo": "이랑이 있는 밭과 새싹",
+      "motifEn": "Field furrows and seedling"
+    },
+    {
+      "number": "H02",
+      "id": "stamp:26b58627f2a8047c",
+      "japanese": "八田",
+      "korean": "핫타",
+      "english": "Hatta",
+      "cardCodes": [
+        "1/129/42"
+      ],
+      "coordinate": {
+        "lat": 35.1489683,
+        "lon": 136.8522584,
+        "qid": "Q863200"
+      },
+      "art": "nagoya-higashiyama-hatta",
+      "motifKo": "만나는 철길",
+      "motifEn": "Parallel rails"
+    },
+    {
+      "number": "H03",
+      "id": "stamp:b9c556ff9f1ea9c7",
+      "japanese": "岩塚",
+      "korean": "이와쓰카",
+      "english": "Iwatsuka",
+      "cardCodes": [
+        "1/129/44"
+      ],
+      "coordinate": {
+        "lat": 35.1578,
+        "lon": 136.8545,
+        "qid": "Q863205"
+      },
+      "art": "nagoya-higashiyama-iwatsuka",
+      "motifKo": "포개진 바위",
+      "motifEn": "Stacked stones"
+    },
+    {
+      "number": "H04",
+      "id": "stamp:baac9c6a3d6186d3",
+      "japanese": "中村公園",
+      "korean": "나카무라코엔",
+      "english": "Nakamura Koen",
+      "cardCodes": [
+        "1/129/48"
+      ],
+      "coordinate": {
+        "lat": 35.168,
+        "lon": 136.8551,
+        "qid": "Q862371"
+      },
+      "art": "nagoya-higashiyama-nakamura-koen",
+      "motifKo": "도요쿠니 신사의 큰 도리이",
+      "motifEn": "Toyokuni Shrine gate"
+    },
+    {
+      "number": "H05",
+      "id": "stamp:9fe797c79b5c28d2",
+      "japanese": "中村日赤",
+      "korean": "나카무라닛세키",
+      "english": "Nakamura Nisseki",
+      "cardCodes": [
+        "1/129/50"
+      ],
+      "coordinate": {
+        "lat": 35.1722,
+        "lon": 136.8617,
+        "qid": "Q855501"
+      },
+      "art": "nagoya-higashiyama-nakamura-nisseki",
+      "motifKo": "돌봄을 나타내는 손과 하트",
+      "motifEn": "Hands of care"
+    },
+    {
+      "number": "H06",
+      "id": "stamp:ee957db874cd1fc0",
+      "japanese": "本陣",
+      "korean": "혼진",
+      "english": "Honjin",
+      "cardCodes": [
+        "1/129/52"
+      ],
+      "coordinate": {
+        "lat": 35.1772,
+        "lon": 136.8667,
+        "qid": "Q862320"
+      },
+      "art": "nagoya-higashiyama-honjin",
+      "motifKo": "옛 숙소의 처마와 등",
+      "motifEn": "Historic inn lantern"
+    },
+    {
+      "number": "H07",
+      "id": "stamp:1377e26a8d155ac1",
+      "japanese": "亀島",
+      "korean": "가메지마",
+      "english": "Kamejima",
+      "cardCodes": [
+        "1/129/54"
+      ],
+      "coordinate": {
+        "lat": 35.1774,
+        "lon": 136.8769,
+        "qid": "Q862331"
+      },
+      "art": "nagoya-higashiyama-kamejima",
+      "motifKo": "작은 거북",
+      "motifEn": "Turtle"
+    },
+    {
+      "number": "H08",
+      "id": "stamp:91df132704f954d1",
+      "japanese": "名古屋",
+      "korean": "나고야",
+      "english": "Nagoya",
+      "cardCodes": [
+        "1/129/58"
+      ],
+      "coordinate": {
+        "lat": 35.171111,
+        "lon": 136.883889,
+        "qid": "Q56611989"
+      },
+      "art": "nagoya-higashiyama-nagoya",
+      "motifKo": "나고야역 쌍둥이 타워",
+      "motifEn": "Nagoya Station twin towers"
+    },
+    {
+      "number": "H09",
+      "id": "stamp:e09cfc6e1aa3508a",
+      "japanese": "伏見",
+      "korean": "후시미",
+      "english": "Fushimi",
+      "cardCodes": [
+        "1/129/62",
+        "1/131/48"
+      ],
+      "coordinate": {
+        "lat": 35.1692,
+        "lon": 136.898,
+        "qid": "Q862368"
+      },
+      "art": "nagoya-higashiyama-fushimi",
+      "motifKo": "나고야 과학관 구형 천체투영관",
+      "motifEn": "Science museum planetarium"
+    },
+    {
+      "number": "H10",
+      "id": "stamp:c41eef3c7f31bbb6",
+      "japanese": "栄",
+      "korean": "사카에",
+      "english": "Sakae",
+      "cardCodes": [
+        "1/129/66",
+        "1/130/36"
+      ],
+      "coordinate": {
+        "lat": 35.169989,
+        "lon": 136.908177,
+        "qid": "Q862325"
+      },
+      "art": "nagoya-higashiyama-sakae",
+      "motifKo": "오아시스21 물의 우주선",
+      "motifEn": "Oasis 21 canopy"
+    },
+    {
+      "number": "H11",
+      "id": "stamp:76754cd473bfc832",
+      "japanese": "新栄町",
+      "korean": "신사카에마치",
+      "english": "Shinsakae-machi",
+      "cardCodes": [
+        "1/129/70"
+      ],
+      "coordinate": {
+        "lat": 35.1708,
+        "lon": 136.92,
+        "qid": "Q863475"
+      },
+      "art": "nagoya-higashiyama-shinsakae-machi",
+      "motifKo": "미술관의 아르누보 유리 화병",
+      "motifEn": "Art Nouveau glass vase"
+    },
+    {
+      "number": "H12",
+      "id": "stamp:c9b98942c892a44d",
+      "japanese": "千種",
+      "korean": "지쿠사",
+      "english": "Chikusa",
+      "cardCodes": [
+        "1/129/72"
+      ],
+      "coordinate": {
+        "lat": 35.1701424,
+        "lon": 136.930697,
+        "qid": "Q863068"
+      },
+      "art": "nagoya-higashiyama-chikusa",
+      "motifKo": "여러 씨앗이 있는 씨방",
+      "motifEn": "Seed pod"
+    },
+    {
+      "number": "H13",
+      "id": "stamp:4d35ad3da890d01c",
+      "japanese": "今池",
+      "korean": "이마이케",
+      "english": "Imaike",
+      "cardCodes": [
+        "1/129/74",
+        "1/134/70"
+      ],
+      "coordinate": {
+        "lat": 35.1699,
+        "lon": 136.937,
+        "qid": "Q852173"
+      },
+      "art": "nagoya-higashiyama-imaike",
+      "motifKo": "연못의 수련 잎",
+      "motifEn": "Pond lily pad"
+    },
+    {
+      "number": "H14",
+      "id": "stamp:5de4e5ef103250e6",
+      "japanese": "池下",
+      "korean": "이케시타",
+      "english": "Ikeshita",
+      "cardCodes": [
+        "1/129/76"
+      ],
+      "coordinate": {
+        "lat": 35.1675,
+        "lon": 136.9465,
+        "qid": "Q863214"
+      },
+      "art": "nagoya-higashiyama-ikeshita",
+      "motifKo": "물결 아래 헤엄치는 물고기",
+      "motifEn": "Fish below the ripples"
+    },
+    {
+      "number": "H15",
+      "id": "stamp:d3f3a7fe7e324a41",
+      "japanese": "覚王山",
+      "korean": "가쿠오잔",
+      "english": "Kakuozan",
+      "cardCodes": [
+        "1/129/78"
+      ],
+      "coordinate": {
+        "lat": 35.1666,
+        "lon": 136.9535,
+        "qid": "Q863487"
+      },
+      "art": "nagoya-higashiyama-kakuozan",
+      "motifKo": "닛타이지 오층탑",
+      "motifEn": "Nittai-ji pagoda"
+    },
+    {
+      "number": "H16",
+      "id": "stamp:0e4f6e66c61bb37d",
+      "japanese": "本山",
+      "korean": "모토야마",
+      "english": "Motoyama",
+      "cardCodes": [
+        "1/129/82",
+        "1/132/36"
+      ],
+      "coordinate": {
+        "lat": 35.1639,
+        "lon": 136.964,
+        "qid": "Q855542"
+      },
+      "art": "nagoya-higashiyama-motoyama",
+      "motifKo": "도간지의 나고야 대불",
+      "motifEn": "Nagoya Great Buddha"
+    },
+    {
+      "number": "H17",
+      "id": "stamp:0e3eefd2ab26fae6",
+      "japanese": "東山公園",
+      "korean": "히가시야마코엔",
+      "english": "Higashiyama Koen",
+      "cardCodes": [
+        "1/129/84"
+      ],
+      "coordinate": {
+        "lat": 35.1606,
+        "lon": 136.973,
+        "qid": "Q853221"
+      },
+      "art": "nagoya-higashiyama-higashiyama-koen",
+      "motifKo": "히가시야마 동식물원의 코알라",
+      "motifEn": "Higashiyama Zoo koala"
+    },
+    {
+      "number": "H18",
+      "id": "stamp:225aa37c2ed9aba2",
+      "japanese": "星ヶ丘",
+      "korean": "호시가오카",
+      "english": "Hoshigaoka",
+      "cardCodes": [
+        "1/129/88"
+      ],
+      "coordinate": {
+        "lat": 35.1622,
+        "lon": 136.985,
+        "qid": "Q863225"
+      },
+      "art": "nagoya-higashiyama-hoshigaoka",
+      "motifKo": "별이 뜬 언덕",
+      "motifEn": "Star over a hill"
+    },
+    {
+      "number": "H19",
+      "id": "stamp:16c7fe6d0ab4b05f",
+      "japanese": "一社",
+      "korean": "잇샤",
+      "english": "Issha",
+      "cardCodes": [
+        "1/129/92"
+      ],
+      "coordinate": {
+        "lat": 35.1685,
+        "lon": 136.9961,
+        "qid": "Q863231"
+      },
+      "art": "nagoya-higashiyama-issha-v2",
+      "motifKo": "잇샤 기후네 신사의 도리이와 빗방울",
+      "motifEn": "Kifune Shrine torii and rain droplet"
+    },
+    {
+      "number": "H20",
+      "id": "stamp:c66ec5a248bce663",
+      "japanese": "上社",
+      "korean": "가미야시로",
+      "english": "Kamiyashiro",
+      "cardCodes": [
+        "1/129/96"
+      ],
+      "coordinate": {
+        "lat": 35.1736,
+        "lon": 137.0069,
+        "qid": "Q863234"
+      },
+      "art": "nagoya-higashiyama-kamiyashiro-v2",
+      "motifKo": "메이토 문화소극장 무대와 커튼",
+      "motifEn": "Meito Playhouse stage curtains"
+    },
+    {
+      "number": "H21",
+      "id": "stamp:1bf70786f29331df",
+      "japanese": "本郷",
+      "korean": "혼고",
+      "english": "Hongo",
+      "cardCodes": [
+        "1/129/98"
+      ],
+      "coordinate": {
+        "lat": 35.1753,
+        "lon": 137.014,
+        "qid": "Q862895"
+      },
+      "art": "nagoya-higashiyama-hongo-v2",
+      "motifKo": "혼고공원의 기념 해시계",
+      "motifEn": "Hongo Park commemorative sundial"
+    },
+    {
+      "number": "H22",
+      "id": "stamp:5e96198d322f54f3",
+      "japanese": "藤が丘",
+      "korean": "후지가오카",
+      "english": "Fujigaoka",
+      "cardCodes": [
+        "1/129/102"
+      ],
+      "coordinate": {
+        "lat": 35.1822,
+        "lon": 137.022,
+        "qid": "Q850679"
+      },
+      "art": "nagoya-higashiyama-fujigaoka",
+      "motifKo": "리니모로 갈아타는 후지가오카",
+      "motifEn": "Linimo transfer"
+    }
+  ]
+}

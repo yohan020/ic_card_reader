@@ -1,8 +1,41 @@
 import 'station_stamp_session.dart';
 
 part 'stamp_book_chuo_sobu.g.dart';
+part 'stamp_book_fukuoka_airport.g.dart';
+part 'stamp_book_fukuoka_nanakuma.g.dart';
+part 'stamp_book_keisei_airport.dart';
+part 'stamp_book_meitetsu_airport.dart';
+part 'stamp_book_meitetsu_nagoya_main.g.dart';
 part 'stamp_book_midosuji.g.dart';
+part 'stamp_book_nagoya_higashiyama.g.dart';
+part 'stamp_book_nankai_airport.dart';
+part 'stamp_book_jr_kansai_airport.dart';
+part 'stamp_book_jr_hokkaido_airport.dart';
+part 'stamp_book_narita_express.dart';
 part 'stamp_book_osaka_loop.g.dart';
+
+String stampBookOperatorJapanese(StampLine line) => switch (line.operator) {
+  '東日本旅客鉄道' => 'JR東日本',
+  '西日本旅客鉄道' => 'JR西日本',
+  '北海道旅客鉄道' => 'JR北海道',
+  '大阪市高速電気軌道' => 'Osaka Metro',
+  '福岡市交通局' || '福岡市' => '福岡市地下鉄',
+  '名古屋市交通局' || '名古屋市' => '名古屋市営地下鉄',
+  _ => line.operator,
+};
+
+String stampBookRegionJapanese(String? region) => switch (region) {
+  'hokkaido' => '北海道',
+  'tohoku' => '東北',
+  'kanto' => '関東',
+  'chubu' => '中部',
+  'kansai' => '関西',
+  'chugoku' => '中国',
+  'shikoku' => '四国',
+  'kyushu' => '九州',
+  'okinawa' => '沖縄',
+  _ => '地域未分類',
+};
 
 /// Curated book scope, separate from the offline nationwide research archive.
 /// These are existing eligible passenger line IDs, not new station identities.
@@ -44,11 +77,70 @@ const osakaLoopBookLine = StampLine(
   stations: osakaLoopBookStations,
   source: 'https://www.westjr.co.jp/global/en/timetable/pdf/ubn_en.pdf',
 );
+const fukuokaAirportBookLine = StampLine(
+  id: 'N02-26b7e86bee05',
+  japanese: '空港線',
+  korean: '공항선',
+  english: 'Airport Line',
+  operator: '福岡市交通局',
+  operatorKorean: '후쿠오카시 지하철',
+  operatorEnglish: 'Fukuoka City Subway',
+  regions: ['kyushu'],
+  stations: fukuokaAirportBookStations,
+  source: 'https://subway.city.fukuoka.lg.jp/schedule/',
+);
+const fukuokaNanakumaBookLine = StampLine(
+  id: 'N02-5a6263f34a45',
+  japanese: '七隈線',
+  korean: '나나쿠마선',
+  english: 'Nanakuma Line',
+  operator: '福岡市交通局',
+  operatorKorean: '후쿠오카시 지하철',
+  operatorEnglish: 'Fukuoka City Subway',
+  regions: ['kyushu'],
+  stations: fukuokaNanakumaBookStations,
+  source: 'https://subway.city.fukuoka.lg.jp/schedule/',
+);
+const nagoyaHigashiyamaBookLine = StampLine(
+  id: 'N02-a7ae64bea01e',
+  japanese: '東山線',
+  korean: '히가시야마선',
+  english: 'Higashiyama Line',
+  operator: '名古屋市交通局',
+  operatorKorean: '나고야시 지하철',
+  operatorEnglish: 'Nagoya Municipal Subway',
+  regions: ['chubu'],
+  stations: nagoyaHigashiyamaBookStations,
+  source:
+      'https://www.kotsu.city.nagoya.jp/rp/Jassets/pdf/subway/rosenzu/subwaymap.pdf',
+);
+const meitetsuNagoyaMainBookLine = StampLine(
+  id: 'N02-b4a8abf8ee4a',
+  japanese: '名古屋本線',
+  korean: '나고야 본선',
+  english: 'Nagoya Main Line',
+  operator: '名古屋鉄道',
+  operatorKorean: '메이테쓰',
+  operatorEnglish: 'Meitetsu',
+  regions: ['chubu'],
+  stations: meitetsuNagoyaMainBookStations,
+  source: 'https://www.meitetsu.co.jp/train/station_info/line01/',
+);
 final stampBookLines = List<StampLine>.unmodifiable([
   yamanoteStampLine,
   chuoSobuBookLine,
+  naritaExpressBookLine,
+  keiseiAirportBookLine,
   midosujiBookLine,
   osakaLoopBookLine,
+  jrKansaiAirportBookLine,
+  jrHokkaidoAirportBookLine,
+  nankaiAirportBookLine,
+  fukuokaAirportBookLine,
+  fukuokaNanakumaBookLine,
+  nagoyaHigashiyamaBookLine,
+  meitetsuNagoyaMainBookLine,
+  meitetsuAirportBookLine,
 ]);
 
 String stampBookOperatorKorean(StampLine line) =>
@@ -103,6 +195,16 @@ final stampBookArtByStation = {
   ...chuoSobuBookArtByStation,
   for (final art in midosujiBookArt) art.id: art,
   for (final art in osakaLoopBookArt) art.id: art,
+  for (final art in fukuokaAirportBookArt) art.id: art,
+  for (final art in fukuokaNanakumaBookArt) art.id: art,
+  for (final art in nagoyaHigashiyamaBookArt) art.id: art,
+  for (final art in meitetsuNagoyaMainBookArt) art.id: art,
+  for (final art in naritaExpressBookArt) art.id: art,
+  for (final art in keiseiAirportBookArt) art.id: art,
+  for (final art in meitetsuAirportBookArt) art.id: art,
+  for (final art in nankaiAirportBookArt) art.id: art,
+  for (final art in jrKansaiAirportBookArt) art.id: art,
+  for (final art in jrHokkaidoAirportBookArt) art.id: art,
 };
 
 /// Display-only cleanup; station identity and the source catalog are unchanged.

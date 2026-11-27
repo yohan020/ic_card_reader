@@ -93,6 +93,31 @@ void main() {
     expect(AppTheme.dark, same(AppTheme.dark));
   });
 
+  for (final (legacy, expected) in [
+    ('both', StationNameDisplayMode.korean),
+    ('japaneseEnglish', StationNameDisplayMode.english),
+  ]) {
+    testWidgets('migrates the retired station name preference $legacy', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({
+        'appLanguage': 'korean',
+        'stationNameDisplayMode': legacy,
+      });
+      await tester.pumpWidget(const IcCardReaderApp());
+      await tester.pump();
+      expect(
+        tester
+            .widget<CardReaderPage>(find.byType(CardReaderPage))
+            .stationNameDisplayMode,
+        expected,
+      );
+      final preferences = await SharedPreferences.getInstance();
+      expect(preferences.getString('stationNameDisplayMode'), expected.name);
+      expect(preferences.getString('appLanguage'), 'korean');
+    });
+  }
+
   testWidgets('Play update starts after Home builds and does not block it', (
     tester,
   ) async {
@@ -236,7 +261,7 @@ void main() {
       expect(stationChoice.hitTestable(), findsOneWidget);
       expect(tester.widget<ListTile>(stationChoice).selected, isTrue);
       final stationEnglish = find.byKey(
-        const ValueKey(StationNameDisplayMode.japaneseEnglish),
+        const ValueKey(StationNameDisplayMode.english),
       );
       expect(stationEnglish.hitTestable(), findsOneWidget);
       await tester.tap(stationEnglish);
@@ -258,7 +283,7 @@ void main() {
         tester
             .widget<CardReaderPage>(find.byType(CardReaderPage))
             .stationNameDisplayMode,
-        StationNameDisplayMode.japaneseEnglish,
+        StationNameDisplayMode.english,
       );
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpWidget(const IcCardReaderApp());
@@ -271,7 +296,7 @@ void main() {
         tester
             .widget<CardReaderPage>(find.byType(CardReaderPage))
             .stationNameDisplayMode,
-        StationNameDisplayMode.japaneseEnglish,
+        StationNameDisplayMode.english,
       );
       await tester.tap(
         find.descendant(

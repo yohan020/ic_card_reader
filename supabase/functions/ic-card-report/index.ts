@@ -8,6 +8,7 @@ const issueTypes = new Set([
   'STATION_NOT_RESOLVED',
   'BUS_COMPANY_NOT_RESOLVED',
   'KOREAN_STATION_NAME_REQUEST',
+  'ENGLISH_STATION_NAME_REQUEST',
   'WRONG_TRANSACTION_TYPE',
   'WRONG_AMOUNT_OR_BALANCE',
   'OTHER',
@@ -165,6 +166,12 @@ function validatePayload(payload: ReportPayload): string | null {
   if (!isNullableShortText(payload.suggestedKoreanAlightingStationName, 80)) {
     return 'suggestedKoreanAlightingStationName'
   }
+  if (!isNullableShortText(payload.suggestedEnglishBoardingStationName, 80)) {
+    return 'suggestedEnglishBoardingStationName'
+  }
+  if (!isNullableShortText(payload.suggestedEnglishAlightingStationName, 80)) {
+    return 'suggestedEnglishAlightingStationName'
+  }
   if (!isNullableShortText(payload.currentBoardingLineName, 100)) {
     return 'currentBoardingLineName'
   }
@@ -220,16 +227,28 @@ function validateCorrectionForIssue(payload: ReportPayload): string | null {
     payload.suggestedKoreanBoardingStationName ?? null
   const koreanAlightingStationName =
     payload.suggestedKoreanAlightingStationName ?? null
+  const englishBoardingStationName = payload.suggestedEnglishBoardingStationName ?? null
+  const englishAlightingStationName = payload.suggestedEnglishAlightingStationName ?? null
+  const isKoreanNameRequest = issueType === 'KOREAN_STATION_NAME_REQUEST'
+  const isEnglishNameRequest = issueType === 'ENGLISH_STATION_NAME_REQUEST'
   const currentBoardingLineName = payload.currentBoardingLineName ?? null
   const currentAlightingLineName = payload.currentAlightingLineName ?? null
   const legacyKoreanStationName = payload.suggestedKoreanStationName ?? null
 
   if (
-    issueType !== 'KOREAN_STATION_NAME_REQUEST' &&
+    !isKoreanNameRequest &&
     (koreanBoardingStationName !== null || koreanAlightingStationName !== null ||
-      currentBoardingLineName !== null || currentAlightingLineName !== null ||
       legacyKoreanStationName !== null)
   ) {
+    return 'unexpectedCorrectionField'
+  }
+
+  if (!isEnglishNameRequest &&
+    (englishBoardingStationName !== null || englishAlightingStationName !== null)) {
+    return 'unexpectedCorrectionField'
+  }
+  if (!isKoreanNameRequest && !isEnglishNameRequest &&
+    (currentBoardingLineName !== null || currentAlightingLineName !== null)) {
     return 'unexpectedCorrectionField'
   }
 
@@ -274,23 +293,25 @@ function validateCorrectionForIssue(payload: ReportPayload): string | null {
       ? null
       : 'unexpectedCorrectionField'
   }
-  if (issueType === 'KOREAN_STATION_NAME_REQUEST') {
+  if (isKoreanNameRequest || isEnglishNameRequest) {
+    const boardingName = isEnglishNameRequest ? englishBoardingStationName : koreanBoardingStationName
+    const alightingName = isEnglishNameRequest ? englishAlightingStationName : koreanAlightingStationName
     if (!stationIssueScopes.has(scope as string)) return 'stationIssueScope'
     if (legacyKoreanStationName !== null &&
-      (koreanBoardingStationName !== null || koreanAlightingStationName !== null ||
+      (boardingName !== null || alightingName !== null ||
         currentBoardingLineName !== null || currentAlightingLineName !== null)) {
       return 'unexpectedCorrectionField'
     }
     const hasExpectedBoarding =
       scope !== 'ALIGHTING'
-        ? koreanBoardingStationName === null ||
-          isShortText(koreanBoardingStationName, 80)
-        : koreanBoardingStationName === null
+        ? boardingName === null ||
+          isShortText(boardingName, 80)
+        : boardingName === null
     const hasExpectedAlighting =
       scope !== 'BOARDING'
-        ? koreanAlightingStationName === null ||
-          isShortText(koreanAlightingStationName, 80)
-        : koreanAlightingStationName === null
+        ? alightingName === null ||
+          isShortText(alightingName, 80)
+        : alightingName === null
     const hasExpectedBoardingLine = scope !== 'ALIGHTING'
       ? currentBoardingLineName === null || isShortText(currentBoardingLineName, 100)
       : currentBoardingLineName === null
@@ -366,6 +387,8 @@ async function createDeduplicationKey(payload: ReportPayload): Promise<string> {
     'suggestedKoreanBoardingStationName',
     'suggestedKoreanAlightingStationName',
     'suggestedKoreanStationName',
+    'suggestedEnglishBoardingStationName',
+    'suggestedEnglishAlightingStationName',
     'suggestedTransactionType',
     'customSuggestedTransactionType',
   ]) {

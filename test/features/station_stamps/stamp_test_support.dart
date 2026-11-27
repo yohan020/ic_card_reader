@@ -1,10 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:ic_card_reader/l10n/app_localizations.dart';
 import 'package:ic_card_reader/src/core/design/app_theme.dart';
 import 'package:ic_card_reader/src/features/pass_comparison/presentation/pass_name_scope.dart';
 import 'package:ic_card_reader/src/features/station_resolver/domain/station_name_display.dart';
 
 const preview = bool.fromEnvironment('STAMP_PREVIEW');
+
+Future<void> showStampBookDiagram(WidgetTester tester) async {
+  final toggle = find.byKey(const ValueKey('stamp-book-toggle-station-list'));
+  await tester.ensureVisible(toggle);
+  await tester.pumpAndSettle();
+  await tester.tap(toggle);
+  await tester.pumpAndSettle();
+}
+
 TextTheme previewTextTheme(TextTheme t) {
   TextStyle? font(TextStyle? s) => s?.copyWith(
     fontFamily: 'Preview',

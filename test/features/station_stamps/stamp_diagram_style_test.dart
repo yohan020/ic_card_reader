@@ -11,6 +11,16 @@ import 'package:ic_card_reader/src/features/station_resolver/domain/station_name
 import 'stamp_test_support.dart' show app;
 
 const preview = bool.fromEnvironment('STAMP_PREVIEW');
+
+class _LabelCanvas extends TestRecordingCanvas {
+  final labels = <Rect>[];
+
+  @override
+  void drawParagraph(ui.Paragraph paragraph, Offset offset) {
+    labels.add(offset & Size(paragraph.longestLine, paragraph.height));
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
@@ -106,6 +116,186 @@ void main() {
       }
     },
   );
+
+  testWidgets('only the approved Yamanote and Keisei stops have name leaders', (
+    tester,
+  ) async {
+    await tester.pumpWidget(app(const Scaffold(body: SizedBox())));
+    final colors = StampBookColors(tester.element(find.byType(Scaffold)));
+    for (final kind in StampBookDiagramKind.values) {
+      for (final overview
+          in kind.usesSectionOverview ? [false, true] : [true]) {
+        final count = switch ((kind, overview)) {
+          (StampBookDiagramKind.meitetsuNagoyaMain, true) => 4,
+          (StampBookDiagramKind.jrHokkaidoAirport, true) => 5,
+          (_, false) => 5,
+          _ => kind.stations.length,
+        };
+        for (final scale in [1.0, 2.0]) {
+          final size = kind.usesSectionOverview
+              ? Size(280, 270 + (scale - 1) * 200)
+              : Size(480 * scale, 700 * scale);
+          final painter = YamanoteStampMapPainter(
+            collected: const {},
+            mode: StationNameDisplayMode.english,
+            selected: 5,
+            colors: colors,
+            textScaler: TextScaler.linear(scale),
+            textStyle: const TextStyle(
+              fontFamily: preview ? 'PreviewLatin' : 'Ahem',
+            ),
+            kind: kind,
+            fitWhole: overview,
+          );
+          void paintDiagram(Canvas canvas) => painter.paint(canvas, size);
+          if (kind == StampBookDiagramKind.keiseiAirport) {
+            final canvas = TestRecordingCanvas();
+            paintDiagram(canvas);
+            final allowed = kind.project(size).skip(2).map((p) => p.dx).toSet();
+            final leaders = canvas.invocations
+                .map((call) => call.invocation)
+                .where((call) => call.memberName == #drawLine)
+                .map((call) => (call.positionalArguments.first as Offset).dx)
+                .toList();
+            // Synthetic canvas and fonts don't always have room for every
+            // line; the real-font widget test checks all ten.
+            expect(leaders, isNotEmpty);
+            expect(allowed, containsAll(leaders));
+            expect(leaders.toSet(), hasLength(leaders.length));
+          } else if (kind == StampBookDiagramKind.yamanote) {
+            expect(paintDiagram, paintsExactlyCountTimes(#drawLine, 2));
+          } else {
+            expect(paintDiagram, paintsExactlyCountTimes(#drawLine, 0));
+          }
+          expect(
+            paintDiagram,
+            paintsExactlyCountTimes(
+              #drawPath,
+              kind == StampBookDiagramKind.jrKansaiAirport ? 3 : 1,
+            ),
+          );
+          expect(paintDiagram, paintsExactlyCountTimes(#drawCircle, count * 2));
+          if (preview && kind.usesSectionOverview) {
+            await tester.runAsync(() async {
+              final recorder = ui.PictureRecorder();
+              final canvas = Canvas(recorder)
+                ..drawRect(Offset.zero & size, Paint()..color = colors.paper);
+              paintDiagram(canvas);
+              final picture = recorder.endRecording();
+              final image = await picture.toImage(
+                size.width.toInt(),
+                size.height.toInt(),
+              );
+              final bytes = await image.toByteData(
+                format: ui.ImageByteFormat.png,
+              );
+              image.dispose();
+              picture.dispose();
+              await File(
+                '.dart_tool/stamp-no-leader-${kind.name}-$overview-$scale.png',
+              ).writeAsBytes(bytes!.buffer.asUint8List());
+            });
+          }
+        }
+      }
+    }
+  });
+
+  testWidgets('Yamanote north labels stay clear of the route and each other', (
+    tester,
+  ) async {
+    await tester.pumpWidget(app(const Scaffold(body: SizedBox())));
+    final colors = StampBookColors(tester.element(find.byType(Scaffold)));
+    const kind = StampBookDiagramKind.yamanote;
+    int station(String id) =>
+        kind.stations.indexWhere((s) => s.id == 'jr-east:$id');
+    final komagome = station('komagome'),
+        sugamo = station('sugamo'),
+        otsuka = station('otsuka'),
+        nishi = station('nishi-nippori');
+    for (final (mode, scale, size, selected) in [
+      (StationNameDisplayMode.korean, 1.0, const Size(360, 520), 0),
+      (StationNameDisplayMode.english, 2.0, const Size(740, 1050), sugamo),
+      (
+        StationNameDisplayMode.japaneseEnglish,
+        2.0,
+        const Size(985, 1400),
+        komagome,
+      ),
+    ]) {
+      final painter = YamanoteStampMapPainter(
+        collected: const {},
+        mode: mode,
+        selected: selected,
+        colors: colors,
+        textScaler: TextScaler.linear(scale),
+        textStyle: TextStyle(
+          fontFamily: preview ? 'Preview' : 'Ahem',
+          fontFamilyFallback: const ['PreviewJapanese', 'PreviewLatin'],
+        ),
+        kind: kind,
+      );
+      final canvas = _LabelCanvas();
+      painter.paint(canvas, size);
+      final points = kind.project(size);
+      final labels = canvas.labels;
+      expect(labels, hasLength(30));
+      final connectors = canvas.invocations
+          .map((c) => c.invocation)
+          .where((c) => c.memberName == #drawLine)
+          .toList();
+      expect(connectors, hasLength(2), reason: '$mode / $scale / $size');
+      for (final (index, expected) in [komagome, sugamo].indexed) {
+        final args = connectors[index].positionalArguments;
+        final start = args[0] as Offset;
+        final end = args[1] as Offset;
+        expect((start - points[expected]).distance, lessThanOrEqualTo(7.51));
+        expect(labels[expected].inflate(2).contains(end), isTrue);
+        expect(
+          labels.indexed.any(
+            (r) =>
+                r.$1 != expected &&
+                r.$2.overlaps(Rect.fromPoints(start, end).inflate(.5)),
+          ),
+          isFalse,
+        );
+      }
+      expect(labels[sugamo].overlaps(labels[nishi]), isFalse);
+      if (scale == 1) {
+        expect(labels[sugamo].top - points[sugamo].dy, inInclusiveRange(8, 26));
+      }
+      for (final index in [komagome, sugamo, otsuka]) {
+        final label = labels[index];
+        for (var i = 0; i < points.length; i++) {
+          final next = points[(i + 1) % points.length];
+          for (var step = 0; step <= 40; step++) {
+            expect(
+              label.contains(Offset.lerp(points[i], next, step / 40)!),
+              isFalse,
+            );
+          }
+        }
+      }
+      if (preview && scale == 1) {
+        await tester.runAsync(() async {
+          final recorder = ui.PictureRecorder();
+          final screen = Canvas(recorder)..scale(2);
+          screen.drawRect(Offset.zero & size, Paint()..color = colors.paper);
+          painter.paint(screen, size);
+          final picture = recorder.endRecording();
+          final image = await picture.toImage(720, 1040);
+          final bytes = (await image.toByteData(
+            format: ui.ImageByteFormat.png,
+          ))!;
+          await File(
+            '.dart_tool/yamanote-north-labels.png',
+          ).writeAsBytes(bytes.buffer.asUint8List());
+          image.dispose();
+          picture.dispose();
+        });
+      }
+    }
+  });
 
   for (final dark in [false, true]) {
     testWidgets('route hues render without path casing dark=$dark', (

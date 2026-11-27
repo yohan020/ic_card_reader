@@ -39,7 +39,7 @@ class StampBookSeal extends StatelessWidget {
     final color = collected ? c.stamp : c.muted;
     return Semantics(
       label:
-          '$name, ${station.japanese}, ${localized(context, motif.ko, motif.en)}, ${localized(context, collected ? '수집 완료' : '미수집', collected ? 'Collected' : 'Not collected')}',
+          '$name, ${station.japanese}, ${localized(context, motif.ko, motif.en, 'オリジナル駅スタンプ')}, ${localized(context, collected ? '수집 완료' : '미수집', collected ? 'Collected' : 'Not collected', collected ? '収集済み' : '未収集')}',
       child: ExcludeSemantics(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -116,17 +116,31 @@ class StampBookSeal extends StatelessWidget {
                         bottom: side * .13,
                         child: Center(
                           child: Text(
-                            station.japanese == '高輪ゲートウェイ'
-                                ? '高輪\nゲートウェイ'
-                                : station.japanese,
+                            switch (station.japanese) {
+                              '高輪ゲートウェイ' => '高輪\nゲートウェイ',
+                              '千葉ニュータウン中央' => '千葉ニュータウン\n中央',
+                              _ => station.japanese,
+                            },
                             key: ValueKey('stamp-japanese-${station.id}'),
                             textAlign: TextAlign.center,
                             textScaler: TextScaler.noScaling,
                             style: TextStyle(
                               color: color,
-                              fontSize: station.japanese == '高輪ゲートウェイ'
-                                  ? (side * .095).clamp(6.0, 16.0)
-                                  : (side * .135).clamp(10.0, 22.0),
+                              fontSize: switch (station.japanese) {
+                                '高輪ゲートウェイ' => (side * .095).clamp(6.0, 16.0),
+                                'サッポロビール庭園' => (side * .078).clamp(5.0, 13.0),
+                                '千葉ニュータウン中央' => (side * .084).clamp(5.2, 14.0),
+                                'りんくうタウン' => (side * .09).clamp(5.6, 16.0),
+                                'りんくう常滑' ||
+                                '中部国際空港' => (side * .108).clamp(6.0, 18.0),
+                                '印旛日本医大' || '空港第2ビル'
+                                    when newArt?.asset.startsWith(
+                                          'keisei-airport-',
+                                        ) ??
+                                        false =>
+                                  (side * .111).clamp(6.0, 18.0),
+                                _ => (side * .135).clamp(10.0, 22.0),
+                              },
                               fontWeight: FontWeight.w700,
                               height: 1.05,
                             ),

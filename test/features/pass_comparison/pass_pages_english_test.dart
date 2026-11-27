@@ -49,27 +49,29 @@ void expectEnglish(WidgetTester tester) {
   expect(
     remaining,
     isEmpty,
-    reason: 'App-owned Korean text remains in English UI',
+    reason: 'App-owned Korean text remains in a non-Korean locale',
   );
   expect(tester.takeException(), isNull);
 }
 
-Widget app(Widget page, {bool dark = false}) => MaterialApp(
-  locale: const Locale('en'),
-  localizationsDelegates: AppLocalizations.localizationsDelegates,
-  supportedLocales: AppLocalizations.supportedLocales,
-  theme: dark ? AppTheme.dark : AppTheme.light,
-  builder: (context, child) => PassNameScope(
-    mode: StationNameDisplayMode.english,
-    child: MediaQuery(
-      data: MediaQuery.of(
-        context,
-      ).copyWith(textScaler: TextScaler.linear(1.3), disableAnimations: true),
-      child: child!,
-    ),
-  ),
-  home: page,
-);
+Widget app(Widget page, {bool dark = false, String locale = 'en'}) =>
+    MaterialApp(
+      locale: Locale(locale),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      theme: dark ? AppTheme.dark : AppTheme.light,
+      builder: (context, child) => PassNameScope(
+        mode: StationNameDisplayMode.english,
+        child: MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: TextScaler.linear(1.3),
+            disableAnimations: true,
+          ),
+          child: child!,
+        ),
+      ),
+      home: page,
+    );
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
@@ -110,7 +112,7 @@ void main() {
     const YuiRailPassPage(),
   ];
   for (var i = 0; i < pages.length; i++) {
-    for (final locale in ['ko', 'en']) {
+    for (final locale in ['ko', 'en', 'ja']) {
       testWidgets('Pass family $i compact empty fare hint $locale', (
         tester,
       ) async {
@@ -139,7 +141,9 @@ void main() {
                   widget.data ==
                       'Choose two stations to see the fare automatically.' ||
                   widget.data ==
-                      'Choose two locations to see the adult regular fare.'),
+                      'Choose two locations to see the adult regular fare.' ||
+                  widget.data == '2駅を選ぶと運賃を自動表示します。' ||
+                  widget.data == '2地点を選ぶと大人普通運賃を表示します。'),
         );
         await tester.scrollUntilVisible(hint.first, 180);
         expect(hint, findsWidgets);
@@ -149,65 +153,69 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
-    testWidgets(
-      'Pass family $i English search, selected fields and journey result',
-      (tester) async {
-        tester.view.physicalSize = const Size(320, 900);
-        tester.view.devicePixelRatio = 1;
-        addTearDown(tester.view.resetPhysicalSize);
-        addTearDown(tester.view.resetDevicePixelRatio);
-        await tester.pumpWidget(app(pages[i]));
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 100)),
-        );
-        await tester.pumpAndSettle();
-        for (var end = 0; end < 2; end++) {
-          final fields = find.byType(PassStationPickerField);
-          for (var step = 0; step < 8 && fields.evaluate().isEmpty; step++) {
+    for (final locale in ['en', 'ja']) {
+      testWidgets(
+        'Pass family $i $locale search, selected fields and journey result',
+        (tester) async {
+          tester.view.physicalSize = const Size(320, 900);
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          await tester.pumpWidget(app(pages[i], locale: locale));
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 100)),
+          );
+          await tester.pumpAndSettle();
+          for (var end = 0; end < 2; end++) {
+            final fields = find.byType(PassStationPickerField);
+            for (var step = 0; step < 8 && fields.evaluate().isEmpty; step++) {
+              await tester.drag(
+                find.byType(Scrollable).first,
+                const Offset(0, -350),
+              );
+              await tester.pumpAndSettle();
+            }
+            expect(fields, findsAtLeastNWidgets(2));
+            await tester.ensureVisible(fields.at(end));
+            await tester.pumpAndSettle();
+            await tester.tap(fields.at(end));
+            await tester.pumpAndSettle();
+            expectEnglish(tester);
+            await tester.enterText(find.byType(TextField).first, 'a');
+            await tester.pumpAndSettle();
+            expectEnglish(tester);
+            final candidates = find.byType(ListTile);
+            expect(candidates, findsWidgets);
+            final selected = candidates.at(
+              end == 1 && candidates.evaluate().length > 1 ? 1 : 0,
+            );
+            await tester.ensureVisible(selected);
+            await tester.pumpAndSettle();
+            await tester.tap(selected);
+            await tester.pumpAndSettle();
+            expectEnglish(tester);
+          }
+          for (var step = 0; step < 8; step++) {
             await tester.drag(
               find.byType(Scrollable).first,
-              const Offset(0, -350),
+              const Offset(0, -400),
             );
             await tester.pumpAndSettle();
+            expectEnglish(tester);
           }
-          expect(fields, findsAtLeastNWidgets(2));
-          await tester.ensureVisible(fields.at(end));
-          await tester.pumpAndSettle();
-          await tester.tap(fields.at(end));
-          await tester.pumpAndSettle();
-          expectEnglish(tester);
-          await tester.enterText(find.byType(TextField).first, 'a');
-          await tester.pumpAndSettle();
-          expectEnglish(tester);
-          final candidates = find.byType(ListTile);
-          expect(candidates, findsWidgets);
-          final selected = candidates.at(
-            end == 1 && candidates.evaluate().length > 1 ? 1 : 0,
+          final result = find.text(
+            locale == 'ja' ? '比較結果を見る' : 'View comparison',
           );
-          await tester.ensureVisible(selected);
-          await tester.pumpAndSettle();
-          await tester.tap(selected);
-          await tester.pumpAndSettle();
-          expectEnglish(tester);
-        }
-        for (var step = 0; step < 8; step++) {
-          await tester.drag(
-            find.byType(Scrollable).first,
-            const Offset(0, -400),
-          );
-          await tester.pumpAndSettle();
-          expectEnglish(tester);
-        }
-        final result = find.text('View comparison');
-        if (result.evaluate().isNotEmpty) {
-          await tester.ensureVisible(result.last);
-          await tester.pumpAndSettle();
-          await tester.tap(result.last);
-          await tester.pumpAndSettle();
-          expectEnglish(tester);
-        }
-      },
-    );
+          if (result.evaluate().isNotEmpty) {
+            await tester.ensureVisible(result.last);
+            await tester.pumpAndSettle();
+            await tester.tap(result.last);
+            await tester.pumpAndSettle();
+            expectEnglish(tester);
+          }
+        },
+      );
+    }
     for (final dark in [false, true]) {
       testWidgets('Pass family $i English input and result dark=$dark', (
         tester,
@@ -253,44 +261,54 @@ void main() {
       });
     }
   }
-  testWidgets(
-    'All 17 source details are English and retain original licensing',
-    (tester) async {
-      tester.view.physicalSize = const Size(320, 900);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      await tester.pumpWidget(app(const PassDataSourcesPage()));
-      await tester.pumpAndSettle();
-      expectEnglish(tester);
-      for (
-        var step = 0;
-        step < 12 && find.byType(ListTile).evaluate().isEmpty;
-        step++
-      ) {
-        await tester.drag(find.byType(Scrollable).first, const Offset(0, -450));
-        await tester.pumpAndSettle();
-      }
-      expect(find.byType(ListTile), findsNWidgets(17));
-      for (var i = 0; i < 17; i++) {
-        final tile = find.byType(ListTile).at(i);
-        await tester.ensureVisible(tile);
-        await tester.pumpAndSettle();
-        await tester.tap(tile);
+  for (final locale in ['en', 'ja']) {
+    testWidgets(
+      'All 17 source details are localized in $locale and retain original licensing',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 900);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await tester.pumpWidget(
+          app(const PassDataSourcesPage(), locale: locale),
+        );
         await tester.pumpAndSettle();
         expectEnglish(tester);
-        expect(find.text('Fare calculation basis'), findsOneWidget);
-        for (var step = 0; step < 7; step++) {
+        for (
+          var step = 0;
+          step < 12 && find.byType(ListTile).evaluate().isEmpty;
+          step++
+        ) {
           await tester.drag(
             find.byType(Scrollable).first,
             const Offset(0, -450),
           );
           await tester.pumpAndSettle();
-          expectEnglish(tester);
         }
-        await tester.pageBack();
-        await tester.pumpAndSettle();
-      }
-    },
-  );
+        expect(find.byType(ListTile), findsNWidgets(17));
+        for (var i = 0; i < 17; i++) {
+          final tile = find.byType(ListTile).at(i);
+          await tester.ensureVisible(tile);
+          await tester.pumpAndSettle();
+          await tester.tap(tile);
+          await tester.pumpAndSettle();
+          expectEnglish(tester);
+          expect(
+            find.text(locale == 'ja' ? '運賃の計算条件' : 'Fare calculation basis'),
+            findsOneWidget,
+          );
+          for (var step = 0; step < 7; step++) {
+            await tester.drag(
+              find.byType(Scrollable).first,
+              const Offset(0, -450),
+            );
+            await tester.pumpAndSettle();
+            expectEnglish(tester);
+          }
+          await tester.tap(find.byType(BackButton));
+          await tester.pumpAndSettle();
+        }
+      },
+    );
+  }
 }

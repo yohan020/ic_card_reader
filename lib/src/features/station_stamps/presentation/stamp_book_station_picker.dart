@@ -11,6 +11,7 @@ class StampBookStationPicker extends StatelessWidget {
     required this.session,
     required this.selected,
     required this.onSelected,
+    this.labelAbove,
     super.key,
   });
   final List<String> names;
@@ -18,6 +19,7 @@ class StampBookStationPicker extends StatelessWidget {
   final StationStampSession session;
   final int selected;
   final ValueChanged<int> onSelected;
+  final String? labelAbove;
 
   Future<void> _choose(BuildContext context) async {
     final choice = await showModalBottomSheet<int>(
@@ -47,7 +49,8 @@ class StampBookStationPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = StampBookColors(context);
-    return Material(
+    final externalLabel = labelAbove;
+    final picker = Material(
       color: c.paper,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
@@ -75,11 +78,13 @@ class StampBookStationPicker extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      localized(context, '역 선택', 'Select station'),
-                      style: TextStyle(color: c.muted, fontSize: 12),
-                    ),
-                    const SizedBox(height: 4),
+                    if (externalLabel == null) ...[
+                      Text(
+                        localized(context, '역 선택', 'Select station', '駅を選択'),
+                        style: TextStyle(color: c.muted, fontSize: 12),
+                      ),
+                      const SizedBox(height: 4),
+                    ],
                     Text(
                       names[selected],
                       style: TextStyle(
@@ -98,6 +103,26 @@ class StampBookStationPicker extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+    if (externalLabel == null) return picker;
+    return MergeSemantics(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+            child: Text(
+              externalLabel,
+              style: TextStyle(
+                color: c.muted,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          picker,
+        ],
       ),
     );
   }
@@ -156,7 +181,7 @@ class _StationSheetState extends State<_StationSheet> {
                   child: Semantics(
                     header: true,
                     child: Text(
-                      localized(context, '역 선택', 'Select station'),
+                      localized(context, '역 선택', 'Select station', '駅を選択'),
                       style: TextStyle(
                         color: c.ink,
                         fontSize: 18,
@@ -167,7 +192,7 @@ class _StationSheetState extends State<_StationSheet> {
                 ),
                 IconButton(
                   key: const ValueKey('stamp-book-station-sheet-close'),
-                  tooltip: localized(context, '닫기', 'Close'),
+                  tooltip: localized(context, '닫기', 'Close', '閉じる'),
                   onPressed: () => Navigator.pop(context),
                   style: IconButton.styleFrom(
                     minimumSize: const Size(48, 48),
@@ -256,6 +281,15 @@ class _StationSheetState extends State<_StationSheet> {
                                                         )
                                                     ? 'Collected'
                                                     : 'Not collected',
+                                                widget.session.collected
+                                                        .contains(
+                                                          widget
+                                                              .line
+                                                              .stations[i]
+                                                              .id,
+                                                        )
+                                                    ? '収集済み'
+                                                    : '未収集',
                                               ),
                                               style: TextStyle(
                                                 color: c.muted,

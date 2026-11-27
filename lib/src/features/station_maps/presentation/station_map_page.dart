@@ -54,7 +54,12 @@ class _StationMapPageState extends State<StationMapPage> {
                   child: Semantics(
                     header: true,
                     child: Text(
-                      localized(context, '구내도 이용 안내', 'About station maps'),
+                      localized(
+                        context,
+                        '구내도 이용 안내',
+                        'About station maps',
+                        '駅構内図のご案内',
+                      ),
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
@@ -62,28 +67,31 @@ class _StationMapPageState extends State<StationMapPage> {
                   ),
                 ),
                 IconButton(
-                  tooltip: localized(context, '닫기', 'Close'),
+                  tooltip: localized(context, '닫기', 'Close', '閉じる'),
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.close_rounded, size: 20),
                 ),
               ],
             ),
             const SizedBox(height: 12),
-            for (final item in <(IconData, String, String)>[
+            for (final item in <(IconData, String, String, String)>[
               (
                 Icons.open_in_new,
                 '운영사가 제공하는 공식 구내도를 외부 브라우저에서 열어요.',
                 'Official maps from station operators open in your browser.',
+                '鉄道事業者が提供する公式の構内図をブラウザーで開きます。',
               ),
               (
                 Icons.translate,
                 '구내도는 원문 언어로 열리며, 역명 표기 설정은 적용되지 않아요.',
                 'Maps open in their original language. Station name settings do not translate them.',
+                '構内図は元の言語で表示します。アプリの駅名表示設定は適用されません。',
               ),
               (
                 Icons.layers_outlined,
                 '지도는 운영사별 범위이며, 환승역 전체를 포함하지 않을 수 있어요.',
                 'Each map covers its operator’s area, not necessarily the whole interchange.',
+                '構内図は事業者ごとの案内です。乗換駅全体を含まない場合があります。',
               ),
             ])
               Padding(
@@ -101,7 +109,7 @@ class _StationMapPageState extends State<StationMapPage> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        localized(context, item.$2, item.$3),
+                        localized(context, item.$2, item.$3, item.$4),
                         style: const TextStyle(fontSize: 14, height: 1.6),
                       ),
                     ),
@@ -111,7 +119,7 @@ class _StationMapPageState extends State<StationMapPage> {
             const SizedBox(height: 2),
             FilledButton(
               onPressed: () => Navigator.pop(context),
-              child: Text(localized(context, '확인', 'Got it')),
+              child: Text(localized(context, '확인', 'Got it', 'わかりました')),
             ),
           ],
         ),
@@ -126,12 +134,18 @@ class _StationMapPageState extends State<StationMapPage> {
     guide: StationGuidePresentation(
       titleKo: '역 구내도',
       titleEn: 'Station maps',
+      titleJa: '駅構内図',
       showFooter: false,
       helpButton: SizedBox.square(
         dimension: 48,
         child: IconButton(
           key: const ValueKey('station-map-help'),
-          tooltip: localized(context, '구내도 이용 안내', 'About station maps'),
+          tooltip: localized(
+            context,
+            '구내도 이용 안내',
+            'About station maps',
+            '駅構内図のご案内',
+          ),
           style: IconButton.styleFrom(
             foregroundColor: Theme.of(context).colorScheme.onSurface,
           ),
@@ -149,6 +163,7 @@ class _StationMapPageState extends State<StationMapPage> {
       footerKo: '확인된 공식 구내도를 연결해요.\n지도는 운영사별 범위이며 전체 환승역을 포함하지 않을 수 있어요.',
       footerEn:
           'Verified official station maps. Each map covers its operator’s area, not necessarily the whole interchange.',
+      footerJa: '確認済みの公式構内図です。事業者の案内範囲によっては、乗換駅全体を含まない場合があります。',
       expandedContent: (context, place) => _MapLinks(
         key: ValueKey('station-maps-${place.id}'),
         place: place,
@@ -217,6 +232,7 @@ class _MapLinksState extends State<_MapLinks> {
     placeStationJa: widget.place.nameJa,
     stationName: _station,
     english: usesEnglish(context),
+    japanese: usesJapanese(context),
   );
 
   @override
@@ -244,6 +260,7 @@ class _MapLinksState extends State<_MapLinks> {
                   context,
                   '${_title(link)}, 외부 브라우저에서 열기',
                   '${_title(link)}, opens in browser',
+                  '${_title(link)}、ブラウザーで開く',
                 ),
                 excludeSemantics: true,
                 onTap: _opening == null ? () => _open(link) : null,
@@ -298,6 +315,7 @@ class _MapLinksState extends State<_MapLinks> {
                       context,
                       '구내도를 열지 못했어요. 인터넷 연결과 브라우저 설정을 확인해 주세요.',
                       'Couldn’t open the map. Check your connection and browser settings.',
+                      '構内図を開けませんでした。通信状況とブラウザーの設定をご確認ください。',
                     ),
                     style: const TextStyle(fontSize: 12, height: 1.6),
                   ),
@@ -305,7 +323,7 @@ class _MapLinksState extends State<_MapLinks> {
                 const SizedBox(height: 8),
                 OutlinedButton(
                   onPressed: _opening == null ? () => _open(link) : null,
-                  child: Text(localized(context, '다시 열기', 'Try again')),
+                  child: Text(localized(context, '다시 열기', 'Try again', '再試行')),
                 ),
               ],
             ],

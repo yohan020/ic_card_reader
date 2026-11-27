@@ -12,13 +12,15 @@ class StationGuidePresentation {
   const StationGuidePresentation({
     required this.titleKo,
     required this.titleEn,
+    required this.titleJa,
     required this.footerKo,
     required this.footerEn,
+    required this.footerJa,
     required this.expandedContent,
     this.helpButton,
     this.showFooter = true,
   });
-  final String titleKo, titleEn, footerKo, footerEn;
+  final String titleKo, titleEn, titleJa, footerKo, footerEn, footerJa;
   final Widget Function(BuildContext, CoinLockerPlace) expandedContent;
   final Widget? helpButton;
   final bool showFooter;
@@ -114,6 +116,7 @@ class _CoinLockerPageState extends State<CoinLockerPage> {
             context,
             widget.guide?.titleKo ?? '코인락커 찾기',
             widget.guide?.titleEn ?? 'Find coin lockers',
+            widget.guide?.titleJa ?? 'コインロッカーを探す',
           ),
         ),
       ),
@@ -137,6 +140,9 @@ class _CoinLockerPageState extends State<CoinLockerPage> {
                           widget.guide == null
                               ? 'Couldn’t load the locker guides.'
                               : 'Couldn’t load the station maps.',
+                          widget.guide == null
+                              ? 'ロッカー情報を読み込めませんでした。'
+                              : '駅構内図を読み込めませんでした。',
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -144,7 +150,9 @@ class _CoinLockerPageState extends State<CoinLockerPage> {
                         onPressed: () => setState(() {
                           _future = (widget.load ?? _repository.load)();
                         }),
-                        child: Text(localized(context, '다시 불러오기', 'Try again')),
+                        child: Text(
+                          localized(context, '다시 불러오기', 'Try again', '再試行'),
+                        ),
                       ),
                     ],
                   ),
@@ -167,6 +175,7 @@ class _CoinLockerPageState extends State<CoinLockerPage> {
                         context,
                         '역 이름 검색',
                         'Search for a station',
+                        '駅を検索',
                       ),
                       child: TextField(
                         controller: _query,
@@ -180,6 +189,7 @@ class _CoinLockerPageState extends State<CoinLockerPage> {
                                 ? '한국어·일본어 역 이름 검색'
                                 : '역 이름 검색',
                             'Search station names',
+                            '駅名を検索',
                           ),
                           prefixIcon: Icon(
                             Icons.search,
@@ -199,6 +209,7 @@ class _CoinLockerPageState extends State<CoinLockerPage> {
                                     context,
                                     '검색어 지우기',
                                     'Clear search',
+                                    '検索をクリア',
                                   ),
                                   onPressed: () {
                                     _query.clear();
@@ -313,6 +324,9 @@ class _CoinLockerPageState extends State<CoinLockerPage> {
                                             _region == null
                                                 ? 'Stations & airports'
                                                 : '${_englishRegion(_region)} stations & airports',
+                                            _region == null
+                                                ? '駅・空港'
+                                                : '${_japaneseRegion(_region)}の駅・空港',
                                           ),
                                           style: const TextStyle(
                                             fontSize: 14,
@@ -324,6 +338,7 @@ class _CoinLockerPageState extends State<CoinLockerPage> {
                                             context,
                                             '${matches.length}곳',
                                             '${matches.length} places',
+                                            '${matches.length}か所',
                                           ),
                                           style: TextStyle(
                                             fontSize: 12,
@@ -347,6 +362,7 @@ class _CoinLockerPageState extends State<CoinLockerPage> {
                                               context,
                                               '연결된 안내를 찾지 못했어요.\n다른 역 이름이나 지역으로 검색해 주세요.',
                                               'No matching guides.\nTry another station or region.',
+                                              '該当する案内がありません。\n別の駅名や地域でお試しください。',
                                             )
                                           : localized(
                                               context,
@@ -354,6 +370,8 @@ class _CoinLockerPageState extends State<CoinLockerPage> {
                                                   '외부 사이트의 위치 안내를 연결해요.\n실시간 빈자리·예약 정보는 아니에요.',
                                               widget.guide?.footerEn ??
                                                   'Links show locker locations, not live availability or reservations.',
+                                              widget.guide?.footerJa ??
+                                                  'リンク先はロッカーの場所の案内です。空き状況や予約には対応していません。',
                                             ),
                                       style: TextStyle(
                                         fontSize: 12,
@@ -424,6 +442,21 @@ String _englishRegion(String? region) => switch (region) {
   _ => 'Other',
 };
 
+String _japaneseRegion(String? region) => switch (region) {
+  null => 'すべて',
+  '도쿄도' => '東京',
+  '오사카부' => '大阪',
+  '후쿠오카현' => '福岡',
+  '지바현' => '千葉',
+  '교토부' => '京都',
+  '홋카이도' => '北海道',
+  '오이타현' => '大分',
+  '오키나와현' => '沖縄',
+  '아이치현' => '愛知',
+  '가나가와현' => '神奈川',
+  _ => 'その他',
+};
+
 class _RegionButton extends StatelessWidget {
   const _RegionButton({
     required this.region,
@@ -451,7 +484,12 @@ class _RegionButton extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 12),
             alignment: Alignment.center,
             child: Text(
-              localized(context, _shortRegion(region), _englishRegion(region)),
+              localized(
+                context,
+                _shortRegion(region),
+                _englishRegion(region),
+                _japaneseRegion(region),
+              ),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
@@ -587,11 +625,13 @@ class _PlaceCard extends StatelessWidget {
                               context,
                               '공항 터미널 중심의 안내예요.',
                               'These guides focus on airport terminals.',
+                              '空港ターミナルの案内です。',
                             )
                           : localized(
                               context,
                               '서로 다른 역이 포함된 지역이에요.\n이용할 역에 맞는 안내를 선택해 주세요.',
                               'This area includes several stations.\nChoose the guide for the station you’ll use.',
+                              'このエリアには複数の駅があります。\n利用する駅の案内を選んでください。',
                             ),
                       style: TextStyle(
                         fontSize: 12,
@@ -611,7 +651,12 @@ class _PlaceCard extends StatelessWidget {
                         ),
                       ),
                     Text(
-                      usesEnglish(context) ? source.englishName : source.name,
+                      localized(
+                        context,
+                        source.name,
+                        source.englishName,
+                        source.japaneseName,
+                      ),
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -625,6 +670,7 @@ class _PlaceCard extends StatelessWidget {
                         key: ValueKey('locker-link-${link.uri}'),
                         link: link,
                         place: place,
+                        source: source,
                         busy: opening == link.uri,
                         disabled: opening != null,
                         onTap: () => onOpen(link.uri),
@@ -633,9 +679,12 @@ class _PlaceCard extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.only(bottom: 12),
                           child: Text(
-                            usesEnglish(context)
-                                ? link.englishCaution!
-                                : link.caution!,
+                            localized(
+                              context,
+                              link.caution!,
+                              link.englishCaution!,
+                              link.japaneseCaution!,
+                            ),
                             style: TextStyle(
                               fontSize: 12,
                               height: 1.6,
@@ -654,6 +703,7 @@ class _PlaceCard extends StatelessWidget {
                                   context,
                                   '안내를 열지 못했어요. 브라우저 설정을 확인해 주세요.',
                                   'Couldn’t open the guide. Check your browser settings.',
+                                  '案内を開けませんでした。ブラウザーの設定をご確認ください。',
                                 ),
                                 style: const TextStyle(
                                   fontSize: 12,
@@ -667,7 +717,7 @@ class _PlaceCard extends StatelessWidget {
                                   ? () => onOpen(link.uri)
                                   : null,
                               child: Text(
-                                localized(context, '다시 열기', 'Try again'),
+                                localized(context, '다시 열기', 'Try again', '再試行'),
                               ),
                             ),
                             const SizedBox(height: 12),
@@ -681,6 +731,7 @@ class _PlaceCard extends StatelessWidget {
                       context,
                       '선택한 안내는 외부 브라우저에서 열려요.',
                       'Guides open in your browser.',
+                      '案内はブラウザーで開きます。',
                     ),
                     style: TextStyle(
                       fontSize: 12,
@@ -708,25 +759,32 @@ class _ExternalLink extends StatelessWidget {
     super.key,
     required this.link,
     required this.place,
+    required this.source,
     required this.busy,
     required this.disabled,
     required this.onTap,
   });
   final CoinLockerLink link;
   final CoinLockerPlace place;
+  final CoinLockerSource source;
   final bool busy;
   final bool disabled;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final label = usesEnglish(context) ? link.englishLabel(place) : link.label;
+    final label = switch (strings(context).localeName) {
+      'en' => link.englishLabel(place),
+      'ja' => source.japaneseLinkTitle(link, place),
+      _ => link.label,
+    };
     return Semantics(
       link: true,
       label: localized(
         context,
         '$label, 외부 브라우저에서 열기',
         '$label, opens in browser',
+        '$label、ブラウザーで開く',
       ),
       onTap: disabled ? null : onTap,
       enabled: !disabled,

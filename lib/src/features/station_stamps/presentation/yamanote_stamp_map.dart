@@ -74,8 +74,16 @@ List<Offset> projectYamanote(Size size) {
 
 /// Same north-up, isotropic coordinate projection for the open Mitaka–Chiba route.
 List<Offset> projectChuoSobu(Size size) {
-  const latitude = 35.69;
-  final raw = chuoSobuBookCoordinates
+  return _projectLinearRoute(size, chuoSobuBookCoordinates, 35.69, 400);
+}
+
+List<Offset> _projectLinearRoute(
+  Size size,
+  List<(double, double)> coordinates,
+  double latitude,
+  double padding,
+) {
+  final raw = coordinates
       .map((c) => Offset(c.$2 * math.cos(latitude * math.pi / 180), -c.$1))
       .toList();
   final minX = raw.map((p) => p.dx).reduce(math.min),
@@ -83,8 +91,8 @@ List<Offset> projectChuoSobu(Size size) {
   final minY = raw.map((p) => p.dy).reduce(math.min),
       maxY = raw.map((p) => p.dy).reduce(math.max);
   final factor = math.min(
-    (size.width - 400) / (maxX - minX),
-    (size.height - 400) / (maxY - minY),
+    (size.width - padding) / (maxX - minX),
+    (size.height - padding) / (maxY - minY),
   );
   final center = Offset((minX + maxX) / 2, (minY + maxY) / 2);
   return raw
@@ -157,13 +165,33 @@ enum StampBookDiagramKind {
   yamanote,
   chuoSobu,
   midosuji,
-  osakaLoop;
+  osakaLoop,
+  fukuokaAirport,
+  fukuokaNanakuma,
+  nagoyaHigashiyama,
+  meitetsuNagoyaMain,
+  naritaExpress,
+  keiseiAirport,
+  meitetsuAirport,
+  jrKansaiAirport,
+  jrHokkaidoAirport,
+  nankaiAirport;
 
   static StampBookDiagramKind forLine(StampLine line) => switch (line.id) {
     'yamanote' => yamanote,
     'service:jr-east:chuo-sobu-local' => chuoSobu,
     'N02-7693ee9aa33e' => midosuji,
     'N02-239d98587238' => osakaLoop,
+    'N02-26b7e86bee05' => fukuokaAirport,
+    'N02-5a6263f34a45' => fukuokaNanakuma,
+    'N02-a7ae64bea01e' => nagoyaHigashiyama,
+    'N02-b4a8abf8ee4a' => meitetsuNagoyaMain,
+    'service:jr-east:narita-express' => naritaExpress,
+    'service:keisei:narita-airport-access' => keiseiAirport,
+    'service:meitetsu:tokoname-airport' => meitetsuAirport,
+    'service:nankai:kansai-airport-access' => nankaiAirport,
+    'service:jr-west:kansai-airport-access' => jrKansaiAirport,
+    'service:jr-hokkaido:airport' => jrHokkaidoAirport,
     _ => throw ArgumentError.value(line.id, 'line', 'No diagram profile'),
   };
 
@@ -172,6 +200,16 @@ enum StampBookDiagramKind {
     chuoSobu => chuoSobuBookStations,
     midosuji => midosujiBookStations,
     osakaLoop => osakaLoopBookStations,
+    fukuokaAirport => fukuokaAirportBookStations,
+    fukuokaNanakuma => fukuokaNanakumaBookStations,
+    nagoyaHigashiyama => nagoyaHigashiyamaBookStations,
+    meitetsuNagoyaMain => meitetsuNagoyaMainBookStations,
+    naritaExpress => naritaExpressBookStations,
+    keiseiAirport => keiseiAirportBookStations,
+    meitetsuAirport => meitetsuAirportBookStations,
+    nankaiAirport => nankaiAirportBookStations,
+    jrKansaiAirport => jrKansaiAirportBookStations,
+    jrHokkaidoAirport => jrHokkaidoAirportBookStations,
   };
 
   Color get color => switch (this) {
@@ -179,17 +217,186 @@ enum StampBookDiagramKind {
     chuoSobu => StampBookRouteColors.chuoSobu,
     midosuji => StampBookRouteColors.midosuji,
     osakaLoop => StampBookRouteColors.osakaLoop,
+    fukuokaAirport => StampBookRouteColors.fukuokaAirport,
+    fukuokaNanakuma => StampBookRouteColors.fukuokaNanakuma,
+    nagoyaHigashiyama => StampBookRouteColors.nagoyaHigashiyama,
+    meitetsuNagoyaMain => StampBookRouteColors.meitetsuNagoyaMain,
+    naritaExpress => StampBookRouteColors.naritaExpress,
+    keiseiAirport => StampBookRouteColors.keiseiAirport,
+    meitetsuAirport => StampBookRouteColors.meitetsuAirport,
+    nankaiAirport => StampBookRouteColors.nankaiAirport,
+    jrKansaiAirport => StampBookRouteColors.jrKansaiRapid,
+    jrHokkaidoAirport => StampBookRouteColors.jrHokkaidoAirport,
   };
 
-  bool get focusesStation => this == chuoSobu;
+  bool get usesSectionOverview => switch (this) {
+    chuoSobu ||
+    fukuokaAirport ||
+    fukuokaNanakuma ||
+    nagoyaHigashiyama ||
+    meitetsuNagoyaMain ||
+    jrHokkaidoAirport => true,
+    yamanote ||
+    midosuji ||
+    osakaLoop ||
+    naritaExpress ||
+    keiseiAirport ||
+    meitetsuAirport ||
+    jrKansaiAirport ||
+    nankaiAirport => false,
+  };
+
+  List<(double, double)> get _sectionCoordinates => switch (this) {
+    chuoSobu => chuoSobuBookCoordinates,
+    fukuokaAirport => fukuokaAirportBookCoordinates,
+    fukuokaNanakuma => fukuokaNanakumaBookCoordinates,
+    nagoyaHigashiyama => nagoyaHigashiyamaBookCoordinates,
+    meitetsuNagoyaMain => meitetsuNagoyaMainBookCoordinates,
+    jrHokkaidoAirport => jrHokkaidoAirportBookCoordinates,
+    _ => throw StateError('$name has no section overview'),
+  };
+
+  List<int> get _overviewLabels => switch (this) {
+    chuoSobu => [
+      0,
+      9,
+      18,
+      stations.length - 1,
+    ], // Mitaka, Shinjuku, Akihabara, Chiba.
+    fukuokaAirport => [0, 7, 10, 12],
+    fukuokaNanakuma => [
+      0,
+      10,
+      13,
+      stations.length - 1,
+    ], // Hashimoto, Ropponmatsu, Yakuin, Hakata.
+    nagoyaHigashiyama => [
+      0,
+      7,
+      15,
+      stations.length - 1,
+    ], // Takabata, Nagoya, Motoyama, Fujigaoka.
+    meitetsuNagoyaMain => [
+      0,
+      12,
+      35,
+      stations.length - 1,
+    ], // Toyohashi, Higashi Okazaki, Meitetsu Nagoya, Meitetsu Gifu.
+    jrHokkaidoAirport => [
+      0,
+      8,
+      11,
+      17,
+      25,
+    ], // Airport, Kita-Hiroshima, Sapporo, Teine, Otaru.
+    _ => throw StateError('$name has no section overview'),
+  };
+
+  double get _sectionRouteHeight => switch (this) {
+    fukuokaAirport => 58,
+    jrHokkaidoAirport => 170,
+    _ => 104,
+  };
+
+  bool get showsOverviewLandmarksOnly =>
+      this == meitetsuNagoyaMain || this == jrHokkaidoAirport;
+
+  int get overviewLandmarkCount => _overviewLabels.length;
+
+  List<int> _markerStationIndices(int selected, {required bool overview}) =>
+      overview && showsOverviewLandmarksOnly
+      ? _overviewLabels
+      : sectionStationIndices(selected, overview: overview);
+
+  /// Five adjacent stations, keeping a full window at either terminus.
+  List<int> sectionStationIndices(int selected, {required bool overview}) {
+    final count = stations.length;
+    if (overview) return List.generate(count, (index) => index);
+    final start = (selected - 2).clamp(0, count - 5);
+    return List.generate(5, (index) => start + index);
+  }
+
   bool get closed => this == yamanote || this == osakaLoop;
-  double get minimumScale => focusesStation ? .02 : .2;
+  bool get branched =>
+      this == naritaExpress || this == keiseiAirport || this == jrKansaiAirport;
+  List<List<int>> get pathSegments => switch (this) {
+    naritaExpress => naritaExpressBookSegments,
+    keiseiAirport => keiseiAirportBookSegments,
+    jrKansaiAirport => jrKansaiAirportBookSegments,
+    _ => [List.generate(stations.length, (i) => i)],
+  };
+  (int, int)? get _airportTerminalIndices => switch (this) {
+    naritaExpress => (0, 1),
+    keiseiAirport => (11, 10),
+    _ => null,
+  };
+  double get minimumScale => usesSectionOverview ? .02 : .2;
 
   List<Offset> project(Size size) => switch (this) {
     yamanote => projectYamanote(size),
     chuoSobu => projectChuoSobu(size),
     midosuji => projectMidosuji(size),
     osakaLoop => _projectOsaka(osakaLoopBookCoordinates, size),
+    fukuokaAirport => _projectLinearRoute(
+      size,
+      fukuokaAirportBookCoordinates,
+      33.59,
+      180,
+    ),
+    fukuokaNanakuma => _projectLinearRoute(
+      size,
+      fukuokaNanakumaBookCoordinates,
+      33.57,
+      180,
+    ),
+    nagoyaHigashiyama => _projectLinearRoute(
+      size,
+      nagoyaHigashiyamaBookCoordinates,
+      35.17,
+      120,
+    ),
+    meitetsuNagoyaMain => _projectLinearRoute(
+      size,
+      meitetsuNagoyaMainBookCoordinates,
+      35.1,
+      120,
+    ),
+    naritaExpress => _projectLinearRoute(
+      size,
+      naritaExpressBookCoordinates,
+      35.6,
+      120,
+    ),
+    keiseiAirport => _projectLinearRoute(
+      size,
+      keiseiAirportBookCoordinates,
+      35.76,
+      120,
+    ),
+    meitetsuAirport => _projectLinearRoute(
+      size,
+      meitetsuAirportBookCoordinates,
+      35.0,
+      80,
+    ),
+    nankaiAirport => _projectLinearRoute(
+      size,
+      nankaiAirportBookCoordinates,
+      34.5,
+      100,
+    ),
+    jrKansaiAirport => _projectLinearRoute(
+      size,
+      jrKansaiAirportBookCoordinates,
+      34.7,
+      62,
+    ),
+    jrHokkaidoAirport => _projectLinearRoute(
+      size,
+      jrHokkaidoAirportBookCoordinates,
+      43,
+      100,
+    ),
   };
 }
 
@@ -242,6 +449,8 @@ List<Offset> _projectOsaka(List<(double, double)> coordinates, Size size) {
       .toList();
 }
 
+const bookDiagramSectionStep = 3;
+
 class YamanoteStampMap extends StatefulWidget {
   const YamanoteStampMap({
     required this.collected,
@@ -274,13 +483,21 @@ class _YamanoteStampMapState extends State<YamanoteStampMap> {
         collected = widget.collected,
         selected = widget.selected,
         controller = widget.controller;
-    final scale = MediaQuery.textScalerOf(context).scale(1);
+    final textScaler = MediaQuery.textScalerOf(context);
+    final scale = textScaler.scale(1);
     final kind =
         widget.kind ??
         (widget.chuoSobu
             ? StampBookDiagramKind.chuoSobu
             : StampBookDiagramKind.yamanote);
     final stations = kind.stations;
+    final sectionMap = kind.usesSectionOverview;
+    final height = sectionMap
+        ? math.max(
+            264.0,
+            (textScaler.scale(13) * 3 + 4) * 4 + kind._sectionRouteHeight + 42,
+          )
+        : 520.0;
     final bilingual =
         mode == StationNameDisplayMode.both ||
         mode == StationNameDisplayMode.japaneseEnglish;
@@ -289,49 +506,38 @@ class _YamanoteStampMapState extends State<YamanoteStampMap> {
       child: ColoredBox(
         color: colors.paper,
         child: SizedBox(
-          height: 520,
+          height: height,
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final width = kind.focusesStation
-                  ? math.max(constraints.maxWidth, 2800.0 * math.max(1, scale))
-                  : math.max(
-                          constraints.maxWidth,
-                          bilingual
-                              ? 640.0
-                              : mode == StationNameDisplayMode.english
-                              ? 480.0
-                              : 360.0,
-                        ) *
-                        math.max(1, scale / 1.3);
-              final size = Size(
-                width,
-                kind.focusesStation
-                    ? 1000.0 * math.max(1, scale)
-                    : math.max(520.0, width * 1.42),
-              );
+              final width =
+                  math.max(
+                    constraints.maxWidth,
+                    bilingual
+                        ? 640.0
+                        : mode == StationNameDisplayMode.english
+                        ? 480.0
+                        : 360.0,
+                  ) *
+                  math.max(1, scale / 1.3);
+              final size = sectionMap
+                  ? Size(constraints.maxWidth, height)
+                  : Size(width, math.max(520.0, width * 1.42));
+              final fit = sectionMap
+                  ? 1.0
+                  : math.min(
+                      constraints.maxWidth / size.width,
+                      520 / size.height,
+                    );
               if (size != _lastCanvas ||
                   constraints.maxWidth != _lastViewport) {
                 _lastCanvas = size;
                 _lastViewport = constraints.maxWidth;
-                final fit = kind.focusesStation && !widget.fitWhole
-                    ? .85
-                    : math.min(
-                        constraints.maxWidth / size.width,
-                        520 / size.height,
-                      );
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (mounted) {
-                    final point = kind.focusesStation && !widget.fitWhole
-                        ? kind.project(size)[selected]
-                        : null;
                     controller.value = Matrix4.identity()
                       ..translateByDouble(
-                        point == null
-                            ? (constraints.maxWidth - size.width * fit) / 2
-                            : constraints.maxWidth * .35 - point.dx * fit,
-                        point == null
-                            ? (520 - size.height * fit) / 2
-                            : 260 - point.dy * fit,
+                        (constraints.maxWidth - size.width * fit) / 2,
+                        (height - size.height * fit) / 2,
                         0,
                         1,
                       )
@@ -339,31 +545,79 @@ class _YamanoteStampMapState extends State<YamanoteStampMap> {
                   }
                 });
               }
+              Widget diagram([double labelDetail = 1]) => CustomPaint(
+                size: size,
+                painter: YamanoteStampMapPainter(
+                  collected: collected,
+                  mode: mode,
+                  selected: selected,
+                  colors: colors,
+                  textScaler: textScaler,
+                  textStyle:
+                      Theme.of(context).textTheme.bodySmall ??
+                      const TextStyle(),
+                  kind: kind,
+                  fitWhole: widget.fitWhole,
+                  labelDetail: labelDetail,
+                ),
+              );
               return Semantics(
-                label: stations
-                    .map(
-                      (s) =>
-                          '${stampStationName(s, mode)}: ${localized(context, collected.contains(s.id) ? '수집 완료' : '미수집', collected.contains(s.id) ? 'Collected' : 'Not collected')}',
-                    )
-                    .join(', '),
+                hint: switch (kind) {
+                  StampBookDiagramKind.naritaExpress => localized(
+                    context,
+                    '시나가와에서 신주쿠 방면과 오후나 방면으로 나뉘는 정차역 도식.',
+                    'Stop diagram with Shinjuku and Ofuna branches from Shinagawa.',
+                    '品川から新宿方面と大船方面に分かれる停車駅の図です。',
+                  ),
+                  StampBookDiagramKind.keiseiAirport => localized(
+                    context,
+                    '우에노와 오시아게 방면이 아오토에서 만나요. 아오토와 신카마가야에는 일부 스카이라이너만 정차해요.',
+                    'The Ueno and Oshiage branches meet at Aoto. Only some Skyliner trains stop at Aoto and Shin-Kamagaya.',
+                    '京成上野方面と押上方面は青砥で合流します。青砥・新鎌ヶ谷には一部のスカイライナーのみ停車します。',
+                  ),
+                  StampBookDiagramKind.jrKansaiAirport => localized(
+                    context,
+                    '공항에서 덴노지까지 두 열차가 같은 구간을 달려요. 하루카는 오사카를 거쳐 교토로, 간쿠쾌속은 순환선을 거쳐 교바시로 가요.',
+                    'Both services share the airport–Tennoji corridor. Haruka goes via Osaka to Kyoto; the rapid service takes the loop toward Kyobashi.',
+                    '空港～天王寺は両列車の共通区間です。はるかは大阪経由で京都へ、関空快速は大阪環状線を経由して京橋方面へ向かいます。',
+                  ),
+                  _ => null,
+                },
+                label:
+                    (sectionMap
+                            ? kind
+                                  ._markerStationIndices(
+                                    selected,
+                                    overview: widget.fitWhole,
+                                  )
+                                  .map((i) => stations[i])
+                            : stations)
+                        .map(
+                          (s) =>
+                              '${stampStationName(s, mode)}: ${localized(context, collected.contains(s.id) ? '수집 완료' : '미수집', collected.contains(s.id) ? 'Collected' : 'Not collected', collected.contains(s.id) ? '収集済み' : '未収集')}',
+                        )
+                        .join(', '),
                 child: TwoFingerDiagram(
                   controller: controller,
                   minimumScale: kind.minimumScale,
                   sceneSize: size,
-                  child: CustomPaint(
-                    size: size,
-                    painter: YamanoteStampMapPainter(
-                      collected: collected,
-                      mode: mode,
-                      selected: selected,
-                      colors: colors,
-                      textScaler: MediaQuery.textScalerOf(context),
-                      textStyle:
-                          Theme.of(context).textTheme.bodySmall ??
-                          const TextStyle(),
-                      kind: kind,
-                    ),
-                  ),
+                  child: kind == StampBookDiagramKind.jrKansaiAirport
+                      ? ValueListenableBuilder(
+                          valueListenable: controller,
+                          builder: (context, transform, _) {
+                            // This transform scales X/Y only; the Z scale of
+                            // one would misclassify a fitted map below 1×.
+                            final zoom = transform.entry(0, 0).abs() / fit;
+                            return diagram(
+                              zoom >= 3.4
+                                  ? 2.7
+                                  : zoom >= 1.8
+                                  ? 1.6
+                                  : 1,
+                            );
+                          },
+                        )
+                      : diagram(),
                 ),
               );
             },
@@ -384,6 +638,8 @@ class YamanoteStampMapPainter extends CustomPainter {
     required this.textStyle,
     this.chuoSobu = false,
     this.kind,
+    this.fitWhole = false,
+    this.labelDetail = 1,
   });
   final Set<String> collected;
   final StationNameDisplayMode mode;
@@ -393,6 +649,8 @@ class YamanoteStampMapPainter extends CustomPainter {
   final TextStyle textStyle;
   final bool chuoSobu;
   final StampBookDiagramKind? kind;
+  final bool fitWhole;
+  final double labelDetail;
   StampBookDiagramKind get _profile =>
       kind ??
       (chuoSobu
@@ -404,7 +662,7 @@ class YamanoteStampMapPainter extends CustomPainter {
         text: TextSpan(
           text: stampStationName(station, mode),
           style: textStyle.copyWith(
-            fontSize: 11,
+            fontSize: 11 / labelDetail,
             fontWeight: FontWeight.w600,
             color: colors.ink,
           ),
@@ -429,62 +687,361 @@ class YamanoteStampMapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final profile = _profile;
+    if (profile.usesSectionOverview) {
+      _paintSections(canvas, size);
+      return;
+    }
     final points = profile.project(size);
     final stations = profile.stations;
-    final path = Path()..moveTo(points.first.dx, points.first.dy);
-    for (final p in points.skip(1)) {
-      path.lineTo(p.dx, p.dy);
-    }
-    if (profile.closed) path.close();
     // A single route-colored stroke, without an outer casing.
-    canvas.drawPath(
-      path,
+    void paintRoute(Path route, Color color) => canvas.drawPath(
+      route,
       Paint()
-        ..color = routeColor
-        ..strokeWidth = 3.0
+        ..color = color
+        ..strokeWidth = 3.0 / labelDetail
         ..strokeJoin = StrokeJoin.round
         ..style = PaintingStyle.stroke,
     );
+    final separateServices = profile == StampBookDiagramKind.jrKansaiAirport;
+    if (separateServices) {
+      final serviceColors = [
+        colors.teal,
+        colors.jrKansaiRapid,
+        colors.jrKansaiHaruka,
+      ];
+      for (final (index, segment) in profile.pathSegments.indexed) {
+        paintRoute(
+          Path()..addPolygon([for (final i in segment) points[i]], false),
+          serviceColors[index],
+        );
+      }
+    } else {
+      final path = Path();
+      for (final segment in profile.pathSegments) {
+        path.addPolygon([for (final i in segment) points[i]], profile.closed);
+      }
+      paintRoute(path, routeColor);
+    }
+    final jrRouteEdges = [
+      if (separateServices)
+        for (final segment in profile.pathSegments)
+          for (var j = 1; j < segment.length; j++)
+            (points[segment[j - 1]], points[segment[j]]),
+    ];
     final labels = stations.map(_label).toList();
-    final chuoLabels = profile.focusesStation
-        ? layoutChuoSobuLabels(
-            points,
-            labels.map((tp) => tp.size).toList(),
-            size,
-          )
-        : null;
     final occupied = <Rect>[];
     final nodeRects = points
-        .map((p) => Rect.fromCircle(center: p, radius: 6))
+        .map((p) => Rect.fromCircle(center: p, radius: 6 / labelDetail))
         .toList();
-    for (var i = 0; i < points.length; i++) {
-      final p = points[i], station = stations[i];
-      final acquired = collected.contains(station.id);
+    final labelOrder = profile == StampBookDiagramKind.keiseiAirport
+        ? [11, 10, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1]
+        : separateServices
+        ? <int>{
+            selected,
+            // Termini and interchange stations first in the city cluster.
+            0, 20, 9, 15, 18, 19, 2, 13,
+            ...List.generate(points.length, (i) => i),
+          }.toList()
+        : List.generate(points.length, (i) => i);
+    final nameGaps = profile == StampBookDiagramKind.meitetsuAirport
+        ? const [9.0, 16.0, 24.0]
+        : const [9.0];
+    final leader = profile == StampBookDiagramKind.keiseiAirport
+        ? (Paint()
+            ..color = colors.muted
+            ..strokeWidth = 0.85
+            ..strokeCap = StrokeCap.round)
+        : null;
+    final labelRects = <int, Rect>{};
+    final leaderEnds = <int, Offset>{};
+    final leaderClearances = <Rect>[];
+    Offset leaderStart(int i, Offset end) {
+      final p = points[i];
+      final gap = i == 4 && selected == 3
+          ? 10.0
+          : i == selected
+          ? 7.3
+          : 6.0;
+      return p.translate(0, end.dy < p.dy ? -gap : gap);
+    }
+
+    bool fitsLabel(Rect r) =>
+        r.left >= 3 &&
+        r.right <= size.width - 3 &&
+        r.top >= 3 &&
+        r.bottom <= size.height - 3 &&
+        !occupied.any((o) => o.inflate(2).overlaps(r)) &&
+        !nodeRects.any((o) => o.overlaps(r)) &&
+        !leaderClearances.any((o) => o.overlaps(r));
+
+    final yamanoteLeaders = <(Offset, Offset)>[];
+    if (profile == StampBookDiagramKind.yamanote) {
+      // Reserve the tight north-side labels before their neighbors are placed.
+      // Only Komagome and Sugamo need a connector; keep Otsuka inside the loop.
+      const northLabels = [
+        ('jr-east:komagome', true, true, 0.0),
+        ('jr-east:sugamo', false, true, 5.0),
+        ('jr-east:otsuka', false, false, -5.0),
+      ];
+      for (final (id, above, hasLeader, preferredShift) in northLabels) {
+        final i = stations.indexWhere((s) => s.id == id);
+        final p = points[i], tp = labels[i];
+        final lines = hasLeader ? tp.computeLineMetrics() : null;
+        search:
+        for (final outside in [above, !above]) {
+          for (final extraGap in [
+            0.0,
+            4.0,
+            8.0,
+            14.0,
+            22.0,
+            32.0,
+            48.0,
+            64.0,
+          ]) {
+            for (final shift in [
+              preferredShift,
+              0.0,
+              -10.0,
+              10.0,
+              -20.0,
+              20.0,
+              -36.0,
+              36.0,
+              -54.0,
+              54.0,
+            ]) {
+              final gap = (hasLeader ? 12.0 : 8.0) + extraGap;
+              final r = Rect.fromLTWH(
+                p.dx + shift - tp.width / 2,
+                outside ? p.dy - gap - tp.height : p.dy + gap,
+                tp.width,
+                tp.height,
+              );
+              if (!fitsLabel(r) || _loopTouchesLabel(points, r.inflate(2))) {
+                continue;
+              }
+              if (hasLeader) {
+                // Anchor to the actual nearest line of text, not the unused
+                // width of the paragraph's wrapping box.
+                final textLines = lines!;
+                final lineWidth =
+                    (outside ? textLines.last : textLines.first).width;
+                final inset = math.min(2.0, lineWidth / 2);
+                final end = Offset(
+                  p.dx
+                      .clamp(r.left + inset, r.left + lineWidth - inset)
+                      .toDouble(),
+                  outside ? r.bottom + 1.5 : r.top - 1.5,
+                );
+                final delta = end - p;
+                final start =
+                    p + delta / delta.distance * (i == selected ? 7.5 : 5.0);
+                final clearance = Rect.fromPoints(start, end).inflate(1);
+                if (occupied.any(clearance.overlaps) ||
+                    leaderClearances.any(clearance.overlaps) ||
+                    nodeRects.indexed.any(
+                      (node) => node.$1 != i && clearance.overlaps(node.$2),
+                    )) {
+                  continue;
+                }
+                yamanoteLeaders.add((start, end));
+                leaderClearances.add(clearance);
+              }
+              labelRects[i] = r;
+              occupied.add(r);
+              break search;
+            }
+          }
+        }
+      }
+    }
+
+    if (leader != null) {
+      // Reserve the vertical leaders together. If a later name is
+      // blocked, try the next position for the earlier name that boxed it in.
+      final airportOrder = labelOrder.where((i) => i >= 2).toList();
+      final routeEdges = [
+        for (final segment in profile.pathSegments)
+          for (var j = 1; j < segment.length; j++)
+            (points[segment[j - 1]], points[segment[j]]),
+      ];
+      var budget = 1400;
+      var best = <int, Rect>{};
+      var bestEnds = <int, Offset>{};
+      var bestClearances = <Rect>[];
+      bool place(int depth) {
+        if (labelRects.length > best.length) {
+          best = Map.of(labelRects);
+          bestEnds = Map.of(leaderEnds);
+          bestClearances = List.of(leaderClearances);
+        }
+        if (depth == airportOrder.length) return true;
+        if (budget-- <= 0) return false;
+        final i = airportOrder[depth];
+        final p = points[i];
+        final tp = labels[i];
+        final above = i.isEven;
+        final sides = switch (i) {
+          2 || 4 || 11 => const [false],
+          3 || 10 => const [true],
+          _ => [above, !above],
+        };
+        for (var lane = 0; lane < 16; lane++) {
+          // Move the wide terminal labels away from the neighboring stems.
+          final gap = (i >= 10 ? 26.0 : 14.0) + lane * 8;
+          for (final placeAbove in sides) {
+            final top = placeAbove ? p.dy - gap - tp.height : p.dy + gap;
+            final end = Offset(
+              p.dx,
+              placeAbove ? top + tp.height + 3 : top - 3,
+            );
+            final start = leaderStart(i, end);
+            final clearance = Rect.fromPoints(start, end).inflate(1.25);
+            if (occupied.any(clearance.overlaps) ||
+                leaderClearances.any(clearance.overlaps) ||
+                routeEdges.any(
+                  (edge) => _segmentTouchesLabel(
+                    edge.$1,
+                    edge.$2,
+                    clearance.inflate(1.5),
+                  ),
+                ) ||
+                points.indexed.any((node) {
+                  if (node.$1 == i) return false;
+                  final center = node.$2;
+                  final nearest = Offset(
+                    p.dx,
+                    center.dy.clamp(
+                      math.min(start.dy, end.dy),
+                      math.max(start.dy, end.dy),
+                    ),
+                  );
+                  return (nearest - center).distance <
+                      (node.$1 == selected ? 7.6 : 5.1);
+                })) {
+              continue;
+            }
+            for (final offset in [tp.width / 2, tp.width - 5, 5.0]) {
+              final rect = Rect.fromLTWH(
+                (p.dx - offset).clamp(
+                  4.0,
+                  math.max(4.0, size.width - tp.width - 4),
+                ),
+                top,
+                tp.width,
+                tp.height,
+              );
+              if (!fitsLabel(rect)) continue;
+              labelRects[i] = rect;
+              leaderEnds[i] = end;
+              occupied.add(rect);
+              leaderClearances.add(clearance);
+              if (place(depth + 1)) return true;
+              leaderClearances.removeLast();
+              occupied.removeLast();
+              leaderEnds.remove(i);
+              labelRects.remove(i);
+              if (budget <= 0) return false;
+            }
+          }
+        }
+        return false;
+      }
+
+      if (!place(0)) {
+        labelRects.addAll(best);
+        occupied.addAll(best.values);
+        leaderEnds.addAll(bestEnds);
+        leaderClearances.addAll(bestClearances);
+      }
+    }
+
+    for (final i in labelOrder) {
+      if (labelRects.containsKey(i)) continue;
+      final p = points[i];
       final tp = labels[i];
-      final left = profile == StampBookDiagramKind.midosuji
+      final left =
+          profile == StampBookDiagramKind.midosuji ||
+              profile == StampBookDiagramKind.meitetsuAirport
           ? i.isEven
           : p.dx < size.width / 2;
       Rect? chosen;
       final candidates = <Rect>[];
-      if (chuoLabels != null) {
-        chosen = chuoLabels[i];
-      } else {
-        for (final shift in [
-          0.0,
-          -14.0,
-          14.0,
-          -28.0,
-          28.0,
-          -42.0,
-          42.0,
-          -56.0,
-          56.0,
-        ]) {
+      if (profile == StampBookDiagramKind.nankaiAirport && (i == 1 || i == 2)) {
+        // Keep the two city stops beside their own markers, not above
+        // the cluster where their names could be read in reverse order.
+        candidates.add(
+          Rect.fromLTWH(
+            p.dx - tp.width - 9,
+            p.dy - tp.height / 2 + (i == 2 ? 5 : 0),
+            tp.width,
+            tp.height,
+          ),
+        );
+      }
+      if (profile == StampBookDiagramKind.nankaiAirport &&
+          i == points.length - 1) {
+        // The bridge runs down-right from the island station. Keep the
+        // terminus name on the clear side of that diagonal.
+        candidates.add(
+          Rect.fromLTWH(
+            (p.dx - tp.width / 2).clamp(
+              4.0,
+              math.max(4.0, size.width - tp.width - 4),
+            ),
+            p.dy - tp.height - 10,
+            tp.width,
+            tp.height,
+          ),
+        );
+      }
+      if (profile == StampBookDiagramKind.keiseiAirport && (i == 0 || i == 2)) {
+        // The city ends have nearly identical latitudes. Place each name on
+        // its own side so they don't read as labels for the other end.
+        candidates.add(
+          Rect.fromLTWH(
+            (i == 0 ? p.dx - tp.width : p.dx + 9).clamp(
+              4.0,
+              math.max(4.0, size.width - tp.width - 4),
+            ),
+            p.dy + 10,
+            tp.width,
+            tp.height,
+          ),
+        );
+      }
+      final airportTerminals = profile._airportTerminalIndices;
+      if (airportTerminals != null &&
+          (i == airportTerminals.$1 || i == airportTerminals.$2)) {
+        // The terminal platforms are geographically close: place their names
+        // on opposite sides of the pair without moving the station dots.
+        candidates.add(
+          Rect.fromLTWH(
+            (p.dx - tp.width / 2).clamp(
+              4.0,
+              math.max(4.0, size.width - tp.width - 4),
+            ),
+            i == airportTerminals.$1 ? p.dy + 12 : p.dy - tp.height - 12,
+            tp.width,
+            tp.height,
+          ),
+        );
+      }
+      for (final shift
+          in separateServices
+              ? [0.0, -8.0, 8.0, -16.0, 16.0, -24.0, 24.0]
+              : [0.0, -14.0, 14.0, -28.0, 28.0, -42.0, 42.0, -56.0, 56.0]) {
+        // Try a slightly wider space beside a crowded stop before moving its
+        // label up or down, where it could read as the adjoining station.
+        for (final gap in nameGaps) {
           for (final side in [left, !left]) {
             candidates.add(
               Rect.fromLTWH(
-                side ? p.dx - tp.width - 9 : p.dx + 9,
-                p.dy - tp.height / 2 + shift,
+                side
+                    ? p.dx - tp.width - gap / labelDetail
+                    : p.dx + gap / labelDetail,
+                p.dy - tp.height / 2 + shift / labelDetail,
                 tp.width,
                 tp.height,
               ),
@@ -492,69 +1049,271 @@ class YamanoteStampMapPainter extends CustomPainter {
           }
         }
       }
-      for (final r in candidates) {
-        if (r.left < 3 ||
-            r.right > size.width - 3 ||
-            r.top < 3 ||
-            r.bottom > size.height - 3) {
-          continue;
+      if (leader != null) {
+        final centeredX = (p.dx - tp.width / 2)
+            .clamp(4.0, math.max(4.0, size.width - tp.width - 4))
+            .toDouble();
+        final step = math.max(16.0, tp.height + 6);
+        for (var lane = 0; lane < 10; lane++) {
+          final gap = 14 + lane * step;
+          candidates.addAll([
+            Rect.fromLTWH(centeredX, p.dy + gap, tp.width, tp.height),
+            Rect.fromLTWH(
+              centeredX,
+              p.dy - gap - tp.height,
+              tp.width,
+              tp.height,
+            ),
+          ]);
         }
-        if (occupied.any((o) => o.inflate(2).overlaps(r)) ||
-            nodeRects.any((o) => o.overlaps(r))) {
+      }
+      for (final r in candidates) {
+        if (!fitsLabel(r)) continue;
+        if (separateServices &&
+            jrRouteEdges.any(
+              (edge) => _segmentTouchesLabel(edge.$1, edge.$2, r.inflate(2)),
+            )) {
           continue;
         }
         if (profile == StampBookDiagramKind.osakaLoop &&
             _loopTouchesLabel(points, r.inflate(2))) {
           continue;
         }
+        if (profile == StampBookDiagramKind.nankaiAirport &&
+            points.indexed
+                .skip(1)
+                .any(
+                  (pair) => _segmentTouchesLabel(
+                    points[pair.$1 - 1],
+                    pair.$2,
+                    r.inflate(2),
+                  ),
+                )) {
+          continue;
+        }
         chosen = r;
         break;
       }
+      // In this dense corridor, an unanchored name can look like a different
+      // station. Keep its marker and defer the name to zoom or selection.
+      if (chosen == null && separateServices && i != selected) continue;
       final rect =
           chosen ??
-          Rect.fromLTWH(p.dx + 9, p.dy - tp.height / 2, tp.width, tp.height);
+          Rect.fromLTWH(
+            profile.branched
+                ? (p.dx + 9).clamp(
+                    4.0,
+                    math.max(4.0, size.width - tp.width - 4),
+                  )
+                : p.dx + 9,
+            p.dy - tp.height / 2,
+            tp.width,
+            tp.height,
+          );
       occupied.add(rect);
-      if (profile.closed && (rect.center.dy - p.dy).abs() > 8) {
-        canvas.drawLine(
-          p,
-          Offset(
-            rect.center.dx < p.dx ? rect.right : rect.left,
-            rect.center.dy,
-          ),
-          Paint()
-            ..color = colors.muted.withValues(alpha: .4)
-            ..strokeWidth = .6,
-        );
+      labelRects[i] = rect;
+    }
+    if (leader != null) {
+      for (final MapEntry(key: i, value: end) in leaderEnds.entries) {
+        final start = leaderStart(i, end);
+        final clearance = Rect.fromPoints(start, end).inflate(1.25);
+        // In an extreme viewport a fallback label can take the reserved
+        // space. Omit that leader rather than drawing through a name.
+        if (!occupied.any(clearance.overlaps)) {
+          canvas.drawLine(start, end, leader);
+        }
       }
-      tp.paint(canvas, rect.topLeft);
-      canvas.drawCircle(
-        p,
-        selected == i ? 6 : 4,
-        Paint()..color = acquired ? colors.teal : colors.paper,
-      );
-      canvas.drawCircle(
-        p,
-        selected == i ? 6 : 4,
-        Paint()
-          ..color = selected == i ? colors.stamp : colors.ink
-          ..strokeWidth = selected == i ? 2.3 : 1.2
-          ..style = PaintingStyle.stroke,
-      );
-      if (acquired) {
-        canvas.drawPath(
-          Path()
-            ..moveTo(p.dx - 2, p.dy)
-            ..lineTo(p.dx - .4, p.dy + 1.5)
-            ..lineTo(p.dx + 2.5, p.dy - 1.8),
-          Paint()
-            ..color = colors.onTeal
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1,
-        );
+    }
+    if (yamanoteLeaders.isNotEmpty) {
+      final guide = Paint()
+        ..color = colors.muted.withValues(alpha: .7)
+        ..strokeWidth = .85
+        ..strokeCap = StrokeCap.round;
+      for (final (start, end) in yamanoteLeaders) {
+        canvas.drawLine(start, end, guide);
       }
+    }
+    // Preserve the labels and markers above all the thin leader strokes.
+    for (final i in labelOrder) {
+      final rect = labelRects[i];
+      if (rect != null) labels[i].paint(canvas, rect.topLeft);
+      _paintStation(
+        canvas,
+        points[i],
+        acquired: collected.contains(stations[i].id),
+        active: selected == i,
+      );
     }
     for (final label in labels) {
       label.dispose();
+    }
+  }
+
+  void _paintSections(Canvas canvas, Size size) {
+    final profile = _profile;
+    final indices = profile.sectionStationIndices(selected, overview: fitWhole);
+    final route = profile._sectionCoordinates;
+    final coordinates = indices.map((i) => route[i]);
+    final longitudeScale = math.cos(route.first.$1 * math.pi / 180);
+    final raw = coordinates
+        .map((c) => Offset(c.$2 * longitudeScale, -c.$1))
+        .toList();
+    final minX = raw.map((p) => p.dx).reduce(math.min);
+    final maxX = raw.map((p) => p.dx).reduce(math.max);
+    final minY = raw.map((p) => p.dy).reduce(math.min);
+    final maxY = raw.map((p) => p.dy).reduce(math.max);
+    final center = Offset((minX + maxX) / 2, (minY + maxY) / 2);
+    final factor = math.min(
+      math.max(1.0, size.width - (fitWhole ? 56 : 36)) / (maxX - minX),
+      (fitWhole ? profile._sectionRouteHeight : size.height * .38) /
+          (maxY - minY),
+    );
+    final points = raw
+        .map((p) => (p - center) * factor + size.center(Offset.zero))
+        .toList();
+    final path = Path()..addPolygon(points, false);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = routeColor
+        ..strokeWidth = 3
+        ..strokeJoin = StrokeJoin.round
+        ..style = PaintingStyle.stroke,
+    );
+
+    final labels = fitWhole ? profile._overviewLabels : indices;
+    final markerIndices = fitWhole && profile.showsOverviewLandmarksOnly
+        ? labels
+        : indices;
+    final stations = profile.stations;
+    final placedLabels = <Rect>[];
+    final dots = [
+      for (final index in markerIndices)
+        Rect.fromCircle(center: points[indices.indexOf(index)], radius: 8),
+    ];
+    final labelSlots = [
+      if (!fitWhole) labels.indexOf(selected),
+      for (final (slot, index) in labels.indexed)
+        if (fitWhole || index != selected) slot,
+    ];
+    for (final slot in labelSlots) {
+      final index = labels[slot];
+      final point = points[indices.indexOf(index)];
+      final active = !fitWhole && index == selected;
+      final label = TextPainter(
+        text: TextSpan(
+          text: stampStationName(stations[index], mode),
+          style: textStyle.copyWith(
+            fontSize: 12,
+            height: 1.05,
+            fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+            color: colors.ink,
+          ),
+        ),
+        maxLines: 3,
+        ellipsis: '…',
+        textAlign: TextAlign.center,
+        textDirection: TextDirection.ltr,
+        textScaler: textScaler,
+      )..layout(maxWidth: math.max(1.0, math.min(180.0, size.width * .43)));
+      Rect? best;
+      var bestScore = double.infinity;
+      // Start beside the dot; use a nearby free space for bends or larger text.
+      for (final gap in [9.0, 15.0, 24.0, 36.0, 52.0, 72.0, 96.0]) {
+        for (final direction in [slot.isEven ? -1 : 1, slot.isEven ? 1 : -1]) {
+          for (final shift in [0.0, -.25, .25, -.42, .42]) {
+            for (final alongside in [false, true]) {
+              final x = alongside
+                  ? point.dx + (direction < 0 ? -gap - label.width : gap)
+                  : point.dx + (shift - .5) * label.width;
+              final y = alongside
+                  ? point.dy + (shift - .5) * label.height
+                  : point.dy + (direction < 0 ? -gap - label.height : gap);
+              final rect = Rect.fromLTWH(
+                x.clamp(4.0, math.max(4.0, size.width - label.width - 4)),
+                y.clamp(4.0, math.max(4.0, size.height - label.height - 4)),
+                label.width,
+                label.height,
+              );
+              final dx = math.max(rect.left - point.dx, point.dx - rect.right);
+              final dy = math.max(rect.top - point.dy, point.dy - rect.bottom);
+              var score =
+                  math.max(0.0, dx) +
+                  math.max(0.0, dy) +
+                  (alongside
+                      ? (point.dy - rect.center.dy).abs()
+                      : (point.dx - rect.center.dx).abs());
+              score +=
+                  1000 *
+                  (placedLabels
+                          .where((r) => r.inflate(3).overlaps(rect))
+                          .length +
+                      dots.where((r) => r.overlaps(rect)).length);
+              for (var i = 1; i < points.length; i++) {
+                if (_segmentTouchesLabel(
+                  points[i - 1],
+                  points[i],
+                  rect.inflate(2),
+                )) {
+                  score += 1000;
+                  break;
+                }
+              }
+              if (score < bestScore) {
+                best = rect;
+                bestScore = score;
+              }
+            }
+          }
+        }
+        if (bestScore <= gap) break;
+      }
+      final rect = best!;
+      placedLabels.add(rect);
+      label.paint(canvas, rect.topLeft);
+      label.dispose();
+    }
+    for (final index in markerIndices) {
+      _paintStation(
+        canvas,
+        points[indices.indexOf(index)],
+        acquired: collected.contains(stations[index].id),
+        active: !fitWhole && selected == index,
+      );
+    }
+  }
+
+  void _paintStation(
+    Canvas canvas,
+    Offset p, {
+    required bool acquired,
+    required bool active,
+  }) {
+    final scale = labelDetail;
+    canvas.drawCircle(
+      p,
+      (active ? 6 : 4) / scale,
+      Paint()..color = acquired ? colors.teal : colors.paper,
+    );
+    canvas.drawCircle(
+      p,
+      (active ? 6 : 4) / scale,
+      Paint()
+        ..color = active ? colors.stamp : colors.ink
+        ..strokeWidth = (active ? 2.3 : 1.2) / scale
+        ..style = PaintingStyle.stroke,
+    );
+    if (acquired) {
+      canvas.drawPath(
+        Path()
+          ..moveTo(p.dx - 2 / scale, p.dy)
+          ..lineTo(p.dx - .4 / scale, p.dy + 1.5 / scale)
+          ..lineTo(p.dx + 2.5 / scale, p.dy - 1.8 / scale),
+        Paint()
+          ..color = colors.onTeal
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1 / scale,
+      );
     }
   }
 
@@ -564,6 +1323,8 @@ class YamanoteStampMapPainter extends CustomPainter {
       collected != oldDelegate.collected ||
       mode != oldDelegate.mode ||
       selected != oldDelegate.selected ||
+      labelDetail != oldDelegate.labelDetail ||
+      fitWhole != oldDelegate.fitWhole ||
       colors.dark != oldDelegate.colors.dark ||
       textScaler != oldDelegate.textScaler ||
       textStyle != oldDelegate.textStyle;

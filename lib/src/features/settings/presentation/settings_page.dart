@@ -96,6 +96,7 @@ class SettingsPage extends StatelessWidget {
                   AppLanguage.system: strings(context).deviceLanguage,
                   AppLanguage.korean: '한국어',
                   AppLanguage.english: 'English',
+                  AppLanguage.japanese: '日本語',
                 },
                 onChanged: onChanged,
               ),
@@ -108,11 +109,7 @@ class SettingsPage extends StatelessWidget {
               values: {
                 StationNameDisplayMode.japanese: strings(context).japanese,
                 StationNameDisplayMode.korean: strings(context).korean,
-                StationNameDisplayMode.both:
-                    '${strings(context).japanese} + ${strings(context).korean}',
                 StationNameDisplayMode.english: strings(context).english,
-                StationNameDisplayMode.japaneseEnglish:
-                    '${strings(context).japanese} + ${strings(context).english}',
               },
               onChanged: onStationNameDisplayModeChanged,
             ),
@@ -207,11 +204,13 @@ class SettingsPage extends StatelessWidget {
                   context,
                   '역 스탬프 전체 삭제',
                   'Delete all station stamps',
+                  '駅スタンプの収集記録を削除',
                 ),
                 subtitle: localized(
                   context,
                   '기기에 저장된 수집 기록을 삭제해요.',
                   'Delete the collection saved on this device.',
+                  'この端末に保存された収集記録を削除します。',
                 ),
                 iconColor: Theme.of(context).colorScheme.error,
                 onTap: onClearStationStamps,
@@ -260,11 +259,13 @@ class SettingsPage extends StatelessWidget {
                     context,
                     '수첩 튜토리얼 1회 실행',
                     'Run the stamp book tutorial once',
+                    'スタンプ帳のチュートリアルを1回表示',
                   ),
                   subtitle: localized(
                     context,
                     '첫 실행 기록을 바꾸지 않고 수첩에서 바로 시작해요.',
                     'Start in the book without changing first-run history.',
+                    '初回表示の記録を変えずに、次回スタンプ帳で表示します。',
                   ),
                   onTap: onPreviewStampBookTutorial,
                 ),

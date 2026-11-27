@@ -77,13 +77,16 @@ String contactlessEnglishCondition(String condition) =>
     _conditions[condition] ?? 'Check the operator’s guide for this condition.';
 
 String contactlessEnglishSource(Map<String, dynamic> source) {
-  final title = source['title'] as String;
-  const prefix = '공식 터치결제 안내 · ';
-  final url = title.startsWith(prefix)
-      ? 'https://${title.substring(prefix.length)}'
-      : _sourceUrls[title];
+  final url = contactlessSourceUrl(source['title'] as String);
   if (url != null) return 'Source: $url\nChecked on ${source['date']}';
   return 'Source document checked on ${source['date']}';
+}
+
+String? contactlessSourceUrl(String title) {
+  const prefix = '공식 터치결제 안내 · ';
+  return title.startsWith(prefix)
+      ? 'https://${title.substring(prefix.length)}'
+      : _sourceUrls[title];
 }
 
 const _sourceUrls = {

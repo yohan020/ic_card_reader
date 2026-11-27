@@ -40,7 +40,7 @@ class _StampBookPageState extends State<StampBookPage> {
   final _collectAnchor = GlobalKey();
   final _browseAnchor = GlobalKey();
   StampBookCoachStep? _coachStep;
-  bool _collectionExpanded = true;
+  bool _collectionExpanded = false;
   final _expandedStampRegions = <String?>{};
   StationStampSession get session => widget.session;
   Set<String> get candidates => widget.candidates;
@@ -124,7 +124,12 @@ class _StampBookPageState extends State<StampBookPage> {
                         alignment: Alignment.centerLeft,
                         child: _metric(
                           context,
-                          localized(context, '모은 역', 'Collected stations'),
+                          localized(
+                            context,
+                            '모은 역',
+                            'Collected stations',
+                            '集めた駅',
+                          ),
                           session.ready ? '$count' : '—',
                         ),
                       ),
@@ -143,7 +148,12 @@ class _StampBookPageState extends State<StampBookPage> {
                         alignment: Alignment.centerLeft,
                         child: _metric(
                           context,
-                          localized(context, '완료 노선', 'Completed lines'),
+                          localized(
+                            context,
+                            '완료 노선',
+                            'Completed lines',
+                            '達成した路線',
+                          ),
                           session.ready
                               ? '${stampBookCompletedCount(session)}'
                               : '—',
@@ -173,6 +183,7 @@ class _StampBookPageState extends State<StampBookPage> {
                                 context,
                                 '$added개 역을 새롭게 수집했어요.',
                                 '$added new stations collected.',
+                                '新たに$added駅を集めました。',
                               ),
                             ),
                           ),
@@ -180,7 +191,12 @@ class _StampBookPageState extends State<StampBookPage> {
                       },
                 icon: const Icon(Icons.add_task_rounded, size: 20),
                 label: Text(
-                  localized(context, '현재 스캔에서 수집', 'Collect from current scan'),
+                  localized(
+                    context,
+                    '현재 스캔에서 수집',
+                    'Collect from current scan',
+                    '今回の読み取りから集める',
+                  ),
                 ),
               ),
             ),
@@ -194,6 +210,9 @@ class _StampBookPageState extends State<StampBookPage> {
                     !hasScan
                         ? 'Scan your IC card on Home first.'
                         : 'No new stations for this book in this scan.',
+                    !hasScan
+                        ? 'まずホームでICカードを読み取ってください。'
+                        : '今回の読み取りには新たに集められる駅がありません。',
                   ),
                   style: TextStyle(fontSize: 12, color: c.muted, height: 1.5),
                 ),
@@ -202,7 +221,12 @@ class _StampBookPageState extends State<StampBookPage> {
             const SizedBox(height: 16),
             _BookDisclosureHeading(
               key: const ValueKey('stamp-book-collection-toggle'),
-              title: localized(context, '수집 중인 노선', 'Your line collection'),
+              title: localized(
+                context,
+                '수집 중인 노선',
+                'Your line collection',
+                '収集中の路線',
+              ),
               expanded: _collectionExpanded,
               onTap: () =>
                   setState(() => _collectionExpanded = !_collectionExpanded),
@@ -221,6 +245,7 @@ class _StampBookPageState extends State<StampBookPage> {
                     context,
                     '아직 수집한 노선이 없어요.',
                     'No lines collected yet.',
+                    'まだ駅を集めた路線はありません。',
                   ),
                   style: TextStyle(color: c.muted, fontSize: 14),
                 ),
@@ -247,6 +272,7 @@ class _StampBookPageState extends State<StampBookPage> {
                                 context,
                                 '전체 노선 둘러보기',
                                 'Browse all lines',
+                                'すべての路線を探す',
                               ),
                               style: const TextStyle(
                                 fontSize: 14,
@@ -259,6 +285,7 @@ class _StampBookPageState extends State<StampBookPage> {
                                 context,
                                 '지역·회사별로 노선을 찾아보세요.',
                                 'Find lines by region and operator.',
+                                '地域・事業者別に路線を探せます。',
                               ),
                               style: TextStyle(fontSize: 12, color: c.muted),
                             ),
@@ -279,13 +306,14 @@ class _StampBookPageState extends State<StampBookPage> {
                   context,
                   '수첩에 등록된 노선의 역을 수집할 수 있어요.',
                   'Collect stations on the lines included in this book.',
+                  'スタンプ帳に掲載されている路線の駅を集めましょう。',
                 ),
                 style: TextStyle(fontSize: 12, color: c.muted),
               ),
             ),
             _heading(
               context,
-              localized(context, '수집한 스탬프', 'Collected stamps'),
+              localized(context, '수집한 스탬프', 'Collected stamps', '集めたスタンプ'),
             ),
             if (stampsByRegion.isEmpty)
               _Paper(
@@ -294,6 +322,7 @@ class _StampBookPageState extends State<StampBookPage> {
                     context,
                     '첫 역 스탬프를 모아 여행 수첩을 채워보세요.',
                     'Collect your first station to start your travel book.',
+                    '最初の駅を集めて、旅の記録を始めましょう。',
                   ),
                   style: TextStyle(color: c.muted, height: 1.6),
                 ),
@@ -302,7 +331,9 @@ class _StampBookPageState extends State<StampBookPage> {
           final page = Scaffold(
             key: const ValueKey('stamp-book-page'),
             appBar: AppBar(
-              title: Text(localized(context, '역 스탬프', 'Station stamps')),
+              title: Text(
+                localized(context, '역 스탬프', 'Station stamps', '駅スタンプ'),
+              ),
               actions: [
                 _help(
                   context,
@@ -348,6 +379,7 @@ class _StampBookPageState extends State<StampBookPage> {
                                         context,
                                         names.$1,
                                         names.$2,
+                                        stampBookRegionJapanese(region),
                                       ),
                                       count: localized(
                                         context,
@@ -355,6 +387,7 @@ class _StampBookPageState extends State<StampBookPage> {
                                         stamps.length == 1
                                             ? '1 stamp'
                                             : '${stamps.length} stamps',
+                                        '${stamps.length}個',
                                       ),
                                       expanded: _expandedStampRegions.contains(
                                         region,
@@ -573,7 +606,7 @@ class _StampBookBrowsePageState extends State<StampBookBrowsePage> {
         final page = Scaffold(
           key: const ValueKey('stamp-book-browse-page'),
           appBar: AppBar(
-            title: Text(localized(context, '노선 둘러보기', 'Browse lines')),
+            title: Text(localized(context, '노선 둘러보기', 'Browse lines', '路線を探す')),
             actions: [_help(context)],
           ),
           body: SafeArea(
@@ -602,6 +635,7 @@ class _StampBookBrowsePageState extends State<StampBookBrowsePage> {
                       context,
                       '노선·회사·역 이름 검색',
                       'Search lines, operators, stations',
+                      '路線・事業者・駅を検索',
                     ),
                     prefixIcon: const Icon(Icons.search_rounded),
                     suffixIcon: _search.text.isEmpty
@@ -611,6 +645,7 @@ class _StampBookBrowsePageState extends State<StampBookBrowsePage> {
                               context,
                               '검색어 지우기',
                               'Clear search',
+                              '検索をクリア',
                             ),
                             onPressed: () => setState(_search.clear),
                             icon: const Icon(Icons.close_rounded),
@@ -644,6 +679,9 @@ class _StampBookBrowsePageState extends State<StampBookBrowsePage> {
                             choice == null
                                 ? 'All'
                                 : (_bookStampRegions[choice]?.$2 ?? choice),
+                            choice == null
+                                ? 'すべて'
+                                : stampBookRegionJapanese(choice),
                           ),
                         ),
                         selected: region == choice,
@@ -666,7 +704,7 @@ class _StampBookBrowsePageState extends State<StampBookBrowsePage> {
                 ),
                 _heading(
                   context,
-                  localized(context, '회사별 노선', 'Lines by operator'),
+                  localized(context, '회사별 노선', 'Lines by operator', '事業者別の路線'),
                 ),
                 for (final MapEntry(key: operator, value: lines)
                     in companies.entries) ...[
@@ -684,6 +722,7 @@ class _StampBookBrowsePageState extends State<StampBookBrowsePage> {
                         context,
                         stampBookOperatorKorean(lines.first),
                         lines.first.operatorEnglish,
+                        stampBookOperatorJapanese(lines.first),
                       ),
                       expanded: _expandedOperators.contains(operator),
                       onTap: () => _toggleCompany(operator),
@@ -717,7 +756,12 @@ class _StampBookBrowsePageState extends State<StampBookBrowsePage> {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 24),
                     child: Text(
-                      localized(context, '검색 결과가 없어요.', 'No matching lines.'),
+                      localized(
+                        context,
+                        '검색 결과가 없어요.',
+                        'No matching lines.',
+                        '該当する路線がありません。',
+                      ),
                       style: TextStyle(color: c.muted, fontSize: 14),
                     ),
                   ),
@@ -727,6 +771,7 @@ class _StampBookBrowsePageState extends State<StampBookBrowsePage> {
                     context,
                     '같은 운영사의 공통역은 도장과 수집 기록을 공유해요.',
                     'Lines from the same operator share stamps and collection records for common stations.',
+                    '同じ事業者の路線では、共通する駅のスタンプと収集記録を共有します。',
                   ),
                   style: TextStyle(color: c.muted, fontSize: 12, height: 1.6),
                 ),
@@ -935,6 +980,7 @@ class _BookLineCard extends StatelessWidget {
                         context,
                         stampBookLineKorean(line),
                         stampBookLineEnglish(line),
+                        line.japanese,
                       ),
                       style: const TextStyle(
                         fontSize: 15,
@@ -958,6 +1004,7 @@ class _BookLineCard extends StatelessWidget {
                         context,
                         stampBookOperatorKorean(line),
                         line.operatorEnglish,
+                        stampBookOperatorJapanese(line),
                       ),
                       style: TextStyle(color: c.muted, fontSize: 12),
                     ),
@@ -1025,16 +1072,27 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
   final _mapAnchor = GlobalKey();
   late bool _showTutorial = widget.showTutorial;
   bool _map = false;
-  bool _stationList = false;
+  bool _stationList = true;
   int _selected = 0;
   int _mapRevision = 0;
-  bool _fitWholeRoute = false;
+  bool _fitWholeRoute = true;
   final _transform = TransformationController();
 
   void _selectView(bool map) => setState(() {
     _map = map;
     if (map) _showTutorial = false;
   });
+
+  void _selectDiagramStation(int index, StampBookDiagramKind diagram) {
+    setState(() {
+      _selected = index;
+      if (diagram.usesSectionOverview) {
+        _fitWholeRoute = false;
+        _mapRevision++;
+      }
+    });
+  }
+
   @override
   void dispose() {
     _transform.dispose();
@@ -1061,10 +1119,81 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
           final c = StampBookColors(context), session = widget.session;
           final line = widget.line, stations = widget.line.stations;
           final diagram = StampBookDiagramKind.forLine(line);
+          final sectionMap = diagram.usesSectionOverview;
+          final range = switch (diagram) {
+            StampBookDiagramKind.chuoSobu => (
+              '각역정차 · 미타카–치바',
+              'Local service · Mitaka–Chiba',
+              '各駅停車 · 三鷹～千葉',
+            ),
+            StampBookDiagramKind.midosuji => (
+              '에사카–나카모즈',
+              'Esaka–Nakamozu',
+              '江坂～なかもず',
+            ),
+            StampBookDiagramKind.fukuokaAirport => (
+              '메이노하마–후쿠오카공항',
+              'Meinohama–Fukuoka Airport',
+              '姪浜～福岡空港',
+            ),
+            StampBookDiagramKind.fukuokaNanakuma => (
+              '하시모토–하카타',
+              'Hashimoto–Hakata',
+              '橋本～博多',
+            ),
+            StampBookDiagramKind.nagoyaHigashiyama => (
+              '다카바타–후지가오카',
+              'Takabata–Fujigaoka',
+              '高畑～藤が丘',
+            ),
+            StampBookDiagramKind.meitetsuNagoyaMain => (
+              '도요하시–메이테쓰기후',
+              'Toyohashi–Meitetsu Gifu',
+              '豊橋～名鉄岐阜',
+            ),
+            StampBookDiagramKind.naritaExpress => (
+              '나리타공항–신주쿠·오후나 · 주요 정차역',
+              'Narita Airport–Shinjuku / Ofuna · Main stops',
+              '成田空港～新宿・大船 · 主な停車駅',
+            ),
+            StampBookDiagramKind.keiseiAirport => (
+              '게이세이우에노·오시아게–나리타공항',
+              'Keisei-Ueno / Oshiage–Narita Airport',
+              '京成上野・押上～成田空港',
+            ),
+            StampBookDiagramKind.meitetsuAirport => (
+              '메이테쓰나고야–주부국제공항 · 열차별 정차역은 달라요',
+              'Meitetsu Nagoya–Central Japan International Airport · Stops vary by train',
+              '名鉄名古屋～中部国際空港 · 列車によって停車駅が異なります',
+            ),
+            StampBookDiagramKind.nankaiAirport => (
+              '난바–간사이공항 · 라피트·공항급행 정차역 (열차별로 다름)',
+              'Namba–Kansai Airport · Rapi:t and Airport Express stops vary by train',
+              '難波～関西空港 · ラピート・空港急行（列車によって停車駅が異なります）',
+            ),
+            StampBookDiagramKind.jrKansaiAirport => (
+              '간사이공항–교토 · 하루카 / 간쿠쾌속',
+              'Kansai Airport–Kyoto · Haruka / Airport Rapid',
+              '関西空港～京都 · はるか／関空快速',
+            ),
+            StampBookDiagramKind.jrHokkaidoAirport => (
+              '신치토세공항–삿포로–오타루 · 열차별 정차역은 달라요',
+              'New Chitose Airport–Sapporo–Otaru · Stops vary by train',
+              '新千歳空港～札幌～小樽 · 列車によって停車駅が異なります',
+            ),
+            _ => null,
+          };
           final total = stations.length;
           final count = session.countFor(line),
               mode = PassNameScope.of(context);
           final names = stations.map((s) => stampStationName(s, mode)).toList();
+          final section = sectionMap && !_fitWholeRoute
+              ? diagram.sectionStationIndices(_selected, overview: false)
+              : null;
+          final sectionCaption = section == null
+              ? null
+              : '${names[section.first]} – ${names[section.last]}'
+                    ' · ${localized(context, '${section.length}개 역', '${section.length} stations', '${section.length}駅')}';
           final page = Scaffold(
             appBar: AppBar(
               title: Text(
@@ -1072,6 +1201,7 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
                   context,
                   stampBookLineKorean(line),
                   stampBookLineEnglish(line),
+                  line.japanese,
                 ),
               ),
               actions: [_help(context)],
@@ -1089,22 +1219,14 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
                       context,
                       stampBookOperatorKorean(line),
                       line.operatorEnglish,
+                      stampBookOperatorJapanese(line),
                     ),
                     style: TextStyle(color: c.muted, fontSize: 12),
                   ),
-                  if (diagram == StampBookDiagramKind.chuoSobu ||
-                      diagram == StampBookDiagramKind.midosuji) ...[
+                  if (range != null) ...[
                     const SizedBox(height: 6),
                     Text(
-                      localized(
-                        context,
-                        diagram == StampBookDiagramKind.chuoSobu
-                            ? '각역정차 · 미타카–치바'
-                            : '에사카–나카모즈',
-                        diagram == StampBookDiagramKind.chuoSobu
-                            ? 'Local service · Mitaka–Chiba'
-                            : 'Esaka–Nakamozu',
-                      ),
+                      localized(context, range.$1, range.$2, range.$3),
                       style: TextStyle(color: c.muted, fontSize: 12),
                     ),
                   ],
@@ -1169,6 +1291,7 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
                                     context,
                                     map ? '노선도' : '스탬프',
                                     map ? 'Line diagram' : 'Stamps',
+                                    map ? '路線図' : 'スタンプ',
                                   ),
                                 ),
                               ),
@@ -1228,11 +1351,19 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
                                 maintainState: true,
                                 child: Text(
                                   key: const ValueKey('stamp-book-map-caption'),
-                                  localized(
-                                    context,
-                                    '실제 역 위치 기반 · 북쪽이 위',
-                                    'Station locations · north is up',
-                                  ),
+                                  sectionCaption ??
+                                      localized(
+                                        context,
+                                        sectionMap
+                                            ? '전체 보기 · 주요 역'
+                                            : '실제 역 위치 기반 · 북쪽이 위',
+                                        sectionMap
+                                            ? 'Overview · key stations'
+                                            : 'Station locations · north is up',
+                                        sectionMap
+                                            ? '全体表示 · 主な駅'
+                                            : '駅の位置を使用 · 北が上',
+                                      ),
                                   style: TextStyle(
                                     color: c.muted,
                                     fontSize: 12,
@@ -1263,6 +1394,7 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
                                 _stationList
                                     ? 'Show line diagram'
                                     : 'Show station list',
+                                _stationList ? '路線図を表示' : '駅一覧を表示',
                               ),
                             ),
                           ],
@@ -1273,7 +1405,90 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
                             stations: stations,
                             names: names,
                             collected: session.collected,
-                            routeColor: diagram.color,
+                            routeColor:
+                                diagram == StampBookDiagramKind.jrKansaiAirport
+                                ? c.jrKansaiRapid
+                                : diagram.color,
+                            groupLabels: switch (diagram) {
+                              StampBookDiagramKind.naritaExpress => {
+                                0: localized(
+                                  context,
+                                  '공통 정차역',
+                                  'Shared stops',
+                                  '共通の停車駅',
+                                ),
+                                4: localized(
+                                  context,
+                                  '신주쿠 방면',
+                                  'Toward Shinjuku',
+                                  '新宿方面',
+                                ),
+                                6: localized(
+                                  context,
+                                  '오후나 방면',
+                                  'Toward Ofuna',
+                                  '大船方面',
+                                ),
+                              },
+                              StampBookDiagramKind.keiseiAirport => {
+                                0: localized(
+                                  context,
+                                  '게이세이우에노 방면',
+                                  'Keisei-Ueno branch',
+                                  '京成上野方面',
+                                ),
+                                2: localized(
+                                  context,
+                                  '오시아게 방면',
+                                  'Oshiage branch',
+                                  '押上方面',
+                                ),
+                                3: localized(
+                                  context,
+                                  '공항 방면 공통 경로',
+                                  'Shared route to the airport',
+                                  '空港への共通区間',
+                                ),
+                              },
+                              StampBookDiagramKind.jrKansaiAirport => {
+                                0: localized(
+                                  context,
+                                  '간쿠쾌속 · 간사이공항에서 교바시 방면',
+                                  'Airport Rapid · Kansai Airport toward Kyobashi',
+                                  '関空快速 · 関西空港から京橋方面',
+                                ),
+                                jrKansaiAirportKyotoGroupStart: localized(
+                                  context,
+                                  '하루카 · 오사카에서 교토 방면',
+                                  'Haruka · Osaka toward Kyoto',
+                                  'はるか · 大阪から京都方面',
+                                ),
+                              },
+                              _ => const {},
+                            },
+                            serviceNotes: switch (diagram) {
+                              StampBookDiagramKind.keiseiAirport => {
+                                for (final i
+                                    in keiseiAirportSkylinerLimitedIndices)
+                                  i: localized(
+                                    context,
+                                    '스카이라이너 일부 편 정차',
+                                    'Some Skyliner trains stop here',
+                                    '一部のスカイライナーが停車',
+                                  ),
+                              },
+                              StampBookDiagramKind.jrKansaiAirport => {
+                                for (final i
+                                    in jrKansaiAirportHarukaLimitedIndices)
+                                  i: localized(
+                                    context,
+                                    '하루카 일부 편 정차',
+                                    'Some Haruka trains stop here',
+                                    '一部のはるかが停車',
+                                  ),
+                              },
+                              _ => const {},
+                            },
                           ),
                         Visibility(
                           visible: !_stationList,
@@ -1290,6 +1505,114 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
                                 kind: diagram,
                                 fitWhole: _fitWholeRoute,
                               ),
+                              if (diagram ==
+                                  StampBookDiagramKind.jrKansaiAirport)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 8),
+                                  child: Wrap(
+                                    key: const ValueKey(
+                                      'jr-kansai-service-legend',
+                                    ),
+                                    spacing: 12,
+                                    runSpacing: 6,
+                                    children: [
+                                      for (final (color, label) in [
+                                        (
+                                          c.teal,
+                                          localized(
+                                            context,
+                                            '공통 구간',
+                                            'Shared corridor',
+                                            '共通区間',
+                                          ),
+                                        ),
+                                        (
+                                          c.jrKansaiHaruka,
+                                          localized(
+                                            context,
+                                            '하루카',
+                                            'Haruka',
+                                            'はるか',
+                                          ),
+                                        ),
+                                        (
+                                          c.jrKansaiRapid,
+                                          localized(
+                                            context,
+                                            '간쿠쾌속',
+                                            'Airport Rapid',
+                                            '関空快速',
+                                          ),
+                                        ),
+                                      ])
+                                        Text.rich(
+                                          TextSpan(
+                                            children: [
+                                              WidgetSpan(
+                                                alignment:
+                                                    PlaceholderAlignment.middle,
+                                                child: ExcludeSemantics(
+                                                  child: Container(
+                                                    width: 14,
+                                                    height: 3,
+                                                    margin:
+                                                        const EdgeInsetsDirectional.only(
+                                                          end: 5,
+                                                        ),
+                                                    decoration: BoxDecoration(
+                                                      color: color,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            2,
+                                                          ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              TextSpan(text: label),
+                                            ],
+                                          ),
+                                          style: TextStyle(
+                                            color: c.muted,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              if (diagram == StampBookDiagramKind.keiseiAirport)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 8),
+                                  child: Text(
+                                    localized(
+                                      context,
+                                      '스카이라이너는 아오토·신카마가야에 일부 편만 정차해요.',
+                                      'Only some Skyliner trains stop at Aoto and Shin-Kamagaya.',
+                                      '青砥・新鎌ヶ谷には一部のスカイライナーのみ停車します。',
+                                    ),
+                                    style: TextStyle(
+                                      color: c.muted,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ),
+                              if (diagram ==
+                                  StampBookDiagramKind.jrKansaiAirport)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 8),
+                                  child: Text(
+                                    localized(
+                                      context,
+                                      '하루카는 린쿠타운을 지나고, 히네노·이즈미후추에는 일부 편만 정차해요. 확대하면 역 이름이 더 보여요.',
+                                      'Haruka skips Rinku-town. Some trains stop at Hineno or Izumi-Fuchu. Zoom in to see more station names.',
+                                      'はるかはりんくうタウンに停車しません。日根野・和泉府中は一部列車のみ停車します。拡大すると、ほかの駅名を確認できます。',
+                                    ),
+                                    style: TextStyle(
+                                      color: c.muted,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ),
                               Wrap(
                                 alignment: WrapAlignment.spaceBetween,
                                 crossAxisAlignment: WrapCrossAlignment.center,
@@ -1322,6 +1645,7 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
                                                 acquired
                                                     ? 'Collected'
                                                     : 'Not collected',
+                                                acquired ? '収集済み' : '未収集',
                                               ),
                                               style: TextStyle(
                                                 color: c.muted,
@@ -1332,8 +1656,9 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
                                         ),
                                     ],
                                   ),
-                                  Row(
-                                    mainAxisSize: MainAxisSize.min,
+                                  Wrap(
+                                    crossAxisAlignment:
+                                        WrapCrossAlignment.center,
                                     children: [
                                       IconButton(
                                         onPressed: () => _zoom(1 / 1.25),
@@ -1341,41 +1666,70 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
                                           context,
                                           '축소',
                                           'Zoom out',
+                                          '縮小',
                                         ),
                                         icon: const Icon(Icons.remove_rounded),
                                       ),
-                                      IconButton(
-                                        onPressed: () => setState(() {
-                                          if (diagram.focusesStation) {
-                                            _fitWholeRoute = !_fitWholeRoute;
-                                          }
-                                          _mapRevision++;
-                                        }),
-                                        tooltip: !diagram.focusesStation
-                                            ? localized(
-                                                context,
-                                                '원래 크기',
-                                                'Reset view',
-                                              )
-                                            : localized(
-                                                context,
-                                                _fitWholeRoute
-                                                    ? '역명 확대 보기'
-                                                    : '전체 노선 보기',
-                                                _fitWholeRoute
-                                                    ? 'Readable station view'
-                                                    : 'Fit entire line',
-                                              ),
-                                        icon: const Icon(
-                                          Icons.center_focus_strong_outlined,
+                                      if (section != null)
+                                        TextButton(
+                                          key: const ValueKey(
+                                            'stamp-book-section-overview',
+                                          ),
+                                          style: TextButton.styleFrom(
+                                            foregroundColor: c.teal,
+                                            minimumSize: const Size(48, 48),
+                                          ),
+                                          onPressed: () => setState(() {
+                                            _fitWholeRoute = true;
+                                            _mapRevision++;
+                                          }),
+                                          child: Text(
+                                            localized(
+                                              context,
+                                              '전체 보기',
+                                              'Show overview',
+                                              '全体表示',
+                                            ),
+                                          ),
+                                        )
+                                      else
+                                        IconButton(
+                                          onPressed: () => setState(() {
+                                            if (sectionMap) {
+                                              _fitWholeRoute = !_fitWholeRoute;
+                                            }
+                                            _mapRevision++;
+                                          }),
+                                          tooltip: !sectionMap
+                                              ? localized(
+                                                  context,
+                                                  '원래 크기',
+                                                  'Reset view',
+                                                  '表示をリセット',
+                                                )
+                                              : localized(
+                                                  context,
+                                                  _fitWholeRoute
+                                                      ? '역명 확대 보기'
+                                                      : '전체 노선 보기',
+                                                  _fitWholeRoute
+                                                      ? 'Readable station view'
+                                                      : 'Fit entire line',
+                                                  _fitWholeRoute
+                                                      ? '駅名が読みやすい表示'
+                                                      : '路線全体を表示',
+                                                ),
+                                          icon: const Icon(
+                                            Icons.center_focus_strong_outlined,
+                                          ),
                                         ),
-                                      ),
                                       IconButton(
                                         onPressed: () => _zoom(1.25),
                                         tooltip: localized(
                                           context,
                                           '확대',
                                           'Zoom in',
+                                          '拡大',
                                         ),
                                         icon: const Icon(Icons.add_rounded),
                                       ),
@@ -1389,16 +1743,76 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
                                 line: line,
                                 session: session,
                                 selected: _selected,
-                                onSelected: (i) {
-                                  setState(() {
-                                    _selected = i;
-                                    if (diagram.focusesStation) {
-                                      _fitWholeRoute = false;
-                                      _mapRevision++;
-                                    }
-                                  });
-                                },
+                                labelAbove: sectionMap && _fitWholeRoute
+                                    ? localized(
+                                        context,
+                                        diagram.showsOverviewLandmarksOnly
+                                            ? '주요 ${diagram.overviewLandmarkCount}역만 표시 · 역을 골라 구간 보기'
+                                            : '역을 골라 구간 보기',
+                                        diagram.showsOverviewLandmarksOnly
+                                            ? '${diagram.overviewLandmarkCount} key stations shown · Choose a station to view a section'
+                                            : 'Choose a station to view a section',
+                                        diagram.showsOverviewLandmarksOnly
+                                            ? '主な${diagram.overviewLandmarkCount}駅のみ表示 · 駅を選んで区間を表示'
+                                            : '駅を選んで区間を表示',
+                                      )
+                                    : null,
+                                onSelected: (i) =>
+                                    _selectDiagramStation(i, diagram),
                               ),
+                              if (section != null)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 8),
+                                  child: Wrap(
+                                    alignment: WrapAlignment.spaceBetween,
+                                    spacing: 8,
+                                    children: [
+                                      for (final direction in [-1, 1])
+                                        TextButton(
+                                          key: ValueKey(
+                                            direction < 0
+                                                ? 'stamp-book-section-previous'
+                                                : 'stamp-book-section-next',
+                                          ),
+                                          style: TextButton.styleFrom(
+                                            foregroundColor: c.teal,
+                                            minimumSize: const Size(48, 48),
+                                          ),
+                                          onPressed:
+                                              (direction < 0
+                                                  ? _selected == 0
+                                                  : _selected ==
+                                                        stations.length - 1)
+                                              ? null
+                                              : () => _selectDiagramStation(
+                                                  (_selected +
+                                                          direction *
+                                                              bookDiagramSectionStep)
+                                                      .clamp(
+                                                        0,
+                                                        stations.length - 1,
+                                                      ),
+                                                  diagram,
+                                                ),
+                                          child: Text(
+                                            direction < 0
+                                                ? localized(
+                                                    context,
+                                                    '‹ 이전 구간',
+                                                    '‹ Previous section',
+                                                    '‹ 前の区間',
+                                                  )
+                                                : localized(
+                                                    context,
+                                                    '다음 구간 ›',
+                                                    'Next section ›',
+                                                    '次の区間 ›',
+                                                  ),
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
                             ],
                           ),
                         ),
@@ -1429,11 +1843,15 @@ class _BookStationList extends StatelessWidget {
     required this.names,
     required this.collected,
     required this.routeColor,
+    this.groupLabels = const {},
+    this.serviceNotes = const {},
   });
   final List<StampStation> stations;
   final List<String> names;
   final Set<String> collected;
   final Color routeColor;
+  final Map<int, String> groupLabels;
+  final Map<int, String> serviceNotes;
 
   @override
   Widget build(BuildContext context) {
@@ -1447,7 +1865,25 @@ class _BookStationList extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
         children: [
-          for (var i = 0; i < stations.length; i++)
+          for (var i = 0; i < stations.length; i++) ...[
+            if (groupLabels.containsKey(i))
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 16, bottom: 4),
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      groupLabels[i]!,
+                      style: TextStyle(
+                        color: c.muted,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             IntrinsicHeight(
               key: ValueKey('stamp-book-list-${stations[i].id}'),
               child: Row(
@@ -1463,7 +1899,9 @@ class _BookStationList extends StatelessWidget {
                               child: Container(
                                 key: ValueKey('stamp-book-list-top-$i'),
                                 width: 3,
-                                color: i == 0 ? Colors.transparent : routeColor,
+                                color: i == 0 || groupLabels.containsKey(i)
+                                    ? Colors.transparent
+                                    : routeColor,
                               ),
                             ),
                           ),
@@ -1496,7 +1934,9 @@ class _BookStationList extends StatelessWidget {
                               child: Container(
                                 key: ValueKey('stamp-book-list-bottom-$i'),
                                 width: 3,
-                                color: i == stations.length - 1
+                                color:
+                                    i == stations.length - 1 ||
+                                        groupLabels.containsKey(i + 1)
                                     ? Colors.transparent
                                     : routeColor,
                               ),
@@ -1511,7 +1951,9 @@ class _BookStationList extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 18),
                       decoration: BoxDecoration(
-                        border: i == stations.length - 1
+                        border:
+                            i == stations.length - 1 ||
+                                groupLabels.containsKey(i + 1)
                             ? null
                             : Border(bottom: BorderSide(color: c.line)),
                       ),
@@ -1536,9 +1978,19 @@ class _BookStationList extends StatelessWidget {
                               collected.contains(stations[i].id)
                                   ? 'Collected'
                                   : 'Not collected',
+                              collected.contains(stations[i].id)
+                                  ? '収集済み'
+                                  : '未収集',
                             ),
                             style: TextStyle(color: c.muted, fontSize: 12),
                           ),
+                          if (serviceNotes.containsKey(i)) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              serviceNotes[i]!,
+                              style: TextStyle(color: c.muted, fontSize: 12),
+                            ),
+                          ],
                         ],
                       ),
                     ),
@@ -1546,6 +1998,7 @@ class _BookStationList extends StatelessWidget {
                 ],
               ),
             ),
+          ],
         ],
       ),
     );
@@ -1633,6 +2086,11 @@ class _CollectionStatus extends StatelessWidget {
                   : session.loadFailed
                   ? 'Could not load the existing collection. Nothing will be overwritten.'
                   : 'Could not save changes. Retry before closing the app.',
+              loading
+                  ? '収集記録を読み込み中です。'
+                  : session.loadFailed
+                  ? '以前の収集記録を読み込めませんでした。上書きはしません。'
+                  : '変更を保存できませんでした。アプリを閉じる前にもう一度お試しください。',
             ),
             style: TextStyle(
               fontSize: 12,
@@ -1644,7 +2102,7 @@ class _CollectionStatus extends StatelessWidget {
             TextButton(
               onPressed: () =>
                   session.loadFailed ? session.restore() : session.retrySave(),
-              child: Text(localized(context, '다시 시도', 'Retry')),
+              child: Text(localized(context, '다시 시도', 'Retry', '再試行')),
             ),
         ],
       ),
@@ -1653,7 +2111,7 @@ class _CollectionStatus extends StatelessWidget {
 }
 
 Widget _help(BuildContext context, {VoidCallback? onReplay}) => IconButton(
-  tooltip: localized(context, '수집 안내', 'About collection'),
+  tooltip: localized(context, '수집 안내', 'About collection', '収集について'),
   icon: const Icon(Icons.info_outline_rounded),
   onPressed: () async {
     final replay = await showModalBottomSheet<bool>(
@@ -1672,7 +2130,12 @@ Widget _help(BuildContext context, {VoidCallback? onReplay}) => IconButton(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                localized(context, '여행 스탬프 수첩', 'Travel stamp book'),
+                localized(
+                  context,
+                  '여행 스탬프 수첩',
+                  'Travel stamp book',
+                  '旅の駅スタンプ帳',
+                ),
                 style: TextStyle(
                   color: StampBookColors(context).ink,
                   fontSize: 20,
@@ -1685,6 +2148,7 @@ Widget _help(BuildContext context, {VoidCallback? onReplay}) => IconButton(
                   context,
                   '이용내역에서 확인된 승차·하차역을 수집해요. 같은 운영사의 역은 노선 간 공유되며, 방문 인증은 아니에요.\n\n노선도는 실제 선로가 아닌 역 위치 도식이에요. 두 손가락으로 확대·이동, 한 손가락으로 스크롤해요.\n\n도장은 앱의 창작물로 공식 역 도장·철도 로고가 아니에요.\n\n수집한 역 식별자만 기기에 저장해요. 원본 이용내역·카드 정보는 저장·전송하지 않아요. 전체 삭제는 설정에서 할 수 있어요.',
                   'Collect confirmed boarding and alighting stations from card history. Stations are shared across lines of the same operator; this is not proof of a visit.\n\nThe diagram shows station locations, not actual tracks. Use two fingers to zoom or pan, and one finger to scroll.\n\nStamps are app creations, not official station stamps or railway logos.\n\nOnly collected station IDs are saved on this device. Raw history and card details are not stored or uploaded. Delete all stamps in Settings.',
+                  'カードの利用履歴で確認できた乗車駅・降車駅を集めます。同じ事業者の共通駅は路線間で共有します。訪問の証明ではありません。\n\n路線図は駅の位置を示すもので、実際の線路の形状とは異なります。2本指で拡大・移動し、1本指で画面をスクロールします。\n\nスタンプはアプリ独自のデザインで、鉄道会社の公式スタンプやロゴではありません。\n\nこの端末には収集した駅のIDのみを保存します。元の履歴やカード情報を保存・送信することはありません。収集記録は設定で削除できます。',
                 ),
                 style: TextStyle(
                   color: StampBookColors(context).ink,
@@ -1699,12 +2163,17 @@ Widget _help(BuildContext context, {VoidCallback? onReplay}) => IconButton(
                   onPressed: () => Navigator.pop(sheetContext, true),
                   icon: const Icon(Icons.play_arrow_rounded),
                   label: Text(
-                    localized(context, '튜토리얼 다시 보기', 'Replay tutorial'),
+                    localized(
+                      context,
+                      '튜토리얼 다시 보기',
+                      'Replay tutorial',
+                      'チュートリアルをもう一度見る',
+                    ),
                   ),
                 ),
               FilledButton(
                 onPressed: () => Navigator.pop(sheetContext),
-                child: Text(localized(context, '확인', 'Got it')),
+                child: Text(localized(context, '확인', 'Got it', 'わかりました')),
               ),
             ],
           ),

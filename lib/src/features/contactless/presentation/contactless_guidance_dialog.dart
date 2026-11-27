@@ -55,7 +55,12 @@ class ContactlessGuidanceDialog extends StatelessWidget {
                       namesRoute: true,
                       header: true,
                       child: Text(
-                        localized(context, '컨택리스 승차 안내', 'Tap-to-ride guide'),
+                        localized(
+                          context,
+                          '컨택리스 승차 안내',
+                          'Tap-to-ride guide',
+                          'タッチ決済乗車のご案内',
+                        ),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 18,
@@ -71,6 +76,7 @@ class ContactlessGuidanceDialog extends StatelessWidget {
                         context,
                         '신용·체크카드를 전용 단말에 직접 태그하는 승차 방식이에요. 교통IC·QR 승차권과는 달라요.',
                         'Tap a credit or debit card directly on a designated reader. This is different from using a transit IC card or a QR ticket.',
+                        'クレジットカードやデビットカードを専用の読み取り機に直接かざします。交通系ICカードやQR乗車券とは別の仕組みです。',
                       ),
                       textAlign: TextAlign.center,
                       style: TextStyle(
@@ -87,11 +93,13 @@ class ContactlessGuidanceDialog extends StatelessWidget {
                         context,
                         '노선별 이용 조건을 확인해 주세요',
                         'Check each line before travelling',
+                        'お出かけ前に路線ごとに確認',
                       ),
                       body: localized(
                         context,
                         '전역 지원도 모든 개찰구·카드·직통 구간의 이용을 보장하지 않아요.',
                         'Even when all stations are covered, some gates, cards and through services may not be.',
+                        '全駅対応でも、一部の改札・カード・直通列車では利用できないことがあります。',
                       ),
                     ),
                     const SizedBox(height: 17),
@@ -100,11 +108,13 @@ class ContactlessGuidanceDialog extends StatelessWidget {
                         context,
                         '‘미확인’은 ‘미지원’이 아니에요',
                         '“Unverified” does not mean “Not supported”',
+                        '「未確認」は「非対応」とは異なります',
                       ),
                       body: localized(
                         context,
                         '미지원(추정)은 지불수단 안내를 기준으로 한 추정이며, 정보 미확인은 지원 여부를 확인하지 못한 상태예요.',
                         '“Likely not supported” is based on published payment methods. “Unverified” means we could not confirm either way.',
+                        '「非対応と推定」は公表されている支払い方法に基づきます。「未確認」は対応の有無を確認できていない状態です。',
                       ),
                     ),
                     const SizedBox(height: 18),
@@ -128,6 +138,7 @@ class ContactlessGuidanceDialog extends StatelessWidget {
                               context,
                               '오프라인 조회 · 실시간 정보 아님',
                               'Available offline · not live',
+                              'オフラインで利用できます（リアルタイムではありません）',
                             ),
                             style: TextStyle(
                               fontSize: 12,
@@ -142,6 +153,7 @@ class ContactlessGuidanceDialog extends StatelessWidget {
                               context,
                               '저장된 조사 자료로 조회하며, 실시간 운행·결제 현황은 제공하지 않아요.',
                               'The app uses saved research, not live service or payment information.',
+                              '保存した調査データを表示します。運行や支払い方法の最新情報ではありません。',
                             ),
                             style: TextStyle(
                               fontSize: 12,
@@ -174,7 +186,7 @@ class ContactlessGuidanceDialog extends StatelessWidget {
                 ),
               ),
               onPressed: () => Navigator.pop(context),
-              child: Text(localized(context, '확인', 'Got it')),
+              child: Text(localized(context, '확인', 'Got it', 'わかりました')),
             ),
           ],
         ),

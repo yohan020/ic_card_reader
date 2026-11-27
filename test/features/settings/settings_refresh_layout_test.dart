@@ -68,8 +68,7 @@ void main() {
                     themeMode: ThemeMode.system,
                     onThemeModeChanged: (value) => theme = value,
                     onClearSession: () {},
-                    stationNameDisplayMode:
-                        StationNameDisplayMode.japaneseEnglish,
+                    stationNameDisplayMode: StationNameDisplayMode.english,
                     onStationNameDisplayModeChanged: (_) {},
                     onAppLanguageChanged: (_) {},
                   ),

@@ -54,11 +54,12 @@ class ToolsPage extends StatelessWidget {
               _ToolTile(
                 key: const ValueKey('tools-station-maps'),
                 icon: Icons.map_outlined,
-                title: localized(context, '역 구내도', 'Station maps'),
+                title: localized(context, '역 구내도', 'Station maps', '駅構内図'),
                 description: localized(
                   context,
                   '운영사별 공식 구내도\n외부 안내 연결',
                   'Official station maps\nby operator',
+                  '事業者別の公式駅構内図',
                 ),
                 onTap: onOpenStationMaps!,
               ),

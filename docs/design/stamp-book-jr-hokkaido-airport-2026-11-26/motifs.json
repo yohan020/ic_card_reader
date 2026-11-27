@@ -1,0 +1,262 @@
+[
+  {
+    "slug": "new-chitose-airport",
+    "number": "AP15",
+    "japanese": "新千歳空港",
+    "korean": "신치토세공항",
+    "english": "New Chitose Airport",
+    "motifKo": "공항 전망 데크와 비행기",
+    "motifEn": "Observation deck and airplane",
+    "source": "https://www.hokkaido-airports.com/en/new-chitose/service/other/deck/"
+  },
+  {
+    "slug": "minami-chitose",
+    "number": "H14",
+    "japanese": "南千歳",
+    "korean": "미나미치토세",
+    "english": "Minami-Chitose",
+    "motifKo": "옛 공항역 연결 보행교",
+    "motifEn": "Former airport footbridge",
+    "source": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/485/_6_5_.pdf"
+  },
+  {
+    "slug": "chitose",
+    "number": "H13",
+    "japanese": "千歳",
+    "korean": "치토세",
+    "english": "Chitose",
+    "motifKo": "치토세 수족관의 연어 관찰창",
+    "motifEn": "Salmon through the Chitose Aquarium window",
+    "source": "https://www.welcome-to-chitose.jp/archives/learn/1857.html"
+  },
+  {
+    "slug": "osatsu",
+    "number": "H12",
+    "japanese": "長都",
+    "korean": "오사쓰",
+    "english": "Osatsu",
+    "motifKo": "치토세 양조장의 맥아·양조 탱크",
+    "motifEn": "Malt and brewing tank at the Chitose brewery",
+    "source": "https://www.kirin.co.jp/experience/factory/chitose/access/"
+  },
+  {
+    "slug": "sapporo-beer-teien",
+    "number": "H11",
+    "japanese": "サッポロビール庭園",
+    "korean": "삿포로비루테이엔",
+    "english": "Sapporo Beer Teien",
+    "motifKo": "홋카이도 공장 정원의 맥주잔과 홉",
+    "motifEn": "Beer mug and hop from the brewery garden",
+    "source": "https://www.sapporobeer.jp/brewery/hokkaido/access/"
+  },
+  {
+    "slug": "eniwa",
+    "number": "H10",
+    "japanese": "恵庭",
+    "korean": "에니와",
+    "english": "Eniwa",
+    "motifKo": "에니와 후루사토 공원의 자연 산책길",
+    "motifEn": "Furusato Park wooded path",
+    "source": "https://www.city.eniwa.hokkaido.jp/soshikikarasagasu/kensetsubu/kanrika/kouennryokuchi/kouenitiran/22616.html"
+  },
+  {
+    "slug": "megumino",
+    "number": "H09",
+    "japanese": "恵み野",
+    "korean": "메구미노",
+    "english": "Megumino",
+    "motifKo": "메구미노 오픈 가든의 꽃 화분",
+    "motifEn": "Megumino open-garden planter",
+    "source": "https://www.city.eniwa.hokkaido.jp/soshikikarasagasu/keizaibu/hananokyotenseibishitsu_hanatomidori_kankoka/hanatokanko/4/2680.html"
+  },
+  {
+    "slug": "shimamatsu",
+    "number": "H08",
+    "japanese": "島松",
+    "korean": "시마마쓰",
+    "english": "Shimamatsu",
+    "motifKo": "시마마쓰 신사의 도리이와 나무",
+    "motifEn": "Shimamatsu Shrine gate and trees",
+    "source": "https://hokkaidojinjacho.jp/%E5%B3%B6%E6%9D%BE%E7%A5%9E%E7%A4%BE/"
+  },
+  {
+    "slug": "kita-hiroshima",
+    "number": "H07",
+    "japanese": "北広島",
+    "korean": "기타히로시마",
+    "english": "Kita-Hiroshima",
+    "motifKo": "에스콘필드의 박공지붕과 야구공",
+    "motifEn": "ES CON Field roof and baseball",
+    "source": "https://www.hkdballpark.com/access/train/"
+  },
+  {
+    "slug": "shin-sapporo",
+    "number": "H05",
+    "japanese": "新札幌",
+    "korean": "신삿포로",
+    "english": "Shin-Sapporo",
+    "motifKo": "산피아자 수족관의 펭귄",
+    "motifEn": "Sunpiazza Aquarium penguin",
+    "source": "https://www.sunpiazza-aquarium.com/access/"
+  },
+  {
+    "slug": "shiroishi",
+    "number": "H03",
+    "japanese": "白石",
+    "korean": "시로이시",
+    "english": "Shiroishi",
+    "motifKo": "JR 시로이시역 남북 자유통로와 역 광장",
+    "motifEn": "JR Shiroishi's north–south concourse",
+    "source": "https://www.city.sapporo.jp/kensetsu/stn/genzainojigyo/jrshiroishi/gaiyo.html"
+  },
+  {
+    "slug": "sapporo",
+    "number": "01",
+    "japanese": "札幌",
+    "korean": "삿포로",
+    "english": "Sapporo",
+    "motifKo": "삿포로역 직결 JR타워",
+    "motifEn": "Sapporo Station JR Tower",
+    "source": "https://www.sapporo.travel/spot/facility/jr-tower-observation-deck-t38/"
+  },
+  {
+    "slug": "soen",
+    "number": "S02",
+    "japanese": "桑園",
+    "korean": "소엔",
+    "english": "Soen",
+    "motifKo": "삿포로 경마장의 경주마",
+    "motifEn": "Racehorse at Sapporo Racecourse",
+    "source": "https://www.jra.go.jp/facilities/race/sapporo/access/index.html"
+  },
+  {
+    "slug": "kotoni",
+    "number": "S03",
+    "japanese": "琴似",
+    "korean": "고토니",
+    "english": "Kotoni",
+    "motifKo": "고토니 둔전병촌의 역사 목조 주택",
+    "motifEn": "Historic Kotoni Tondenhei wooden house",
+    "source": "https://www.city.sapporo.jp/ncms/shimin/bunkazai/bunkazai/syousai/14k_ktondenheiato.html"
+  },
+  {
+    "slug": "hassamu-chuo",
+    "number": "S04",
+    "japanese": "発寒中央",
+    "korean": "핫사무추오",
+    "english": "Hassamu-Chuo",
+    "motifKo": "하사무 신사의 꽃 데미즈",
+    "motifEn": "Flower hand-washing basin of Hassamu Shrine",
+    "source": "https://kankou.chuo-bus.co.jp/machiaruki/hanameguri/"
+  },
+  {
+    "slug": "hassamu",
+    "number": "S05",
+    "japanese": "発寒",
+    "korean": "핫사무",
+    "english": "Hassamu",
+    "motifKo": "역 앞 대형 쇼핑몰을 상징하는 장바구니",
+    "motifEn": "Shopping basket for the mall near Hassamu Station",
+    "source": "https://sapporohassamu.aeonmallhokkaido.com/static-pages/access"
+  },
+  {
+    "slug": "inazumi-koen",
+    "number": "S06",
+    "japanese": "稲積公園",
+    "korean": "이나즈미코엔",
+    "english": "Inazumi-Koen",
+    "motifKo": "데이네 이나즈미 공원의 야구장",
+    "motifEn": "Baseball diamond at Teine Inazumi Park",
+    "source": "https://www.sapporo-park.or.jp/inazumi/?page_id=18"
+  },
+  {
+    "slug": "teine",
+    "number": "S07",
+    "japanese": "手稲",
+    "korean": "데이네",
+    "english": "Teine",
+    "motifKo": "데이네산 스키장의 곤돌라",
+    "motifEn": "Gondola of the Teine ski slopes",
+    "source": "https://sapporo-teine.com/snow/lang/en/"
+  },
+  {
+    "slug": "inaho",
+    "number": "S08",
+    "japanese": "稲穂",
+    "korean": "이나호",
+    "english": "Inaho",
+    "motifKo": "이나호역 옆 삿포로 차량기지",
+    "motifEn": "Sapporo rail depot beside Inaho",
+    "source": "https://www.city.sapporo.jp/teine/shokai/teinekuguide/documents/tizu5.pdf"
+  },
+  {
+    "slug": "hoshioki",
+    "number": "S09",
+    "japanese": "星置",
+    "korean": "호시오키",
+    "english": "Hoshioki",
+    "motifKo": "호시오키 녹지의 미즈바쇼",
+    "motifEn": "Asian skunk cabbage in Hoshioki wetland",
+    "source": "https://www.sapporo-park.or.jp/flowers/control-panel/wp-content/uploads/%E8%B3%87%E6%96%991%E6%98%9F%E7%BD%AE%E7%B7%91%E5%9C%B0.pdf"
+  },
+  {
+    "slug": "hoshimi",
+    "number": "S10",
+    "japanese": "ほしみ",
+    "korean": "호시미",
+    "english": "Hoshimi",
+    "motifKo": "호시미녹지의 파크골프",
+    "motifEn": "Park golf at Hoshimi Green Space",
+    "source": "https://www.1chan.co.jp/pages/17/"
+  },
+  {
+    "slug": "zenibako",
+    "number": "S11",
+    "japanese": "銭函",
+    "korean": "제니바코",
+    "english": "Zenibako",
+    "motifKo": "제니바코 해수욕장의 해변과 파도",
+    "motifEn": "Zenibako beach and wave",
+    "source": "https://otaru.gr.jp/project/otarujishin-202207umi"
+  },
+  {
+    "slug": "asari",
+    "number": "S12",
+    "japanese": "朝里",
+    "korean": "아사리",
+    "english": "Asari",
+    "motifKo": "아사리의 철길 옆 바다 풍경",
+    "motifEn": "Asari seaside railway",
+    "source": "https://www.city.otaru.lg.jp/docs/2020120100013/file_contents/keR010625-2.pdf"
+  },
+  {
+    "slug": "otaru-chikko",
+    "number": "S13",
+    "japanese": "小樽築港",
+    "korean": "오타루칫코",
+    "english": "Otaru-Chikko",
+    "motifKo": "오타루항 마리나의 돛단배",
+    "motifEn": "Otaru Port Marina sailboat",
+    "source": "https://otaru.gr.jp/shop/otaru-port-marina"
+  },
+  {
+    "slug": "minami-otaru",
+    "number": "S14",
+    "japanese": "南小樽",
+    "korean": "미나미오타루",
+    "english": "Minami-Otaru",
+    "motifKo": "오르골당 앞 증기시계",
+    "motifEn": "Steam clock at the Otaru Music Box Museum",
+    "source": "https://otaru.gr.jp/project/walk-ototohikarinosekai"
+  },
+  {
+    "slug": "otaru",
+    "number": "S15",
+    "japanese": "小樽",
+    "korean": "오타루",
+    "english": "Otaru",
+    "motifKo": "오타루역의 유리 램프",
+    "motifEn": "Otaru Station glass lamp",
+    "source": "https://otaru.gr.jp/guidemap/roman_ja/trivia-otaru-station"
+  }
+]

@@ -83,7 +83,7 @@ void main() {
               themeMode: ThemeMode.system,
               onThemeModeChanged: (_) {},
               onClearSession: () {},
-              stationNameDisplayMode: StationNameDisplayMode.japaneseEnglish,
+              stationNameDisplayMode: StationNameDisplayMode.english,
               onStationNameDisplayModeChanged: (_) {},
               onAppLanguageChanged: (_) {},
             ),
@@ -118,9 +118,9 @@ void main() {
           ),
           findsNothing,
         );
-        expect(find.text('Japanese + English'), findsOneWidget);
+        expect(find.text('English'), findsOneWidget);
         expect(
-          tester.getTopLeft(find.text('Japanese + English')).dx,
+          tester.getTopLeft(find.text('English')).dx,
           greaterThan(tester.getTopLeft(find.text('Station names')).dx),
         );
         expect(tester.takeException(), isNull);
@@ -248,7 +248,7 @@ void main() {
       final bottomSheet = find.byType(BottomSheet);
       expect(
         find.descendant(of: bottomSheet, matching: find.byType(Divider)),
-        findsNWidgets(3),
+        findsNWidgets(AppLanguage.values.length),
       );
       expect(
         find.descendant(
@@ -276,13 +276,26 @@ void main() {
       await tester.ensureVisible(stationNames);
       await tester.tap(stationNames);
       await tester.pumpAndSettle();
-      final bilingual = find.byKey(
-        const ValueKey(StationNameDisplayMode.japaneseEnglish),
+      expect(
+        find.descendant(of: bottomSheet, matching: find.byType(ListTile)),
+        findsNWidgets(3),
       );
-      await tester.ensureVisible(bilingual);
-      await tester.tap(bilingual);
+      expect(find.text('Japanese + Korean'), findsNothing);
+      expect(find.text('Japanese + English'), findsNothing);
+      for (final mode in [
+        StationNameDisplayMode.japanese,
+        StationNameDisplayMode.korean,
+        StationNameDisplayMode.english,
+      ]) {
+        expect(find.byKey(ValueKey(mode)), findsOneWidget);
+      }
+      final english = find.byKey(
+        const ValueKey(StationNameDisplayMode.english),
+      );
+      await tester.ensureVisible(english);
+      await tester.tap(english);
       await tester.pumpAndSettle();
-      expect(chosen, StationNameDisplayMode.japaneseEnglish);
+      expect(chosen, StationNameDisplayMode.english);
       expect(tester.takeException(), isNull);
     },
   );

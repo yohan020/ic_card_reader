@@ -1,0 +1,538 @@
+{
+  "checked": "2026-11-25",
+  "id": "service:jr-west:kansai-airport-access",
+  "operator": "西日本旅客鉄道",
+  "region": "kansai",
+  "korean": "JR 간사이공항철도",
+  "japanese": "JR関西空港アクセス",
+  "english": "JR Kansai Airport Access",
+  "appIntegrated": true,
+  "sources": {
+    "haruka": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/pdf/haruka_timetable.pdf",
+    "rapid": "https://www.jr-odekake.net/station/pdf/teisya_02.pdf",
+    "rapidExample": "https://timetable.jr-odekake.net/train-timetable/33941?date=20261124",
+    "icoca": "https://www.jr-odekake.net/icoca/area/map/all.html"
+  },
+  "routes": {
+    "haruka": [
+      "stamp:a2547bcba3d46bc3",
+      "stamp:1058ad16d5f8d7b0",
+      "stamp:cba56215af2c7e5b",
+      "stamp:cb5a3a1f6c796f54",
+      "stamp:620406d19eb4d020",
+      "stamp:3ea9fdd1dfd1b181",
+      "stamp:a81b61476f45f75e"
+    ],
+    "rapid": [
+      "stamp:a2547bcba3d46bc3",
+      "stamp:2b5b01d9e798eca8",
+      "stamp:1058ad16d5f8d7b0",
+      "stamp:46cf91e34df03849",
+      "stamp:183f4de6082c4d0e",
+      "stamp:cba56215af2c7e5b",
+      "stamp:36ed7dfb5a3ff4fe",
+      "stamp:5cadd96e3ccf8726",
+      "stamp:2e69bdb4f1cb2c05",
+      "stamp:cb5a3a1f6c796f54",
+      "stamp:20827e8cbb8445e4",
+      "stamp:4b3a30e92aac19f9",
+      "stamp:a2e649bb0ca9741e",
+      "stamp:f48db3ded58d5f15",
+      "stamp:090fbb95cbe21754",
+      "stamp:620406d19eb4d020",
+      "stamp:0d803db6d4208286",
+      "stamp:2769b02cb5c88a1d",
+      "stamp:2ca187a05edd5f11"
+    ]
+  },
+  "excluded": [
+    "HARUKA beyond Kyoto",
+    "local-only and pass-through stations",
+    "Osaka Loop east side shown as ordinary service after/before Kyobashi in checked timetable",
+    "Wakayama-bound Kishuji Rapid portion",
+    "combined Osaka/Shin-Osaka code with no exact identity"
+  ],
+  "stations": [
+    {
+      "id": "stamp:a2547bcba3d46bc3",
+      "japanese": "関西空港",
+      "korean": "간사이공항",
+      "english": "Kansai-airport",
+      "cardCodes": [
+        "0/112/36"
+      ],
+      "coordinate": {
+        "lat": 34.435889,
+        "lon": 135.243472,
+        "qid": "Q844023"
+      },
+      "coordinateSource": "station_coordinates_by_code.json (Wikidata P625, CC0)",
+      "services": [
+        "rapid",
+        "haruka"
+      ],
+      "sharedWithOsakaLoop": false,
+      "art": "jr-kansai-airport-kansai-airport",
+      "motifKo": "스카이뷰에서 보는 활주로와 여객기",
+      "motifEn": "Runway and airliner from Sky View",
+      "motifSource": "https://www.kansai-airport.or.jp/service/information/view-deck"
+    },
+    {
+      "id": "stamp:2b5b01d9e798eca8",
+      "japanese": "りんくうタウン",
+      "korean": "린쿠타운",
+      "english": "Rinku-town",
+      "cardCodes": [
+        "0/112/34"
+      ],
+      "coordinate": {
+        "lat": 34.41045556,
+        "lon": 135.29989167,
+        "qid": "Q856990"
+      },
+      "coordinateSource": "station_coordinates_by_code.json (Wikidata P625, CC0)",
+      "services": [
+        "rapid"
+      ],
+      "sharedWithOsakaLoop": false,
+      "art": "jr-kansai-airport-rinku-town",
+      "motifKo": "해안가 85m 대관람차",
+      "motifEn": "Rinku Town observation wheel",
+      "motifSource": "https://www.city.izumisano.lg.jp/izumisano/ikitai/rinkutown.html"
+    },
+    {
+      "id": "stamp:1058ad16d5f8d7b0",
+      "japanese": "日根野",
+      "korean": "히네노",
+      "english": "Hineno",
+      "cardCodes": [
+        "0/99/35"
+      ],
+      "coordinate": {
+        "lat": 34.3907,
+        "lon": 135.3311,
+        "qid": "Q856937"
+      },
+      "coordinateSource": "station_coordinates_by_code.json (Wikidata P625, CC0)",
+      "services": [
+        "rapid",
+        "haruka-some"
+      ],
+      "sharedWithOsakaLoop": false,
+      "art": "jr-kansai-airport-hineno",
+      "motifKo": "히네 신사의 베개 축제 깃대",
+      "motifEn": "Hine Shrine pillow-festival banner",
+      "motifSource": "https://hine-jinja.jp/privacy3.html"
+    },
+    {
+      "id": "stamp:46cf91e34df03849",
+      "japanese": "熊取",
+      "korean": "구마토리",
+      "english": "Kumatori",
+      "cardCodes": [
+        "0/99/33"
+      ],
+      "coordinate": {
+        "lat": 34.4059,
+        "lon": 135.3413,
+        "qid": "Q857013"
+      },
+      "coordinateSource": "station_coordinates_by_code.json (Wikidata P625, CC0)",
+      "services": [
+        "rapid"
+      ],
+      "sharedWithOsakaLoop": false,
+      "art": "jr-kansai-airport-kumatori",
+      "motifKo": "옛 면직물 공장 렌가칸",
+      "motifEn": "Rengakan former brick cotton mill",
+      "motifSource": "https://www.pref.osaka.lg.jp/o130170/kenshi_kikaku/sityoson-bareerfree/bf-s-192.html"
+    },
+    {
+      "id": "stamp:183f4de6082c4d0e",
+      "japanese": "東岸和田",
+      "korean": "히가시키시와다",
+      "english": "Higashi-Kishiwada",
+      "cardCodes": [
+        "0/99/27"
+      ],
+      "coordinate": {
+        "lat": 34.4491,
+        "lon": 135.3853,
+        "qid": "Q857440"
+      },
+      "coordinateSource": "station_coordinates_by_code.json (Wikidata P625, CC0)",
+      "services": [
+        "rapid"
+      ],
+      "sharedWithOsakaLoop": false,
+      "art": "jr-kansai-airport-higashi-kishiwada",
+      "motifKo": "하부 신사 참배길의 돌계단과 도리이",
+      "motifEn": "Habu Shrine approach steps and torii",
+      "motifSource": "https://www.city.kishiwada.lg.jp/site/kishiwada-side/habujinja.html"
+    },
+    {
+      "id": "stamp:cba56215af2c7e5b",
+      "japanese": "和泉府中",
+      "korean": "이즈미후추",
+      "english": "Izumi-Fuchu",
+      "cardCodes": [
+        "0/99/22"
+      ],
+      "coordinate": {
+        "lat": 34.4882,
+        "lon": 135.4239,
+        "qid": "Q856928"
+      },
+      "coordinateSource": "station_coordinates_by_code.json (Wikidata P625, CC0)",
+      "services": [
+        "rapid",
+        "haruka-some"
+      ],
+      "sharedWithOsakaLoop": false,
+      "art": "jr-kansai-airport-izumi-fuchu",
+      "motifKo": "이즈미이노우에 신사의 샘을 상징하는 돌우물",
+      "motifEn": "Stone well inspired by Izumi Inoue Shrine",
+      "motifSource": "https://www.osaka-jinjacho.jp/funai_jinja/dai10shibu/izumi-city/10025izumiinouejinja.html"
+    },
+    {
+      "id": "stamp:36ed7dfb5a3ff4fe",
+      "japanese": "鳳",
+      "korean": "오토리",
+      "english": "Otori",
+      "cardCodes": [
+        "0/99/17"
+      ],
+      "coordinate": {
+        "lat": 34.5321,
+        "lon": 135.459,
+        "qid": "Q857394"
+      },
+      "coordinateSource": "station_coordinates_by_code.json (Wikidata P625, CC0)",
+      "services": [
+        "rapid"
+      ],
+      "sharedWithOsakaLoop": false,
+      "art": "jr-kansai-airport-otori",
+      "motifKo": "오토리타이샤 전승의 흰 새",
+      "motifEn": "White bird of the Otori Taisha legend",
+      "motifSource": "https://www.city.sakai.lg.jp/kanko/sakai/alacarte/jinja.html"
+    },
+    {
+      "id": "stamp:5cadd96e3ccf8726",
+      "japanese": "三国ケ丘",
+      "korean": "미쿠니가오카",
+      "english": "Mikunigaoka",
+      "cardCodes": [
+        "0/99/12"
+      ],
+      "coordinate": {
+        "lat": 34.565263888,
+        "lon": 135.492791666,
+        "qid": "Q1043732"
+      },
+      "coordinateSource": "station_coordinates_by_code.json (Wikidata P625, CC0)",
+      "services": [
+        "rapid"
+      ],
+      "sharedWithOsakaLoop": false,
+      "art": "jr-kansai-airport-mikunigaoka",
+      "motifKo": "모즈 고분군의 열쇠구멍형 고분",
+      "motifEn": "Keyhole-shaped Mozu burial mound",
+      "motifSource": "https://www.sakai-tcb.or.jp/feature/detail/1"
+    },
+    {
+      "id": "stamp:2e69bdb4f1cb2c05",
+      "japanese": "堺市",
+      "korean": "사카이시",
+      "english": "Sakaishi",
+      "cardCodes": [
+        "0/99/11"
+      ],
+      "coordinate": {
+        "lat": 34.577188,
+        "lon": 135.49833,
+        "qid": "Q615003"
+      },
+      "coordinateSource": "station_coordinates_by_code.json (Wikidata P625, CC0)",
+      "services": [
+        "rapid"
+      ],
+      "sharedWithOsakaLoop": false,
+      "art": "jr-kansai-airport-sakaishi",
+      "motifKo": "호치가이 신사의 구로가네모치 노거수",
+      "motifEn": "Old roundleaf holly at Hochigai Shrine",
+      "motifSource": "https://www.sakai-tcb.or.jp/spot/detail/206"
+    },
+    {
+      "id": "stamp:cb5a3a1f6c796f54",
+      "japanese": "天王寺",
+      "korean": "덴노지",
+      "english": "Tennoji",
+      "cardCodes": [
+        "0/12/12"
+      ],
+      "coordinate": {
+        "lat": 34.64675,
+        "lon": 135.51562,
+        "qid": "Q124329093"
+      },
+      "coordinateSource": "existing Osaka Loop ledger (Wikidata P625, CC0)",
+      "services": [
+        "rapid",
+        "haruka"
+      ],
+      "sharedWithOsakaLoop": true,
+      "art": "osaka-loop-tennoji",
+      "motifKo": "시텐노지 오층탑",
+      "motifEn": "Shitennoji five-story pagoda"
+    },
+    {
+      "id": "stamp:20827e8cbb8445e4",
+      "japanese": "新今宮",
+      "korean": "신이마미야",
+      "english": "Shin-Imamiya",
+      "cardCodes": [
+        "0/91/11"
+      ],
+      "coordinate": {
+        "lat": 34.6502,
+        "lon": 135.501,
+        "qid": "Q59349"
+      },
+      "coordinateSource": "existing Osaka Loop ledger (Wikidata P625, CC0)",
+      "services": [
+        "rapid"
+      ],
+      "sharedWithOsakaLoop": true,
+      "art": "osaka-loop-shin-imamiya",
+      "motifKo": "신세카이의 쿠시카쓰",
+      "motifEn": "Kushikatsu skewers"
+    },
+    {
+      "id": "stamp:4b3a30e92aac19f9",
+      "japanese": "大正",
+      "korean": "다이쇼",
+      "english": "Taisho",
+      "cardCodes": [
+        "0/91/7"
+      ],
+      "coordinate": {
+        "lat": 34.665515,
+        "lon": 135.479995,
+        "qid": "Q124615217"
+      },
+      "coordinateSource": "existing Osaka Loop ledger (Wikidata P625, CC0)",
+      "services": [
+        "rapid"
+      ],
+      "sharedWithOsakaLoop": true,
+      "art": "osaka-loop-taisho",
+      "motifKo": "강을 오가는 작은 예인선",
+      "motifEn": "River tugboat"
+    },
+    {
+      "id": "stamp:a2e649bb0ca9741e",
+      "japanese": "弁天町",
+      "korean": "벤텐초",
+      "english": "Bentencho",
+      "cardCodes": [
+        "0/91/6"
+      ],
+      "coordinate": {
+        "lat": 34.669083333,
+        "lon": 135.462666666,
+        "qid": "Q1131017"
+      },
+      "coordinateSource": "existing Osaka Loop ledger (Wikidata P625, CC0)",
+      "services": [
+        "rapid"
+      ],
+      "sharedWithOsakaLoop": true,
+      "art": "osaka-loop-bentencho",
+      "motifKo": "오사카항을 연상시키는 닻",
+      "motifEn": "Harbor anchor"
+    },
+    {
+      "id": "stamp:f48db3ded58d5f15",
+      "japanese": "西九条",
+      "korean": "니시쿠조",
+      "english": "Nishikujo",
+      "cardCodes": [
+        "0/91/4"
+      ],
+      "coordinate": {
+        "lat": 34.682663888,
+        "lon": 135.466788888,
+        "qid": "Q1130919"
+      },
+      "coordinateSource": "existing Osaka Loop ledger (Wikidata P625, CC0)",
+      "services": [
+        "rapid"
+      ],
+      "sharedWithOsakaLoop": true,
+      "art": "osaka-loop-nishikujo-v2",
+      "motifKo": "갈라지는 철길",
+      "motifEn": "Railway turnout"
+    },
+    {
+      "id": "stamp:090fbb95cbe21754",
+      "japanese": "福島",
+      "korean": "후쿠시마",
+      "english": "Fukushima",
+      "cardCodes": [
+        "0/91/2"
+      ],
+      "coordinate": {
+        "lat": 34.6971,
+        "lon": 135.487,
+        "qid": "Q855584"
+      },
+      "coordinateSource": "existing Osaka Loop ledger (Wikidata P625, CC0)",
+      "services": [
+        "rapid"
+      ],
+      "sharedWithOsakaLoop": true,
+      "art": "osaka-loop-fukushima",
+      "motifKo": "골목의 작은 카페",
+      "motifEn": "Neighborhood café"
+    },
+    {
+      "id": "stamp:620406d19eb4d020",
+      "japanese": "大阪",
+      "korean": "오사카",
+      "english": "Osaka",
+      "cardCodes": [
+        "0/1/232",
+        "0/12/1"
+      ],
+      "coordinate": {
+        "lat": 34.7025,
+        "lon": 135.496111111,
+        "qid": "Q801694"
+      },
+      "coordinateSource": "existing Osaka Loop ledger (Wikidata P625, CC0)",
+      "services": [
+        "rapid",
+        "haruka"
+      ],
+      "sharedWithOsakaLoop": true,
+      "art": "osaka-loop-osaka",
+      "motifKo": "역의 거대한 아치 지붕",
+      "motifEn": "Station roof arch"
+    },
+    {
+      "id": "stamp:0d803db6d4208286",
+      "japanese": "天満",
+      "korean": "덴마",
+      "english": "Temma",
+      "cardCodes": [
+        "0/12/2"
+      ],
+      "coordinate": {
+        "lat": 34.704933333,
+        "lon": 135.512136111,
+        "qid": "Q468599"
+      },
+      "coordinateSource": "existing Osaka Loop ledger (Wikidata P625, CC0)",
+      "services": [
+        "rapid"
+      ],
+      "sharedWithOsakaLoop": true,
+      "art": "osaka-loop-temma",
+      "motifKo": "덴마 기리코 유리",
+      "motifEn": "Cut-glass tumbler"
+    },
+    {
+      "id": "stamp:2769b02cb5c88a1d",
+      "japanese": "桜ノ宮",
+      "korean": "사쿠라노미야",
+      "english": "Sakuranomiya",
+      "cardCodes": [
+        "0/12/3"
+      ],
+      "coordinate": {
+        "lat": 34.70491944,
+        "lon": 135.52032222,
+        "qid": "Q1131330"
+      },
+      "coordinateSource": "existing Osaka Loop ledger (Wikidata P625, CC0)",
+      "services": [
+        "rapid"
+      ],
+      "sharedWithOsakaLoop": true,
+      "art": "osaka-loop-sakuranomiya",
+      "motifKo": "강변의 벚꽃",
+      "motifEn": "Riverside cherry blossom"
+    },
+    {
+      "id": "stamp:2ca187a05edd5f11",
+      "japanese": "京橋",
+      "korean": "교바시",
+      "english": "Kyobashi",
+      "cardCodes": [
+        "0/105/12",
+        "0/12/4"
+      ],
+      "coordinate": {
+        "lat": 34.69657,
+        "lon": 135.53404,
+        "qid": "Q124330677"
+      },
+      "coordinateSource": "existing Osaka Loop ledger (Wikidata P625, CC0)",
+      "services": [
+        "rapid"
+      ],
+      "sharedWithOsakaLoop": true,
+      "art": "osaka-loop-kyobashi",
+      "motifKo": "지명에서 착안한 다리",
+      "motifEn": "Bridge over water"
+    },
+    {
+      "id": "stamp:3ea9fdd1dfd1b181",
+      "japanese": "新大阪",
+      "korean": "신오사카",
+      "english": "Shin-Osaka",
+      "cardCodes": [
+        "0/1/230"
+      ],
+      "coordinate": {
+        "lat": 34.733611111,
+        "lon": 135.5,
+        "qid": "Q801438"
+      },
+      "coordinateSource": "station_coordinates_by_code.json (Wikidata P625, CC0)",
+      "services": [
+        "haruka"
+      ],
+      "sharedWithOsakaLoop": false,
+      "art": "jr-kansai-airport-shin-osaka",
+      "motifKo": "신오사카 신칸센 승강장과 열차",
+      "motifEn": "Shinkansen at a Shin-Osaka platform",
+      "motifSource": "https://eki.jr-odekake.net/premises?id=0610155"
+    },
+    {
+      "id": "stamp:a81b61476f45f75e",
+      "japanese": "京都",
+      "korean": "교토",
+      "english": "Kyoto",
+      "cardCodes": [
+        "0/1/204",
+        "0/96/1"
+      ],
+      "coordinate": {
+        "lat": 34.985663333,
+        "lon": 135.75858,
+        "qid": "Q124363005"
+      },
+      "coordinateSource": "station_coordinates_by_code.json (Wikidata P625, CC0)",
+      "services": [
+        "haruka"
+      ],
+      "sharedWithOsakaLoop": false,
+      "art": "jr-kansai-airport-kyoto",
+      "motifKo": "교토역 빌딩 대계단과 철골 아트리움",
+      "motifEn": "Kyoto Station Grand Staircase and atrium",
+      "motifSource": "https://www.kyoto-station-building.co.jp/service/square/"
+    }
+  ]
+}

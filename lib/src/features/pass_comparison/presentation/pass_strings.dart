@@ -126,7 +126,10 @@ String passText(BuildContext context, String source) {
 
 String _passCompositeText(BuildContext context, String source) {
   final translated = _passFlowText(context, source);
-  if (translated != source || !usesEnglish(context)) return translated;
+  if (translated != source ||
+      !(usesEnglish(context) || usesJapanese(context))) {
+    return translated;
+  }
   // Only display metadata is split. Lookup keys and user input never enter here.
   if (source.contains(' · ')) {
     return source

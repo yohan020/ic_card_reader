@@ -829,7 +829,10 @@ String _passFlowText(BuildContext context, String source) {
     case "가라스마선·도자이선":
       return l10n.passMeta064;
   }
-  if (!usesEnglish(context) || !source.contains(_passKoreanCopy)) return source;
+  if (!(usesEnglish(context) || usesJapanese(context)) ||
+      !source.contains(_passKoreanCopy)) {
+    return source;
+  }
   RegExpMatch? match;
   match = RegExp(
     "^([\\s\\S]*?) 기준으로 성인 일반 운임을 1회 ¥240씩 합산합니다\\. 입력한 구간 하나를 별도로 운임이 청구되는 1회 이용으로 보며, MOBIRY DAYS 할인과 자동 환승·재승차 판정은 포함하지 않습니다\\.\$",

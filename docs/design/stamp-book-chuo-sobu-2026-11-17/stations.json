@@ -1,0 +1,738 @@
+{
+  "source": "Existing passenger catalog and Wikidata P625 CC0 coordinate asset",
+  "officialScope": "https://timetables.jreast.co.jp/2611/timetable-v/659u1.html",
+  "rows": [
+    {
+      "id": "stamp:295726cf174d2811",
+      "ja": "三鷹",
+      "ko": "미타카",
+      "en": "Mitaka",
+      "art": "mitaka",
+      "motif": [
+        "천문 망원경",
+        "Astronomical telescope"
+      ],
+      "lat": 35.702777777,
+      "lon": 139.560833333,
+      "coordinateCode": [
+        0,
+        3,
+        24
+      ],
+      "coordinateName": "三鷹"
+    },
+    {
+      "id": "stamp:26bd94e4a1641fb8",
+      "ja": "吉祥寺",
+      "ko": "기치조지",
+      "en": "Kichijoji",
+      "art": "kichijoji",
+      "motif": [
+        "공원 나룻배",
+        "Park rowboat"
+      ],
+      "lat": 35.702777777,
+      "lon": 139.579722222,
+      "coordinateCode": [
+        0,
+        3,
+        23
+      ],
+      "coordinateName": "吉祥寺"
+    },
+    {
+      "id": "stamp:2ddba44cf65d8865",
+      "ja": "西荻窪",
+      "ko": "니시오기쿠보",
+      "en": "Nishi-Ogikubo",
+      "art": "nishi-ogikubo",
+      "motif": [
+        "골동품 찻주전자",
+        "Antique teapot"
+      ],
+      "lat": 35.704,
+      "lon": 139.599,
+      "coordinateCode": [
+        0,
+        3,
+        22
+      ],
+      "coordinateName": "西荻窪"
+    },
+    {
+      "id": "stamp:a4e6f59fd9fa6deb",
+      "ja": "荻窪",
+      "ko": "오기쿠보",
+      "en": "Ogikubo",
+      "art": "ogikubo",
+      "motif": [
+        "라멘 그릇",
+        "Ramen bowl"
+      ],
+      "lat": 35.70443,
+      "lon": 139.620245,
+      "coordinateCode": [
+        0,
+        3,
+        21
+      ],
+      "coordinateName": "荻窪"
+    },
+    {
+      "id": "stamp:5e3218129409be6d",
+      "ja": "阿佐ヶ谷",
+      "ko": "아사가야",
+      "en": "Asagaya",
+      "art": "asagaya",
+      "motif": [
+        "칠석 장식",
+        "Tanabata streamers"
+      ],
+      "lat": 35.705,
+      "lon": 139.635,
+      "coordinateCode": [
+        0,
+        3,
+        19
+      ],
+      "coordinateName": "阿佐ケ谷"
+    },
+    {
+      "id": "stamp:5fd9e683d85cd329",
+      "ja": "高円寺",
+      "ko": "고엔지",
+      "en": "Koenji",
+      "art": "koenji",
+      "motif": [
+        "아와오도리 춤",
+        "Awa-odori dance"
+      ],
+      "lat": 35.705388888,
+      "lon": 139.649861111,
+      "coordinateCode": [
+        0,
+        3,
+        18
+      ],
+      "coordinateName": "高円寺"
+    },
+    {
+      "id": "stamp:d9fdc7fb70472b3b",
+      "ja": "中野",
+      "ko": "나카노 역 (도쿄 도)",
+      "en": "Nakano",
+      "art": "nakano",
+      "motif": [
+        "상점가 입구",
+        "Shopping arcade"
+      ],
+      "lat": 35.705833333,
+      "lon": 139.665555555,
+      "coordinateCode": [
+        0,
+        3,
+        17
+      ],
+      "coordinateName": "中野"
+    },
+    {
+      "id": "stamp:1e0b00bc7d9f0fb4",
+      "ja": "東中野",
+      "ko": "히가시나카노",
+      "en": "Higashi-nakano",
+      "art": "higashi-nakano",
+      "motif": [
+        "벚꽃과 철길",
+        "Cherry blossom and rails"
+      ],
+      "lat": 35.706,
+      "lon": 139.686,
+      "coordinateCode": [
+        0,
+        3,
+        16
+      ],
+      "coordinateName": "東中野"
+    },
+    {
+      "id": "stamp:bac26ed9a9828ab1",
+      "ja": "大久保",
+      "ko": "오쿠보",
+      "en": "Okubo",
+      "art": "okubo",
+      "motif": [
+        "음식 거리의 전골",
+        "Neighborhood hotpot"
+      ],
+      "lat": 35.7007,
+      "lon": 139.697,
+      "coordinateCode": [
+        0,
+        3,
+        14
+      ],
+      "coordinateName": "大久保"
+    },
+    {
+      "id": "jr-east:shinjuku",
+      "ja": "新宿",
+      "ko": "신주쿠",
+      "en": "Shinjuku",
+      "art": "shinjuku",
+      "motif": null,
+      "lat": 35.690833333,
+      "lon": 139.700277777,
+      "coordinateCode": [
+        0,
+        3,
+        13
+      ],
+      "coordinateName": "新宿"
+    },
+    {
+      "id": "jr-east:yoyogi",
+      "ja": "代々木",
+      "ko": "요요기",
+      "en": "Yoyogi",
+      "art": "yoyogi",
+      "motif": null,
+      "lat": 35.683827777,
+      "lon": 139.702319444,
+      "coordinateCode": [
+        0,
+        3,
+        12
+      ],
+      "coordinateName": "代々木"
+    },
+    {
+      "id": "stamp:3cec40516b75b161",
+      "ja": "千駄ヶ谷",
+      "ko": "센다가야",
+      "en": "Sendagaya",
+      "art": "sendagaya",
+      "motif": [
+        "장기 말",
+        "Shogi pieces"
+      ],
+      "lat": 35.681111111,
+      "lon": 139.711388888,
+      "coordinateCode": [
+        0,
+        3,
+        11
+      ],
+      "coordinateName": "千駄ケ谷"
+    },
+    {
+      "id": "stamp:f1c42628892100e9",
+      "ja": "信濃町",
+      "ko": "시나노마치",
+      "en": "Shinanomachi",
+      "art": "shinanomachi",
+      "motif": [
+        "은행잎",
+        "Ginkgo leaf"
+      ],
+      "lat": 35.68,
+      "lon": 139.720277777,
+      "coordinateCode": [
+        0,
+        3,
+        9
+      ],
+      "coordinateName": "信濃町"
+    },
+    {
+      "id": "stamp:d32820f20f202137",
+      "ja": "四ツ谷",
+      "ko": "요쓰야",
+      "en": "Yotsuya",
+      "art": "yotsuya",
+      "motif": [
+        "돌다리",
+        "Stone bridge"
+      ],
+      "lat": 35.686111111,
+      "lon": 139.730555555,
+      "coordinateCode": [
+        0,
+        3,
+        8
+      ],
+      "coordinateName": "四ツ谷"
+    },
+    {
+      "id": "stamp:5b2c1a0bdb6b51c9",
+      "ja": "市ヶ谷",
+      "ko": "이치가야",
+      "en": "Ichigaya",
+      "art": "ichigaya",
+      "motif": [
+        "낚시 찌",
+        "Fishing float"
+      ],
+      "lat": 35.691,
+      "lon": 139.735583333,
+      "coordinateCode": [
+        0,
+        3,
+        7
+      ],
+      "coordinateName": "市ケ谷"
+    },
+    {
+      "id": "stamp:a7499eedd3676793",
+      "ja": "飯田橋",
+      "ko": "이다바시",
+      "en": "Iidabashi",
+      "art": "iidabashi",
+      "motif": [
+        "운하 다리",
+        "Canal bridge"
+      ],
+      "lat": 35.702055555,
+      "lon": 139.745,
+      "coordinateCode": [
+        0,
+        3,
+        6
+      ],
+      "coordinateName": "飯田橋"
+    },
+    {
+      "id": "stamp:2ec5b729fbd2976a",
+      "ja": "水道橋",
+      "ko": "스이도바시",
+      "en": "Suidobashi",
+      "art": "suidobashi",
+      "motif": [
+        "야구공과 배트",
+        "Baseball and bat"
+      ],
+      "lat": 35.702,
+      "lon": 139.754,
+      "coordinateCode": [
+        0,
+        3,
+        4
+      ],
+      "coordinateName": "水道橋"
+    },
+    {
+      "id": "stamp:b3ec7ddf6e27aa00",
+      "ja": "御茶ノ水",
+      "ko": "오차노미즈",
+      "en": "Ochanomizu",
+      "art": "ochanomizu",
+      "motif": [
+        "기타",
+        "Guitar"
+      ],
+      "lat": 35.699605,
+      "lon": 139.76503,
+      "coordinateCode": [
+        0,
+        3,
+        3
+      ],
+      "coordinateName": "御茶ノ水"
+    },
+    {
+      "id": "jr-east:akihabara",
+      "ja": "秋葉原",
+      "ko": "아키하바라",
+      "en": "Akihabara",
+      "art": "akihabara",
+      "motif": null,
+      "lat": 35.698535,
+      "lon": 139.773045,
+      "coordinateCode": [
+        0,
+        22,
+        2
+      ],
+      "coordinateName": "秋葉原"
+    },
+    {
+      "id": "stamp:c5d7ac5771abd255",
+      "ja": "浅草橋",
+      "ko": "아사쿠사바시",
+      "en": "Asakusabashi",
+      "art": "asakusabashi",
+      "motif": [
+        "접이 부채",
+        "Folding fan"
+      ],
+      "lat": 35.697,
+      "lon": 139.786,
+      "coordinateCode": [
+        0,
+        22,
+        3
+      ],
+      "coordinateName": "浅草橋"
+    },
+    {
+      "id": "stamp:d2856173720b949d",
+      "ja": "両国",
+      "ko": "료고쿠",
+      "en": "Ryogoku",
+      "art": "ryogoku",
+      "motif": [
+        "스모 경기장",
+        "Sumo ring"
+      ],
+      "lat": 35.695738888,
+      "lon": 139.793955555,
+      "coordinateCode": [
+        0,
+        22,
+        4
+      ],
+      "coordinateName": "両国"
+    },
+    {
+      "id": "stamp:90bf4f746afc1c6f",
+      "ja": "錦糸町",
+      "ko": "긴시초",
+      "en": "Kinshicho",
+      "art": "kinshicho",
+      "motif": [
+        "음표",
+        "Musical notes"
+      ],
+      "lat": 35.696,
+      "lon": 139.814,
+      "coordinateCode": [
+        0,
+        22,
+        6
+      ],
+      "coordinateName": "錦糸町"
+    },
+    {
+      "id": "stamp:6a963663aa61bf88",
+      "ja": "亀戸",
+      "ko": "가메이도",
+      "en": "Kameido",
+      "art": "kameido",
+      "motif": [
+        "등꽃",
+        "Wisteria"
+      ],
+      "lat": 35.697305555,
+      "lon": 139.826583333,
+      "coordinateCode": [
+        0,
+        22,
+        7
+      ],
+      "coordinateName": "亀戸"
+    },
+    {
+      "id": "stamp:7c7290c82c59ebaa",
+      "ja": "平井",
+      "ko": "히라이",
+      "en": "Hirai",
+      "art": "hirai",
+      "motif": [
+        "강가의 왜가리",
+        "Riverside heron"
+      ],
+      "lat": 35.70638889,
+      "lon": 139.8425,
+      "coordinateCode": [
+        0,
+        22,
+        8
+      ],
+      "coordinateName": "平井"
+    },
+    {
+      "id": "stamp:8b06a9cc17e0313d",
+      "ja": "新小岩",
+      "ko": "신코이와",
+      "en": "Shin-Koiwa",
+      "art": "shin-koiwa",
+      "motif": [
+        "철제 교량",
+        "Truss bridge"
+      ],
+      "lat": 35.716781,
+      "lon": 139.85828,
+      "coordinateCode": [
+        0,
+        22,
+        9
+      ],
+      "coordinateName": "新小岩"
+    },
+    {
+      "id": "stamp:7eae84cc2bdd7fe6",
+      "ja": "小岩",
+      "ko": "고이와",
+      "en": "Koiwa",
+      "art": "koiwa",
+      "motif": [
+        "붓꽃",
+        "Iris"
+      ],
+      "lat": 35.733,
+      "lon": 139.8817,
+      "coordinateCode": [
+        0,
+        22,
+        11
+      ],
+      "coordinateName": "小岩"
+    },
+    {
+      "id": "stamp:322712bd698d8990",
+      "ja": "市川",
+      "ko": "이치카와",
+      "en": "Ichikawa",
+      "art": "ichikawa",
+      "motif": [
+        "소나무",
+        "Pine tree"
+      ],
+      "lat": 35.729127777,
+      "lon": 139.9077,
+      "coordinateCode": [
+        0,
+        22,
+        12
+      ],
+      "coordinateName": "市川"
+    },
+    {
+      "id": "stamp:d0259d7762f74494",
+      "ja": "本八幡",
+      "ko": "모토야와타",
+      "en": "Motoyawata",
+      "art": "moto-yawata",
+      "motif": [
+        "사찰의 종",
+        "Temple bell"
+      ],
+      "lat": 35.7218,
+      "lon": 139.9269,
+      "coordinateCode": [
+        0,
+        22,
+        13
+      ],
+      "coordinateName": "本八幡"
+    },
+    {
+      "id": "stamp:329e929258b989b8",
+      "ja": "下総中山",
+      "ko": "시모사나카야마",
+      "en": "Shimosa-Nakayama",
+      "art": "shimosa-nakayama",
+      "motif": [
+        "삼층탑",
+        "Three-tier pagoda"
+      ],
+      "lat": 35.7141,
+      "lon": 139.9431,
+      "coordinateCode": [
+        0,
+        22,
+        14
+      ],
+      "coordinateName": "下総中山"
+    },
+    {
+      "id": "stamp:e92cf9348264c921",
+      "ja": "西船橋",
+      "ko": "니시후나바시",
+      "en": "Nishi-Funabashi",
+      "art": "nishi-funabashi",
+      "motif": [
+        "역 연결 육교",
+        "Station footbridge"
+      ],
+      "lat": 35.707,
+      "lon": 139.959,
+      "coordinateCode": [
+        0,
+        22,
+        16
+      ],
+      "coordinateName": "西船橋"
+    },
+    {
+      "id": "stamp:52f4dfbaafabe9d1",
+      "ja": "船橋",
+      "ko": "후나바시",
+      "en": "Funabashi",
+      "art": "funabashi",
+      "motif": [
+        "어선",
+        "Fishing boat"
+      ],
+      "lat": 35.701744444,
+      "lon": 139.985227777,
+      "coordinateCode": [
+        0,
+        22,
+        17
+      ],
+      "coordinateName": "船橋"
+    },
+    {
+      "id": "stamp:adaaa487fd8daade",
+      "ja": "東船橋",
+      "ko": "히가시후나바시",
+      "en": "Higashi-Funabashi",
+      "art": "higashi-funabashi",
+      "motif": [
+        "정원 풍차",
+        "Garden windmill"
+      ],
+      "lat": 35.7,
+      "lon": 140.0042,
+      "coordinateCode": [
+        0,
+        22,
+        18
+      ],
+      "coordinateName": "東船橋"
+    },
+    {
+      "id": "stamp:e32f44351d2b9cf6",
+      "ja": "津田沼",
+      "ko": "쓰다누마",
+      "en": "Tsudanuma",
+      "art": "tsudanuma",
+      "motif": [
+        "피아노 건반",
+        "Piano keys"
+      ],
+      "lat": 35.691222222,
+      "lon": 140.020477777,
+      "coordinateCode": [
+        0,
+        22,
+        19
+      ],
+      "coordinateName": "津田沼"
+    },
+    {
+      "id": "stamp:a30da351187682c8",
+      "ja": "幕張本郷",
+      "ko": "마쿠하리혼고",
+      "en": "Makuhari-Hongo",
+      "art": "makuhari-hongo",
+      "motif": [
+        "철도 고가교",
+        "Railway viaduct"
+      ],
+      "lat": 35.6728,
+      "lon": 140.0424,
+      "coordinateCode": [
+        0,
+        22,
+        20
+      ],
+      "coordinateName": "幕張本郷"
+    },
+    {
+      "id": "stamp:2da984644a5d67b4",
+      "ja": "幕張",
+      "ko": "마쿠하리",
+      "en": "Makuhari",
+      "art": "makuhari",
+      "motif": [
+        "돛단배",
+        "Sailboat"
+      ],
+      "lat": 35.6594,
+      "lon": 140.0577,
+      "coordinateCode": [
+        0,
+        22,
+        21
+      ],
+      "coordinateName": "幕張"
+    },
+    {
+      "id": "stamp:154d7f50c4945c08",
+      "ja": "新検見川",
+      "ko": "신케미가와",
+      "en": "Shin-Kemigawa",
+      "art": "shin-kemigawa",
+      "motif": [
+        "수련잎",
+        "Pond lily leaf"
+      ],
+      "lat": 35.6514,
+      "lon": 140.0731,
+      "coordinateCode": [
+        0,
+        22,
+        22
+      ],
+      "coordinateName": "新検見川"
+    },
+    {
+      "id": "stamp:8c321571f2acf9b3",
+      "ja": "稲毛",
+      "ko": "이나게",
+      "en": "Inage",
+      "art": "inage",
+      "motif": [
+        "해변 파라솔",
+        "Beach parasol"
+      ],
+      "lat": 35.637080555,
+      "lon": 140.092633333,
+      "coordinateCode": [
+        0,
+        22,
+        23
+      ],
+      "coordinateName": "稲毛"
+    },
+    {
+      "id": "stamp:e9f203703c94da5d",
+      "ja": "西千葉",
+      "ko": "니시치바",
+      "en": "Nishi-Chiba",
+      "art": "nishi-chiba",
+      "motif": [
+        "학사모와 책",
+        "Graduation cap and book"
+      ],
+      "lat": 35.622583333,
+      "lon": 140.103277777,
+      "coordinateCode": [
+        0,
+        22,
+        24
+      ],
+      "coordinateName": "西千葉"
+    },
+    {
+      "id": "stamp:292fe0702b881385",
+      "ja": "千葉",
+      "ko": "지바",
+      "en": "Chiba",
+      "art": "chiba",
+      "motif": [
+        "현수식 모노레일",
+        "Suspended monorail"
+      ],
+      "lat": 35.613556,
+      "lon": 140.11349,
+      "coordinateCode": [
+        0,
+        22,
+        26
+      ],
+      "coordinateName": "千葉"
+    }
+  ]
+}

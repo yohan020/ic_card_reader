@@ -154,55 +154,71 @@ class _CoachLayer extends StatelessWidget {
     final padding = MediaQuery.paddingOf(context);
     final (title, detail, action) = switch (step) {
       StampBookCoachStep.collect => (
-        localized(context, '첫 도장을 모아봐요', 'Collect your first stamp'),
+        localized(
+          context,
+          '첫 도장을 모아봐요',
+          'Collect your first stamp',
+          '最初のスタンプを集めよう',
+        ),
         hasScan
             ? localized(
                 context,
                 '이 버튼으로 현재 스캔에서 확인된 역을 수첩에 담을 수 있어요.',
                 'Use this button to add stations from the current scan to your book.',
+                'このボタンで、今回の読み取りで確認できた駅をスタンプ帳に追加できます。',
               )
             : localized(
                 context,
                 '홈에서 IC 카드를 스캔한 뒤, 이 버튼으로 확인된 역을 모을 수 있어요.',
                 'Scan an IC card on Home, then use this button to collect confirmed stations.',
+                'ホームでICカードを読み取り、このボタンで確認できた駅を集めましょう。',
               ),
-        localized(context, '다음', 'Next'),
+        localized(context, '다음', 'Next', '次へ'),
       ),
       StampBookCoachStep.browse => (
-        localized(context, '둘러볼 노선을 골라요', 'Choose a line to explore'),
+        localized(context, '둘러볼 노선을 골라요', 'Choose a line to explore', '路線を探そう'),
         localized(
           context,
           '전체 노선을 열어 수집할 수 있는 노선을 찾아보세요.',
           'Browse all lines to find routes you can collect.',
+          'すべての路線から、スタンプを集められる路線を探せます。',
         ),
-        localized(context, '노선 둘러보기', 'Browse lines'),
+        localized(context, '노선 둘러보기', 'Browse lines', '路線を探す'),
       ),
       StampBookCoachStep.operator => (
-        localized(context, '회사를 펼쳐봐요', 'Expand the operator'),
+        localized(context, '회사를 펼쳐봐요', 'Expand the operator', '事業者を開こう'),
         localized(
           context,
           'JR 동일본을 누르면 이 회사의 노선이 나와요.',
           'Tap JR East to reveal its lines.',
+          'JR東日本をタップすると、路線が表示されます。',
         ),
-        localized(context, '회사 펼치기', 'Show lines'),
+        localized(context, '회사 펼치기', 'Show lines', '路線を表示'),
       ),
       StampBookCoachStep.exampleLine => (
-        localized(context, '노선을 열어봐요', 'Explore a line'),
+        localized(context, '노선을 열어봐요', 'Explore a line', '路線を開こう'),
         localized(
           context,
           '예시로 야마노테선을 눌러보세요.',
           'Try opening the Yamanote Line.',
+          '山手線を開いてみましょう。',
         ),
-        localized(context, '야마노테선 열기', 'Open Yamanote Line'),
+        localized(context, '야마노테선 열기', 'Open Yamanote Line', '山手線を開く'),
       ),
       StampBookCoachStep.diagram => (
-        localized(context, '노선도로 모은 역을 봐요', 'See your stations on the line'),
         localized(
           context,
-          '‘노선도’를 누르면 역의 위치와 수집 여부를 한눈에 볼 수 있어요.',
-          'Open the line diagram to see station locations and which ones you’ve collected.',
+          '노선도로 모은 역을 봐요',
+          'See your stations on the line',
+          '路線上の駅を確認しよう',
         ),
-        localized(context, '노선도 열기', 'Open line diagram'),
+        localized(
+          context,
+          '‘노선도’를 누르면 역 순서와 수집 여부를 볼 수 있어요.',
+          'Open the line diagram tab to see the station order and which ones you’ve collected.',
+          '路線図タブを開くと、駅の順番と集めた駅を確認できます。',
+        ),
+        localized(context, '노선도 열기', 'Open line diagram', '路線図を開く'),
       ),
     };
     return LayoutBuilder(
@@ -271,7 +287,12 @@ class _CoachLayer extends StatelessWidget {
                           children: [
                             Expanded(
                               child: Text(
-                                localized(context, '수첩 둘러보기', 'BOOK TOUR'),
+                                localized(
+                                  context,
+                                  '수첩 둘러보기',
+                                  'BOOK TOUR',
+                                  'スタンプ帳ガイド',
+                                ),
                                 style: TextStyle(
                                   color: colors.teal,
                                   fontSize: 12,
@@ -313,7 +334,9 @@ class _CoachLayer extends StatelessWidget {
                                   minimumSize: const Size(48, 48),
                                 ),
                                 onPressed: onSkip,
-                                child: Text(localized(context, '건너뛰기', 'Skip')),
+                                child: Text(
+                                  localized(context, '건너뛰기', 'Skip', 'スキップ'),
+                                ),
                               ),
                               FilledButton(
                                 key: const ValueKey('stamp-book-coach-action'),

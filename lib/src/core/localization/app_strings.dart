@@ -11,7 +11,17 @@ AppLocalizations strings(BuildContext context) =>
 
 bool usesEnglish(BuildContext context) => strings(context).localeName == 'en';
 
-String localized(BuildContext context, String korean, String english) =>
-    usesEnglish(context) ? english : korean;
+bool usesJapanese(BuildContext context) => strings(context).localeName == 'ja';
+
+String localized(
+  BuildContext context,
+  String korean,
+  String english,
+  String japanese,
+) => switch (strings(context).localeName) {
+  'en' => english,
+  'ja' => japanese,
+  _ => korean,
+};
 
 final _koreanStrings = AppLocalizationsKo();
