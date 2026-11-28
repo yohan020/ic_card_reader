@@ -14,6 +14,7 @@ export const issueTypeLabels = Object.freeze({
   STATION_NOT_RESOLVED: '역명이 표시되지 않음',
   BUS_COMPANY_NOT_RESOLVED: '버스 회사 정보가 없거나 잘못됨',
   KOREAN_STATION_NAME_REQUEST: '역명 한글 표기 추가 요청',
+  ENGLISH_STATION_NAME_REQUEST: '역명 영어 표기 추가 요청',
   WRONG_TRANSACTION_TYPE: '이용 유형이 잘못됨',
   WRONG_AMOUNT_OR_BALANCE: '금액 또는 잔액이 잘못됨',
   OTHER: '기타 문제',
@@ -154,10 +155,11 @@ export function reportFields(report) {
     ]
   }
 
-  if (report.issue_type === 'KOREAN_STATION_NAME_REQUEST') {
+  if (report.issue_type === 'KOREAN_STATION_NAME_REQUEST' ||
+      report.issue_type === 'ENGLISH_STATION_NAME_REQUEST') {
     return [
       ...fields,
-      ...koreanStationNameFields(payload),
+      ...stationNameRequestFields(payload, report.issue_type),
       ...environmentFields(payload),
     ]
   }
@@ -236,23 +238,25 @@ function environmentFields(payload) {
   ]
 }
 
-function koreanStationNameFields(payload) {
-  const legacyName = nonEmptyText(payload.suggestedKoreanStationName)
+function stationNameRequestFields(payload, issueType) {
+  const english = issueType === 'ENGLISH_STATION_NAME_REQUEST'
+  const languageLabel = english ? '영어 표기' : '한글 표기'
+  const legacyName = english ? null : nonEmptyText(payload.suggestedKoreanStationName)
   const scope = payload.stationIssueScope
   const fields = [['역명 지정 범위', stationIssueScopeLabel(scope)]]
-  for (const direction of stationDirections('KOREAN_STATION_NAME_REQUEST', scope)) {
+  for (const direction of stationDirections(issueType, scope)) {
     const isBoarding = direction === 'boarding'
     const label = isBoarding ? '승차역' : '하차역'
-    const name = nonEmptyText(isBoarding
-      ? payload.suggestedKoreanBoardingStationName
-      : payload.suggestedKoreanAlightingStationName) ??
+    const name = nonEmptyText(english
+      ? (isBoarding ? payload.suggestedEnglishBoardingStationName : payload.suggestedEnglishAlightingStationName)
+      : (isBoarding ? payload.suggestedKoreanBoardingStationName : payload.suggestedKoreanAlightingStationName)) ??
       ((isBoarding && scope === 'BOARDING') || (!isBoarding && scope === 'ALIGHTING')
         ? legacyName
         : null)
     fields.push(
       [`파서 확인 ${label}`, currentStationName(payload, direction) ?? 'null'],
       [`${label} 코드 (10진수)`, decimalStationCodeLabel(payload, direction) ?? '확인 불가'],
-      [`제안 ${label} 한글 표기`, name ?? '입력 없음'],
+      [`제안 ${label} ${languageLabel}`, name ?? '입력 없음'],
       [`파서 확인 ${label} 노선`, currentStationLineName(payload, direction) ?? 'null'],
     )
   }

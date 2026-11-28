@@ -1,0 +1,344 @@
+{
+  "checked": "2026-11-20",
+  "id": "N02-5a6263f34a45",
+  "operator": "福岡市交通局",
+  "closed": false,
+  "officialOrder": "https://subway.city.fukuoka.lg.jp/schedule/",
+  "colorSource": "https://subway.city.fukuoka.lg.jp/subway/about/pdf/subway_all.pdf",
+  "hakataTransferSource": "https://subway.city.fukuoka.lg.jp/utility/qa.php",
+  "coordinateSource": "Wikidata P625 (CC0)",
+  "excludedCodes": [
+    "0/6/39",
+    "0/70/100",
+    "0/128/251",
+    "3/215/103",
+    "3/233/35"
+  ],
+  "rows": [
+    {
+      "number": "N01",
+      "id": "stamp:02a6bb210f1a2dfc",
+      "japanese": "橋本",
+      "korean": "하시모토",
+      "english": "Hashimoto",
+      "cardCodes": [
+        "3/233/1"
+      ],
+      "coordinate": {
+        "lat": 33.55527778,
+        "lon": 130.32111111,
+        "qid": "Q4357053"
+      },
+      "art": "fukuoka-nanakuma-hashimoto",
+      "motifKo": "이모리산의 오솔길",
+      "motifEn": "Trail on Mount Iimori"
+    },
+    {
+      "number": "N02",
+      "id": "stamp:ae6a6b87a389292c",
+      "japanese": "次郎丸",
+      "korean": "지로마루",
+      "english": "Jiromaru",
+      "cardCodes": [
+        "3/233/3"
+      ],
+      "coordinate": {
+        "lat": 33.5525,
+        "lon": 130.3297,
+        "qid": "Q4357306"
+      },
+      "art": "fukuoka-nanakuma-jiromaru",
+      "motifKo": "강가의 징검다리",
+      "motifEn": "Riverside stepping stones"
+    },
+    {
+      "number": "N03",
+      "id": "stamp:2a9363de9e65301f",
+      "japanese": "賀茂",
+      "korean": "가모",
+      "english": "Kamo",
+      "cardCodes": [
+        "3/233/5"
+      ],
+      "coordinate": {
+        "lat": 33.5505,
+        "lon": 130.3377,
+        "qid": "Q4357317"
+      },
+      "art": "fukuoka-nanakuma-kamo",
+      "motifKo": "가모 신사의 돌 도리이",
+      "motifEn": "Stone torii at Kamo Shrine"
+    },
+    {
+      "number": "N04",
+      "id": "stamp:9a0d5d0e04c12ded",
+      "japanese": "野芥",
+      "korean": "노케",
+      "english": "Noke",
+      "cardCodes": [
+        "3/233/7"
+      ],
+      "coordinate": {
+        "lat": 33.5484,
+        "lon": 130.3472,
+        "qid": "Q4357433"
+      },
+      "art": "fukuoka-nanakuma-noke",
+      "motifKo": "들길의 고사리 새순",
+      "motifEn": "Fern sprouts by a field path"
+    },
+    {
+      "number": "N05",
+      "id": "stamp:6fbe58418c92222f",
+      "japanese": "梅林",
+      "korean": "우메바야시",
+      "english": "Umebayashi",
+      "cardCodes": [
+        "3/233/9"
+      ],
+      "coordinate": {
+        "lat": 33.5458,
+        "lon": 130.355,
+        "qid": "Q4357482"
+      },
+      "art": "fukuoka-nanakuma-umebayashi",
+      "motifKo": "매화 가지",
+      "motifEn": "Plum blossom branch"
+    },
+    {
+      "number": "N06",
+      "id": "stamp:8bef86963ffcbcd5",
+      "japanese": "福大前",
+      "korean": "후쿠다이마에",
+      "english": "Fukudai-mae",
+      "cardCodes": [
+        "3/233/11"
+      ],
+      "coordinate": {
+        "lat": 33.5473,
+        "lon": 130.3621,
+        "qid": "Q4357312"
+      },
+      "art": "fukuoka-nanakuma-fukudaimae",
+      "motifKo": "대학 강의 노트",
+      "motifEn": "University lecture notebook"
+    },
+    {
+      "number": "N07",
+      "id": "stamp:c2817d6c2ff622a0",
+      "japanese": "七隈",
+      "korean": "나나쿠마",
+      "english": "Nanakuma",
+      "cardCodes": [
+        "3/233/13"
+      ],
+      "coordinate": {
+        "lat": 33.5528,
+        "lon": 130.3614,
+        "qid": "Q4357056"
+      },
+      "art": "fukuoka-nanakuma-nanakuma",
+      "motifKo": "나나쿠마선 지하철",
+      "motifEn": "Nanakuma Line subway train"
+    },
+    {
+      "number": "N08",
+      "id": "stamp:a2e1861f9da4cbb3",
+      "japanese": "金山",
+      "korean": "가나야마",
+      "english": "Kanayama",
+      "cardCodes": [
+        "3/233/15"
+      ],
+      "coordinate": {
+        "lat": 33.55944444,
+        "lon": 130.36166667,
+        "qid": "Q855737"
+      },
+      "art": "fukuoka-nanakuma-kanayama",
+      "motifKo": "금빛 광석에서 착안한 결정",
+      "motifEn": "Gold-ore inspired crystal"
+    },
+    {
+      "number": "N09",
+      "id": "stamp:ff37e95fe5845d23",
+      "japanese": "茶山",
+      "korean": "차야마",
+      "english": "Chayama",
+      "cardCodes": [
+        "3/233/17"
+      ],
+      "coordinate": {
+        "lat": 33.56611111,
+        "lon": 130.36555556,
+        "qid": "Q4357049"
+      },
+      "art": "fukuoka-nanakuma-chayama",
+      "motifKo": "찻잎과 찻잔",
+      "motifEn": "Tea leaves and cup"
+    },
+    {
+      "number": "N10",
+      "id": "stamp:9ecd6b909e1e7cfd",
+      "japanese": "別府",
+      "korean": "베후",
+      "english": "Befu",
+      "cardCodes": [
+        "3/233/19"
+      ],
+      "coordinate": {
+        "lat": 33.57416667,
+        "lon": 130.36972222,
+        "qid": "Q4357195"
+      },
+      "art": "fukuoka-nanakuma-befu",
+      "motifKo": "동네 자전거",
+      "motifEn": "Neighborhood bicycle"
+    },
+    {
+      "number": "N11",
+      "id": "stamp:098d4f753ea0e4d5",
+      "japanese": "六本松",
+      "korean": "롯폰마쓰",
+      "english": "Ropponmatsu",
+      "cardCodes": [
+        "3/233/21"
+      ],
+      "coordinate": {
+        "lat": 33.5777,
+        "lon": 130.3771,
+        "qid": "Q4357453"
+      },
+      "art": "fukuoka-nanakuma-ropponmatsu",
+      "motifKo": "후쿠오카시 과학관의 플라네타륨",
+      "motifEn": "Science Museum planetarium"
+    },
+    {
+      "number": "N12",
+      "id": "stamp:94cad4e0d231b764",
+      "japanese": "桜坂",
+      "korean": "사쿠라자카",
+      "english": "Sakurazaka",
+      "cardCodes": [
+        "3/233/23"
+      ],
+      "coordinate": {
+        "lat": 33.577,
+        "lon": 130.3871,
+        "qid": "Q4357463"
+      },
+      "art": "fukuoka-nanakuma-sakurazaka",
+      "motifKo": "벚꽃이 있는 언덕길",
+      "motifEn": "Cherry blossom on a sloping path"
+    },
+    {
+      "number": "N13",
+      "id": "stamp:1fd53decf2f73475",
+      "japanese": "薬院大通",
+      "korean": "야쿠인오도리",
+      "english": "Yakuin-odori",
+      "cardCodes": [
+        "3/233/25"
+      ],
+      "coordinate": {
+        "lat": 33.5804,
+        "lon": 130.396,
+        "qid": "Q4357438"
+      },
+      "art": "fukuoka-nanakuma-yakuin-odori",
+      "motifKo": "동식물원 나들이의 기린",
+      "motifEn": "Zoo giraffe"
+    },
+    {
+      "number": "N14",
+      "id": "stamp:32706f4ff4755977",
+      "japanese": "薬院",
+      "korean": "야쿠인",
+      "english": "Yakuin",
+      "cardCodes": [
+        "3/233/27"
+      ],
+      "coordinate": {
+        "lat": 33.5819,
+        "lon": 130.402,
+        "qid": "Q995628"
+      },
+      "art": "fukuoka-nanakuma-yakuin",
+      "motifKo": "역명에서 착안한 약절구",
+      "motifEn": "Apothecary mortar and pestle"
+    },
+    {
+      "number": "N15",
+      "id": "stamp:b8d0d6df0d7b6087",
+      "japanese": "渡辺通",
+      "korean": "와타나베도리",
+      "english": "Watanabe-dori",
+      "cardCodes": [
+        "3/233/29"
+      ],
+      "coordinate": {
+        "lat": 33.584,
+        "lon": 130.405,
+        "qid": "Q4357440"
+      },
+      "art": "fukuoka-nanakuma-watanabe-dori",
+      "motifKo": "대로의 가로등",
+      "motifEn": "Boulevard street lamp"
+    },
+    {
+      "number": "N16",
+      "id": "stamp:7b8e23236afb4576",
+      "japanese": "天神南",
+      "korean": "텐진미나미",
+      "english": "Tenjin-minami",
+      "cardCodes": [
+        "3/233/31"
+      ],
+      "coordinate": {
+        "lat": 33.5886,
+        "lon": 130.40238,
+        "qid": "Q4357192"
+      },
+      "art": "fukuoka-nanakuma-tenjin-minami",
+      "motifKo": "텐진 지하상가의 아치",
+      "motifEn": "Tenjin Underground Mall arch"
+    },
+    {
+      "number": "N17",
+      "id": "stamp:6c6a8e20493453c3",
+      "japanese": "櫛田神社前",
+      "korean": "구시다진자마에",
+      "english": "Kushida Shrine",
+      "cardCodes": [
+        "3/233/33"
+      ],
+      "coordinate": {
+        "lat": 33.591333333,
+        "lon": 130.411583333,
+        "qid": "Q107395376"
+      },
+      "art": "fukuoka-nanakuma-kushida-jinjamae",
+      "motifKo": "구시다 신사의 장식 밧줄",
+      "motifEn": "Sacred rope at Kushida Shrine"
+    },
+    {
+      "number": "N18",
+      "id": "stamp:64af5c3c631dfd8d",
+      "japanese": "博多",
+      "korean": "하카타",
+      "english": "Hakata",
+      "cardCodes": [
+        "3/231/21"
+      ],
+      "coordinate": {
+        "lat": 33.590075,
+        "lon": 130.420745,
+        "qid": "Q124368779"
+      },
+      "art": "fukuoka-airport-hakata",
+      "motifKo": "하카타 직조 북",
+      "motifEn": "Hakata weaving shuttle",
+      "sharedAirportStation": true
+    }
+  ]
+}

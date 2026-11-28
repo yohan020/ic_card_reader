@@ -1,5 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@^2'
 import { clampInteger } from './query_parameters.mjs'
+import { listCardSupportReports, updateCardSupportReport } from './card_support_admin.mjs'
 
 const reviewStatuses = new Set([
   'RECEIVED',
@@ -17,6 +18,7 @@ const issueTypes = new Set([
   'STATION_NOT_RESOLVED',
   'BUS_COMPANY_NOT_RESOLVED',
   'KOREAN_STATION_NAME_REQUEST',
+  'ENGLISH_STATION_NAME_REQUEST',
   'WRONG_TRANSACTION_TYPE',
   'WRONG_AMOUNT_OR_BALANCE',
   'OTHER',
@@ -37,6 +39,22 @@ Deno.serve(async (request) => {
   const authorization = await authorizeAdministrator(request)
   if ('response' in authorization) {
     return withCors(authorization.response, corsHeaders)
+  }
+
+  // Both queues pass the same administrator authorization first.
+  const queue = new URL(request.url).searchParams.get('queue')
+  if (queue !== null && queue !== 'card-support') {
+    return withCors(jsonResponse({ error: 'INVALID_QUEUE' }, 400), corsHeaders)
+  }
+  if (queue === 'card-support') {
+    if (request.method === 'GET') {
+      return withCors(await listCardSupportReports(request, authorization.adminClient), corsHeaders)
+    }
+    if (request.method === 'PATCH') {
+      return withCors(await updateCardSupportReport(request,
+        authorization.adminClient, authorization.userId), corsHeaders)
+    }
+    return withCors(jsonResponse({ error: 'METHOD_NOT_ALLOWED' }, 405), corsHeaders)
   }
 
   if (request.method === 'GET') {

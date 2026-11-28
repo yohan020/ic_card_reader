@@ -1,0 +1,503 @@
+{
+  "checked": "2026-11-25",
+  "id": "service:nankai:kansai-airport-access",
+  "operator": "南海電気鉄道",
+  "region": "kansai",
+  "displayNameCandidate": {
+    "ko": "난카이 공항철도",
+    "ja": "南海空港アクセス",
+    "en": "Nankai Airport Access"
+  },
+  "officialSources": {
+    "main": "https://www.nankai.co.jp/traffic/railway.html",
+    "airport": "https://www.nankai.co.jp/traffic/railway.html?line=airport_line",
+    "rapit": "https://www.nankai.co.jp/traffic/express/rapit.html",
+    "map": "https://www.nankai.co.jp/sites/default/files/imce/pdf/lib/traffic/railmap/pdf/routemap_nankailine_250401.pdf",
+    "ic": "https://www.nankai.co.jp/traffic/guide.html"
+  },
+  "phaseOneRecommended": true,
+  "appIntegrated": true,
+  "stations": [
+    {
+      "number": "NK01",
+      "scope": "airport-service",
+      "japanese": "難波",
+      "japaneseDisplay": "なんば",
+      "korean": "난바",
+      "english": "Namba",
+      "id": "stamp:b22a1305bc932673",
+      "cardCodes": [
+        "2/177/1"
+      ],
+      "lat": 34.663411111,
+      "lon": 135.501911111,
+      "qid": "Q20079977"
+    },
+    {
+      "number": "NK02",
+      "scope": "koya-passenger-service-only",
+      "japanese": "今宮戎",
+      "japaneseDisplay": "今宮戎",
+      "korean": "이마미야에비스",
+      "english": "Imamiyaebisu",
+      "id": "stamp:2ae5760a77e5fe13",
+      "cardCodes": [
+        "2/177/3"
+      ],
+      "lat": 34.655102,
+      "lon": 135.501603,
+      "qid": "Q6003186"
+    },
+    {
+      "number": "NK03",
+      "scope": "airport-service",
+      "japanese": "新今宮",
+      "japaneseDisplay": "新今宮",
+      "korean": "신이마미야",
+      "english": "Shin-Imamiya",
+      "id": "stamp:9947ec28f022331f",
+      "cardCodes": [
+        "2/177/5"
+      ],
+      "lat": 34.6502,
+      "lon": 135.501,
+      "qid": "Q59349"
+    },
+    {
+      "number": "NK04",
+      "scope": "koya-passenger-service-only",
+      "japanese": "萩ノ茶屋",
+      "japaneseDisplay": "萩ノ茶屋",
+      "korean": "하기노차야",
+      "english": "Haginochaya",
+      "id": "stamp:4077e4a149290cf2",
+      "cardCodes": [
+        "2/177/7"
+      ],
+      "lat": 34.64575,
+      "lon": 135.49911111,
+      "qid": "Q5215898"
+    },
+    {
+      "number": "NK05",
+      "scope": "airport-service",
+      "japanese": "天下茶屋",
+      "japaneseDisplay": "天下茶屋",
+      "korean": "덴가차야",
+      "english": "Tengachaya",
+      "id": "stamp:3df581c7600c7535",
+      "cardCodes": [
+        "2/177/9"
+      ],
+      "lat": 34.637125,
+      "lon": 135.49666,
+      "qid": "Q124608605"
+    },
+    {
+      "number": "NK06",
+      "scope": "corridor-local",
+      "japanese": "岸里玉出",
+      "japaneseDisplay": "岸里玉出",
+      "korean": "기시노사토다마데",
+      "english": "Kishinosato-Tamade",
+      "id": "stamp:0ca24fa25823987e",
+      "cardCodes": [
+        "2/177/11",
+        "2/178/11"
+      ],
+      "lat": 34.62919444,
+      "lon": 135.49463889,
+      "qid": "Q6416603"
+    },
+    {
+      "number": "NK07",
+      "scope": "corridor-local",
+      "japanese": "粉浜",
+      "japaneseDisplay": "粉浜",
+      "korean": "고하마",
+      "english": "Kohama",
+      "id": "stamp:45d40a2bd3bacac4",
+      "cardCodes": [
+        "2/177/15"
+      ],
+      "lat": 34.61820833,
+      "lon": 135.49185278,
+      "qid": "Q6425907"
+    },
+    {
+      "number": "NK08",
+      "scope": "corridor-local",
+      "japanese": "住吉大社",
+      "japaneseDisplay": "住吉大社",
+      "korean": "스미요시타이샤",
+      "english": "Sumiyoshitaisha",
+      "id": "stamp:1e1364b7a796c7f7",
+      "cardCodes": [
+        "2/177/17"
+      ],
+      "lat": 34.6128,
+      "lon": 135.49,
+      "qid": "Q7637174"
+    },
+    {
+      "number": "NK09",
+      "scope": "corridor-local",
+      "japanese": "住ノ江",
+      "japaneseDisplay": "住ノ江",
+      "korean": "스미노에",
+      "english": "Suminoe",
+      "id": "stamp:749a5d8a035252cc",
+      "cardCodes": [
+        "2/177/19"
+      ],
+      "lat": 34.6052,
+      "lon": 135.487,
+      "qid": "Q7637134"
+    },
+    {
+      "number": "NK10",
+      "scope": "corridor-local",
+      "japanese": "七道",
+      "japaneseDisplay": "七道",
+      "korean": "시치도",
+      "english": "Shichido",
+      "id": "stamp:6581b9a342dbd04d",
+      "cardCodes": [
+        "2/177/21"
+      ],
+      "lat": 34.592354,
+      "lon": 135.480579,
+      "qid": "Q5567705"
+    },
+    {
+      "number": "NK11",
+      "scope": "airport-service",
+      "japanese": "堺",
+      "japaneseDisplay": "堺",
+      "korean": "사카이",
+      "english": "Sakai",
+      "id": "stamp:29f864a1fa8ff3eb",
+      "cardCodes": [
+        "2/177/23"
+      ],
+      "lat": 34.58169167,
+      "lon": 135.46895833,
+      "qid": "Q7402765"
+    },
+    {
+      "number": "NK12",
+      "scope": "corridor-local",
+      "japanese": "湊",
+      "japaneseDisplay": "湊",
+      "korean": "미나토",
+      "english": "Minato",
+      "id": "stamp:2603e6260eba7b5c",
+      "cardCodes": [
+        "2/177/25"
+      ],
+      "lat": 34.570631,
+      "lon": 135.460039,
+      "qid": "Q6863257"
+    },
+    {
+      "number": "NK13",
+      "scope": "corridor-local",
+      "japanese": "石津川",
+      "japaneseDisplay": "石津川",
+      "korean": "이시즈가와",
+      "english": "Ishizugawa",
+      "id": "stamp:3b8fcd7165b15fbe",
+      "cardCodes": [
+        "2/177/27"
+      ],
+      "lat": 34.559335,
+      "lon": 135.453092,
+      "qid": "Q6080457"
+    },
+    {
+      "number": "NK14",
+      "scope": "corridor-local",
+      "japanese": "諏訪ノ森",
+      "japaneseDisplay": "諏訪ノ森",
+      "korean": "스와노모리",
+      "english": "Suwanomori",
+      "id": "stamp:c22b2d53fb7ed338",
+      "cardCodes": [
+        "2/177/29"
+      ],
+      "lat": 34.552,
+      "lon": 135.449,
+      "qid": "Q3022451"
+    },
+    {
+      "number": "NK15",
+      "scope": "corridor-local",
+      "japanese": "浜寺公園",
+      "japaneseDisplay": "浜寺公園",
+      "korean": "하마데라코엔",
+      "english": "Hamaderakoen",
+      "id": "stamp:e1c9525490672caa",
+      "cardCodes": [
+        "2/177/31"
+      ],
+      "lat": 34.540925,
+      "lon": 135.444411,
+      "qid": "Q5643976"
+    },
+    {
+      "number": "NK16",
+      "scope": "airport-service",
+      "japanese": "羽衣",
+      "japaneseDisplay": "羽衣",
+      "korean": "하고로모",
+      "english": "Hagoromo",
+      "id": "stamp:9009d85740980fb9",
+      "cardCodes": [
+        "2/177/33"
+      ],
+      "lat": 34.534473,
+      "lon": 135.441813,
+      "qid": "Q11610370"
+    },
+    {
+      "number": "NK17",
+      "scope": "corridor-local",
+      "japanese": "高石",
+      "japaneseDisplay": "高石",
+      "korean": "다카이시",
+      "english": "Takaishi",
+      "id": "stamp:fe1c69335d8793b7",
+      "cardCodes": [
+        "2/177/35"
+      ],
+      "lat": 34.5218,
+      "lon": 135.433,
+      "qid": "Q7677086"
+    },
+    {
+      "number": "NK18",
+      "scope": "corridor-local",
+      "japanese": "北助松",
+      "japaneseDisplay": "北助松",
+      "korean": "기타스케마쓰",
+      "english": "Kita-Sukematsu",
+      "id": "stamp:fb384115580db6d7",
+      "cardCodes": [
+        "2/177/37"
+      ],
+      "lat": 34.515013,
+      "lon": 135.423368,
+      "qid": "Q11401170"
+    },
+    {
+      "number": "NK19",
+      "scope": "corridor-local",
+      "japanese": "松ノ浜",
+      "japaneseDisplay": "松ノ浜",
+      "korean": "마쓰노하마",
+      "english": "Matsunohama",
+      "id": "stamp:84cfc9eb7cda55dc",
+      "cardCodes": [
+        "2/177/39"
+      ],
+      "lat": 34.509112,
+      "lon": 135.41534,
+      "qid": "Q6788172"
+    },
+    {
+      "number": "NK20",
+      "scope": "airport-service",
+      "japanese": "泉大津",
+      "japaneseDisplay": "泉大津",
+      "korean": "이즈미오쓰",
+      "english": "Izumiotsu",
+      "id": "stamp:cf5d049132713135",
+      "cardCodes": [
+        "2/177/41"
+      ],
+      "lat": 34.503192,
+      "lon": 135.406878,
+      "qid": "Q6102379"
+    },
+    {
+      "number": "NK21",
+      "scope": "corridor-local",
+      "japanese": "忠岡",
+      "japaneseDisplay": "忠岡",
+      "korean": "다다오카",
+      "english": "Tadaoka",
+      "id": "stamp:4efb822b175d7830",
+      "cardCodes": [
+        "2/177/43"
+      ],
+      "lat": 34.4884,
+      "lon": 135.398,
+      "qid": "Q7674341"
+    },
+    {
+      "number": "NK22",
+      "scope": "airport-service",
+      "japanese": "春木",
+      "japaneseDisplay": "春木",
+      "korean": "하루키",
+      "english": "Haruki",
+      "id": "stamp:dc55c503bedcebf9",
+      "cardCodes": [
+        "2/177/45"
+      ],
+      "lat": 34.477165,
+      "lon": 135.391664,
+      "qid": "Q5675723"
+    },
+    {
+      "number": "NK23",
+      "scope": "corridor-local",
+      "japanese": "和泉大宮",
+      "japaneseDisplay": "和泉大宮",
+      "korean": "이즈미오미야",
+      "english": "Izumi-Omiya",
+      "id": "stamp:3b4c6221781ca488",
+      "cardCodes": [
+        "2/177/47"
+      ],
+      "lat": 34.467489,
+      "lon": 135.384497,
+      "qid": "Q6102276"
+    },
+    {
+      "number": "NK24",
+      "scope": "airport-service",
+      "japanese": "岸和田",
+      "japaneseDisplay": "岸和田",
+      "korean": "기시와다",
+      "english": "Kishiwada",
+      "id": "stamp:368d74209119dac0",
+      "cardCodes": [
+        "2/177/49"
+      ],
+      "lat": 34.4602644,
+      "lon": 135.3780842,
+      "qid": "Q6416611"
+    },
+    {
+      "number": "NK25",
+      "scope": "corridor-local",
+      "japanese": "蛸地蔵",
+      "japaneseDisplay": "蛸地蔵",
+      "korean": "다코지조",
+      "english": "Takojizo",
+      "id": "stamp:a0410d3dc1f38cd2",
+      "cardCodes": [
+        "2/177/51"
+      ],
+      "lat": 34.4563,
+      "lon": 135.37,
+      "qid": "Q7678465"
+    },
+    {
+      "number": "NK26",
+      "scope": "airport-service",
+      "japanese": "貝塚",
+      "japaneseDisplay": "貝塚",
+      "korean": "가이즈카",
+      "english": "Kaizuka",
+      "id": "stamp:54019e40f115b24d",
+      "cardCodes": [
+        "2/177/53"
+      ],
+      "lat": 34.445499,
+      "lon": 135.357678,
+      "qid": "Q6348761"
+    },
+    {
+      "number": "NK27",
+      "scope": "corridor-local",
+      "japanese": "二色浜",
+      "japaneseDisplay": "二色浜",
+      "korean": "니시키노하마",
+      "english": "Nishikinohama",
+      "id": "stamp:e1bcfc22303594a8",
+      "cardCodes": [
+        "2/177/55"
+      ],
+      "lat": 34.432762,
+      "lon": 135.345251,
+      "qid": "Q11371769"
+    },
+    {
+      "number": "NK28",
+      "scope": "corridor-local",
+      "japanese": "鶴原",
+      "japaneseDisplay": "鶴原",
+      "korean": "쓰루하라",
+      "english": "Tsuruhara",
+      "id": "stamp:8e103e64947f677b",
+      "cardCodes": [
+        "2/177/57"
+      ],
+      "lat": 34.4264,
+      "lon": 135.338,
+      "qid": "Q7850278"
+    },
+    {
+      "number": "NK29",
+      "scope": "corridor-local",
+      "japanese": "井原里",
+      "japaneseDisplay": "井原里",
+      "korean": "이하라노사토",
+      "english": "Iharanosato",
+      "id": "stamp:b202f302d2054d2b",
+      "cardCodes": [
+        "2/177/59"
+      ],
+      "lat": 34.419826,
+      "lon": 135.330757,
+      "qid": "Q11373396"
+    },
+    {
+      "number": "NK30",
+      "scope": "airport-service",
+      "japanese": "泉佐野",
+      "japaneseDisplay": "泉佐野",
+      "korean": "이즈미사노",
+      "english": "Izumisano",
+      "id": "stamp:add35aa525d1a707",
+      "cardCodes": [
+        "2/177/61"
+      ],
+      "lat": 34.41126944,
+      "lon": 135.3171,
+      "qid": "Q6102374"
+    },
+    {
+      "number": "NK31",
+      "scope": "airport-service",
+      "japanese": "りんくうタウン",
+      "japaneseDisplay": "りんくうタウン",
+      "korean": "린쿠타운",
+      "english": "Rinku Town",
+      "id": "stamp:bf8288905afc3d66",
+      "cardCodes": [
+        "2/183/3"
+      ],
+      "lat": 34.41045556,
+      "lon": 135.29989167,
+      "qid": "Q856990"
+    },
+    {
+      "number": "NK32",
+      "scope": "airport-service",
+      "japanese": "関西空港",
+      "japaneseDisplay": "関西空港",
+      "korean": "간사이공항",
+      "english": "Kansai Airport",
+      "id": "stamp:3786c1db75674ff9",
+      "cardCodes": [
+        "2/183/5"
+      ],
+      "lat": 34.435889,
+      "lon": 135.243472,
+      "qid": "Q844023"
+    }
+  ]
+}

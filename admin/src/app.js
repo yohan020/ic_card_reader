@@ -1,4 +1,5 @@
 import { adminConfig } from '../config.js'
+import { createCardSupportAdmin } from './card-support-admin.mjs'
 import {
   filterReports,
   formatCurrency,
@@ -15,6 +16,7 @@ import {
 } from './domain.mjs'
 
 const sessionKey = 'ic-card-admin-session'
+let activeQueue = 'history'
 const state = {
   session: readSession(),
   reports: [],
@@ -44,9 +46,42 @@ const elements = Object.fromEntries(
   ].map((id) => [id, document.getElementById(id)]),
 )
 
+const supportAdmin = createCardSupportAdmin({
+  request: adminRequest,
+  onSessionExpired: (error) => {
+    signOut()
+    setLoginError(error.status === 403 ? '이 계정에는 관리자 권한이 없습니다.' : '세션이 만료되었습니다. 다시 로그인해 주세요.')
+  },
+})
+const queueTabs = ['history', 'support'].map(name => document.getElementById(`${name}-tab`))
+for (const [index, tab] of queueTabs.entries()) {
+  tab.addEventListener('click', () => selectQueue(index === 0 ? 'history' : 'support'))
+  tab.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+    event.preventDefault()
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1 - index
+    queueTabs[next].focus()
+    selectQueue(next === 0 ? 'history' : 'support')
+  })
+}
+
+function selectQueue(queue, refresh = true) {
+  activeQueue = queue
+  for (const [index, name] of ['history', 'support'].entries()) {
+    const selected = name === queue
+    queueTabs[index].setAttribute('aria-selected', String(selected))
+    queueTabs[index].tabIndex = selected ? 0 : -1
+    document.getElementById(`${name}-queue`).hidden = !selected
+  }
+  if (refresh) {
+    if (queue === 'support') supportAdmin.load()
+    else loadReports()
+  }
+}
+
 elements['login-form'].addEventListener('submit', signIn)
 elements['logout-button'].addEventListener('click', signOut)
-elements['refresh-button'].addEventListener('click', loadReports)
+elements['refresh-button'].addEventListener('click', () => activeQueue === 'support' ? supportAdmin.load() : loadReports())
 elements['review-form'].addEventListener('submit', saveReview)
 elements['reporter-block-button'].addEventListener('click', toggleReporterBlock)
 elements['bulk-open-button'].addEventListener('click', openBulkConfirmation)
@@ -111,6 +146,7 @@ async function signIn(event) {
 }
 
 function signOut() {
+  supportAdmin.reset()
   sessionStorage.removeItem(sessionKey)
   state.session = null
   state.reports = []
@@ -589,6 +625,7 @@ function showLogin() {
 }
 
 function showDashboard(email) {
+  selectQueue('history', false)
   elements['login-view'].hidden = true
   elements['dashboard-view'].hidden = false
   elements['admin-email'].textContent = email
@@ -626,6 +663,10 @@ function apiErrorMessage(code) {
     INVALID_SESSION: '세션이 만료되었습니다.',
     ADMIN_ACCESS_REQUIRED: '관리자 권한이 없습니다.',
     LIST_FAILED: '문의 목록을 읽지 못했습니다.',
+    SUPPORT_LIST_FAILED: '카드 인식 문의 목록을 읽지 못했습니다. 관리자 함수와 DB 배포 상태를 확인해 주세요.',
+    SUPPORT_UPDATE_FAILED: '카드 인식 문의의 상태를 저장하지 못했습니다.',
+    INVALID_QUEUE: '관리자 함수 업데이트가 필요합니다.',
+    INVALID_SUPPORT_REVIEW: '카드 인식 문의의 변경 내용을 확인해 주세요.',
     UPDATE_FAILED: '문의 상태를 저장하지 못했습니다.',
     BULK_UPDATE_FAILED: '문의 상태를 한꺼번에 저장하지 못했습니다.',
     REPORT_NOT_FOUND: '문의가 이미 삭제되었거나 존재하지 않습니다.',

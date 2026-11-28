@@ -1,0 +1,64 @@
+{
+  "route": "Meitetsu Airport Line",
+  "operator": "名古屋鉄道",
+  "source": "https://www.meitetsu.co.jp/train/station_info/line07/",
+  "stations": [
+    {
+      "number": "TA22",
+      "japanese": "常滑",
+      "korean": "도코나메",
+      "english": "Tokoname",
+      "code": [
+        1,
+        172,
+        52
+      ],
+      "archiveId": "stamp:f9297887c8345ce8",
+      "lat": 34.8913,
+      "lon": 136.835,
+      "qid": "Q7813672",
+      "motif": "도칸자카의 도자기 토관 담장",
+      "source": "https://tokoname-kankou.net/spot/detail/1/",
+      "id": "meitetsu-airport-tokoname",
+      "prompt": "Create ONLY the pictogram for an original Japanese railway travel rubber stamp. Motif: a close-up of Tokoname's Dokanzaka pottery alley: a low receding retaining wall with three very prominent round open clay pipe mouths facing the viewer, two smaller round shochu jar bases above, and just two short sloping lane lines beside the wall. Make the open pottery pipe circles the main focal point. No house or bells. Strict flat monochrome terracotta #A74E3B medium bold continuous linework, transparent negative spaces and genuinely transparent alpha background. Sparse confident strokes, clear pictogram, readable at 60 pixel width. Center a single wider-than-tall subject in the middle with empty padding all around. No circular stamp border, no words, numbers, typography or characters; the app adds its own circular border and station name separately. No background shape, white fill, shading, textures, grain, gradients, mockup or photography."
+    },
+    {
+      "number": "TA23",
+      "japanese": "りんくう常滑",
+      "korean": "린쿠도코나메",
+      "english": "Rinku Tokoname",
+      "code": [
+        1,
+        172,
+        54
+      ],
+      "archiveId": "stamp:fe19399513427b51",
+      "lat": 34.8795,
+      "lon": 136.8282,
+      "qid": "Q7335070",
+      "motif": "린쿠 해변의 모래사장과 물결",
+      "source": "https://www.tokoname-kankou.net/spot/detail/17/",
+      "id": "meitetsu-airport-rinku-tokoname",
+      "prompt": "Create ONLY the pictogram for an original Japanese railway travel rubber stamp. Motif: Tokoname Rinku Beach: a clear coastal scene with a distinctive sweeping crescent beach shoreline leading towards the horizon, two simple wave lines on the water, a small round sun near the low horizon. No buildings, planes, text, birds, palm trees, parasols or extra details. Strict flat monochrome terracotta #A74E3B medium bold continuous linework, transparent negative spaces and genuinely transparent alpha background. Sparse confident strokes, clear pictogram, readable at 60 pixel width. Center a single wider-than-tall subject in the middle with empty padding all around. No circular stamp border, no words, numbers, typography or characters; the app adds its own circular border and station name separately. No background shape, white fill, shading, textures, grain, gradients, mockup or photography."
+    },
+    {
+      "number": "TA24",
+      "japanese": "中部国際空港",
+      "korean": "주부국제공항",
+      "english": "Central Japan International Airport",
+      "code": [
+        1,
+        172,
+        56
+      ],
+      "archiveId": "stamp:c1e01bdaf93323a8",
+      "lat": 34.8595,
+      "lon": 136.8165,
+      "qid": "Q5061298",
+      "motif": "플라이트 오브 드림스의 787 시험 초호기",
+      "source": "https://www.centrair.jp/corporate/sustainability/community/field-trip/area.html",
+      "id": "meitetsu-airport-central-japan-international-airport",
+      "prompt": "Create ONLY the pictogram for an original Japanese railway travel rubber stamp. Motif: Flight of Dreams (Centrair) Boeing 787 test prototype displayed inside an aviation hangar. Show the widebody aircraft nose in striking front three-quarter view, swept cockpit windows and one clearly visible large circular turbofan connected to the wing; behind it add only one small angular hangar roof outline that leaves plenty of blank space. The jet is on display, not taking off. No marks or logos. Strict flat monochrome terracotta #A74E3B medium bold continuous linework, transparent negative spaces and genuinely transparent alpha background. Sparse confident strokes, clear pictogram, readable at 60 pixel width. Center a single wider-than-tall subject in the middle with empty padding all around. No circular stamp border, no words, numbers, typography or characters; the app adds its own circular border and station name separately. No background shape, white fill, shading, textures, grain, gradients, mockup or photography."
+    }
+  ]
+}

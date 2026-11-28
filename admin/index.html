@@ -17,7 +17,7 @@
         <p class="eyebrow">LOCAL ADMIN</p>
         <h1>문의 관리</h1>
         <p class="login-description">
-          일본 교통카드 리더에 접수된 익명 오류 제보를 localhost에서만 확인합니다.
+          이용내역 오류 제보와 카드 인식 문의를 localhost에서만 확인합니다.
         </p>
         <form id="login-form" class="login-form">
           <label>
@@ -48,6 +48,12 @@
         </div>
       </header>
 
+      <nav class="queue-tabs" role="tablist" aria-label="문의 종류">
+        <button id="history-tab" type="button" role="tab" aria-selected="true" aria-controls="history-queue">이용내역 오류 제보</button>
+        <button id="support-tab" type="button" role="tab" aria-selected="false" aria-controls="support-queue" tabindex="-1">카드 인식 문의</button>
+      </nav>
+
+      <section id="history-queue" role="tabpanel" aria-labelledby="history-tab">
       <section id="summary" class="summary-grid" aria-label="문의 현황"></section>
 
       <section class="workspace">
@@ -82,6 +88,7 @@
               <option value="STATION_NOT_RESOLVED">역명 미확인</option>
               <option value="BUS_COMPANY_NOT_RESOLVED">버스 회사 정보 오류·미확인</option>
               <option value="KOREAN_STATION_NAME_REQUEST">역명 한글 표기 추가 요청</option>
+              <option value="ENGLISH_STATION_NAME_REQUEST">역명 영어 표기 추가 요청</option>
               <option value="WRONG_TRANSACTION_TYPE">거래 유형 오류</option>
               <option value="WRONG_AMOUNT_OR_BALANCE">금액·잔액 오류</option>
               <option value="OTHER">기타</option>
@@ -188,6 +195,41 @@
               </div>
             </section>
           </article>
+        </section>
+      </section>
+      </section>
+
+      <section id="support-queue" role="tabpanel" aria-labelledby="support-tab" hidden>
+        <section id="support-summary" class="summary-grid support-summary" aria-label="카드 인식 문의 현황"></section>
+        <p id="support-notice" class="support-notice" role="status"></p>
+        <section class="workspace">
+          <aside class="report-panel">
+            <div class="panel-heading"><div><p class="eyebrow">CARD SUPPORT</p><h2>카드 인식 문의</h2></div><span id="support-count" class="count-badge">0건</span></div>
+            <div class="filters">
+              <label class="search-field"><span class="sr-only">카드 인식 문의 검색</span><input id="support-search" type="search" placeholder="불러온 문의에서 카드 종류·코드·설명 검색" /></label>
+              <select id="support-status-filter" aria-label="카드 인식 문의 처리 상태"><option value="">모든 상태</option><option value="RECEIVED">신규 접수</option><option value="REVIEWING">확인 중</option><option value="RESOLVED">처리 완료</option></select>
+              <select id="support-category-filter" aria-label="카드 인식 문의 유형"><option value="">모든 유형</option><option value="UNREADABLE">카드 읽기 오류</option><option value="BRAND_UNKNOWN">카드 종류 구분</option></select>
+            </div>
+            <p class="support-list-note">선택 조건의 최신 200건을 불러옵니다.</p>
+            <div id="support-loading" class="empty-state">카드 인식 문의를 불러오는 중입니다.</div>
+            <div id="support-list" class="report-list" aria-live="polite"></div>
+          </aside>
+          <section class="detail-panel">
+            <div id="support-empty" class="empty-detail"><h2>카드 인식 문의를 선택해 주세요</h2><p>동의 후 전송된 최소 진단과 설명을 확인할 수 있습니다. 카드 전체 덤프는 수집하지 않습니다.</p></div>
+            <article id="support-detail" hidden>
+              <div class="detail-heading"><div><p id="support-created" class="eyebrow"></p><h2 id="support-title"></h2></div><span id="support-badge" class="status-badge"></span></div>
+              <section class="detail-section"><h3>문의 내용과 최소 진단</h3><dl id="support-fields" class="field-list"></dl></section>
+              <section class="detail-section"><h3>서비스 존재 여부</h3><p class="section-description">응답 실패·확인 불가는 서비스 부재가 아닙니다. PMm만으로 브랜드를 확정하지 마세요.</p><dl id="support-services" class="field-list support-services"></dl>
+                <details class="raw-details"><summary>전송된 최소 진단 payload 보기</summary><pre id="support-json"></pre></details>
+              </section>
+              <section class="detail-section review-section"><h3>처리 상태</h3><form id="support-review-form">
+                <label>상태<select id="support-review-status" required><option value="RECEIVED">신규 접수</option><option value="REVIEWING">확인 중</option><option value="RESOLVED">처리 완료</option></select></label>
+                <label>관리자 메모<textarea id="support-note" maxlength="2000" rows="5" placeholder="진단 결과와 후속 확인 사항을 기록하세요."></textarea></label>
+                <p class="section-description">처리 완료 후 1년 뒤 월간 작업에서 삭제합니다. 검토를 다시 시작하면 완료 시각이 초기화됩니다.</p>
+                <div class="form-actions"><button id="support-save" class="primary-button compact" type="submit">변경사항 저장</button></div>
+              </form></section>
+            </article>
+          </section>
         </section>
       </section>
     </main>
