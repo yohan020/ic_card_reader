@@ -1,0 +1,322 @@
+[
+  {
+    "key": "passMeta001",
+    "source": "에노시마 전철",
+    "english": "Enoshima Electric Railway"
+  },
+  {
+    "key": "passMeta002",
+    "source": "에노덴",
+    "english": "Enoden"
+  },
+  {
+    "key": "passMeta003",
+    "source": "오다큐 전철",
+    "english": "Odakyu Railway"
+  },
+  {
+    "key": "passMeta004",
+    "source": "오다큐 다마선",
+    "english": "Odakyu Tama Line"
+  },
+  {
+    "key": "passMeta005",
+    "source": "오다큐 에노시마선",
+    "english": "Odakyu Enoshima Line"
+  },
+  {
+    "key": "passMeta006",
+    "source": "오다큐 오다와라선",
+    "english": "Odakyu Odawara Line"
+  },
+  {
+    "key": "passMeta007",
+    "source": "한큐 전철",
+    "english": "Hankyu Railway"
+  },
+  {
+    "key": "passMeta008",
+    "source": "JR 홋카이도",
+    "english": "JR Hokkaido"
+  },
+  {
+    "key": "passMeta009",
+    "source": "교토시영 지하철",
+    "english": "Kyoto Municipal Subway"
+  },
+  {
+    "key": "passMeta010",
+    "source": "가라스마선",
+    "english": "Karasuma Line"
+  },
+  {
+    "key": "passMeta011",
+    "source": "도자이선",
+    "english": "Tozai Line"
+  },
+  {
+    "key": "passMeta012",
+    "source": "오사카 메트로",
+    "english": "Osaka Metro"
+  },
+  {
+    "key": "passMeta013",
+    "source": "오사카 시티버스",
+    "english": "Osaka City Bus"
+  },
+  {
+    "key": "passMeta014",
+    "source": "한신 전철",
+    "english": "Hanshin Railway"
+  },
+  {
+    "key": "passMeta015",
+    "source": "게이한 전철",
+    "english": "Keihan Railway"
+  },
+  {
+    "key": "passMeta016",
+    "source": "긴테쓰",
+    "english": "Kintetsu Railway"
+  },
+  {
+    "key": "passMeta017",
+    "source": "긴테쓰 전철",
+    "english": "Kintetsu Railway"
+  },
+  {
+    "key": "passMeta018",
+    "source": "이가철도",
+    "english": "Iga Railway"
+  },
+  {
+    "key": "passMeta019",
+    "source": "난카이 전철",
+    "english": "Nankai Railway"
+  },
+  {
+    "key": "passMeta020",
+    "source": "삿포로시 지하철",
+    "english": "Sapporo City Subway"
+  },
+  {
+    "key": "passMeta021",
+    "source": "히로시마 전철",
+    "english": "Hiroshima Electric Railway"
+  },
+  {
+    "key": "passMeta022",
+    "source": "나가사키 전기궤도",
+    "english": "Nagasaki Electric Tramway"
+  },
+  {
+    "key": "passMeta023",
+    "source": "JR 서일본",
+    "english": "JR West"
+  },
+  {
+    "key": "passMeta024",
+    "source": "유이레일",
+    "english": "Yui Rail"
+  },
+  {
+    "key": "passMeta025",
+    "source": "등산전차",
+    "english": "Hakone Tozan Railway"
+  },
+  {
+    "key": "passMeta026",
+    "source": "케이블카",
+    "english": "Cable car"
+  },
+  {
+    "key": "passMeta027",
+    "source": "로프웨이",
+    "english": "Ropeway"
+  },
+  {
+    "key": "passMeta028",
+    "source": "해적선",
+    "english": "Hakone Sightseeing Cruise"
+  },
+  {
+    "key": "passMeta029",
+    "source": "도에이 지하철",
+    "english": "Toei Subway"
+  },
+  {
+    "key": "passMeta030",
+    "source": "御堂筋線",
+    "english": "Midosuji Line"
+  },
+  {
+    "key": "passMeta031",
+    "source": "今里筋線",
+    "english": "Imazatosuji Line"
+  },
+  {
+    "key": "passMeta032",
+    "source": "千日前線",
+    "english": "Sennichimae Line"
+  },
+  {
+    "key": "passMeta033",
+    "source": "四つ橋線",
+    "english": "Yotsubashi Line"
+  },
+  {
+    "key": "passMeta034",
+    "source": "中央線",
+    "english": "Chuo Line"
+  },
+  {
+    "key": "passMeta035",
+    "source": "ニュートラム",
+    "english": "New Tram"
+  },
+  {
+    "key": "passMeta036",
+    "source": "長堀鶴見緑地線",
+    "english": "Nagahori Tsurumi-ryokuchi Line"
+  },
+  {
+    "key": "passMeta037",
+    "source": "谷町線",
+    "english": "Tanimachi Line"
+  },
+  {
+    "key": "passMeta038",
+    "source": "堺筋線",
+    "english": "Sakaisuji Line"
+  },
+  {
+    "key": "passMeta039",
+    "source": "中之島線",
+    "english": "Nakanoshima Line"
+  },
+  {
+    "key": "passMeta040",
+    "source": "京阪本線",
+    "english": "Keihan Main Line"
+  },
+  {
+    "key": "passMeta041",
+    "source": "南海本線",
+    "english": "Nankai Main Line"
+  },
+  {
+    "key": "passMeta042",
+    "source": "高野線",
+    "english": "Koya Line"
+  },
+  {
+    "key": "passMeta043",
+    "source": "南大阪線",
+    "english": "Minami Osaka Line"
+  },
+  {
+    "key": "passMeta044",
+    "source": "難波線",
+    "english": "Namba Line"
+  },
+  {
+    "key": "passMeta045",
+    "source": "宝塚本線",
+    "english": "Takarazuka Main Line"
+  },
+  {
+    "key": "passMeta046",
+    "source": "京都本線",
+    "english": "Kyoto Main Line"
+  },
+  {
+    "key": "passMeta047",
+    "source": "千里線",
+    "english": "Senri Line"
+  },
+  {
+    "key": "passMeta048",
+    "source": "神戸本線",
+    "english": "Kobe Main Line"
+  },
+  {
+    "key": "passMeta049",
+    "source": "阪神なんば線",
+    "english": "Hanshin Namba Line"
+  },
+  {
+    "key": "passMeta050",
+    "source": "本線",
+    "english": "Main Line"
+  },
+  {
+    "key": "passMeta051",
+    "source": "도쿠나이 패스 적용 JR",
+    "english": "JR sections covered by the Tokunai Pass"
+  },
+  {
+    "key": "passMeta052",
+    "source": "JR 동일본",
+    "english": "JR East"
+  },
+  {
+    "key": "passMeta053",
+    "source": "Metro ↔ 도에이 지하철",
+    "english": "Metro ↔ Toei Subway"
+  },
+  {
+    "key": "passMeta054",
+    "source": "오카야마 전기궤도",
+    "english": "Okayama Electric Tramway"
+  },
+  {
+    "key": "passMeta055",
+    "source": "시모덴 버스 고지마–구라시키",
+    "english": "Shimoden Bus: Kojima–Kurashiki"
+  },
+  {
+    "key": "passMeta056",
+    "source": "도코하이호",
+    "english": "Tokohai-go"
+  },
+  {
+    "key": "passMeta057",
+    "source": "진즈 버스",
+    "english": "Jeans Bus"
+  },
+  {
+    "key": "passMeta058",
+    "source": "와슈잔 석양 감상 버스",
+    "english": "Washuzan Sunset Bus"
+  },
+  {
+    "key": "passMeta059",
+    "source": "전선 균일",
+    "english": "Flat fare across the line"
+  },
+  {
+    "key": "passMeta060",
+    "source": "전 구간 대표 운임",
+    "english": "Representative fare for the full route"
+  },
+  {
+    "key": "passMeta061",
+    "source": "대표 운임",
+    "english": "Representative fare"
+  },
+  {
+    "key": "passMeta062",
+    "source": "금·토·일·공휴일 운행",
+    "english": "Runs on Fridays, Saturdays, Sundays and public holidays"
+  },
+  {
+    "key": "passMeta063",
+    "source": "금·토·공휴일 전날 운행",
+    "english": "Runs on Fridays, Saturdays and days before public holidays"
+  },
+  {
+    "key": "passMeta064",
+    "source": "가라스마선·도자이선",
+    "english": "Karasuma / Tozai lines"
+  }
+]

@@ -32,6 +32,17 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
+    - assets/data/alighting_timer/toei_mita.json
+    - assets/data/alighting_timer/hanzomon.odpt
+    - assets/data/alighting_timer/rinkai.odpt
+    - assets/data/alighting_timer/metro/
+    - assets/data/alighting_timer/toei_shinjuku.json
+    - assets/data/alighting_timer/toei_asakusa.json
+    - assets/data/alighting_timer/toei_oedo.json
+    - assets/data/alighting_timer/fukuoka_airport.json
+    - assets/data/alighting_timer/fukuoka_hakozaki.json
+    - assets/data/alighting_timer/fukuoka_nanakuma.json
+    - assets/data/alighting_timer/nagoya_higashiyama.json
     - assets/images/stamp_book_simple/
     - assets/data/coin_locker/
     - assets/data/station_maps/

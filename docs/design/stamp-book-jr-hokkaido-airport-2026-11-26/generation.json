@@ -1,0 +1,161 @@
+{
+  "mode": "built-in image_gen",
+  "prompts": [
+    {
+      "slug": "new-chitose-airport",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: Side view of the airport observation deck: a low straight railing in front, with a small airliner seen from above in gentle three-quarter angle beyond it. A simple travel seal about a terminal viewing deck, no control tower and no runway perspective.",
+      "generatedOriginal": "exec-fe47d95b-b07d-4122-b871-c869b3cc1453.png",
+      "workspaceOriginal": "png/jr-airport-new-chitose-airport.png"
+    },
+    {
+      "slug": "minami-chitose",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: Historical stylized motif of the removed enclosed pedestrian bridge that once connected the old airport terminal to the railway station: long thin glazed rectangular gallery on two piers, staircase at one end and two short rail lines under it. No aircraft.",
+      "generatedOriginal": "exec-51736308-f109-4fae-9ca1-4dcd488c51d9.png",
+      "workspaceOriginal": "png/jr-airport-minami-chitose.png"
+    },
+    {
+      "slug": "chitose",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: One unmistakable salmon in profile viewed through a wide rectangular underwater observation window, with only two river strokes and a noticeable forked tail. Compact.",
+      "generatedOriginal": "exec-670ced78-0c55-49af-9f48-926ec256038f.png",
+      "workspaceOriginal": "png/jr-airport-chitose.png"
+    },
+    {
+      "slug": "osatsu",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: Two plain stainless brewery fermentation tanks with domed tops, simple side pipes and a small stalk of barley. Two stout silhouettes rather than a realistic industrial scene. No glass, bottle or branding.",
+      "generatedOriginal": "exec-646dda98-4a52-4b7d-93de-f55a77a859bf.png",
+      "workspaceOriginal": "png/jr-airport-osatsu.png"
+    },
+    {
+      "slug": "sapporo-beer-teien",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: A single simple straight beer mug with a cloud of foam and one hop cone by its foot, depicting the Hokkaido brewery garden's tasting experience. No tanks, text, logo or branded star.",
+      "generatedOriginal": "exec-775bed07-3d50-4a38-9e86-f2b3ced25cfb.png",
+      "workspaceOriginal": "png/jr-airport-sapporo-beer-teien.png"
+    },
+    {
+      "slug": "eniwa",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: A short winding trail through two mature trees in Eniwa Furusato Park, one simple ground contour; distinctive low asymmetric shape, no buildings or flowers.",
+      "generatedOriginal": "exec-1180a7d9-eec9-4a84-82e5-84cc1619101a.png",
+      "workspaceOriginal": "png/jr-airport-eniwa.png"
+    },
+    {
+      "slug": "megumino",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: A simple rectangular wooden window-box overflowing with three large cheerful garden flowers of different heights and a couple of shaped leaves, inspired by Megumino household gardens, compact and clearly a flower box.",
+      "generatedOriginal": "exec-f84496eb-4b62-4ffe-9ba9-c33be88841ec.png",
+      "workspaceOriginal": "png/jr-airport-megumino.png"
+    },
+    {
+      "slug": "shimamatsu",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: One humble Shinto torii from local Shimamatsu shrine framed by two evergreen silhouettes, and short straight ground line. Not a famous monumental gate; no inscriptions.",
+      "generatedOriginal": "exec-399e2479-87f3-4e3c-a0b0-75b21fca2ef0.png",
+      "workspaceOriginal": "png/jr-airport-shimamatsu.png"
+    },
+    {
+      "slug": "kita-hiroshima",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: The distinctive tall angular gabled roof of the Kitahiroshima baseball stadium in simple three-quarter silhouette and a small clearly stitched baseball in front. No logos or words.",
+      "generatedOriginal": "exec-0cc03716-4ca8-4290-869f-c06b27e43c27.png",
+      "workspaceOriginal": "png/jr-airport-kita-hiroshima.png"
+    },
+    {
+      "slug": "shin-sapporo",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: One recognizable standing rockhopper-like aquarium penguin with flippers and two bubbles, no frame, fish or ice. Strong friendly wildlife silhouette, not a named mascot.",
+      "generatedOriginal": "exec-4c9e48e3-a78f-4e86-b2db-7c69fea9426c.png",
+      "workspaceOriginal": "png/jr-airport-shin-sapporo.png"
+    },
+    {
+      "slug": "shiroishi",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: Low modern over-track station concourse, front three-quarter view showing the wide glazed main entrance and short plaza steps, one clean horizontal facade and roof, no airport-style elevated gallery on tall piers.",
+      "generatedOriginal": "exec-dabe0a7b-522c-4278-9d80-707a44611b3b.png",
+      "workspaceOriginal": "png/jr-airport-shiroishi.png"
+    },
+    {
+      "slug": "sapporo",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject:  Sapporo station's tall rectangular JR Tower rising behind a low broad station concourse. Minimal vertical facade divisions with a slim observation band near the top. Crisp geometric skyline with clear tall-vs-low contrast.",
+      "generatedOriginal": "exec-4446846c-044e-4a1d-b09d-9fa09b92c553.png",
+      "workspaceOriginal": "png/jr-airport-sapporo.png"
+    },
+    {
+      "slug": "soen",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: Side profile of one race horse galloping with a tiny jockey silhouette, above two short track strokes, inspired by Sapporo Racecourse near Soen. Dynamic but simple, no betting items or lettering.",
+      "generatedOriginal": "exec-62fc132c-487c-4ace-beab-592c22ac65b6.png",
+      "workspaceOriginal": "png/jr-airport-soen.png"
+    },
+    {
+      "slug": "kotoni",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: A humble Meiji-era Tondenhei family farmhouse from Kotoni: a wide low pitched gable roof, simple wooden siding, tiny porch and plain shuttered window. Single building, no torii, strong triangular roof outline.",
+      "generatedOriginal": "exec-39496859-ec5c-44ef-a0d8-6e7e7cb44be5.png",
+      "workspaceOriginal": "png/jr-airport-kotoni.png"
+    },
+    {
+      "slug": "hassamu-chuo",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: One low Japanese stone hand-washing basin seen in simple three-quarter view with a thin bamboo water spout and two floating blossom heads. Flower-basin silhouette, distinct from flowers in a garden planter; no building or torii.",
+      "generatedOriginal": "exec-923e137e-25d7-4149-8e70-3cfa274f0a99.png",
+      "workspaceOriginal": "png/jr-airport-hassamu-chuo.png"
+    },
+    {
+      "slug": "hassamu",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: One clean hand-held woven shopping basket with two handles and a small plain paper parcel peeking out, representing Hassamu's station-side shopping mall. No people, text, logos, or letters.",
+      "generatedOriginal": "exec-d59d8f16-414d-4786-ae76-b2207b453c8c.png",
+      "workspaceOriginal": "png/jr-airport-hassamu.png"
+    },
+    {
+      "slug": "inazumi-koen",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: A single small community baseball field in bird's-eye view, a prominent field diamond, three small square bases and an arc of the outfield. Graphic sports-park motif; no stadium roof, no baseball in foreground, no labels.",
+      "generatedOriginal": "exec-5bbebbd3-aabf-4757-93f5-5bc6f7749525.png",
+      "workspaceOriginal": "png/jr-airport-inazumi-koen.png"
+    },
+    {
+      "slug": "teine",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: One small ski gondola cabin hanging from a diagonal cable above the outline of Mt. Teine and a short snow ridge. Compact diagonal composition, clear recognizable cabin.",
+      "generatedOriginal": "exec-279edcde-b607-4d2a-bb2f-c8e47c808e59.png",
+      "workspaceOriginal": "png/jr-airport-teine.png"
+    },
+    {
+      "slug": "inaho",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: A plain Japanese railway maintenance shed with two broad open bays and two short pairs of rails emerging from the doors; one small train silhouette in one bay. No bridge, station signage, lettering, or logos.",
+      "generatedOriginal": "exec-2ec95c1f-f096-44a2-baf0-ee9e47e10272.png",
+      "workspaceOriginal": "png/jr-airport-inaho.png"
+    },
+    {
+      "slug": "hoshioki",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: A distinctive Asian skunk cabbage sprouting in a wetland, two veined broad leaves and one upright hood-shaped spathe around a spadix. Very few water lines, no decorative stars, no vase or flower box.",
+      "generatedOriginal": "exec-f8cf0990-d765-4984-8ae0-6f2f23fbedbc.png",
+      "workspaceOriginal": "png/jr-airport-hoshioki.png"
+    },
+    {
+      "slug": "hoshimi",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: A simple park-golf mallet beside one round ball on two ground strokes and a small pin flag. Strong curved mallet silhouette, sparse detail, no text or stars.",
+      "generatedOriginal": "exec-1fe19509-bc62-443c-b4bd-3fc616fbb53e.png",
+      "workspaceOriginal": "png/jr-airport-hoshimi.png"
+    },
+    {
+      "slug": "zenibako",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: A single curling wave rolling onto low flat Zenibako beach with a tiny distant beach umbrella on the sand. Simple bold coastal silhouette, no boat, pier or buildings.",
+      "generatedOriginal": "exec-967a0ed8-bbf1-4d9f-a73c-e5d65d98bba8.png",
+      "workspaceOriginal": "png/jr-airport-zenibako.png"
+    },
+    {
+      "slug": "asari",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: A small side-view commuter train beside the sea near Asari, shoreline waves beside a short straight railway embankment. No bridge or depot; clean silhouette of a train alongside water.",
+      "generatedOriginal": "exec-4009d74b-9b16-4abe-8fc3-8f28ceb165e9.png",
+      "workspaceOriginal": "png/jr-airport-asari.png"
+    },
+    {
+      "slug": "otaru-chikko",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: A single moored marina sailboat with one tall pointed sail and low hull, with two gentle water strokes and a small cleat on a short dock. No route map, lettering or distant buildings.",
+      "generatedOriginal": "exec-eb1e9f69-5884-4ff0-892d-d9bd50389061.png",
+      "workspaceOriginal": "png/jr-airport-otaru-chikko.png"
+    },
+    {
+      "slug": "minami-otaru",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: The instantly recognizable tall narrow Otaru Music Box Museum steam clock, square framed clock face with two simple hands and no numbers, peaked metal cap, two curls of steam rising from a small pipe; never a hanging lamp.",
+      "generatedOriginal": "exec-aa3253e5-08d3-4c45-85ff-ba49a533e973.png",
+      "workspaceOriginal": "png/jr-airport-minami-otaru.png"
+    },
+    {
+      "slug": "otaru",
+      "prompt": "Use case: stylized-concept. Asset type: one small central image for a Japanese rail travel stamp book. Flat single-color vermilion ink #AB4E3C: crisp medium-bold even outlines and transparent interiors, very few details. One compact centered motif, landscape canvas, 15 percent transparent margin. Readable as a 48px stamp. Genuine transparent background. No text, letters, numbers, border, stamp ring, logo, gradients, shadows, textures, or white backing. Subject: A hanging antique glass station lamp gifted to Otaru railway station, a rounded glass globe around a little flame, suspended by a compact curved metal hook and top cap. One isolated lantern, no clock, no structure.",
+      "generatedOriginal": "exec-1a296d77-6231-44b5-93fa-afc76d641961.png",
+      "workspaceOriginal": "png/jr-airport-otaru.png"
+    }
+  ]
+}

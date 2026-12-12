@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-20",
+  "mode": "built-in imagegen",
+  "scope": "first artwork batch; 6 of 60 stations",
+  "orderSource": "https://www.meitetsu.co.jp/train/station_info/line01/",
+  "stations": [
+    {
+      "id": "toyohashi",
+      "number": "NH01",
+      "japanese": "豊橋",
+      "korean": "도요하시",
+      "english": "Toyohashi",
+      "motifKo": "역 앞 노면전차",
+      "motifEn": "Station-front streetcar",
+      "source": "https://www.city.toyohashi.lg.jp/33982.htm",
+      "basis": "도요하시시가 역 앞 노면전차를 지역 교통의 상징으로 소개한다. 그림 소재일 뿐, 노면전차를 스탬프 수집 대상으로 추가하는 것은 아니다.",
+      "prompt": "Use case: stylized-concept. Create one isolated center drawing for a small unofficial Japanese railway stamp. Subject: Toyohashi station-front streetcar, a single small old-fashioned Japanese urban tram, three-quarter front with an overhead trolley wire and two short rails; generic original tram styling, not a brand logo. Flat single ink terracotta #AB4E3C, clean medium-bold balanced rubber stamp monoline with clear negative space between shapes, readable at 32px. Compact landscape composition centered on generous genuinely transparent canvas. Transparent interior gaps. ONLY the motif, absolutely no circular frame, badge border, lettering, digits, watermarks, gradients, ground rectangle, texture or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-cef5a6f3-2077-4d3b-9a7e-ba62134c1885.png"
+    },
+    {
+      "id": "higashiokazaki",
+      "number": "NH13",
+      "japanese": "東岡崎",
+      "korean": "히가시오카자키",
+      "english": "Higashi Okazaki",
+      "motifKo": "오카자키성 천수각",
+      "motifEn": "Okazaki Castle keep",
+      "source": "https://okazaki-kanko.jp/okazaki-park/access/",
+      "basis": "오카자키시 관광협회가 히가시오카자키역에서 오카자키성 공원까지 도보 15분으로 안내한다.",
+      "prompt": "Use case: stylized-concept. Create one isolated center drawing for a small unofficial Japanese railway stamp. Subject: Okazaki Castle accessed from Higashi Okazaki: a compact traditional Japanese castle keep with three sweeping stacked roof tiers on a sloped stone base. No flags, no second building, no landscape. Flat single ink terracotta #AB4E3C, clean medium-bold balanced rubber stamp monoline with clear negative space between shapes, readable at 32px. Compact landscape composition centered on generous genuinely transparent canvas. Transparent interior gaps. ONLY the motif, absolutely no circular frame, badge border, lettering, digits, watermarks, gradients, ground rectangle, texture or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-5bdae215-c8b3-4653-9d72-0251a86556ae.png"
+    },
+    {
+      "id": "arimatsu",
+      "number": "NH25",
+      "japanese": "有松",
+      "korean": "아리마쓰",
+      "english": "Arimatsu",
+      "motifKo": "아리마쓰 시보리 염색 천",
+      "motifEn": "Arimatsu shibori textile",
+      "source": "https://db.nagoya-info.jp/course/detail/8/",
+      "basis": "나고야시 공식 관광 코스가 아리마쓰역과 전통 시보리 지역을 직접 연결한다.",
+      "prompt": "Use case: stylized-concept. Create one isolated center drawing for a small unofficial Japanese railway stamp. Subject: Arimatsu shibori tie-dye, one gently draped swatch showing three bold distinct clustered ring-resist floral patterns and a subtle folded corner; no gradients or cloth fiber. Flat single ink terracotta #AB4E3C, clean medium-bold balanced rubber stamp monoline with clear negative space between shapes, readable at 32px. Compact landscape composition centered on generous genuinely transparent canvas. Transparent interior gaps. ONLY the motif, absolutely no circular frame, badge border, lettering, digits, watermarks, gradients, ground rectangle, texture or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-abe62aa0-14e2-4460-b0b6-694b9cd081fc.png"
+    },
+    {
+      "id": "jingumae",
+      "number": "NH33",
+      "japanese": "神宮前",
+      "korean": "진구마에",
+      "english": "Jingu-mae",
+      "motifKo": "아쓰타 신궁 지붕",
+      "motifEn": "Atsuta Jingu shrine roof",
+      "source": "https://db.nagoya-info.jp/spot/detail/11/",
+      "basis": "진구마에역에서 아쓰타 신궁 동문까지 도보 3분으로 안내된다.",
+      "prompt": "Use case: stylized-concept. Create one isolated center drawing for a small unofficial Japanese railway stamp. Subject: Atsuta Jingu shrine beside Jingumae: one low wide Shinto sanctuary with a distinctive gabled roof, crossed chigi and short roof logs, set off by two simple evergreen canopy silhouettes. No torii, no crests, no swords.. Flat single ink terracotta #AB4E3C, clean medium-bold balanced rubber stamp monoline with clear negative space between shapes, readable at 32px. Compact landscape composition centered on generous genuinely transparent canvas. Transparent interior gaps. ONLY the motif, absolutely no circular frame, badge border, lettering, digits, watermarks, gradients, ground rectangle, texture or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-2fd70999-9302-4dd8-b470-4853050cb655.png"
+    },
+    {
+      "id": "nagoya",
+      "number": "NH36",
+      "japanese": "名鉄名古屋",
+      "korean": "메이테쓰나고야",
+      "english": "Meitetsu Nagoya",
+      "motifKo": "행선지별 승차 위치가 표시된 지하 승강장",
+      "motifEn": "Underground platform with boarding queues",
+      "source": "https://www.meitetsu.co.jp/train/centrair/station_1201/index.html",
+      "basis": "메이테쓰가 행선지별 승차 위치의 색상·번호 안내를 직접 설명한다. 바닥 줄로 단순화해 지하철 나고야 도장(쌍둥이 타워)과 구분한다.",
+      "prompt": "Use case: stylized-concept. Create one isolated center drawing for a small unofficial Japanese railway stamp. Subject: Meitetsu Nagoya's underground platform boarding-position system: one simple front-facing commuter train to one side, with three clearly visible parallel broken floor queue lines running toward the platform edge in perspective. These floor boarding lines are the focal feature. Monochrome only, no colored signs. Flat single ink terracotta #AB4E3C, clean medium-bold balanced rubber stamp monoline with clear negative space between shapes, readable at 32px. Compact landscape composition centered on generous genuinely transparent canvas. Transparent interior gaps. ONLY the motif, absolutely no circular frame, badge border, lettering, digits, watermarks, gradients, ground rectangle, texture or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-32cd9974-43e9-440e-9c11-12292332fff1.png"
+    },
+    {
+      "id": "gifu",
+      "number": "NH60",
+      "japanese": "名鉄岐阜",
+      "korean": "메이테쓰기후",
+      "english": "Meitetsu Gifu",
+      "motifKo": "긴카산 로프웨이",
+      "motifEn": "Mount Kinka ropeway",
+      "source": "https://www.gifucvb.or.jp/sightseeing/gifu-castle.php?eid=00001",
+      "basis": "메이테쓰기후역 4번 승강장에서 버스로 기후공원에 도착해 로프웨이를 이용하는 관광 접근 경로다. 역 바로 앞 시설은 아니다.",
+      "prompt": "Use case: stylized-concept. Create one isolated center drawing for a small unofficial Japanese railway stamp. Subject: Mount Kinka cable car from the Meitetsu Gifu access route: a single clear suspended cable-car cabin in profile hanging from one diagonal wire, with one small sharply peaked ridge beneath; make the cabin the unmistakable main object. Flat single ink terracotta #AB4E3C, clean medium-bold balanced rubber stamp monoline with clear negative space between shapes, readable at 32px. Compact landscape composition centered on generous genuinely transparent canvas. Transparent interior gaps. ONLY the motif, absolutely no circular frame, badge border, lettering, digits, watermarks, gradients, ground rectangle, texture or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-f35eff7c-4aea-4ddd-8002-ff5f03987e6d.png"
+    }
+  ]
+}

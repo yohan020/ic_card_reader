@@ -1,0 +1,127 @@
+{
+  "palettes": [
+    {
+      "id": "N1",
+      "name": "철도 여행 수첩",
+      "description": "종이 · 남색 · 주홍 도장",
+      "bg": "#F4F0E6",
+      "ink": "#233C4D",
+      "accent": "#233F54",
+      "soft": "#E3E0D6",
+      "paper": "#FFFDF7",
+      "muted": "#6C716C",
+      "extra": "#AB4E3C",
+      "stamp": "#AB4E3C",
+      "frame": "round"
+    },
+    {
+      "id": "N2",
+      "name": "블루 잉크 컬렉션",
+      "description": "백지 · 청색 잉크 · 황동 포인트",
+      "bg": "#EFF3F8",
+      "ink": "#223B58",
+      "accent": "#2A5492",
+      "soft": "#DCE4EE",
+      "paper": "#FFFFFF",
+      "muted": "#617186",
+      "extra": "#8F6F35",
+      "stamp": "#2A5492",
+      "frame": "round"
+    },
+    {
+      "id": "N3",
+      "name": "그린 레일 아카이브",
+      "description": "오프화이트 · 딥그린 · 골드",
+      "bg": "#F0F2E9",
+      "ink": "#2B4136",
+      "accent": "#2A594A",
+      "soft": "#DFE5D8",
+      "paper": "#FFFFFA",
+      "muted": "#687461",
+      "extra": "#8C743E",
+      "stamp": "#2A594A",
+      "frame": "soft-square"
+    },
+    {
+      "id": "N4",
+      "name": "차콜 레일",
+      "description": "차콜 · 아이스블루",
+      "bg": "#EFF2F2",
+      "ink": "#343E46",
+      "accent": "#343E46",
+      "soft": "#DCE4E5",
+      "paper": "#FFFFFF",
+      "muted": "#66747C",
+      "extra": "#327889",
+      "stamp": "#327889",
+      "frame": "round"
+    },
+    {
+      "id": "N5",
+      "name": "보르도 기록장",
+      "description": "보르도 · 스톤 · 세이지",
+      "bg": "#F7F0EB",
+      "ink": "#503944",
+      "accent": "#773F4D",
+      "soft": "#E8DED8",
+      "paper": "#FFFDF9",
+      "muted": "#78676D",
+      "extra": "#586F5C",
+      "stamp": "#773F4D",
+      "frame": "soft-square"
+    },
+    {
+      "id": "N6",
+      "name": "트래블 브라운",
+      "description": "페이퍼 · 브라운 · 블루그레이",
+      "bg": "#F3EFE6",
+      "ink": "#4F4338",
+      "accent": "#755C47",
+      "soft": "#E4DED2",
+      "paper": "#FFFCF7",
+      "muted": "#786D61",
+      "extra": "#3F6473",
+      "stamp": "#3F6473",
+      "frame": "round"
+    }
+  ],
+  "proof": {
+    "N1": {
+      "buttonContrast": 10.806249399067347,
+      "stampContrast": 5.311903797591138,
+      "geometryMatchesA": true
+    },
+    "N2": {
+      "buttonContrast": 7.549497230020922,
+      "stampContrast": 7.549497230020922,
+      "geometryMatchesA": true
+    },
+    "N3": {
+      "buttonContrast": 7.971887835859048,
+      "stampContrast": 7.971887835859048,
+      "geometryMatchesA": true
+    },
+    "N4": {
+      "buttonContrast": 10.917587147808534,
+      "stampContrast": 5.0197937366078875,
+      "geometryMatchesA": true
+    },
+    "N5": {
+      "buttonContrast": 7.942204558702455,
+      "stampContrast": 7.942204558702455,
+      "geometryMatchesA": true
+    },
+    "N6": {
+      "buttonContrast": 6.073968593774025,
+      "stampContrast": 6.252469681909768,
+      "geometryMatchesA": true
+    }
+  },
+  "selected": [
+    "N1",
+    "N2",
+    "N3"
+  ],
+  "errors": [],
+  "coordinateSource": "../station-stamps-A-colors-2026-11-16/render-check.json"
+}

@@ -1,0 +1,1243 @@
+{
+  "schema": 1,
+  "fiscalYear": 2023,
+  "checkedOn": "2026-10-31",
+  "metric": "annual_passengers_thousand_operator_total",
+  "source": "https://www.mlit.go.jp/tetudo/content/001977752.xlsx",
+  "sourcePage": "https://www.mlit.go.jp/tetudo/tetudo_tk1_000074.html",
+  "sourceSha256": "ec76ba538f81c1d85df1a4581ce3a316097f4b1be2691762a1ffa770bca1c12e",
+  "sheet": "公表用（０１）Ⅰ運輸成績表（数量）_2023年度（済）",
+  "operators": [
+    {
+      "operatorId": "operator-d69d6dd794dbc64b",
+      "nameKo": "JR 동일본",
+      "statisticalNameJa": "東日本旅客鉄道",
+      "sourceRow": 383,
+      "annualPassengersThousand": 5697444
+    },
+    {
+      "operatorId": "operator-df33e88771d71b7a",
+      "nameKo": "도쿄메트로",
+      "statisticalNameJa": "東京地下鉄",
+      "sourceRow": 125,
+      "annualPassengersThousand": 2384732
+    },
+    {
+      "operatorId": "operator-56665eae5a367eea",
+      "nameKo": "JR 서일본",
+      "statisticalNameJa": "西日本旅客鉄道",
+      "sourceRow": 385,
+      "annualPassengersThousand": 1731736
+    },
+    {
+      "operatorId": "operator-863b3aefd3190613",
+      "nameKo": "도큐 전철",
+      "statisticalNameJa": "東急電鉄",
+      "sourceRow": 108,
+      "annualPassengersThousand": 1052143
+    },
+    {
+      "operatorId": "operator-8dd209e2235742e0",
+      "nameKo": "도쿄도 교통국",
+      "statisticalNameJa": "東京都",
+      "sourceRow": 183,
+      "annualPassengersThousand": 910735
+    },
+    {
+      "operatorId": "operator-c286f07f9ee23da0",
+      "nameKo": "오사카 메트로",
+      "statisticalNameJa": "大阪市高速電気軌道",
+      "sourceRow": 300,
+      "annualPassengersThousand": 891367
+    },
+    {
+      "operatorId": "operator-5a9104133c7c8a91",
+      "nameKo": "도부 철도",
+      "statisticalNameJa": "東武鉄道",
+      "sourceRow": 74,
+      "annualPassengersThousand": 836923
+    },
+    {
+      "operatorId": "operator-1e7a3db3c4c31235",
+      "nameKo": "오다큐 전철",
+      "statisticalNameJa": "小田急電鉄",
+      "sourceRow": 105,
+      "annualPassengersThousand": 683710
+    },
+    {
+      "operatorId": "operator-77fb92c062ed1bc9",
+      "nameKo": "한큐 전철",
+      "statisticalNameJa": "阪急電鉄",
+      "sourceRow": 259,
+      "annualPassengersThousand": 597920
+    },
+    {
+      "operatorId": "operator-0fc61d8b29165ddf",
+      "nameKo": "세이부 철도",
+      "statisticalNameJa": "西武鉄道",
+      "sourceRow": 87,
+      "annualPassengersThousand": 587716
+    },
+    {
+      "operatorId": "operator-402295ea18c74b61",
+      "nameKo": "게이오 전철",
+      "statisticalNameJa": "京王電鉄",
+      "sourceRow": 102,
+      "annualPassengersThousand": 583685
+    },
+    {
+      "operatorId": "operator-afba06a1c61c97e0",
+      "nameKo": "긴테쓰",
+      "statisticalNameJa": "近畿日本鉄道",
+      "sourceRow": 246,
+      "annualPassengersThousand": 521835
+    },
+    {
+      "operatorId": "operator-e6203e8d6f5bf34e",
+      "nameKo": "JR 도카이",
+      "statisticalNameJa": "東海旅客鉄道",
+      "sourceRow": 384,
+      "annualPassengersThousand": 521234
+    },
+    {
+      "operatorId": "operator-f85080ae55e80baf",
+      "nameKo": "나고야시",
+      "statisticalNameJa": "名古屋市",
+      "sourceRow": 236,
+      "annualPassengersThousand": 446320
+    },
+    {
+      "operatorId": "operator-f02bd4f2977da289",
+      "nameKo": "게이큐 전철",
+      "statisticalNameJa": "京浜急行電鉄",
+      "sourceRow": 118,
+      "annualPassengersThousand": 433254
+    },
+    {
+      "operatorId": "operator-83f143dbfbbec677",
+      "nameKo": "메이테쓰",
+      "statisticalNameJa": "名古屋鉄道",
+      "sourceRow": 197,
+      "annualPassengersThousand": 360692
+    },
+    {
+      "operatorId": "operator-f6307242638493cb",
+      "nameKo": "JR 규슈",
+      "statisticalNameJa": "九州旅客鉄道",
+      "sourceRow": 387,
+      "annualPassengersThousand": 318879
+    },
+    {
+      "operatorId": "operator-35a6c2222a2829b9",
+      "nameKo": "게이세이 전철",
+      "statisticalNameJa": "京成電鉄",
+      "sourceRow": 93,
+      "annualPassengersThousand": 274526
+    },
+    {
+      "operatorId": "operator-2bffacfc491acd00",
+      "nameKo": "게이한 전기철도",
+      "statisticalNameJa": "京阪電気鉄道",
+      "sourceRow": 255,
+      "annualPassengersThousand": 260144
+    },
+    {
+      "operatorId": "operator-6df4a7443e5583aa",
+      "nameKo": "한신 전기철도",
+      "statisticalNameJa": "阪神電気鉄道",
+      "sourceRow": 263,
+      "annualPassengersThousand": 235091
+    },
+    {
+      "operatorId": "operator-55ba68291a1ff71c",
+      "nameKo": "요코하마시",
+      "statisticalNameJa": "横浜市",
+      "sourceRow": 191,
+      "annualPassengersThousand": 222346
+    },
+    {
+      "operatorId": "operator-326f939b0b8b4290",
+      "nameKo": "삿포로시",
+      "statisticalNameJa": "札幌市",
+      "sourceRow": 11,
+      "annualPassengersThousand": 218653
+    },
+    {
+      "operatorId": "operator-be5d60e378c7e3b6",
+      "nameKo": "난카이 전기철도",
+      "statisticalNameJa": "南海電気鉄道",
+      "sourceRow": 251,
+      "annualPassengersThousand": 217267
+    },
+    {
+      "operatorId": "operator-96631ae4b06f6cdf",
+      "nameKo": "사가미 철도",
+      "statisticalNameJa": "相模鉄道",
+      "sourceRow": 124,
+      "annualPassengersThousand": 214820
+    },
+    {
+      "operatorId": "operator-b96e5410b01ac505",
+      "nameKo": "후쿠오카시",
+      "statisticalNameJa": "福岡市",
+      "sourceRow": 366,
+      "annualPassengersThousand": 176426
+    },
+    {
+      "operatorId": "operator-44bb85a5228ab265",
+      "nameKo": "교토시",
+      "statisticalNameJa": "京都市",
+      "sourceRow": 311,
+      "annualPassengersThousand": 160203
+    },
+    {
+      "operatorId": "operator-c165854b2bc4bdc1",
+      "nameKo": "수도권 신도시철도",
+      "statisticalNameJa": "首都圏新都市鉄道",
+      "sourceRow": 180,
+      "annualPassengersThousand": 138681
+    },
+    {
+      "operatorId": "operator-061e75e784c4a543",
+      "nameKo": "JR 홋카이도",
+      "statisticalNameJa": "北海道旅客鉄道",
+      "sourceRow": 382,
+      "annualPassengersThousand": 120391
+    },
+    {
+      "operatorId": "operator-9bb48110ddd579a5",
+      "nameKo": "고베시",
+      "statisticalNameJa": "神戸市",
+      "sourceRow": 314,
+      "annualPassengersThousand": 103230
+    },
+    {
+      "operatorId": "operator-b61e01d62d19dfbe",
+      "nameKo": "니시테쓰",
+      "statisticalNameJa": "西日本鉄道",
+      "sourceRow": 346,
+      "annualPassengersThousand": 98289
+    },
+    {
+      "operatorId": "operator-75a961597645b4c9",
+      "nameKo": "센다이시",
+      "statisticalNameJa": "仙台市",
+      "sourceRow": 41,
+      "annualPassengersThousand": 90111
+    },
+    {
+      "operatorId": "operator-46dd30505c30cce9",
+      "nameKo": "도쿄 임해고속철도",
+      "statisticalNameJa": "東京臨海高速鉄道",
+      "sourceRow": 144,
+      "annualPassengersThousand": 76736
+    },
+    {
+      "operatorId": "operator-b5c2a665a65b3309",
+      "nameKo": "요코하마 고속철도",
+      "statisticalNameJa": "横浜高速鉄道",
+      "sourceRow": 147,
+      "annualPassengersThousand": 76523
+    },
+    {
+      "operatorId": "operator-7b88d9efaa8db311",
+      "nameKo": "산요 전기철도",
+      "statisticalNameJa": "山陽電気鉄道",
+      "sourceRow": 275,
+      "annualPassengersThousand": 58004
+    },
+    {
+      "operatorId": "operator-24c1b626edf331d4",
+      "nameKo": "고베 전철",
+      "statisticalNameJa": "神戸電鉄",
+      "sourceRow": 269,
+      "annualPassengersThousand": 54120
+    },
+    {
+      "operatorId": "operator-6a2746f0d5cf8d01",
+      "nameKo": "도요 고속철도",
+      "statisticalNameJa": "東葉高速鉄道",
+      "sourceRow": 145,
+      "annualPassengersThousand": 54079
+    },
+    {
+      "operatorId": "operator-7f0b51cdcdf88f2a",
+      "nameKo": "기타오사카 급행전철",
+      "statisticalNameJa": "北大阪急行電鉄",
+      "sourceRow": 267,
+      "annualPassengersThousand": 52776
+    },
+    {
+      "operatorId": "operator-89b7c56d98e89464",
+      "nameKo": "다마 도시모노레일",
+      "statisticalNameJa": "多摩都市モノレール",
+      "sourceRow": 146,
+      "annualPassengersThousand": 48232
+    },
+    {
+      "operatorId": "operator-1bb9a4a49637291f",
+      "nameKo": "오사카 모노레일",
+      "statisticalNameJa": "大阪モノレール",
+      "sourceRow": 277,
+      "annualPassengersThousand": 47512
+    },
+    {
+      "operatorId": "operator-ed1968a194228598",
+      "nameKo": "히로시마 전철",
+      "statisticalNameJa": "広島電鉄",
+      "sourceRow": 322,
+      "annualPassengersThousand": 47391
+    },
+    {
+      "operatorId": "operator-2b9439cdc93c9419",
+      "nameKo": "유리카모메",
+      "statisticalNameJa": "ゆりかもめ",
+      "sourceRow": 143,
+      "annualPassengersThousand": 45722
+    },
+    {
+      "operatorId": "operator-3c6483f396ff04ce",
+      "nameKo": "사이타마 고속철도",
+      "statisticalNameJa": "埼玉高速鉄道",
+      "sourceRow": 137,
+      "annualPassengersThousand": 42654
+    },
+    {
+      "operatorId": "operator-214d9c1e6c2c6216",
+      "nameKo": "JR 시코쿠",
+      "statisticalNameJa": "四国旅客鉄道",
+      "sourceRow": 386,
+      "annualPassengersThousand": 39907
+    },
+    {
+      "operatorId": "operator-45a2cc1d387caeb9",
+      "nameKo": "도쿄 모노레일",
+      "statisticalNameJa": "東京モノレール",
+      "sourceRow": 141,
+      "annualPassengersThousand": 39481
+    },
+    {
+      "operatorId": "operator-863376bad2a9fd68",
+      "nameKo": "호쿠소 철도",
+      "statisticalNameJa": "北総鉄道",
+      "sourceRow": 139,
+      "annualPassengersThousand": 38625
+    },
+    {
+      "operatorId": "operator-cec71288ac981bab",
+      "nameKo": "고베 신교통",
+      "statisticalNameJa": "神戸新交通",
+      "sourceRow": 276,
+      "annualPassengersThousand": 38553
+    },
+    {
+      "operatorId": "operator-5bf677a3ca6c9ef2",
+      "nameKo": "히로시마 고속교통",
+      "statisticalNameJa": "広島高速交通",
+      "sourceRow": 328,
+      "annualPassengersThousand": 23344
+    },
+    {
+      "operatorId": "operator-8e01044152dd857b",
+      "nameKo": "마이하마 리조트라인",
+      "statisticalNameJa": "舞浜リゾートライン",
+      "sourceRow": 179,
+      "annualPassengersThousand": 21895
+    },
+    {
+      "operatorId": "operator-5fb879bbe2748d93",
+      "nameKo": "이요 철도",
+      "statisticalNameJa": "伊予鉄道",
+      "sourceRow": 338,
+      "annualPassengersThousand": 21773
+    },
+    {
+      "operatorId": "operator-e02d133193da643f",
+      "nameKo": "요코하마 시사이드라인",
+      "statisticalNameJa": "横浜シーサイドライン",
+      "sourceRow": 142,
+      "annualPassengersThousand": 20255
+    },
+    {
+      "operatorId": "operator-dd38fa6afe65f728",
+      "nameKo": "오키나와 도시모노레일",
+      "statisticalNameJa": "沖縄都市モノレール",
+      "sourceRow": 372,
+      "annualPassengersThousand": 19948
+    },
+    {
+      "operatorId": "operator-2f690d6e33e8c02a",
+      "nameKo": "지바 도시모노레일",
+      "statisticalNameJa": "千葉都市モノレール",
+      "sourceRow": 140,
+      "annualPassengersThousand": 19160
+    },
+    {
+      "operatorId": "operator-f18f3f5169e3e4f7",
+      "nameKo": "사이타마 신도시교통",
+      "statisticalNameJa": "埼玉新都市交通",
+      "sourceRow": 136,
+      "annualPassengersThousand": 18602
+    },
+    {
+      "operatorId": "operator-f8cebbd1fb63686e",
+      "nameKo": "에노시마 전철",
+      "statisticalNameJa": "江ノ島電鉄",
+      "sourceRow": 164,
+      "annualPassengersThousand": 18099
+    },
+    {
+      "operatorId": "operator-de13c69bd5aff6fc",
+      "nameKo": "노세 전철",
+      "statisticalNameJa": "能勢電鉄",
+      "sourceRow": 278,
+      "annualPassengersThousand": 17575
+    },
+    {
+      "operatorId": "operator-498c9ffe458b34d7",
+      "nameKo": "아이치 환상철도",
+      "statisticalNameJa": "愛知環状鉄道",
+      "sourceRow": 219,
+      "annualPassengersThousand": 16249
+    },
+    {
+      "operatorId": "operator-04886c92c7ce5d4e",
+      "nameKo": "이즈하코네 철도",
+      "statisticalNameJa": "伊豆箱根鉄道",
+      "sourceRow": 202,
+      "annualPassengersThousand": 15461
+    },
+    {
+      "operatorId": "operator-1f04870a51c9227e",
+      "nameKo": "나가사키 전기궤도",
+      "statisticalNameJa": "長崎電気軌道",
+      "sourceRow": 351,
+      "annualPassengersThousand": 14978
+    },
+    {
+      "operatorId": "operator-cd1538734666db2d",
+      "nameKo": "나고야 임해고속철도",
+      "statisticalNameJa": "名古屋臨海高速鉄道",
+      "sourceRow": 229,
+      "annualPassengersThousand": 14632
+    },
+    {
+      "operatorId": "operator-6197980400a586ca",
+      "nameKo": "아이노카제 도야마 철도",
+      "statisticalNameJa": "あいの風とやま鉄道",
+      "sourceRow": 69,
+      "annualPassengersThousand": 14468
+    },
+    {
+      "operatorId": "operator-cbadd44f7cf6c38d",
+      "nameKo": "다카마쓰코토히라 전기철도",
+      "statisticalNameJa": "高松琴平電気鉄道",
+      "sourceRow": 336,
+      "annualPassengersThousand": 13752
+    },
+    {
+      "operatorId": "operator-30283809674225ad",
+      "nameKo": "도야마 지방철도",
+      "statisticalNameJa": "富山地方鉄道",
+      "sourceRow": 50,
+      "annualPassengersThousand": 12563
+    },
+    {
+      "operatorId": "operator-f603c43045853ef1",
+      "nameKo": "시나노 철도",
+      "statisticalNameJa": "しなの鉄道",
+      "sourceRow": 46,
+      "annualPassengersThousand": 12337
+    },
+    {
+      "operatorId": "operator-5ef66fb250aa0c32",
+      "nameKo": "기타큐슈 고속철도",
+      "statisticalNameJa": "北九州高速鉄道",
+      "sourceRow": 350,
+      "annualPassengersThousand": 12012
+    },
+    {
+      "operatorId": "operator-7272d31a722e5e10",
+      "nameKo": "쇼난 모노레일",
+      "statisticalNameJa": "湘南モノレール",
+      "sourceRow": 167,
+      "annualPassengersThousand": 11299
+    },
+    {
+      "operatorId": "operator-52b67bb75ada78ba",
+      "nameKo": "간토 철도",
+      "statisticalNameJa": "関東鉄道",
+      "sourceRow": 152,
+      "annualPassengersThousand": 11297
+    },
+    {
+      "operatorId": "operator-bc305d9e0a31c3a3",
+      "nameKo": "가고시마시",
+      "statisticalNameJa": "鹿児島市",
+      "sourceRow": 368,
+      "annualPassengersThousand": 11000
+    },
+    {
+      "operatorId": "operator-7f17dc4c25d19c37",
+      "nameKo": "시즈오카 철도",
+      "statisticalNameJa": "静岡鉄道",
+      "sourceRow": 207,
+      "annualPassengersThousand": 10609
+    },
+    {
+      "operatorId": "operator-fedc72852816cc97",
+      "nameKo": "구마모토시",
+      "statisticalNameJa": "熊本市",
+      "sourceRow": 367,
+      "annualPassengersThousand": 10087
+    },
+    {
+      "operatorId": "operator-9d7e2aa507083f78",
+      "nameKo": "도요하시 철도",
+      "statisticalNameJa": "豊橋鉄道",
+      "sourceRow": 211,
+      "annualPassengersThousand": 9686
+    },
+    {
+      "operatorId": "operator-b974ed4f6974890f",
+      "nameKo": "아이치 고속교통",
+      "statisticalNameJa": "愛知高速交通",
+      "sourceRow": 228,
+      "annualPassengersThousand": 9600
+    },
+    {
+      "operatorId": "operator-f7e8bdca1de054e7",
+      "nameKo": "엔슈 철도",
+      "statisticalNameJa": "遠州鉄道",
+      "sourceRow": 209,
+      "annualPassengersThousand": 9376
+    },
+    {
+      "operatorId": "operator-350eadf0f6f3e756",
+      "nameKo": "삿포로시 교통사업진흥공사",
+      "statisticalNameJa": "札幌市交通事業振興公社",
+      "sourceRow": 17,
+      "annualPassengersThousand": 8845
+    },
+    {
+      "operatorId": "operator-0b874c677121fe5e",
+      "nameKo": "IR 이시카와 철도",
+      "statisticalNameJa": "ＩＲいしかわ鉄道",
+      "sourceRow": 70,
+      "annualPassengersThousand": 8638
+    },
+    {
+      "operatorId": "operator-8b30f3b1c3bbc9e0",
+      "nameKo": "오다큐 하코네",
+      "statisticalNameJa": "小田急箱根",
+      "sourceRow": 168,
+      "annualPassengersThousand": 8206
+    },
+    {
+      "operatorId": "operator-16308a151c488b84",
+      "nameKo": "게이후쿠 전기철도",
+      "statisticalNameJa": "京福電気鉄道",
+      "sourceRow": 282,
+      "annualPassengersThousand": 8137
+    },
+    {
+      "operatorId": "operator-3145b285859cfda5",
+      "nameKo": "나가노 전철",
+      "statisticalNameJa": "長野電鉄",
+      "sourceRow": 45,
+      "annualPassengersThousand": 7179
+    },
+    {
+      "operatorId": "operator-e11d16e03033adde",
+      "nameKo": "지치부 철도",
+      "statisticalNameJa": "秩父鉄道",
+      "sourceRow": 158,
+      "annualPassengersThousand": 7175
+    },
+    {
+      "operatorId": "operator-36ae7a3fa07ae09f",
+      "nameKo": "한카이 전기궤도",
+      "statisticalNameJa": "阪堺電気軌道",
+      "sourceRow": 281,
+      "annualPassengersThousand": 7173
+    },
+    {
+      "operatorId": "operator-b123ad03f142bb7f",
+      "nameKo": "에이잔 전철",
+      "statisticalNameJa": "叡山電鉄",
+      "sourceRow": 286,
+      "annualPassengersThousand": 6997
+    },
+    {
+      "operatorId": "operator-e5c0b66080bdd792",
+      "nameKo": "요로 철도",
+      "statisticalNameJa": "養老鉄道",
+      "sourceRow": 231,
+      "annualPassengersThousand": 5814
+    },
+    {
+      "operatorId": "operator-6257fbf71712c8ed",
+      "nameKo": "도사덴 교통",
+      "statisticalNameJa": "とさでん交通",
+      "sourceRow": 335,
+      "annualPassengersThousand": 5426
+    },
+    {
+      "operatorId": "operator-80f15ea3bbf26bf9",
+      "nameKo": "하코다테시",
+      "statisticalNameJa": "函館市",
+      "sourceRow": 16,
+      "annualPassengersThousand": 4989
+    },
+    {
+      "operatorId": "operator-2bf251d8c2a7a615",
+      "nameKo": "오미 철도",
+      "statisticalNameJa": "近江鉄道",
+      "sourceRow": 285,
+      "annualPassengersThousand": 4599
+    },
+    {
+      "operatorId": "operator-3a777ccad1d744f0",
+      "nameKo": "센다이 공항철도",
+      "statisticalNameJa": "仙台空港鉄道",
+      "sourceRow": 39,
+      "annualPassengersThousand": 4547
+    },
+    {
+      "operatorId": "operator-250001cdb8cd49f5",
+      "nameKo": "IGR 이와테 은하철도",
+      "statisticalNameJa": "ＩＧＲいわて銀河鉄道",
+      "sourceRow": 32,
+      "annualPassengersThousand": 4536
+    },
+    {
+      "operatorId": "operator-066955798bf00c4e",
+      "nameKo": "산기 철도",
+      "statisticalNameJa": "三岐鉄道",
+      "sourceRow": 216,
+      "annualPassengersThousand": 4521
+    },
+    {
+      "operatorId": "operator-65f9ddcdcab3def1",
+      "nameKo": "후지산로쿠 전기철도",
+      "statisticalNameJa": "富士山麓電気鉄道",
+      "sourceRow": 171,
+      "annualPassengersThousand": 4301
+    },
+    {
+      "operatorId": "operator-6878469c13d31a32",
+      "nameKo": "나고야 가이드웨이버스",
+      "statisticalNameJa": "名古屋ガイドウェイバス",
+      "sourceRow": 222,
+      "annualPassengersThousand": 4140
+    },
+    {
+      "operatorId": "operator-03c72d293d21b4bb",
+      "nameKo": "지쿠호 전기철도",
+      "statisticalNameJa": "筑豊電気鉄道",
+      "sourceRow": 353,
+      "annualPassengersThousand": 4015
+    },
+    {
+      "operatorId": "operator-4fcc297bc1e85c08",
+      "nameKo": "아오이모리 철도",
+      "statisticalNameJa": "青い森鉄道",
+      "sourceRow": 33,
+      "annualPassengersThousand": 4004
+    },
+    {
+      "operatorId": "operator-903ee8552215aa66",
+      "nameKo": "이즈 급행",
+      "statisticalNameJa": "伊豆急行",
+      "sourceRow": 205,
+      "annualPassengersThousand": 3851
+    },
+    {
+      "operatorId": "operator-a9a7bff34c9d4572",
+      "nameKo": "에치젠 철도",
+      "statisticalNameJa": "えちぜん鉄道",
+      "sourceRow": 227,
+      "annualPassengersThousand": 3599
+    },
+    {
+      "operatorId": "operator-63a05961ef20930d",
+      "nameKo": "에치고 토키메키 철도",
+      "statisticalNameJa": "えちごトキめき鉄道",
+      "sourceRow": 66,
+      "annualPassengersThousand": 3369
+    },
+    {
+      "operatorId": "operator-b3597f67693ffa23",
+      "nameKo": "오카야마 전기궤도",
+      "statisticalNameJa": "岡山電気軌道",
+      "sourceRow": 320,
+      "annualPassengersThousand": 3125
+    },
+    {
+      "operatorId": "operator-f03f8471028d9855",
+      "nameKo": "욧카이치 아스나로 철도",
+      "statisticalNameJa": "四日市あすなろう鉄道",
+      "sourceRow": 232,
+      "annualPassengersThousand": 2822
+    },
+    {
+      "operatorId": "operator-e8d1982829cb1ebc",
+      "nameKo": "우쓰노미야 라이트레일",
+      "statisticalNameJa": "宇都宮ライトレール",
+      "sourceRow": 181,
+      "annualPassengersThousand": 2718
+    },
+    {
+      "operatorId": "operator-360501e737e681c1",
+      "nameKo": "마쓰우라 철도",
+      "statisticalNameJa": "松浦鉄道",
+      "sourceRow": 357,
+      "annualPassengersThousand": 2707
+    },
+    {
+      "operatorId": "operator-09f7ebb8cd5dc503",
+      "nameKo": "류테쓰",
+      "statisticalNameJa": "流鉄",
+      "sourceRow": 159,
+      "annualPassengersThousand": 2682
+    },
+    {
+      "operatorId": "operator-2d45f04301834513",
+      "nameKo": "호쿠리쿠 철도",
+      "statisticalNameJa": "北陸鉄道",
+      "sourceRow": 57,
+      "annualPassengersThousand": 2660
+    },
+    {
+      "operatorId": "operator-99c09190bd71a83c",
+      "nameKo": "조신 전철",
+      "statisticalNameJa": "上信電鉄",
+      "sourceRow": 156,
+      "annualPassengersThousand": 2024
+    },
+    {
+      "operatorId": "operator-9d1498d219d807bd",
+      "nameKo": "후쿠시마 교통",
+      "statisticalNameJa": "福島交通",
+      "sourceRow": 26,
+      "annualPassengersThousand": 2009
+    },
+    {
+      "operatorId": "operator-525258ea0e6de079",
+      "nameKo": "후쿠이 철도",
+      "statisticalNameJa": "福井鉄道",
+      "sourceRow": 218,
+      "annualPassengersThousand": 1925
+    },
+    {
+      "operatorId": "operator-957763fe6ee98b1d",
+      "nameKo": "아부쿠마 급행",
+      "statisticalNameJa": "阿武隈急行",
+      "sourceRow": 27,
+      "annualPassengersThousand": 1900
+    },
+    {
+      "operatorId": "operator-c66be5c404d706f7",
+      "nameKo": "가시마 임해철도",
+      "statisticalNameJa": "鹿島臨海鉄道",
+      "sourceRow": 149,
+      "annualPassengersThousand": 1808
+    },
+    {
+      "operatorId": "operator-6ec8aec3220129ad",
+      "nameKo": "미즈마 철도",
+      "statisticalNameJa": "水間鉄道",
+      "sourceRow": 287,
+      "annualPassengersThousand": 1775
+    },
+    {
+      "operatorId": "operator-2406fb650b6f080a",
+      "nameKo": "구마모토 전기철도",
+      "statisticalNameJa": "熊本電気鉄道",
+      "sourceRow": 355,
+      "annualPassengersThousand": 1716
+    },
+    {
+      "operatorId": "operator-38464528c56662e2",
+      "nameKo": "다테야마 구로베 관광",
+      "statisticalNameJa": "立山黒部貫光",
+      "sourceRow": 62,
+      "annualPassengersThousand": 1674
+    },
+    {
+      "operatorId": "operator-2189d9ad55316c52",
+      "nameKo": "미즈시마 임해철도",
+      "statisticalNameJa": "水島臨海鉄道",
+      "sourceRow": 331,
+      "annualPassengersThousand": 1643
+    },
+    {
+      "operatorId": "operator-2f99c07d4d9121bd",
+      "nameKo": "도사쿠로시오 철도",
+      "statisticalNameJa": "土佐くろしお鉄道",
+      "sourceRow": 341,
+      "annualPassengersThousand": 1640
+    },
+    {
+      "operatorId": "operator-8744904883b42553",
+      "nameKo": "이세 철도",
+      "statisticalNameJa": "伊勢鉄道",
+      "sourceRow": 217,
+      "annualPassengersThousand": 1600
+    },
+    {
+      "operatorId": "operator-ba0a133b802a6881",
+      "nameKo": "알피코 교통",
+      "statisticalNameJa": "アルピコ交通",
+      "sourceRow": 48,
+      "annualPassengersThousand": 1591
+    },
+    {
+      "operatorId": "operator-fc95572bdf4cbfb0",
+      "nameKo": "와카야마 전철",
+      "statisticalNameJa": "和歌山電鐵",
+      "sourceRow": 298,
+      "annualPassengersThousand": 1591
+    },
+    {
+      "operatorId": "operator-b2939410d34cfca6",
+      "nameKo": "덴류하마나코 철도",
+      "statisticalNameJa": "天竜浜名湖鉄道",
+      "sourceRow": 210,
+      "annualPassengersThousand": 1404
+    },
+    {
+      "operatorId": "operator-7f7f73eb9bb705e5",
+      "nameKo": "윌러 트레인즈",
+      "statisticalNameJa": "ＷＩＬＬＥＲ　ＴＲＡＩＮＳ",
+      "sourceRow": 299,
+      "annualPassengersThousand": 1358
+    },
+    {
+      "operatorId": "operator-cd9be9762da65f8f",
+      "nameKo": "조모 전기철도",
+      "statisticalNameJa": "上毛電気鉄道",
+      "sourceRow": 157,
+      "annualPassengersThousand": 1357
+    },
+    {
+      "operatorId": "operator-5020cf6cbda2a975",
+      "nameKo": "헤이세이 지쿠호 철도",
+      "statisticalNameJa": "平成筑豊鉄道",
+      "sourceRow": 358,
+      "annualPassengersThousand": 1354
+    },
+    {
+      "operatorId": "operator-2be8cd06eb55a255",
+      "nameKo": "아마기 철도",
+      "statisticalNameJa": "甘木鉄道",
+      "sourceRow": 352,
+      "annualPassengersThousand": 1337
+    },
+    {
+      "operatorId": "operator-9397ea4fabcd4099",
+      "nameKo": "이치바타 전차",
+      "statisticalNameJa": "一畑電車",
+      "sourceRow": 321,
+      "annualPassengersThousand": 1336
+    },
+    {
+      "operatorId": "operator-c2a5f2ebad1cd60b",
+      "nameKo": "고난 철도",
+      "statisticalNameJa": "弘南鉄道",
+      "sourceRow": 21,
+      "annualPassengersThousand": 1283
+    },
+    {
+      "operatorId": "operator-b7971f3c815a5cc9",
+      "nameKo": "히타치나카 해변철도",
+      "statisticalNameJa": "ひたちなか海浜鉄道",
+      "sourceRow": 148,
+      "annualPassengersThousand": 1168
+    },
+    {
+      "operatorId": "operator-cad1cf6a7b1bf156",
+      "nameKo": "다카오 등산전철",
+      "statisticalNameJa": "高尾登山電鉄",
+      "sourceRow": 174,
+      "annualPassengersThousand": 1133
+    },
+    {
+      "operatorId": "operator-5300cdf8ff41bd10",
+      "nameKo": "시마바라 철도",
+      "statisticalNameJa": "島原鉄道",
+      "sourceRow": 354,
+      "annualPassengersThousand": 1129
+    },
+    {
+      "operatorId": "operator-41128ccc2723e82c",
+      "nameKo": "이가 철도",
+      "statisticalNameJa": "伊賀鉄道",
+      "sourceRow": 230,
+      "annualPassengersThousand": 1118
+    },
+    {
+      "operatorId": "operator-ae70dfd0bc44c8a7",
+      "nameKo": "사가노 관광철도",
+      "statisticalNameJa": "嵯峨野観光鉄道",
+      "sourceRow": 292,
+      "annualPassengersThousand": 1102
+    },
+    {
+      "operatorId": "operator-5ce000d69c9c112f",
+      "nameKo": "만요선",
+      "statisticalNameJa": "万葉線",
+      "sourceRow": 61,
+      "annualPassengersThousand": 1071
+    },
+    {
+      "operatorId": "operator-858f2d0996133b17",
+      "nameKo": "우에다 전철",
+      "statisticalNameJa": "上田電鉄",
+      "sourceRow": 47,
+      "annualPassengersThousand": 1046
+    },
+    {
+      "operatorId": "operator-11b6b1225bfef818",
+      "nameKo": "히사쓰 오렌지 철도",
+      "statisticalNameJa": "肥薩おれんじ鉄道",
+      "sourceRow": 364,
+      "annualPassengersThousand": 1021
+    },
+    {
+      "operatorId": "operator-a26663c601b6e7ca",
+      "nameKo": "이바라 철도",
+      "statisticalNameJa": "井原鉄道",
+      "sourceRow": 329,
+      "annualPassengersThousand": 971
+    },
+    {
+      "operatorId": "operator-77aaf2f1e0b7a49e",
+      "nameKo": "지즈 급행",
+      "statisticalNameJa": "智頭急行",
+      "sourceRow": 325,
+      "annualPassengersThousand": 924
+    },
+    {
+      "operatorId": "operator-244ea0730b449f92",
+      "nameKo": "호쿠에쓰 급행",
+      "statisticalNameJa": "北越急行",
+      "sourceRow": 49,
+      "annualPassengersThousand": 917
+    },
+    {
+      "operatorId": "operator-325184fcd993046a",
+      "nameKo": "모카 철도",
+      "statisticalNameJa": "真岡鐵道",
+      "sourceRow": 165,
+      "annualPassengersThousand": 900
+    },
+    {
+      "operatorId": "operator-2e273892315e7ea3",
+      "nameKo": "고미나토 철도",
+      "statisticalNameJa": "小湊鉄道",
+      "sourceRow": 161,
+      "annualPassengersThousand": 870
+    },
+    {
+      "operatorId": "operator-cd403b3e4fa6965a",
+      "nameKo": "구로베 협곡철도",
+      "statisticalNameJa": "黒部峡谷鉄道",
+      "sourceRow": 56,
+      "annualPassengersThousand": 796
+    },
+    {
+      "operatorId": "operator-8bbfaa66d9ca6c82",
+      "nameKo": "나가라가와 철도",
+      "statisticalNameJa": "長良川鉄道",
+      "sourceRow": 215,
+      "annualPassengersThousand": 758
+    },
+    {
+      "operatorId": "operator-2dab57eeebfbc021",
+      "nameKo": "가쿠난 전차",
+      "statisticalNameJa": "岳南電車",
+      "sourceRow": 206,
+      "annualPassengersThousand": 741
+    },
+    {
+      "operatorId": "operator-b143ce7cd263b2fa",
+      "nameKo": "다루미 철도",
+      "statisticalNameJa": "樽見鉄道",
+      "sourceRow": 220,
+      "annualPassengersThousand": 679
+    },
+    {
+      "operatorId": "operator-63eca85646d53935",
+      "nameKo": "야마만",
+      "statisticalNameJa": "山万",
+      "sourceRow": 162,
+      "annualPassengersThousand": 623
+    },
+    {
+      "operatorId": "operator-8e915e417343b372",
+      "nameKo": "산리쿠 철도",
+      "statisticalNameJa": "三陸鉄道",
+      "sourceRow": 25,
+      "annualPassengersThousand": 618
+    },
+    {
+      "operatorId": "operator-4cb9c4d29671da00",
+      "nameKo": "도난 이사리비 철도",
+      "statisticalNameJa": "道南いさりび鉄道",
+      "sourceRow": 9,
+      "annualPassengersThousand": 533
+    },
+    {
+      "operatorId": "operator-4936704b1b6bce32",
+      "nameKo": "고베 롯코철도",
+      "statisticalNameJa": "六甲山観光",
+      "sourceRow": 296,
+      "annualPassengersThousand": 532
+    },
+    {
+      "operatorId": "operator-2c9de8d184b1968a",
+      "nameKo": "시바야마 철도",
+      "statisticalNameJa": "芝山鉄道",
+      "sourceRow": 172,
+      "annualPassengersThousand": 519
+    },
+    {
+      "operatorId": "operator-471577ffdca59a68",
+      "nameKo": "오이가와 철도",
+      "statisticalNameJa": "大井川鐵道",
+      "sourceRow": 208,
+      "annualPassengersThousand": 477
+    },
+    {
+      "operatorId": "operator-22c5b42bc98dd799",
+      "nameKo": "노토 철도",
+      "statisticalNameJa": "のと鉄道",
+      "sourceRow": 60,
+      "annualPassengersThousand": 461
+    },
+    {
+      "operatorId": "operator-36822a58c549b03c",
+      "nameKo": "구마가와 철도",
+      "statisticalNameJa": "くま川鉄道",
+      "sourceRow": 361,
+      "annualPassengersThousand": 456
+    },
+    {
+      "operatorId": "operator-3ec05fe0f69923af",
+      "nameKo": "야마가타 철도",
+      "statisticalNameJa": "山形鉄道",
+      "sourceRow": 31,
+      "annualPassengersThousand": 447
+    },
+    {
+      "operatorId": "operator-80d6f3107e9625b6",
+      "nameKo": "쓰쿠바 관광철도",
+      "statisticalNameJa": "筑波観光鉄道",
+      "sourceRow": 173,
+      "annualPassengersThousand": 444
+    },
+    {
+      "operatorId": "operator-6fa589ec3e95333e",
+      "nameKo": "오야마 관광전철",
+      "statisticalNameJa": "大山観光電鉄",
+      "sourceRow": 176,
+      "annualPassengersThousand": 441
+    },
+    {
+      "operatorId": "operator-8b5c3a9ebf226aec",
+      "nameKo": "미타케 등산철도",
+      "statisticalNameJa": "御岳登山鉄道",
+      "sourceRow": 175,
+      "annualPassengersThousand": 434
+    },
+    {
+      "operatorId": "operator-febf191a76174246",
+      "nameKo": "JR 도카이 교통사업",
+      "statisticalNameJa": "東海交通事業",
+      "sourceRow": 221,
+      "annualPassengersThousand": 431
+    },
+    {
+      "operatorId": "operator-23b6fb83a41ffeb2",
+      "nameKo": "아이즈 철도",
+      "statisticalNameJa": "会津鉄道",
+      "sourceRow": 28,
+      "annualPassengersThousand": 427
+    },
+    {
+      "operatorId": "operator-27f3371c9ba370c4",
+      "nameKo": "와카사 철도",
+      "statisticalNameJa": "若桜鉄道",
+      "sourceRow": 326,
+      "annualPassengersThousand": 424
+    },
+    {
+      "operatorId": "operator-c4e0b6dc3ae8b57c",
+      "nameKo": "단고 해륙교통",
+      "statisticalNameJa": "丹後海陸交通",
+      "sourceRow": 295,
+      "annualPassengersThousand": 404
+    },
+    {
+      "operatorId": "operator-a0505a6e8050b784",
+      "nameKo": "호조 철도",
+      "statisticalNameJa": "北条鉄道",
+      "sourceRow": 288,
+      "annualPassengersThousand": 388
+    },
+    {
+      "operatorId": "operator-17472f3565221675",
+      "nameKo": "해피라인 후쿠이",
+      "statisticalNameJa": "ハピラインふくい",
+      "sourceRow": 226,
+      "annualPassengersThousand": 372
+    },
+    {
+      "operatorId": "operator-b20d91e646d8049c",
+      "nameKo": "조시 전기철도",
+      "statisticalNameJa": "銚子電気鉄道",
+      "sourceRow": 160,
+      "annualPassengersThousand": 353
+    },
+    {
+      "operatorId": "operator-439cc99d9279bc1c",
+      "nameKo": "와타라세 계곡철도",
+      "statisticalNameJa": "わたらせ渓谷鐵道",
+      "sourceRow": 166,
+      "annualPassengersThousand": 349
+    },
+    {
+      "operatorId": "operator-5e49ec788cb6229d",
+      "nameKo": "시가라키 고원철도",
+      "statisticalNameJa": "信楽高原鐵道",
+      "sourceRow": 291,
+      "annualPassengersThousand": 345
+    },
+    {
+      "operatorId": "operator-d1275b9847eb516b",
+      "nameKo": "주콧토게",
+      "statisticalNameJa": "十国峠",
+      "sourceRow": 234,
+      "annualPassengersThousand": 327
+    },
+    {
+      "operatorId": "operator-2b18ad6481f83563",
+      "nameKo": "아케치 철도",
+      "statisticalNameJa": "明知鉄道",
+      "sourceRow": 214,
+      "annualPassengersThousand": 308
+    },
+    {
+      "operatorId": "operator-0bb5025546db2762",
+      "nameKo": "사라쿠라 등산철도",
+      "statisticalNameJa": "皿倉登山鉄道",
+      "sourceRow": 362,
+      "annualPassengersThousand": 237
+    },
+    {
+      "operatorId": "operator-3cf364d47e7e84ea",
+      "nameKo": "아키타 내륙종관철도",
+      "statisticalNameJa": "秋田内陸縦貫鉄道",
+      "sourceRow": 29,
+      "annualPassengersThousand": 231
+    },
+    {
+      "operatorId": "operator-f57340c5e8dcd240",
+      "nameKo": "구라마데라",
+      "statisticalNameJa": "鞍馬寺",
+      "sourceRow": 294,
+      "annualPassengersThousand": 228
+    },
+    {
+      "operatorId": "operator-b8a030a0c51da1c9",
+      "nameKo": "이스미 철도",
+      "statisticalNameJa": "いすみ鉄道",
+      "sourceRow": 163,
+      "annualPassengersThousand": 227
+    },
+    {
+      "operatorId": "operator-f7fc6e2a6b568bd0",
+      "nameKo": "라쿠텐치",
+      "statisticalNameJa": "ラクテンチ",
+      "sourceRow": 363,
+      "annualPassengersThousand": 226
+    },
+    {
+      "operatorId": "operator-2ba71a7fa763e858",
+      "nameKo": "쓰가루 철도",
+      "statisticalNameJa": "津軽鉄道",
+      "sourceRow": 24,
+      "annualPassengersThousand": 225
+    },
+    {
+      "operatorId": "operator-79de4b56c8a262ca",
+      "nameKo": "히에이잔 철도",
+      "statisticalNameJa": "比叡山鉄道",
+      "sourceRow": 293,
+      "annualPassengersThousand": 218
+    },
+    {
+      "operatorId": "operator-5d5ed23eb930e51b",
+      "nameKo": "야간 철도",
+      "statisticalNameJa": "野岩鉄道",
+      "sourceRow": 155,
+      "annualPassengersThousand": 207
+    },
+    {
+      "operatorId": "operator-985e49d8022d987e",
+      "nameKo": "미나미아소 철도",
+      "statisticalNameJa": "南阿蘇鉄道",
+      "sourceRow": 356,
+      "annualPassengersThousand": 205
+    },
+    {
+      "operatorId": "operator-af36d2fa55eb1873",
+      "nameKo": "유리 고원철도",
+      "statisticalNameJa": "由利高原鉄道",
+      "sourceRow": 30,
+      "annualPassengersThousand": 193
+    },
+    {
+      "operatorId": "operator-dc39f76d8d75918c",
+      "nameKo": "시코쿠 케이블",
+      "statisticalNameJa": "四国ケーブル",
+      "sourceRow": 342,
+      "annualPassengersThousand": 172
+    },
+    {
+      "operatorId": "operator-6c700d2252362dc5",
+      "nameKo": "니시키가와 철도",
+      "statisticalNameJa": "錦川鉄道",
+      "sourceRow": 327,
+      "annualPassengersThousand": 131
+    },
+    {
+      "operatorId": "operator-4365a2096ba02cc8",
+      "nameKo": "기슈 철도",
+      "statisticalNameJa": "紀州鉄道",
+      "sourceRow": 289,
+      "annualPassengersThousand": 105
+    },
+    {
+      "operatorId": "operator-72429a411dedb5e5",
+      "nameKo": "아사 해안철도",
+      "statisticalNameJa": "阿佐海岸鉄道",
+      "sourceRow": 337,
+      "annualPassengersThousand": 44
+    },
+    {
+      "operatorId": "operator-1681154f2dcb9967",
+      "nameKo": "세이칸 터널 기념관",
+      "statisticalNameJa": "青函トンネル記念館",
+      "sourceRow": 38,
+      "annualPassengersThousand": 35
+    }
+  ],
+  "unmatched": [
+    {
+      "operatorId": "operator-47819d4b613e74e3",
+      "nameJa": "こうべ未来都市機構"
+    }
+  ]
+}

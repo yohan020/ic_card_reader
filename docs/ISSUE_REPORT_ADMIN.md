@@ -98,6 +98,10 @@ node admin/server.mjs
 
 ## 상태 운영
 
+### 앱 언어별 역명 추가 요청 (2026-11-11)
+
+한국어 앱의 `KOREAN_STATION_NAME_REQUEST`와 영어 앱의 `ENGLISH_STATION_NAME_REQUEST`를 목록·필터·상세에서 분리한다. 영어 문의의 제안 승차역/하차역 영어 표기와 해당 코드·파서 snapshot을 확인할 수 있다. 기존 수동 한글 CSV 저장은 한국어 요청에만 제공하며 영어 제안에 사용하지 않는다. [서버 반영 순서와 호환성](release/STATION_NAME_REQUEST_LANGUAGE_2026-11-11.md)을 확인한다. 이 추가 기능의 DB migration·접수/관리자 함수 배포는 아직 수행하지 않았다.
+
 | 상태 | 의미 |
 |---|---|
 | `RECEIVED` | 새로 접수됨 |

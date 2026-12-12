@@ -28,7 +28,7 @@ void main() {
       }
     });
   }
-  for (final locale in ['ko', 'en']) {
+  for (final locale in ['ko', 'en', 'ja']) {
     for (final dark in [false, true]) {
       for (final spec in [
         (const Size(390, 844), 1.0),
@@ -46,7 +46,7 @@ void main() {
             addTearDown(tester.view.resetPhysicalSize);
             addTearDown(tester.view.resetDevicePixelRatio);
             final semantics = tester.ensureSemantics();
-            var pass = 0, contactless = 0, locker = 0;
+            var pass = 0, contactless = 0, locker = 0, alighting = 0;
             final theme = dark ? AppTheme.dark : AppTheme.light;
             await tester.pumpWidget(
               MaterialApp(
@@ -73,6 +73,7 @@ void main() {
                           onOpenPassComparison: () => pass++,
                           onOpenContactless: () => contactless++,
                           onOpenCoinLocker: () => locker++,
+                          onOpenAlightingTimer: () => alighting++,
                         ),
                       ),
                       bottomNavigationBar: NavigationBar(
@@ -105,6 +106,24 @@ void main() {
             final first = find.byKey(const ValueKey('tools-pass-comparison'));
             final second = find.byKey(const ValueKey('tools-contactless'));
             final third = find.byKey(const ValueKey('tools-coin-locker'));
+            final fourth = find.byKey(const ValueKey('tools-alighting-timer'));
+            final alertTitle = switch (locale) {
+              'ko' => '하차 알림',
+              'en' => 'Alighting alerts',
+              _ => '降車通知',
+            };
+            final alertDescription = switch (locale) {
+              'ko' => '시간표 기준으로\n하차 알림을 예약해요',
+              'en' => 'Schedule a timetable-based\nalert before your stop',
+              _ => '時刻表に合わせて\n降車通知を予約',
+            };
+            expect(find.text(alertTitle), findsOneWidget);
+            expect(find.text(alertDescription), findsOneWidget);
+            final alertSemantics = tester
+                .getSemantics(fourth)
+                .getSemanticsData();
+            expect(alertSemantics.label, alertTitle);
+            expect(alertSemantics.hint, alertDescription.replaceAll('\n', ' '));
             final firstSemantics = tester
                 .getSemantics(first)
                 .getSemanticsData();
@@ -165,7 +184,7 @@ void main() {
                 closeTo(12, .01),
               );
             }
-            for (final tile in [first, second, third]) {
+            for (final tile in [first, second, third, fourth]) {
               await Scrollable.ensureVisible(
                 tester.element(tile),
                 alignment: 0.2,
@@ -179,6 +198,7 @@ void main() {
             expect(pass, 1);
             expect(contactless, 1);
             expect(locker, 1);
+            expect(alighting, 1);
             expect(tester.takeException(), isNull);
             if (preview && spec.$1.width != 768 && spec.$2 != 3) {
               final scroll = tester.state<ScrollableState>(

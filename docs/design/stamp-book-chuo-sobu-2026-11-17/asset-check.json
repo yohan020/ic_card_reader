@@ -1,0 +1,330 @@
+{
+  "count": 36,
+  "totalBytes": 1144818,
+  "assets": [
+    {
+      "id": "mitaka",
+      "asset": "assets/images/stamp_book_simple/mitaka.webp",
+      "bytes": 25846,
+      "sha256": "48772a0965da87422b8941ad19fa2ea49c7990ce53c4ae7a1462c67de31ce6cd",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "kichijoji",
+      "asset": "assets/images/stamp_book_simple/kichijoji.webp",
+      "bytes": 44560,
+      "sha256": "8d8646d9d7cbf7200adf7e681b96e444b9a4b717f853ced50ba2e5c4365d5231",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "nishi-ogikubo",
+      "asset": "assets/images/stamp_book_simple/nishi-ogikubo.webp",
+      "bytes": 26676,
+      "sha256": "f5f93db7c607cacc4a0376c2cd592efde9319da8d8e4bc95405c075051712a4a",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "ogikubo",
+      "asset": "assets/images/stamp_book_simple/ogikubo.webp",
+      "bytes": 39140,
+      "sha256": "87afc6d58ed98748620bf3559dfc9f03386fd25d1dd8dcd8c06b1131b03247d0",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "asagaya",
+      "asset": "assets/images/stamp_book_simple/asagaya.webp",
+      "bytes": 49470,
+      "sha256": "e6a349b0210396f8236b047e43614400660acf15365d9f43433836cd646f5fa1",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "koenji",
+      "asset": "assets/images/stamp_book_simple/koenji.webp",
+      "bytes": 27762,
+      "sha256": "eee845528408c527f1369fb8672b6071c8facdd33753bfce632ce08c8dfb18b6",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "nakano",
+      "asset": "assets/images/stamp_book_simple/nakano.webp",
+      "bytes": 52188,
+      "sha256": "361af15677c27bf32b39a69ef3514ce494c2ebb1f7e0bd41b000df8f88192791",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "higashi-nakano",
+      "asset": "assets/images/stamp_book_simple/higashi-nakano.webp",
+      "bytes": 28418,
+      "sha256": "a74d43d55e3e4f6296c09c51ca612554c76c4d7735d4aecb44c30a19ddc65c21",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "okubo",
+      "asset": "assets/images/stamp_book_simple/okubo.webp",
+      "bytes": 55042,
+      "sha256": "21330848e3a97d4d0751abe762b42010ed56232ee7f225c409ff2aa54079063b",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "sendagaya",
+      "asset": "assets/images/stamp_book_simple/sendagaya.webp",
+      "bytes": 27968,
+      "sha256": "77dadac8e8cbe8cd9ba368e1a940e463a1b100011160924620c6fd3ea09412ce",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "shinanomachi",
+      "asset": "assets/images/stamp_book_simple/shinanomachi.webp",
+      "bytes": 22328,
+      "sha256": "259df827dafb19764728faa0cd4d12be6363091eeb002e57bb0c03d4fae9f7f7",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "yotsuya",
+      "asset": "assets/images/stamp_book_simple/yotsuya.webp",
+      "bytes": 27842,
+      "sha256": "dc86d1f80f6a91d382756b76932c677e66f72f1919db7ef7dfa4a70b8915ab1a",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "ichigaya",
+      "asset": "assets/images/stamp_book_simple/ichigaya.webp",
+      "bytes": 27078,
+      "sha256": "46d76496156f3156ec67ea5a53c62265dcdfb530618041eee1ff1ee58b22d476",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "iidabashi",
+      "asset": "assets/images/stamp_book_simple/iidabashi.webp",
+      "bytes": 38124,
+      "sha256": "694c71fdb59eeeccfd5a71a2f5251c91a25735fe6171d7f54368c9e0cb0c9d7e",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "suidobashi",
+      "asset": "assets/images/stamp_book_simple/suidobashi.webp",
+      "bytes": 40676,
+      "sha256": "ca78f50d2b21bd63b23b295025fe187804f4f924cab0cecaeb78c1bf93874356",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "ochanomizu",
+      "asset": "assets/images/stamp_book_simple/ochanomizu.webp",
+      "bytes": 23388,
+      "sha256": "381e2942986429bad25d7b1ac1af58e5f290a472c44824ab36375a6167d7f0a2",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "asakusabashi",
+      "asset": "assets/images/stamp_book_simple/asakusabashi.webp",
+      "bytes": 43742,
+      "sha256": "406851b95ce3e1018d779e58fd461232bc76b63ae76b374620467ec7f83e7235",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "ryogoku",
+      "asset": "assets/images/stamp_book_simple/ryogoku.webp",
+      "bytes": 33942,
+      "sha256": "cd8fe8a62c9ee815970c497e464839e99c874d04528ca81959e84200f8dd88f5",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "kinshicho",
+      "asset": "assets/images/stamp_book_simple/kinshicho.webp",
+      "bytes": 18320,
+      "sha256": "0334fc24cd3473038722d3eff1874c38770a5b562411cb4d79d01eeb17ef25c3",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "kameido",
+      "asset": "assets/images/stamp_book_simple/kameido.webp",
+      "bytes": 30382,
+      "sha256": "c368ff8b5a3f37bf966e969f7a8e845e042dc413011a12389dc8b05a6c145106",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "hirai",
+      "asset": "assets/images/stamp_book_simple/hirai.webp",
+      "bytes": 29382,
+      "sha256": "f7d07417f37a31fb710f1ccffc700abbe65f78e110f3c442f93fd243d48102c0",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "shin-koiwa",
+      "asset": "assets/images/stamp_book_simple/shin-koiwa.webp",
+      "bytes": 27804,
+      "sha256": "6812acdb51d130de56475c3fa6365b7de02d8514e1a656a0e9fe807b43dfe690",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "koiwa",
+      "asset": "assets/images/stamp_book_simple/koiwa.webp",
+      "bytes": 30186,
+      "sha256": "b8aad540f4d645f60d06ff485a1242dc7b344963f44c2e14d3f003a084c3dd04",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "ichikawa",
+      "asset": "assets/images/stamp_book_simple/ichikawa.webp",
+      "bytes": 26488,
+      "sha256": "56b7f62a97fdf22dae6100e0a035b3ca9b43603bceec10301d4af6d37fe73b53",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "moto-yawata",
+      "asset": "assets/images/stamp_book_simple/moto-yawata.webp",
+      "bytes": 30410,
+      "sha256": "a4de36fe559957e8fcb767d9c98e67d8b8544d75ce9475b1065df24987de9707",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "shimosa-nakayama",
+      "asset": "assets/images/stamp_book_simple/shimosa-nakayama.webp",
+      "bytes": 22828,
+      "sha256": "bfbed9d2a8b18063bb740c88743da48299deaa9443eb72ed7af9596f429c3c46",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "nishi-funabashi",
+      "asset": "assets/images/stamp_book_simple/nishi-funabashi.webp",
+      "bytes": 15360,
+      "sha256": "d7c92a8c9b3f5f66ebda8fd2f0ef7581305d4665ab3619b106e7e0119ba99a67",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "funabashi",
+      "asset": "assets/images/stamp_book_simple/funabashi.webp",
+      "bytes": 51118,
+      "sha256": "010aae1b552285aee9c8ec6e6e976a190fa00b7889699c77dcf2559a690d3452",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "higashi-funabashi",
+      "asset": "assets/images/stamp_book_simple/higashi-funabashi.webp",
+      "bytes": 28662,
+      "sha256": "dfea3702edd8beb15fb1cb5a13bc3ab1dd62b7a1bf618b443949dbc24f9f8afc",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "tsudanuma",
+      "asset": "assets/images/stamp_book_simple/tsudanuma.webp",
+      "bytes": 16950,
+      "sha256": "f97b0324e96fcac891059a20a8cb7d25b9987db8074bb918a396725c30a38da2",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "makuhari-hongo",
+      "asset": "assets/images/stamp_book_simple/makuhari-hongo.webp",
+      "bytes": 41582,
+      "sha256": "c7fc237db659c70826f9ad3cfb3c7f034264aab208070ad171f4d8589d067b8b",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "makuhari",
+      "asset": "assets/images/stamp_book_simple/makuhari.webp",
+      "bytes": 21734,
+      "sha256": "58c9b037ab620cf3b5c0f14626d6014aaeaaaca77fe8944486ef6e1874af05af",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "shin-kemigawa",
+      "asset": "assets/images/stamp_book_simple/shin-kemigawa.webp",
+      "bytes": 33012,
+      "sha256": "19dce0ab5da613d6220e9976b6446b2de2c29bd30488858fa978086c5bfb361e",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "inage",
+      "asset": "assets/images/stamp_book_simple/inage.webp",
+      "bytes": 27840,
+      "sha256": "c9e94d174a8a49f79777a2e2d531150f7e0349e9ceb9c422eb4a5b4533749491",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "nishi-chiba",
+      "asset": "assets/images/stamp_book_simple/nishi-chiba.webp",
+      "bytes": 29040,
+      "sha256": "04d5400c7f4a76e2ec03131973679c5e1dc318068a2e2d5a8dcde5f2d2a9ef5b",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    },
+    {
+      "id": "chiba",
+      "asset": "assets/images/stamp_book_simple/chiba.webp",
+      "bytes": 29530,
+      "sha256": "01f96f37e7d1deb3172582eb57b9021b30a32c75b97a678cdb576bce43e1e9bb",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true
+    }
+  ]
+}

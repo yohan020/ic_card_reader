@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/design/app_theme.dart';
 import 'core/localization/app_language.dart';
 import 'core/localization/app_strings.dart';
+import 'core/widgets/double_back_exit_scope.dart';
 import 'features/card_reader/presentation/card_reader_page.dart';
 import 'features/issue_report/domain/issue_report_repository.dart';
 import 'features/station_resolver/domain/station_name_display.dart';
@@ -116,14 +117,16 @@ class _IcCardReaderAppState extends State<IcCardReaderApp> {
       themeMode: _themeMode,
       builder: (context, child) =>
           PassNameScope(mode: _stationNameDisplayMode, child: child!),
-      home: CardReaderPage(
-        issueReportRepository: widget.issueReportRepository,
-        themeMode: _themeMode,
-        onThemeModeChanged: (mode) => setState(() => _themeMode = mode),
-        stationNameDisplayMode: _stationNameDisplayMode,
-        onStationNameDisplayModeChanged: _setStationNameMode,
-        appLanguage: _appLanguage,
-        onAppLanguageChanged: _setAppLanguage,
+      home: DoubleBackExitScope(
+        child: CardReaderPage(
+          issueReportRepository: widget.issueReportRepository,
+          themeMode: _themeMode,
+          onThemeModeChanged: (mode) => setState(() => _themeMode = mode),
+          stationNameDisplayMode: _stationNameDisplayMode,
+          onStationNameDisplayModeChanged: _setStationNameMode,
+          appLanguage: _appLanguage,
+          onAppLanguageChanged: _setAppLanguage,
+        ),
       ),
     );
   }
@@ -183,5 +186,41 @@ void _registerStationDataLicense() {
     yield LicenseEntryWithLineBreaks(const [
       'Station stamp order · MLIT / Wikipedia contributors / independent review',
     ], stampOrderNotice);
+    final mitaTimetableNotice = await rootBundle.loadString(
+      'assets/licenses/toei-mita-timetable-NOTICE.txt',
+    );
+    yield LicenseEntryWithLineBreaks(const [
+      'Toei Subway timetables · Tokyo Metropolitan Government / ODPT',
+    ], mitaTimetableNotice);
+    final fukuokaTimetableNotice = await rootBundle.loadString(
+      'assets/licenses/fukuoka-timetable-NOTICE.txt',
+    );
+    yield LicenseEntryWithLineBreaks(const [
+      'Fukuoka City Subway timetables · Fukuoka City Transportation Bureau',
+    ], fukuokaTimetableNotice);
+    final metroTimetableNotice = await rootBundle.loadString(
+      'assets/licenses/tokyo-metro-hanzomon-timetable-NOTICE.txt',
+    );
+    yield LicenseEntryWithLineBreaks(const [
+      'Tokyo Metro Hanzomon timetable · ODPT',
+    ], metroTimetableNotice);
+    final metroExpansionNotice = await rootBundle.loadString(
+      'assets/licenses/tokyo-metro-timetables-NOTICE.txt',
+    );
+    yield LicenseEntryWithLineBreaks(const [
+      'Tokyo Metro eight additional timetables · ODPT',
+    ], metroExpansionNotice);
+    final rinkaiNotice = await rootBundle.loadString(
+      'assets/licenses/twr-rinkai-timetable-NOTICE.txt',
+    );
+    yield LicenseEntryWithLineBreaks(const [
+      'TWR Rinkai Line timetable · ODPT',
+    ], rinkaiNotice);
+    final nagoyaTimetableNotice = await rootBundle.loadString(
+      'assets/licenses/nagoya-higashiyama-timetable-NOTICE.txt',
+    );
+    yield LicenseEntryWithLineBreaks(const [
+      'Nagoya Higashiyama departure timetable · City of Nagoya (CC BY 4.0)',
+    ], nagoyaTimetableNotice);
   });
 }

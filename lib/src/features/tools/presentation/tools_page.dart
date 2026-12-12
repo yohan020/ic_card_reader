@@ -14,12 +14,14 @@ class ToolsPage extends StatelessWidget {
     required this.onOpenContactless,
     required this.onOpenCoinLocker,
     this.onOpenStationMaps,
+    this.onOpenAlightingTimer,
   });
 
   final VoidCallback onOpenPassComparison;
   final VoidCallback onOpenContactless;
   final VoidCallback onOpenCoinLocker;
   final VoidCallback? onOpenStationMaps;
+  final VoidCallback? onOpenAlightingTimer;
 
   @override
   Widget build(BuildContext context) => AppPage(
@@ -62,6 +64,19 @@ class ToolsPage extends StatelessWidget {
                   '事業者別の公式駅構内図',
                 ),
                 onTap: onOpenStationMaps!,
+              ),
+            if (onOpenAlightingTimer != null)
+              _ToolTile(
+                key: const ValueKey('tools-alighting-timer'),
+                icon: Icons.timer_outlined,
+                title: localized(context, '하차 알림', 'Alighting alerts', '降車通知'),
+                description: localized(
+                  context,
+                  '시간표 기준으로\n하차 알림을 예약해요',
+                  'Schedule a timetable-based\nalert before your stop',
+                  '時刻表に合わせて\n降車通知を予約',
+                ),
+                onTap: onOpenAlightingTimer!,
               ),
           ];
           final oneColumn =

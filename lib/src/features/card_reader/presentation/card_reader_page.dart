@@ -1,10 +1,12 @@
-import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kDebugMode, kIsWeb;
 import 'package:flutter/material.dart';
 
 import '../../../core/localization/app_language.dart';
 import '../../../core/localization/app_strings.dart';
 import 'card_brand_name.dart';
 import '../../contactless/presentation/contactless_page.dart';
+import '../../alighting_timer/presentation/mita_timer_page.dart';
 import '../../tools/presentation/tools_page.dart';
 import '../../coin_locker/presentation/coin_locker_page.dart';
 import '../../station_maps/presentation/station_map_page.dart';
@@ -475,6 +477,16 @@ class _CardReaderPageState extends State<CardReaderPage>
       if (_visitedTabs.contains(2))
         ToolsPage(
           onOpenPassComparison: _openPassComparison,
+          onOpenAlightingTimer:
+              !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+              ? () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) => MitaTimerPage(
+                      stationNameDisplayMode: widget.stationNameDisplayMode,
+                    ),
+                  ),
+                )
+              : null,
           onOpenStationMaps: () => Navigator.of(context).push<void>(
             MaterialPageRoute(
               builder: (_) => StationMapPage(
@@ -1372,7 +1384,8 @@ bool _needsReview(ParsedTransitHistory history) {
 
 String _homeAmountText(AmountCalculation calculation, AppLocalizations l10n) =>
     switch (calculation.status) {
-      AmountCalculationStatus.calculated => '-${yen(calculation.amount!)}',
+      AmountCalculationStatus.calculated =>
+        calculation.amount == 0 ? yen(0) : '-${yen(calculation.amount!)}',
       AmountCalculationStatus.balanceIncrease => '+${yen(calculation.amount!)}',
       AmountCalculationStatus.unavailable => l10n.unavailableAmount,
       AmountCalculationStatus.suspicious => l10n.needsReview,

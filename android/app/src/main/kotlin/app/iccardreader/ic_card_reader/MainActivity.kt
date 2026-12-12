@@ -15,6 +15,13 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val messenger = flutterEngine.dartExecutor.binaryMessenger
+        MethodChannel(messenger, "app.iccardreader/protected_timetable",
+            io.flutter.plugin.common.StandardMethodCodec.INSTANCE,
+            messenger.makeBackgroundTaskQueue())
+            .setMethodCallHandler(ProtectedTimetable(applicationContext)::handle)
+        MethodChannel(messenger, "app.iccardreader/alighting_timer")
+            .setMethodCallHandler(AlightingTimerAlarm(this)::handle)
         val csvExport = HistoryCsvExport(this)
         historyCsvExport?.dispose()
         historyCsvExport = csvExport

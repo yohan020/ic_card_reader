@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart' show SchedulerPhase;
-import 'package:flutter/services.dart' show MethodChannel;
+import 'package:flutter/services.dart' show MethodChannel, SystemChannels;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ic_card_reader/src/app.dart';
 import 'package:ic_card_reader/l10n/app_localizations_en.dart';
@@ -25,6 +25,7 @@ import 'package:ic_card_reader/src/features/card_reader/presentation/card_reader
 import 'package:ic_card_reader/src/features/card_reader/presentation/scan_guidance.dart';
 import 'package:ic_card_reader/src/features/settings/presentation/settings_page.dart';
 import 'package:ic_card_reader/src/features/tools/presentation/tools_page.dart';
+import 'package:ic_card_reader/src/features/alighting_timer/presentation/mita_timer_page.dart';
 import 'package:ic_card_reader/src/features/station_resolver/data/asset_station_database.dart';
 import 'package:ic_card_reader/src/features/station_resolver/data/station_coordinate_repository.dart';
 import 'package:ic_card_reader/src/features/station_resolver/domain/station_resolution.dart';
@@ -74,6 +75,32 @@ void main() {
       expect(tester.state(history), same(historyState));
     },
   );
+
+  testWidgets('app root requires confirmation before Android exit', (
+    tester,
+  ) async {
+    var exits = 0;
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'SystemNavigator.pop') exits++;
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+    await tester.pumpWidget(const IcCardReaderApp());
+    await tester.pump();
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(exits, 0);
+    expect(find.byKey(const ValueKey('double-back-exit-hint')), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    expect(exits, 1);
+    await tester.pumpWidget(const SizedBox());
+  });
 
   testWidgets('default language preferences do not rebuild the app shell', (
     tester,
@@ -522,6 +549,27 @@ void main() {
       );
       await tester.pumpAndSettle();
       expectHeader('도구');
+      final timerTile = find.byKey(const ValueKey('tools-alighting-timer'));
+      expect(
+        tester.widget<ToolsPage>(find.byType(ToolsPage)).onOpenAlightingTimer,
+        isNotNull,
+      );
+      await tester.ensureVisible(timerTile);
+      await tester.pumpAndSettle();
+      await tester.tap(timerTile);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(MitaTimerPage), findsOneWidget);
+      expect(
+        tester
+            .widget<MitaTimerPage>(find.byType(MitaTimerPage))
+            .stationNameDisplayMode,
+        StationNameDisplayMode.korean,
+      );
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('교통패스 비교'));
+      await tester.pumpAndSettle();
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
         2,

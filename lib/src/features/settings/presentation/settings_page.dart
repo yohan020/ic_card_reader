@@ -14,6 +14,7 @@ import '../../station_resolver/domain/station_name_display.dart';
 import '../../transaction_history/data/transit_history_parser.dart';
 import '../domain/installed_app_version.dart';
 import 'privacy_policy_page.dart';
+import 'timetable_terms_page.dart';
 import 'pass_data_sources_page.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -75,7 +76,7 @@ class SettingsPage extends StatelessWidget {
                   Text(
                     strings(context).theme,
                     style: const TextStyle(
-                      fontSize: 14,
+                      fontSize: 15,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -119,6 +120,7 @@ class SettingsPage extends StatelessWidget {
       const SizedBox(height: 24),
       _SettingsSectionLabel(strings(context).appInfo),
       AppSurface(
+        key: const ValueKey('settings-app-info'),
         padding: EdgeInsets.zero,
         child: Column(
           children: [
@@ -126,17 +128,6 @@ class SettingsPage extends StatelessWidget {
               icon: Icons.info_outline_rounded,
               title: strings(context).appVersion,
               trailing: installedVersion ?? strings(context).unknown,
-            ),
-            const _SettingsDivider(),
-            _SettingsTile(
-              icon: Icons.dataset_linked_outlined,
-              title: strings(context).dataSources,
-              subtitle: strings(context).dataSourcesHint,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const PassDataSourcesPage(),
-                ),
-              ),
             ),
             const _SettingsDivider(),
             _SettingsTile(
@@ -157,12 +148,14 @@ class SettingsPage extends StatelessWidget {
             ),
             const _SettingsDivider(),
             _SettingsTile(
+              key: const ValueKey('data-licenses-entry'),
               icon: Icons.description_outlined,
-              title: strings(context).openSource,
-              onTap: () => showLicensePage(
-                context: context,
-                applicationName: strings(context).appTitle,
-                applicationVersion: installedVersion,
+              title: DataLicensesPage.title(context),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      DataLicensesPage(installedVersion: installedVersion),
+                ),
               ),
             ),
           ],
@@ -296,6 +289,66 @@ class SettingsPage extends StatelessWidget {
     );
     if (confirmed == true) onClearSession();
   }
+}
+
+class DataLicensesPage extends StatelessWidget {
+  const DataLicensesPage({super.key, this.installedVersion});
+
+  final String? installedVersion;
+
+  static String title(BuildContext context) =>
+      localized(context, '데이터·라이선스 안내', 'Data & licenses', 'データ・ライセンスのご案内');
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(title(context))),
+    body: SafeArea(
+      child: AppPage(
+        children: [
+          AppSurface(
+            padding: EdgeInsets.zero,
+            child: Column(
+              children: [
+                _SettingsTile(
+                  key: const ValueKey('data-sources-entry'),
+                  icon: Icons.dataset_linked_outlined,
+                  title: strings(context).dataSources,
+                  subtitle: strings(context).dataSourcesHint,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const PassDataSourcesPage(),
+                    ),
+                  ),
+                ),
+                const _SettingsDivider(),
+                _SettingsTile(
+                  key: const ValueKey('timetable-terms-entry'),
+                  icon: Icons.article_outlined,
+                  title: TimetableTermsPage.title(context),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const TimetableTermsPage(),
+                    ),
+                  ),
+                ),
+                const _SettingsDivider(),
+                _SettingsTile(
+                  key: const ValueKey('open-source-entry'),
+                  icon: Icons.description_outlined,
+                  title: strings(context).openSource,
+                  onTap: () => showLicensePage(
+                    context: context,
+                    applicationName: strings(context).appTitle,
+                    applicationVersion: installedVersion,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 String _updateSubtitle(
@@ -460,7 +513,7 @@ class _SettingsChoice<T> extends StatelessWidget {
                 child: Text(
                   title,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: 14,
+                    fontSize: 15,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -607,6 +660,7 @@ class _SettingsChoice<T> extends StatelessWidget {
 
 class _SettingsTile extends StatelessWidget {
   const _SettingsTile({
+    super.key,
     required this.icon,
     required this.title,
     this.subtitle,
@@ -637,7 +691,7 @@ class _SettingsTile extends StatelessWidget {
     ),
     title: Text(
       title,
-      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
     ),
     subtitle: subtitle == null
         ? null
@@ -646,7 +700,7 @@ class _SettingsTile extends StatelessWidget {
             child: Text(
               subtitle!,
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 height: 1.5,
                 color: AppColors.mutedText(context),
               ),
@@ -655,11 +709,17 @@ class _SettingsTile extends StatelessWidget {
     trailing:
         trailingWidget ??
         (trailing != null
-            ? Text(
-                trailing!,
-                style: TextStyle(
-                  fontSize: 13,
-                  color: AppColors.mutedText(context),
+            ? ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: MediaQuery.sizeOf(context).width / 3,
+                ),
+                child: Text(
+                  trailing!,
+                  textAlign: TextAlign.end,
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.mutedText(context),
+                  ),
                 ),
               )
             : onTap != null

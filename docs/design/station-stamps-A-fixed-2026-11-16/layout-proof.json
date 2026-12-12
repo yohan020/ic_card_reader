@@ -1,0 +1,654 @@
+{
+  "originalA": {
+    "main": [
+      {
+        "selector": "header",
+        "x": 0,
+        "y": 24,
+        "width": 360,
+        "height": 52
+      },
+      {
+        "selector": ".stats",
+        "x": 16,
+        "y": 84,
+        "width": 328,
+        "height": 64
+      },
+      {
+        "selector": ".collect",
+        "x": 16,
+        "y": 160,
+        "width": 328,
+        "height": 48
+      },
+      {
+        "selector": "main>h2",
+        "x": 16,
+        "y": 236,
+        "width": 328,
+        "height": 18
+      },
+      {
+        "selector": "main>h2",
+        "x": 16,
+        "y": 554,
+        "width": 328,
+        "height": 18
+      },
+      {
+        "selector": ".route-row",
+        "x": 16,
+        "y": 264,
+        "width": 328,
+        "height": 68
+      },
+      {
+        "selector": ".route-row",
+        "x": 16,
+        "y": 340,
+        "width": 328,
+        "height": 68
+      },
+      {
+        "selector": ".route-row",
+        "x": 16,
+        "y": 416,
+        "width": 328,
+        "height": 68
+      },
+      {
+        "selector": ".explore",
+        "x": 16,
+        "y": 492,
+        "width": 328,
+        "height": 46
+      },
+      {
+        "selector": ".stamp-grid.small",
+        "x": 16,
+        "y": 582,
+        "width": 328,
+        "height": 83
+      }
+    ],
+    "stamps": [
+      {
+        "selector": "header",
+        "x": 0,
+        "y": 24,
+        "width": 360,
+        "height": 52
+      },
+      {
+        "selector": ".summary",
+        "x": 16,
+        "y": 84,
+        "width": 328,
+        "height": 85
+      },
+      {
+        "selector": ".tabs",
+        "x": 16,
+        "y": 169,
+        "width": 328,
+        "height": 36
+      },
+      {
+        "selector": ".stamp-filter",
+        "x": 16,
+        "y": 231,
+        "width": 328,
+        "height": 16
+      },
+      {
+        "selector": ".stamp-grid",
+        "x": 16,
+        "y": 269,
+        "width": 328,
+        "height": 196
+      },
+      {
+        "selector": ".hint",
+        "x": 16,
+        "y": 495,
+        "width": 328,
+        "height": 15
+      }
+    ],
+    "route": [
+      {
+        "selector": "header",
+        "x": 0,
+        "y": 24,
+        "width": 360,
+        "height": 52
+      },
+      {
+        "selector": ".summary",
+        "x": 16,
+        "y": 84,
+        "width": 328,
+        "height": 85
+      },
+      {
+        "selector": ".tabs",
+        "x": 16,
+        "y": 169,
+        "width": 328,
+        "height": 36
+      },
+      {
+        "selector": ".diagram",
+        "x": 16,
+        "y": 236,
+        "width": 328,
+        "height": 417
+      },
+      {
+        "selector": ".map-tools",
+        "x": 16,
+        "y": 653,
+        "width": 328,
+        "height": 46
+      },
+      {
+        "selector": ".selected-row",
+        "x": 16,
+        "y": 699,
+        "width": 328,
+        "height": 53
+      }
+    ]
+  },
+  "candidates": {
+    "R1": {
+      "main": [
+        {
+          "selector": "header",
+          "x": 0,
+          "y": 24,
+          "width": 360,
+          "height": 52
+        },
+        {
+          "selector": ".stats",
+          "x": 16,
+          "y": 84,
+          "width": 328,
+          "height": 64
+        },
+        {
+          "selector": ".collect",
+          "x": 16,
+          "y": 160,
+          "width": 328,
+          "height": 48
+        },
+        {
+          "selector": "main>h2",
+          "x": 16,
+          "y": 236,
+          "width": 328,
+          "height": 18
+        },
+        {
+          "selector": "main>h2",
+          "x": 16,
+          "y": 554,
+          "width": 328,
+          "height": 18
+        },
+        {
+          "selector": ".route-row",
+          "x": 16,
+          "y": 264,
+          "width": 328,
+          "height": 68
+        },
+        {
+          "selector": ".route-row",
+          "x": 16,
+          "y": 340,
+          "width": 328,
+          "height": 68
+        },
+        {
+          "selector": ".route-row",
+          "x": 16,
+          "y": 416,
+          "width": 328,
+          "height": 68
+        },
+        {
+          "selector": ".explore",
+          "x": 16,
+          "y": 492,
+          "width": 328,
+          "height": 46
+        },
+        {
+          "selector": ".stamp-grid.small",
+          "x": 16,
+          "y": 582,
+          "width": 328,
+          "height": 83
+        }
+      ],
+      "stamps": [
+        {
+          "selector": "header",
+          "x": 0,
+          "y": 24,
+          "width": 360,
+          "height": 52
+        },
+        {
+          "selector": ".summary",
+          "x": 16,
+          "y": 84,
+          "width": 328,
+          "height": 85
+        },
+        {
+          "selector": ".tabs",
+          "x": 16,
+          "y": 169,
+          "width": 328,
+          "height": 36
+        },
+        {
+          "selector": ".stamp-filter",
+          "x": 16,
+          "y": 231,
+          "width": 328,
+          "height": 16
+        },
+        {
+          "selector": ".stamp-grid",
+          "x": 16,
+          "y": 269,
+          "width": 328,
+          "height": 196
+        },
+        {
+          "selector": ".hint",
+          "x": 16,
+          "y": 495,
+          "width": 328,
+          "height": 15
+        }
+      ],
+      "route": [
+        {
+          "selector": "header",
+          "x": 0,
+          "y": 24,
+          "width": 360,
+          "height": 52
+        },
+        {
+          "selector": ".summary",
+          "x": 16,
+          "y": 84,
+          "width": 328,
+          "height": 85
+        },
+        {
+          "selector": ".tabs",
+          "x": 16,
+          "y": 169,
+          "width": 328,
+          "height": 36
+        },
+        {
+          "selector": ".diagram",
+          "x": 16,
+          "y": 236,
+          "width": 328,
+          "height": 417
+        },
+        {
+          "selector": ".map-tools",
+          "x": 16,
+          "y": 653,
+          "width": 328,
+          "height": 46
+        },
+        {
+          "selector": ".selected-row",
+          "x": 16,
+          "y": 699,
+          "width": 328,
+          "height": 53
+        }
+      ]
+    },
+    "R2": {
+      "main": [
+        {
+          "selector": "header",
+          "x": 0,
+          "y": 24,
+          "width": 360,
+          "height": 52
+        },
+        {
+          "selector": ".stats",
+          "x": 16,
+          "y": 84,
+          "width": 328,
+          "height": 64
+        },
+        {
+          "selector": ".collect",
+          "x": 16,
+          "y": 160,
+          "width": 328,
+          "height": 48
+        },
+        {
+          "selector": "main>h2",
+          "x": 16,
+          "y": 236,
+          "width": 328,
+          "height": 18
+        },
+        {
+          "selector": "main>h2",
+          "x": 16,
+          "y": 554,
+          "width": 328,
+          "height": 18
+        },
+        {
+          "selector": ".route-row",
+          "x": 16,
+          "y": 264,
+          "width": 328,
+          "height": 68
+        },
+        {
+          "selector": ".route-row",
+          "x": 16,
+          "y": 340,
+          "width": 328,
+          "height": 68
+        },
+        {
+          "selector": ".route-row",
+          "x": 16,
+          "y": 416,
+          "width": 328,
+          "height": 68
+        },
+        {
+          "selector": ".explore",
+          "x": 16,
+          "y": 492,
+          "width": 328,
+          "height": 46
+        },
+        {
+          "selector": ".stamp-grid.small",
+          "x": 16,
+          "y": 582,
+          "width": 328,
+          "height": 83
+        }
+      ],
+      "stamps": [
+        {
+          "selector": "header",
+          "x": 0,
+          "y": 24,
+          "width": 360,
+          "height": 52
+        },
+        {
+          "selector": ".summary",
+          "x": 16,
+          "y": 84,
+          "width": 328,
+          "height": 85
+        },
+        {
+          "selector": ".tabs",
+          "x": 16,
+          "y": 169,
+          "width": 328,
+          "height": 36
+        },
+        {
+          "selector": ".stamp-filter",
+          "x": 16,
+          "y": 231,
+          "width": 328,
+          "height": 16
+        },
+        {
+          "selector": ".stamp-grid",
+          "x": 16,
+          "y": 269,
+          "width": 328,
+          "height": 196
+        },
+        {
+          "selector": ".hint",
+          "x": 16,
+          "y": 495,
+          "width": 328,
+          "height": 15
+        }
+      ],
+      "route": [
+        {
+          "selector": "header",
+          "x": 0,
+          "y": 24,
+          "width": 360,
+          "height": 52
+        },
+        {
+          "selector": ".summary",
+          "x": 16,
+          "y": 84,
+          "width": 328,
+          "height": 85
+        },
+        {
+          "selector": ".tabs",
+          "x": 16,
+          "y": 169,
+          "width": 328,
+          "height": 36
+        },
+        {
+          "selector": ".diagram",
+          "x": 16,
+          "y": 236,
+          "width": 328,
+          "height": 417
+        },
+        {
+          "selector": ".map-tools",
+          "x": 16,
+          "y": 653,
+          "width": 328,
+          "height": 46
+        },
+        {
+          "selector": ".selected-row",
+          "x": 16,
+          "y": 699,
+          "width": 328,
+          "height": 53
+        }
+      ]
+    },
+    "R3": {
+      "main": [
+        {
+          "selector": "header",
+          "x": 0,
+          "y": 24,
+          "width": 360,
+          "height": 52
+        },
+        {
+          "selector": ".stats",
+          "x": 16,
+          "y": 84,
+          "width": 328,
+          "height": 64
+        },
+        {
+          "selector": ".collect",
+          "x": 16,
+          "y": 160,
+          "width": 328,
+          "height": 48
+        },
+        {
+          "selector": "main>h2",
+          "x": 16,
+          "y": 236,
+          "width": 328,
+          "height": 18
+        },
+        {
+          "selector": "main>h2",
+          "x": 16,
+          "y": 554,
+          "width": 328,
+          "height": 18
+        },
+        {
+          "selector": ".route-row",
+          "x": 16,
+          "y": 264,
+          "width": 328,
+          "height": 68
+        },
+        {
+          "selector": ".route-row",
+          "x": 16,
+          "y": 340,
+          "width": 328,
+          "height": 68
+        },
+        {
+          "selector": ".route-row",
+          "x": 16,
+          "y": 416,
+          "width": 328,
+          "height": 68
+        },
+        {
+          "selector": ".explore",
+          "x": 16,
+          "y": 492,
+          "width": 328,
+          "height": 46
+        },
+        {
+          "selector": ".stamp-grid.small",
+          "x": 16,
+          "y": 582,
+          "width": 328,
+          "height": 83
+        }
+      ],
+      "stamps": [
+        {
+          "selector": "header",
+          "x": 0,
+          "y": 24,
+          "width": 360,
+          "height": 52
+        },
+        {
+          "selector": ".summary",
+          "x": 16,
+          "y": 84,
+          "width": 328,
+          "height": 85
+        },
+        {
+          "selector": ".tabs",
+          "x": 16,
+          "y": 169,
+          "width": 328,
+          "height": 36
+        },
+        {
+          "selector": ".stamp-filter",
+          "x": 16,
+          "y": 231,
+          "width": 328,
+          "height": 16
+        },
+        {
+          "selector": ".stamp-grid",
+          "x": 16,
+          "y": 269,
+          "width": 328,
+          "height": 196
+        },
+        {
+          "selector": ".hint",
+          "x": 16,
+          "y": 495,
+          "width": 328,
+          "height": 15
+        }
+      ],
+      "route": [
+        {
+          "selector": "header",
+          "x": 0,
+          "y": 24,
+          "width": 360,
+          "height": 52
+        },
+        {
+          "selector": ".summary",
+          "x": 16,
+          "y": 84,
+          "width": 328,
+          "height": 85
+        },
+        {
+          "selector": ".tabs",
+          "x": 16,
+          "y": 169,
+          "width": 328,
+          "height": 36
+        },
+        {
+          "selector": ".diagram",
+          "x": 16,
+          "y": 236,
+          "width": 328,
+          "height": 417
+        },
+        {
+          "selector": ".map-tools",
+          "x": 16,
+          "y": 653,
+          "width": 328,
+          "height": 46
+        },
+        {
+          "selector": ".selected-row",
+          "x": 16,
+          "y": 699,
+          "width": 328,
+          "height": 53
+        }
+      ]
+    }
+  },
+  "pageErrors": [],
+  "assertion": "All selected element x/y/width/height exactly match original A1"
+}

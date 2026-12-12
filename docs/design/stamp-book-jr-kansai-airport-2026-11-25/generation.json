@@ -1,0 +1,71 @@
+{
+  "mode": "built-in image_gen",
+  "prompts": [
+    {
+      "slug": "kansai-airport",
+      "prompt": "Use case: stylized-concept. Asset type: one central station-seal illustration for a Japanese rail travel stamp book. Single-color muted vermilion ink #AB4E3C medium-bold clean outline drawing, consistent line weight, little internal detail, intentional open transparent spaces. Entire illustration centered in a broad compact composition, roomy 15% transparent margins and crisp contours. Render on genuinely transparent background. No text, no lettering, no numbers, no circular stamp frame, no decorative marks, official insignia, gradients, texture, shadows, white background or solid-color backdrop. Subject: A passenger airplane about to lift off over two spare parallel runway lines, a compact three-quarter view inspired by the Sky View observation deck at Kansai International Airport. Make the plane recognizable in a tiny stamp with strong simple wings and tail. No towers, bridges, island or lettering.",
+      "generatedOriginal": "exec-eeb11e4a-3d2d-4c0b-88b9-75c85d100664.png",
+      "workspaceOriginal": "png/jr-kansai-airport-kansai-airport.png"
+    },
+    {
+      "slug": "rinku-town",
+      "prompt": "Use case: stylized-concept. Asset type: one central station-seal illustration for a Japanese rail travel stamp book. Single-color muted vermilion ink #AB4E3C medium-bold clean outline drawing, consistent line weight, little internal detail, intentional open transparent spaces. Entire illustration centered in a broad compact composition, roomy 15% transparent margins and crisp contours. Render on genuinely transparent background. No text, no lettering, no numbers, no circular stamp frame, no decorative marks, official insignia, gradients, texture, shadows, white background or solid-color backdrop. Subject: The tall circular 85-metre Rinku Town waterfront observation wheel with clean few spokes and two tiny wave strokes below. No pebbles, bridge, or other buildings.",
+      "generatedOriginal": "exec-d27b86f7-1065-4f34-8db1-76c6062fb654.png",
+      "workspaceOriginal": "png/jr-kansai-airport-rinku-town.png"
+    },
+    {
+      "slug": "hineno",
+      "prompt": "Use case: stylized-concept. Asset type: one central station-seal illustration for a Japanese rail travel stamp book. Single-color muted vermilion ink #AB4E3C medium-bold clean outline drawing, consistent line weight, little internal detail, intentional open transparent spaces. Entire illustration centered in a broad compact composition, roomy 15% transparent margins and crisp contours. Render on genuinely transparent background. No text, no lettering, no numbers, no circular stamp frame, no decorative marks, official insignia, gradients, texture, shadows, white background or solid-color backdrop. Subject: The Hine Shrine Makura Matsuri pillow banner: a tall diagonal bamboo pole bearing three bold rectangular tasseled cushions tied near the top. Do not make it a flag, crane or windsock.",
+      "generatedOriginal": "exec-0c5a1de5-18cb-47f1-af95-09b0beaebd22.png",
+      "workspaceOriginal": "png/jr-kansai-airport-hineno.png"
+    },
+    {
+      "slug": "kumatori",
+      "prompt": "Use case: stylized-concept. Asset type: one central station-seal illustration for a Japanese rail travel stamp book. Single-color muted vermilion ink #AB4E3C medium-bold clean outline drawing, consistent line weight, little internal detail, intentional open transparent spaces. Entire illustration centered in a broad compact composition, roomy 15% transparent margins and crisp contours. Render on genuinely transparent background. No text, no lettering, no numbers, no circular stamp frame, no decorative marks, official insignia, gradients, texture, shadows, white background or solid-color backdrop. Subject: The old Nakabayashi cotton factory at Kumatori Rengakan, turned into a community center. A low brick factory frontage with 2 sawtooth roof bays and one or two broad factory windows. Indicate brick sparsely, no loom or chimney.",
+      "generatedOriginal": "exec-6cb16c63-40d6-4e14-aa72-194f331b9565.png",
+      "workspaceOriginal": "png/jr-kansai-airport-kumatori.png"
+    },
+    {
+      "slug": "higashi-kishiwada",
+      "prompt": "Use case: stylized-concept. Asset type: one central station-seal illustration for a Japanese rail travel stamp book. Single-color muted vermilion ink #AB4E3C medium-bold clean outline drawing, consistent line weight, little internal detail, intentional open transparent spaces. Entire illustration centered in a broad compact composition, roomy 15% transparent margins and crisp contours. Render on genuinely transparent background. No text, no lettering, no numbers, no circular stamp frame, no decorative marks, official insignia, gradients, texture, shadows, white background or solid-color backdrop. Subject: Habu Shrine in Higashi-Kishiwada, expressed as its short straight stone stair approach leading upward to one Shinto torii, front view. No castle, no handcart, no text.",
+      "generatedOriginal": "exec-8a08d2b3-bfc3-49d1-b515-3f902da938cf.png",
+      "workspaceOriginal": "png/jr-kansai-airport-higashi-kishiwada.png"
+    },
+    {
+      "slug": "izumi-fuchu",
+      "prompt": "Use case: stylized-concept. Asset type: one central station-seal illustration for a Japanese rail travel stamp book. Single-color muted vermilion ink #AB4E3C medium-bold clean outline drawing, consistent line weight, little internal detail, intentional open transparent spaces. Entire illustration centered in a broad compact composition, roomy 15% transparent margins and crisp contours. Render on genuinely transparent background. No text, no lettering, no numbers, no circular stamp frame, no decorative marks, official insignia, gradients, texture, shadows, white background or solid-color backdrop. Subject: An old Japanese stone-ring well with a simple wood crossbar and a hanging wooden bucket, a symbolic interpretation of the historic well at Izumi Inoue Shrine. Low front three-quarter perspective, no torii or other building.",
+      "generatedOriginal": "exec-435caba2-917f-47d0-b14e-1e6c49891204.png",
+      "workspaceOriginal": "png/jr-kansai-airport-izumi-fuchu.png"
+    },
+    {
+      "slug": "otori",
+      "prompt": "Use case: stylized-concept. Asset type: one central station-seal illustration for a Japanese rail travel stamp book. Single-color muted vermilion ink #AB4E3C medium-bold clean outline drawing, consistent line weight, little internal detail, intentional open transparent spaces. Entire illustration centered in a broad compact composition, roomy 15% transparent margins and crisp contours. Render on genuinely transparent background. No text, no lettering, no numbers, no circular stamp frame, no decorative marks, official insignia, gradients, texture, shadows, white background or solid-color backdrop. Subject: A white swan in the local Otori Taisha legend, shown as clean red outline with rising wings and an elegant neck, no other objects.",
+      "generatedOriginal": "exec-e61ee04e-d814-4ae8-a24a-dedfb518f2c4.png",
+      "workspaceOriginal": "png/jr-kansai-airport-otori.png"
+    },
+    {
+      "slug": "mikunigaoka",
+      "prompt": "Use case: stylized-concept. Asset type: one central station-seal illustration for a Japanese rail travel stamp book. Single-color muted vermilion ink #AB4E3C medium-bold clean outline drawing, consistent line weight, little internal detail, intentional open transparent spaces. Entire illustration centered in a broad compact composition, roomy 15% transparent margins and crisp contours. Render on genuinely transparent background. No text, no lettering, no numbers, no circular stamp frame, no decorative marks, official insignia, gradients, texture, shadows, white background or solid-color backdrop. Subject: A single tree-covered Japanese kofun burial mound seen aerially; highly recognizable keyhole silhouette with broad round top and flared straight front, plus one moat outline. Inspired by the Mozu kofun landscape around Mikunigaoka, not a map.",
+      "generatedOriginal": "exec-91e805a1-c1d9-4ce3-b409-1341e1df7113.png",
+      "workspaceOriginal": "png/jr-kansai-airport-mikunigaoka.png"
+    },
+    {
+      "slug": "sakaishi",
+      "prompt": "Use case: stylized-concept. Asset type: one central station-seal illustration for a Japanese rail travel stamp book. Single-color muted vermilion ink #AB4E3C medium-bold clean outline drawing, consistent line weight, little internal detail, intentional open transparent spaces. Entire illustration centered in a broad compact composition, roomy 15% transparent margins and crisp contours. Render on genuinely transparent background. No text, no lettering, no numbers, no circular stamp frame, no decorative marks, official insignia, gradients, texture, shadows, white background or solid-color backdrop. Subject: An ancient mature kurogane-mochi (roundleaf holly) tree from Hochigai Shrine, one large forked sturdy trunk with four compact leafy canopy shapes and distinct roots. No stairs, torii or animals.",
+      "generatedOriginal": "exec-33de3cc2-08a2-4316-825d-a17cd3f5721b.png",
+      "workspaceOriginal": "png/jr-kansai-airport-sakaishi.png"
+    },
+    {
+      "slug": "shin-osaka",
+      "prompt": "Use case: stylized-concept. Asset type: one central station-seal illustration for a Japanese rail travel stamp book. Single-color muted vermilion ink #AB4E3C medium-bold clean outline drawing, consistent line weight, little internal detail, intentional open transparent spaces. Entire illustration centered in a broad compact composition, roomy 15% transparent margins and crisp contours. Render on genuinely transparent background. No text, no lettering, no numbers, no circular stamp frame, no decorative marks, official insignia, gradients, texture, shadows, white background or solid-color backdrop. Subject: The tapered pointed nose of a Shinkansen emerging under a single overhead platform canopy, viewed in front three-quarter profile. Distinct elongated angular aerodynamic nose, unlike a round airport train. No logos or signage.",
+      "generatedOriginal": "exec-f0e08a50-8121-4317-9e93-c13500f2efa8.png",
+      "workspaceOriginal": "png/jr-kansai-airport-shin-osaka.png"
+    },
+    {
+      "slug": "kyoto",
+      "prompt": "Use case: stylized-concept. Asset type: one central station-seal illustration for a Japanese rail travel stamp book. Single-color muted vermilion ink #AB4E3C medium-bold clean outline drawing, consistent line weight, little internal detail, intentional open transparent spaces. Entire illustration centered in a broad compact composition, roomy 15% transparent margins and crisp contours. Render on genuinely transparent background. No text, no lettering, no numbers, no circular stamp frame, no decorative marks, official insignia, gradients, texture, shadows, white background or solid-color backdrop. Subject: The Kyoto Station Building Grand Staircase, drawn in central one-point perspective, steps climbing between sparse diagonal atrium steel trusses, a broad short composition that reads at 48 pixels. No nearby external landmarks.",
+      "generatedOriginal": "exec-75d4c628-2005-45c7-b51d-88ed08a5ad8d.png",
+      "workspaceOriginal": "png/jr-kansai-airport-kyoto.png"
+    }
+  ]
+}

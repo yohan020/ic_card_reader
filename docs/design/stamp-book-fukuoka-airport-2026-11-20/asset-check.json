@@ -1,0 +1,149 @@
+{
+  "count": 13,
+  "totalBytes": 564980,
+  "assets": [
+    {
+      "id": "meinohama",
+      "number": "K01",
+      "asset": "fukuoka-airport-meinohama.webp",
+      "source": "k01-fukuoka-meinohama.png",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 57706,
+      "sha256": "bd02347224a09bdd8b772e74d39739dffcaa0922d330bfe5b876e92dff22486d"
+    },
+    {
+      "id": "muromi",
+      "number": "K02",
+      "asset": "fukuoka-airport-muromi.webp",
+      "source": "k02-fukuoka-muromi.png",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 54020,
+      "sha256": "e311492b0ed08ad228bf4e276d255f1219acdc6d1aa15c7b4acb2e6c2f64a222"
+    },
+    {
+      "id": "fujisaki",
+      "number": "K03",
+      "asset": "fukuoka-airport-fujisaki.webp",
+      "source": "k03-fukuoka-fujisaki.png",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 39896,
+      "sha256": "b4e7dc2d996868ad879c90b45b2175ce95305aa0ec4d9a1d625ca8f560013b49"
+    },
+    {
+      "id": "nishijin",
+      "number": "K04",
+      "asset": "fukuoka-airport-nishijin.webp",
+      "source": "k04-fukuoka-nishijin.png",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 61360,
+      "sha256": "273a6c1cae427ea49f9f5ac5d0d286255c424f09dbd7db55fbb7ca99e33260ba"
+    },
+    {
+      "id": "tojinmachi",
+      "number": "K05",
+      "asset": "fukuoka-airport-tojinmachi.webp",
+      "source": "k05-fukuoka-tojinmachi.png",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 37786,
+      "sha256": "2e234983b6444e9f9e028dfc5a10db29f0e6393bbbb7c3b104b4a19cd090f1b8"
+    },
+    {
+      "id": "ohori-koen",
+      "number": "K06",
+      "asset": "fukuoka-airport-ohori-koen.webp",
+      "source": "k06-fukuoka-ohori-koen.png",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 37168,
+      "sha256": "863fdb69b460d2e7b556ffa423db75b5ee3fc40475ef7eb6030409e0e7e7fdb7"
+    },
+    {
+      "id": "akasaka",
+      "number": "K07",
+      "asset": "fukuoka-airport-akasaka.webp",
+      "source": "k07-fukuoka-akasaka.png",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 28928,
+      "sha256": "3411abbf63c47b8d04b8e86194a8c5dda3437c60644d095b94d122e6e69abb53"
+    },
+    {
+      "id": "tenjin",
+      "number": "K08",
+      "asset": "fukuoka-airport-tenjin.webp",
+      "source": "k08-fukuoka-tenjin.png",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 28324,
+      "sha256": "8f64a71648cfa4f90281581c1ed6a4aefc903c5c3d4a6830e1bd1d3dd6ccf817"
+    },
+    {
+      "id": "nakasu-kawabata",
+      "number": "K09",
+      "asset": "fukuoka-airport-nakasu-kawabata.webp",
+      "source": "k09-fukuoka-nakasu-kawabata.png",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 48526,
+      "sha256": "6d492d4a2d0123873163cf9d09075fcf51dcd3e0db0c4433ece7b0e9ac135550"
+    },
+    {
+      "id": "gion",
+      "number": "K10",
+      "asset": "fukuoka-airport-gion.webp",
+      "source": "k10-fukuoka-gion.png",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 51936,
+      "sha256": "ee1880735c719fd14cff4783db087e5db237bf2030c2c57d9f92d6ac1e1d368f"
+    },
+    {
+      "id": "hakata",
+      "number": "K11",
+      "asset": "fukuoka-airport-hakata.webp",
+      "source": "k11-fukuoka-hakata.png",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 56460,
+      "sha256": "1ab1c8c1478a2320ee303c73488b55b7231aa7eb916ea2234230530d7b55c2e1"
+    },
+    {
+      "id": "higashi-hie",
+      "number": "K12",
+      "asset": "fukuoka-airport-higashi-hie.webp",
+      "source": "k12-fukuoka-higashi-hie.png",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 29560,
+      "sha256": "b54c85e809cacdd1d74c6e9e791858e344ed83eb234ea3d5f80f1025eab02a5b"
+    },
+    {
+      "id": "fukuoka-airport",
+      "number": "K13",
+      "asset": "fukuoka-airport-fukuoka-airport.webp",
+      "source": "k13-fukuoka-fukuoka-airport.png",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 33310,
+      "sha256": "23bea2acf5005619e95a7802d97293a7e5a6218f180fd940c6813d2a41aa4b9b"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "colors": [
+    {
+      "id": "M1",
+      "name": "아이보리 · 코발트 · 코랄",
+      "bg": "#FFF4DC",
+      "ink": "#273454",
+      "accent": "#3049B9",
+      "soft": "#E3DCF2",
+      "paper": "#FFFEFB",
+      "muted": "#6C6381",
+      "extra": "#CE5B40",
+      "stats": "#F7B7A4",
+      "statsInk": "#572F2E",
+      "onAction": "#FFFFFF",
+      "rowInk": "#273454",
+      "selected": "#DCE9FF",
+      "route": "#3049B9",
+      "stamps": [
+        "#B44C38",
+        "#73539F",
+        "#245EB5",
+        "#A47423",
+        "#2F7854",
+        "#167777"
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "라벤더 · 포레스트 · 피치",
+      "bg": "#EDE2F6",
+      "ink": "#423756",
+      "accent": "#185C46",
+      "soft": "#D9CBE5",
+      "paper": "#FFF9F2",
+      "muted": "#766480",
+      "extra": "#AE573C",
+      "stats": "#FFD4B4",
+      "statsInk": "#5E372A",
+      "onAction": "#FFFFFF",
+      "rowInk": "#304A40",
+      "selected": "#D6EADB",
+      "route": "#185C46",
+      "stamps": [
+        "#B85542",
+        "#7B4A93",
+        "#246E75",
+        "#9F742E",
+        "#2E7154",
+        "#7C597E"
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "네이비 · 아쿠아 · 크림",
+      "bg": "#172B49",
+      "ink": "#F5F5ED",
+      "accent": "#61D7CD",
+      "soft": "#344A68",
+      "paper": "#FFF8E8",
+      "muted": "#BFCFDF",
+      "extra": "#ECA16A",
+      "stats": "#2C4366",
+      "statsInk": "#FFDF9B",
+      "onAction": "#14383B",
+      "rowInk": "#243D55",
+      "selected": "#A4DDD3",
+      "route": "#267B83",
+      "stamps": [
+        "#AB5D37",
+        "#7A4F91",
+        "#216FA2",
+        "#8C6D22",
+        "#236F5D",
+        "#477580"
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "버터옐로 · 마젠타 · 틸",
+      "bg": "#FFF1AA",
+      "ink": "#373340",
+      "accent": "#A22E68",
+      "soft": "#E4CF9D",
+      "paper": "#FFFEF8",
+      "muted": "#7D625D",
+      "extra": "#087B77",
+      "stats": "#F6D5E7",
+      "statsInk": "#703256",
+      "onAction": "#FFFFFF",
+      "rowInk": "#453340",
+      "selected": "#D1EAE2",
+      "route": "#087B77",
+      "stamps": [
+        "#B44B32",
+        "#9B386C",
+        "#2F5CAB",
+        "#9A7023",
+        "#187B61",
+        "#637044"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    }
+  ],
+  "pageErrors": [],
+  "coordinateAndLabelSource": "../station-stamps-A-colors-2026-11-16/render-check.json",
+  "notes": "A composition, original 6 station motifs, 30 coordinates and near-node labels preserved; all four role assignments differ."
+}

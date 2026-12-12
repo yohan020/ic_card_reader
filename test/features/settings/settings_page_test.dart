@@ -43,6 +43,12 @@ void main() {
     );
     expect(find.text('2.3.4 (57)'), findsOneWidget);
     expect(find.text('1.0.0'), findsNothing);
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('data-licenses-entry')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('data-licenses-entry')));
+    await tester.pumpAndSettle();
     await tester.dragUntilVisible(
       find.text('오픈소스 라이선스'),
       find.byType(ListView),

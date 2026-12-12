@@ -1,0 +1,563 @@
+{
+  "checked": "2026-11-16",
+  "fiscalYear": 2023,
+  "metric": "annual_passengers_thousand_operator_total",
+  "source": "https://www.mlit.go.jp/tetudo/content/001977752.xlsx",
+  "sourceSha256": "ec76ba538f81c1d85df1a4581ce3a316097f4b1be2691762a1ffa770bca1c12e",
+  "tokyoAreaDefinition": "Existing Kanto region membership, not Tokyo prefecture alone",
+  "operators": [
+    {
+      "name": "IRいしかわ鉄道",
+      "operatorId": "operator-0b874c677121fe5e",
+      "annualPassengersThousand": 8638,
+      "tokyoArea": false,
+      "sourceRow": 70
+    },
+    {
+      "name": "あいの風とやま鉄道",
+      "operatorId": "operator-6197980400a586ca",
+      "annualPassengersThousand": 14468,
+      "tokyoArea": false,
+      "sourceRow": 69
+    },
+    {
+      "name": "しなの鉄道",
+      "operatorId": "operator-f603c43045853ef1",
+      "annualPassengersThousand": 12337,
+      "tokyoArea": false,
+      "sourceRow": 46
+    },
+    {
+      "name": "ゆりかもめ",
+      "operatorId": "operator-2b9439cdc93c9419",
+      "annualPassengersThousand": 45722,
+      "tokyoArea": true,
+      "sourceRow": 143
+    },
+    {
+      "name": "ハピラインふくい",
+      "operatorId": "operator-17472f3565221675",
+      "annualPassengersThousand": 372,
+      "tokyoArea": false,
+      "sourceRow": 226
+    },
+    {
+      "name": "三岐鉄道",
+      "operatorId": "operator-066955798bf00c4e",
+      "annualPassengersThousand": 4521,
+      "tokyoArea": false,
+      "sourceRow": 216
+    },
+    {
+      "name": "九州旅客鉄道",
+      "operatorId": "operator-f6307242638493cb",
+      "annualPassengersThousand": 318879,
+      "tokyoArea": false,
+      "sourceRow": 387
+    },
+    {
+      "name": "京成電鉄",
+      "operatorId": "operator-35a6c2222a2829b9",
+      "annualPassengersThousand": 274526,
+      "tokyoArea": true,
+      "sourceRow": 93
+    },
+    {
+      "name": "京浜急行電鉄",
+      "operatorId": "operator-f02bd4f2977da289",
+      "annualPassengersThousand": 433254,
+      "tokyoArea": true,
+      "sourceRow": 118
+    },
+    {
+      "name": "京王電鉄",
+      "operatorId": "operator-402295ea18c74b61",
+      "annualPassengersThousand": 583685,
+      "tokyoArea": true,
+      "sourceRow": 102
+    },
+    {
+      "name": "京都市交通局",
+      "operatorId": "operator-44bb85a5228ab265",
+      "annualPassengersThousand": 160203,
+      "tokyoArea": false,
+      "sourceRow": 311
+    },
+    {
+      "name": "京阪電気鉄道",
+      "operatorId": "operator-2bffacfc491acd00",
+      "annualPassengersThousand": 260144,
+      "tokyoArea": false,
+      "sourceRow": 255
+    },
+    {
+      "name": "仙台市交通局",
+      "operatorId": "operator-75a961597645b4c9",
+      "annualPassengersThousand": 90111,
+      "tokyoArea": false,
+      "sourceRow": 41
+    },
+    {
+      "name": "仙台空港鉄道",
+      "operatorId": "operator-3a777ccad1d744f0",
+      "annualPassengersThousand": 4547,
+      "tokyoArea": false,
+      "sourceRow": 39
+    },
+    {
+      "name": "伊予鉄道",
+      "operatorId": "operator-5fb879bbe2748d93",
+      "annualPassengersThousand": 21773,
+      "tokyoArea": false,
+      "sourceRow": 338
+    },
+    {
+      "name": "伊豆急行",
+      "operatorId": "operator-903ee8552215aa66",
+      "annualPassengersThousand": 3851,
+      "tokyoArea": false,
+      "sourceRow": 205
+    },
+    {
+      "name": "伊豆箱根鉄道",
+      "operatorId": "operator-04886c92c7ce5d4e",
+      "annualPassengersThousand": 15461,
+      "tokyoArea": true,
+      "sourceRow": 202
+    },
+    {
+      "name": "北九州高速鉄道",
+      "operatorId": "operator-5ef66fb250aa0c32",
+      "annualPassengersThousand": 12012,
+      "tokyoArea": false,
+      "sourceRow": 350
+    },
+    {
+      "name": "北大阪急行電鉄",
+      "operatorId": "operator-7f0b51cdcdf88f2a",
+      "annualPassengersThousand": 52776,
+      "tokyoArea": false,
+      "sourceRow": 267
+    },
+    {
+      "name": "北条鉄道",
+      "operatorId": "operator-a0505a6e8050b784",
+      "annualPassengersThousand": 388,
+      "tokyoArea": false,
+      "sourceRow": 288
+    },
+    {
+      "name": "北海道旅客鉄道",
+      "operatorId": "operator-061e75e784c4a543",
+      "annualPassengersThousand": 120391,
+      "tokyoArea": false,
+      "sourceRow": 382
+    },
+    {
+      "name": "北総鉄道",
+      "operatorId": "operator-863376bad2a9fd68",
+      "annualPassengersThousand": 38625,
+      "tokyoArea": true,
+      "sourceRow": 139
+    },
+    {
+      "name": "千葉都市モノレール",
+      "operatorId": "operator-2f690d6e33e8c02a",
+      "annualPassengersThousand": 19160,
+      "tokyoArea": true,
+      "sourceRow": 140
+    },
+    {
+      "name": "南海電気鉄道",
+      "operatorId": "operator-be5d60e378c7e3b6",
+      "annualPassengersThousand": 217267,
+      "tokyoArea": false,
+      "sourceRow": 251
+    },
+    {
+      "name": "叡山電鉄",
+      "operatorId": "operator-b123ad03f142bb7f",
+      "annualPassengersThousand": 6997,
+      "tokyoArea": false,
+      "sourceRow": 286
+    },
+    {
+      "name": "名古屋市交通局",
+      "operatorId": "operator-f85080ae55e80baf",
+      "annualPassengersThousand": 446320,
+      "tokyoArea": false,
+      "sourceRow": 236
+    },
+    {
+      "name": "名古屋臨海高速鉄道",
+      "operatorId": "operator-cd1538734666db2d",
+      "annualPassengersThousand": 14632,
+      "tokyoArea": false,
+      "sourceRow": 229
+    },
+    {
+      "name": "名古屋鉄道",
+      "operatorId": "operator-83f143dbfbbec677",
+      "annualPassengersThousand": 360692,
+      "tokyoArea": false,
+      "sourceRow": 197
+    },
+    {
+      "name": "四国旅客鉄道",
+      "operatorId": "operator-214d9c1e6c2c6216",
+      "annualPassengersThousand": 39907,
+      "tokyoArea": false,
+      "sourceRow": 386
+    },
+    {
+      "name": "四日市あすなろう鉄道",
+      "operatorId": "operator-f03f8471028d9855",
+      "annualPassengersThousand": 2822,
+      "tokyoArea": false,
+      "sourceRow": 232
+    },
+    {
+      "name": "埼玉新都市交通",
+      "operatorId": "operator-f18f3f5169e3e4f7",
+      "annualPassengersThousand": 18602,
+      "tokyoArea": true,
+      "sourceRow": 136
+    },
+    {
+      "name": "埼玉高速鉄道",
+      "operatorId": "operator-3c6483f396ff04ce",
+      "annualPassengersThousand": 42654,
+      "tokyoArea": true,
+      "sourceRow": 137
+    },
+    {
+      "name": "多摩都市モノレール",
+      "operatorId": "operator-89b7c56d98e89464",
+      "annualPassengersThousand": 48232,
+      "tokyoArea": true,
+      "sourceRow": 146
+    },
+    {
+      "name": "大阪モノレール",
+      "operatorId": "operator-1bb9a4a49637291f",
+      "annualPassengersThousand": 47512,
+      "tokyoArea": false,
+      "sourceRow": 277
+    },
+    {
+      "name": "大阪市高速電気軌道",
+      "operatorId": "operator-c286f07f9ee23da0",
+      "annualPassengersThousand": 891367,
+      "tokyoArea": false,
+      "sourceRow": 300
+    },
+    {
+      "name": "富士山麓電気鉄道",
+      "operatorId": "operator-65f9ddcdcab3def1",
+      "annualPassengersThousand": 4301,
+      "tokyoArea": false,
+      "sourceRow": 171
+    },
+    {
+      "name": "小田急箱根",
+      "operatorId": "operator-8b30f3b1c3bbc9e0",
+      "annualPassengersThousand": 8206,
+      "tokyoArea": true,
+      "sourceRow": 168
+    },
+    {
+      "name": "小田急電鉄",
+      "operatorId": "operator-1e7a3db3c4c31235",
+      "annualPassengersThousand": 683710,
+      "tokyoArea": true,
+      "sourceRow": 105
+    },
+    {
+      "name": "山陽電気鉄道",
+      "operatorId": "operator-7b88d9efaa8db311",
+      "annualPassengersThousand": 58004,
+      "tokyoArea": false,
+      "sourceRow": 275
+    },
+    {
+      "name": "広島高速交通",
+      "operatorId": "operator-5bf677a3ca6c9ef2",
+      "annualPassengersThousand": 23344,
+      "tokyoArea": false,
+      "sourceRow": 328
+    },
+    {
+      "name": "愛知環状鉄道",
+      "operatorId": "operator-498c9ffe458b34d7",
+      "annualPassengersThousand": 16249,
+      "tokyoArea": false,
+      "sourceRow": 219
+    },
+    {
+      "name": "愛知高速交通",
+      "operatorId": "operator-b974ed4f6974890f",
+      "annualPassengersThousand": 9600,
+      "tokyoArea": false,
+      "sourceRow": 228
+    },
+    {
+      "name": "札幌市交通局",
+      "operatorId": "operator-326f939b0b8b4290",
+      "annualPassengersThousand": 218653,
+      "tokyoArea": false,
+      "sourceRow": 11
+    },
+    {
+      "name": "東京モノレール",
+      "operatorId": "operator-45a2cc1d387caeb9",
+      "annualPassengersThousand": 39481,
+      "tokyoArea": true,
+      "sourceRow": 141
+    },
+    {
+      "name": "東京地下鉄",
+      "operatorId": "operator-df33e88771d71b7a",
+      "annualPassengersThousand": 2384732,
+      "tokyoArea": true,
+      "sourceRow": 125
+    },
+    {
+      "name": "東京臨海高速鉄道",
+      "operatorId": "operator-46dd30505c30cce9",
+      "annualPassengersThousand": 76736,
+      "tokyoArea": true,
+      "sourceRow": 144
+    },
+    {
+      "name": "東京都交通局",
+      "operatorId": "operator-8dd209e2235742e0",
+      "annualPassengersThousand": 910735,
+      "tokyoArea": true,
+      "sourceRow": 183
+    },
+    {
+      "name": "東急電鉄",
+      "operatorId": "operator-863b3aefd3190613",
+      "annualPassengersThousand": 1052143,
+      "tokyoArea": true,
+      "sourceRow": 108
+    },
+    {
+      "name": "東日本旅客鉄道",
+      "operatorId": "operator-d69d6dd794dbc64b",
+      "annualPassengersThousand": 5697444,
+      "tokyoArea": true,
+      "sourceRow": 383
+    },
+    {
+      "name": "東武鉄道",
+      "operatorId": "operator-5a9104133c7c8a91",
+      "annualPassengersThousand": 836923,
+      "tokyoArea": true,
+      "sourceRow": 74
+    },
+    {
+      "name": "東海旅客鉄道",
+      "operatorId": "operator-e6203e8d6f5bf34e",
+      "annualPassengersThousand": 521234,
+      "tokyoArea": true,
+      "sourceRow": 384
+    },
+    {
+      "name": "東葉高速鉄道",
+      "operatorId": "operator-6a2746f0d5cf8d01",
+      "annualPassengersThousand": 54079,
+      "tokyoArea": true,
+      "sourceRow": 145
+    },
+    {
+      "name": "横浜シーサイドライン",
+      "operatorId": "operator-e02d133193da643f",
+      "annualPassengersThousand": 20255,
+      "tokyoArea": true,
+      "sourceRow": 142
+    },
+    {
+      "name": "横浜市交通局",
+      "operatorId": "operator-55ba68291a1ff71c",
+      "annualPassengersThousand": 222346,
+      "tokyoArea": true,
+      "sourceRow": 191
+    },
+    {
+      "name": "横浜高速鉄道",
+      "operatorId": "operator-b5c2a665a65b3309",
+      "annualPassengersThousand": 76523,
+      "tokyoArea": true,
+      "sourceRow": 147
+    },
+    {
+      "name": "水間鉄道",
+      "operatorId": "operator-6ec8aec3220129ad",
+      "annualPassengersThousand": 1775,
+      "tokyoArea": false,
+      "sourceRow": 287
+    },
+    {
+      "name": "江ノ島電鉄",
+      "operatorId": "operator-f8cebbd1fb63686e",
+      "annualPassengersThousand": 18099,
+      "tokyoArea": true,
+      "sourceRow": 164
+    },
+    {
+      "name": "沖縄都市モノレール",
+      "operatorId": "operator-dd38fa6afe65f728",
+      "annualPassengersThousand": 19948,
+      "tokyoArea": false,
+      "sourceRow": 372
+    },
+    {
+      "name": "湘南モノレール",
+      "operatorId": "operator-7272d31a722e5e10",
+      "annualPassengersThousand": 11299,
+      "tokyoArea": true,
+      "sourceRow": 167
+    },
+    {
+      "name": "相模鉄道",
+      "operatorId": "operator-96631ae4b06f6cdf",
+      "annualPassengersThousand": 214820,
+      "tokyoArea": true,
+      "sourceRow": 124
+    },
+    {
+      "name": "神戸市交通局",
+      "operatorId": "operator-9bb48110ddd579a5",
+      "annualPassengersThousand": 103230,
+      "tokyoArea": false,
+      "sourceRow": 314
+    },
+    {
+      "name": "神戸新交通",
+      "operatorId": "operator-cec71288ac981bab",
+      "annualPassengersThousand": 38553,
+      "tokyoArea": false,
+      "sourceRow": 276
+    },
+    {
+      "name": "神戸電鉄",
+      "operatorId": "operator-24c1b626edf331d4",
+      "annualPassengersThousand": 54120,
+      "tokyoArea": false,
+      "sourceRow": 269
+    },
+    {
+      "name": "福岡市交通局",
+      "operatorId": "operator-b96e5410b01ac505",
+      "annualPassengersThousand": 176426,
+      "tokyoArea": false,
+      "sourceRow": 366
+    },
+    {
+      "name": "秩父鉄道",
+      "operatorId": "operator-e11d16e03033adde",
+      "annualPassengersThousand": 7175,
+      "tokyoArea": true,
+      "sourceRow": 158
+    },
+    {
+      "name": "能勢電鉄",
+      "operatorId": "operator-de13c69bd5aff6fc",
+      "annualPassengersThousand": 17575,
+      "tokyoArea": false,
+      "sourceRow": 278
+    },
+    {
+      "name": "舞浜リゾートライン",
+      "operatorId": "operator-8e01044152dd857b",
+      "annualPassengersThousand": 21895,
+      "tokyoArea": true,
+      "sourceRow": 179
+    },
+    {
+      "name": "西日本旅客鉄道",
+      "operatorId": "operator-56665eae5a367eea",
+      "annualPassengersThousand": 1731736,
+      "tokyoArea": false,
+      "sourceRow": 385
+    },
+    {
+      "name": "西日本鉄道",
+      "operatorId": "operator-b61e01d62d19dfbe",
+      "annualPassengersThousand": 98289,
+      "tokyoArea": false,
+      "sourceRow": 346
+    },
+    {
+      "name": "西武鉄道",
+      "operatorId": "operator-0fc61d8b29165ddf",
+      "annualPassengersThousand": 587716,
+      "tokyoArea": true,
+      "sourceRow": 87
+    },
+    {
+      "name": "豊橋鉄道",
+      "operatorId": "operator-9d7e2aa507083f78",
+      "annualPassengersThousand": 9686,
+      "tokyoArea": false,
+      "sourceRow": 211
+    },
+    {
+      "name": "近江鉄道",
+      "operatorId": "operator-2bf251d8c2a7a615",
+      "annualPassengersThousand": 4599,
+      "tokyoArea": false,
+      "sourceRow": 285
+    },
+    {
+      "name": "近畿日本鉄道",
+      "operatorId": "operator-afba06a1c61c97e0",
+      "annualPassengersThousand": 521835,
+      "tokyoArea": false,
+      "sourceRow": 246
+    },
+    {
+      "name": "関東鉄道",
+      "operatorId": "operator-52b67bb75ada78ba",
+      "annualPassengersThousand": 11297,
+      "tokyoArea": true,
+      "sourceRow": 152
+    },
+    {
+      "name": "阪急電鉄",
+      "operatorId": "operator-77fb92c062ed1bc9",
+      "annualPassengersThousand": 597920,
+      "tokyoArea": false,
+      "sourceRow": 259
+    },
+    {
+      "name": "阪神電気鉄道",
+      "operatorId": "operator-6df4a7443e5583aa",
+      "annualPassengersThousand": 235091,
+      "tokyoArea": false,
+      "sourceRow": 263
+    },
+    {
+      "name": "静岡鉄道",
+      "operatorId": "operator-7f17dc4c25d19c37",
+      "annualPassengersThousand": 10609,
+      "tokyoArea": false,
+      "sourceRow": 207
+    },
+    {
+      "name": "首都圏新都市鉄道",
+      "operatorId": "operator-c165854b2bc4bdc1",
+      "annualPassengersThousand": 138681,
+      "tokyoArea": true,
+      "sourceRow": 180
+    },
+    {
+      "name": "高松琴平電気鉄道",
+      "operatorId": "operator-cbadd44f7cf6c38d",
+      "annualPassengersThousand": 13752,
+      "tokyoArea": false,
+      "sourceRow": 336
+    }
+  ]
+}

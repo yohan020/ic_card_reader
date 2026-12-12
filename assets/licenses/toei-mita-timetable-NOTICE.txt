@@ -1,0 +1,15 @@
+Toei Mita, Shinjuku, Asakusa and Oedo Line scheduled train times (GTFS derivative)
+Providers: Bureau of Transportation, Tokyo Metropolitan Government / Association for Open Data of Public Transportation
+Source: https://ckan.odpt.org/dataset/train-toei
+Original feed: https://api-public.odpt.org/api/v4/files/Toei/data/Toei-Train-GTFS.zip
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Changes: Filtered to Toei Mita, Shinjuku, Asakusa and Oedo Line stops and trips; converted times to
+minutes since the start of the Japanese service day; compacted station order,
+boarding/alighting flags and service calendars. App safety exclusions for
+unverified dates are not part of the original feed.
+Asakusa and Oedo preserve explicit per-trip stop order, including repeated stations.
+
+Scheduled times only; live delays, cancellations and temporary changes are not
+provided. This app is not endorsed by the data providers.

@@ -1,0 +1,24 @@
+{
+  "errors": [],
+  "geometry": [
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "contentOverflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "contentOverflow": false
+    }
+  ],
+  "checks": [
+    "explore entry",
+    "region filtering",
+    "station search",
+    "operator expansion"
+  ],
+  "appChanged": false
+}

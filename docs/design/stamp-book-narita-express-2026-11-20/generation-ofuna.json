@@ -1,0 +1,36 @@
+{
+  "stations": [
+    {
+      "number": "JO15",
+      "id": "narita-express-musashi-kosugi",
+      "japanese": "武蔵小杉",
+      "english": "Musashi-Kosugi",
+      "original": "exec-d808e28d-c462-46aa-a708-206c0f4b8bc1.png",
+      "prompt": "Use case: illustration-story. Central artwork for a tiny collectible Japanese railway travel rubber stamp. Two tall stepped office towers above a low station plaza entrance, inspired by the Musashi-Kosugi south exit high-rise district; no lettering. Clean flat pure brick red #AB4E3C line art only; strong evenly weighted contours and few marks, simple distinctly readable silhouette at 45px. Transparent alpha outside and inside lines, no fills, no feathering or glow. Center horizontally and vertically, wide compact silhouette and 15% margins. No words, ornamental frame, circle, text, white areas, gray tones, texture, shadows, or logo. One art motif."
+    },
+    {
+      "number": "JO13",
+      "id": "narita-express-yokohama",
+      "japanese": "横浜",
+      "english": "Yokohama",
+      "original": "exec-6c9573aa-74d0-4e62-a0f7-c32fa84010e3.png",
+      "prompt": "Use case: illustration-story. Central artwork for a tiny collectible Japanese railway travel rubber stamp. The Yokohama Station east-exit Portside Park waterfront, represented by a low gently wavy promenade and a single broad waterfront railing backed by two water lines, no buildings. Clean flat pure brick red #AB4E3C line art only; strong evenly weighted contours and few marks, simple distinctly readable silhouette at 45px. Transparent alpha outside and inside lines, no fills, no feathering or glow. Center horizontally and vertically, wide compact silhouette and 15% margins. No words, ornamental frame, circle, text, white areas, gray tones, texture, shadows, or logo. One art motif."
+    },
+    {
+      "number": "JO10",
+      "id": "narita-express-totsuka",
+      "japanese": "戸塚",
+      "english": "Totsuka",
+      "original": "exec-a92a59a0-2838-45c1-bf1d-f4a87f908b5f.png",
+      "prompt": "Use case: illustration-story. Central artwork for a tiny collectible Japanese railway travel rubber stamp. Kashio River at Totsuka with two unmistakable five-petal cherry blossoms on an arching twig above two gentle water ripples. Clean flat pure brick red #AB4E3C line art only; strong evenly weighted contours and few marks, simple distinctly readable silhouette at 45px. Transparent alpha outside and inside lines, no fills, no feathering or glow. Center horizontally and vertically, wide compact silhouette and 15% margins. No words, ornamental frame, circle, text, white areas, gray tones, texture, shadows, or logo. One art motif."
+    },
+    {
+      "number": "JO09",
+      "id": "narita-express-ofuna",
+      "japanese": "大船",
+      "english": "Ofuna",
+      "original": "exec-c196849c-7afe-4165-af64-f992687f03c9.png",
+      "prompt": "Use case: illustration-story. Central artwork for a tiny collectible Japanese railway travel rubber stamp. Ofuna Kannon temple entrance: a simple two-post Japanese Buddhist Sanmon gate above three short stone steps on the hillside approach; no statues or signage. Clean flat pure brick red #AB4E3C line art only; strong evenly weighted contours and few marks, simple distinctly readable silhouette at 45px. Transparent alpha outside and inside lines, no fills, no feathering or glow. Center horizontally and vertically, wide compact silhouette and 15% margins. No words, ornamental frame, circle, text, white areas, gray tones, texture, shadows, or logo. One art motif."
+    }
+  ]
+}

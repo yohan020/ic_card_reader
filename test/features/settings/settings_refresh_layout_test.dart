@@ -129,7 +129,7 @@ void main() {
                 stationTitle,
               ]) {
                 final text = tester.widget<Text>(find.text(label));
-                expect(text.style?.fontSize, 14);
+                expect(text.style?.fontSize, 15);
                 expect(text.style?.fontWeight, FontWeight.w700);
               }
               expect(
@@ -169,7 +169,7 @@ void main() {
               expect(theme, ThemeMode.dark);
               expect(tester.takeException(), isNull);
               final info = find.text(
-                language == 'en' ? 'Open-source licenses' : '오픈소스 라이선스',
+                language == 'en' ? 'Data & licenses' : '데이터·라이선스 안내',
               );
               await tester.scrollUntilVisible(info, 160);
               await tester.ensureVisible(info);
@@ -179,7 +179,7 @@ void main() {
               );
               expect(icon.size, 20);
               final title = tester.widget<Text>(info);
-              expect(title.style?.fontSize, 14);
+              expect(title.style?.fontSize, 15);
               expect(title.style?.fontWeight, FontWeight.w700);
               expect(tester.takeException(), isNull);
             },

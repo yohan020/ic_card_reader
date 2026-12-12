@@ -1,0 +1,29 @@
+Fukuoka City Subway alighting-alert timetables
+
+Source/author: 福岡市交通局 (Fukuoka City Transportation Bureau)
+Resource: 空港線・箱崎線時刻表全駅版
+https://subway.city.fukuoka.lg.jp/subway/about/data/kukohakozaki_timetable.xls
+Resource: 七隈線時刻表全駅版
+https://subway.city.fukuoka.lg.jp/subway/about/data/nanakuma_timetable.xlsx
+Official open-data page:
+https://subway.city.fukuoka.lg.jp/subway/about/material.php
+Fukuoka City Open Data terms:
+https://odcs.bodik.jp/401307/tos/
+Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Supplement: 令和8年度 福岡市地下鉄事業概要, printed page32 / PDF page40,
+4. 標準運転時分. Only factual numeric standard dwell values are used;
+the PDF, illustrations, symbols and logos are not reproduced in the app.
+https://subway.city.fukuoka.lg.jp/subway/about/pdf/subway_all.pdf
+
+Retrieved 2026-12-08. These resources were converted to app-specific
+second-resolution station/trip/calendar data. Intermediate arrivals are
+ESTIMATES: official departure minus published standard dwell time, not
+operator-supplied scheduled arrival times. Published terminal arrivals are
+retained. All Fukuoka alerts allow only 2 minutes before estimated arrival.
+This is not a guaranteed error bound. Delays/cancellations are not included.
+JR through-service stations are not bundled. Hakozaki through-trains on the
+shared Airport Line section are retained without inventing transfers.
+The app is not an official or endorsed Fukuoka City service.
+2027-03-12 is the app's local review horizon, not the source's licence expiry.

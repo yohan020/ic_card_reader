@@ -1,0 +1,659 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "code": [
+        0,
+        2,
+        166
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北線",
+      "name": "厨川",
+      "qid": "Q6446090",
+      "note": "Legacy JR Tohoku-line code; matched to the same present IGR/Aoimori station, not the unrelated homonymous station.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q6446090",
+        "https://igr.jp/company/"
+      ]
+    },
+    {
+      "code": [
+        0,
+        2,
+        168
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北線",
+      "name": "滝沢",
+      "qid": "Q7678420",
+      "note": "Legacy JR Tohoku-line code; matched to the same present IGR/Aoimori station, not the unrelated homonymous station.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q7678420",
+        "https://igr.jp/company/"
+      ]
+    },
+    {
+      "code": [
+        0,
+        2,
+        169
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北線",
+      "name": "渋民",
+      "qid": "Q7496089",
+      "note": "Legacy JR Tohoku-line code; matched to the same present IGR/Aoimori station, not the unrelated homonymous station.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q7496089",
+        "https://igr.jp/company/"
+      ]
+    },
+    {
+      "code": [
+        0,
+        2,
+        175
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北線",
+      "name": "奥中山",
+      "qid": "Q7082750",
+      "note": "Legacy JR Tohoku-line code; matched to the same present IGR/Aoimori station, not the unrelated homonymous station.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q7082750",
+        "https://igr.jp/company/"
+      ]
+    },
+    {
+      "code": [
+        0,
+        2,
+        176
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北線",
+      "name": "小繋",
+      "qid": "Q6434254",
+      "note": "Legacy JR Tohoku-line code; matched to the same present IGR/Aoimori station, not the unrelated homonymous station.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q6434254",
+        "https://igr.jp/company/"
+      ]
+    },
+    {
+      "code": [
+        0,
+        2,
+        178
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北線",
+      "name": "小鳥谷",
+      "qid": "Q6435394",
+      "note": "Legacy JR Tohoku-line code; matched to the same present IGR/Aoimori station, not the unrelated homonymous station.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q6435394",
+        "https://igr.jp/company/"
+      ]
+    },
+    {
+      "code": [
+        0,
+        2,
+        183
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北線",
+      "name": "金田一温泉",
+      "qid": "Q6414325",
+      "note": "Legacy JR Tohoku-line code; matched to the same present IGR/Aoimori station, not the unrelated homonymous station.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q6414325",
+        "https://igr.jp/company/"
+      ]
+    },
+    {
+      "code": [
+        0,
+        2,
+        196
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北線",
+      "name": "三沢",
+      "qid": "Q5924504",
+      "note": "Legacy JR Tohoku-line code; matched to the same present IGR/Aoimori station, not the unrelated homonymous station.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q5924504",
+        "https://aoimorirailway.com/lang_jp/station_list/misawa/"
+      ]
+    },
+    {
+      "code": [
+        0,
+        4,
+        44
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "信越線",
+      "name": "田中",
+      "qid": "Q7682253",
+      "note": "Legacy JR Shinetsu-line code; the present Shinano/Echigo Tokimeki station entity and locality were reviewed. Operator renaming must not change the runtime code/name.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q7682253"
+      ]
+    },
+    {
+      "code": [
+        0,
+        4,
+        65
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "信越線",
+      "name": "関山",
+      "qid": "Q5355635",
+      "note": "Legacy JR Shinetsu-line code; the present Shinano/Echigo Tokimeki station entity and locality were reviewed. Operator renaming must not change the runtime code/name.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q5355635"
+      ]
+    },
+    {
+      "code": [
+        0,
+        4,
+        68
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "信越線",
+      "name": "新井",
+      "qid": "Q4783770",
+      "note": "Legacy JR Shinetsu-line code; the present Shinano/Echigo Tokimeki station entity and locality were reviewed. Operator renaming must not change the runtime code/name.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q4783770"
+      ]
+    },
+    {
+      "code": [
+        0,
+        4,
+        73
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "信越線",
+      "name": "高田",
+      "qid": "Q3701518",
+      "note": "Legacy JR Shinetsu-line code; the present Shinano/Echigo Tokimeki station entity and locality were reviewed. Operator renaming must not change the runtime code/name.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q3701518"
+      ]
+    },
+    {
+      "code": [
+        0,
+        9,
+        41
+      ],
+      "operator": "西日本旅客鉄道",
+      "line": "北陸線",
+      "name": "粟津",
+      "qid": "Q4829987",
+      "note": "Legacy JR Hokuriku-line code; matched to the same station on IR Ishikawa/Ainokaze Toyama. Other same-name railway stations rejected.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q4829987"
+      ]
+    },
+    {
+      "code": [
+        0,
+        9,
+        68
+      ],
+      "operator": "西日本旅客鉄道",
+      "line": "北陸線",
+      "name": "小杉",
+      "qid": "Q5359711",
+      "note": "Legacy JR Hokuriku-line code; matched to the same station on IR Ishikawa/Ainokaze Toyama. Other same-name railway stations rejected.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q5359711"
+      ]
+    },
+    {
+      "code": [
+        0,
+        24,
+        8
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "南武線",
+      "name": "武蔵小杉",
+      "qid": "Q801207",
+      "note": "P625 applies-to-part P518=Q1366263 (Nambu Line); select the Nambu position rather than Tokyu/Tokaido. Explicit source qualifier, no averaging.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q801207",
+        "https://www.jreast.co.jp/estation/stations/1527.html"
+      ],
+      "point": {
+        "lat": 35.576666666,
+        "lon": 139.659444444
+      }
+    },
+    {
+      "code": [
+        0,
+        25,
+        9
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "鶴見線",
+      "name": "浜川崎",
+      "qid": "Q1581467",
+      "note": "P625 P518=Q1195170 (Tsurumi Line); select this source point, not the other P518=Q1366263 Nambu Line platform.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q1581467"
+      ],
+      "point": {
+        "lat": 35.509805555,
+        "lon": 139.713472222
+      }
+    },
+    {
+      "code": [
+        0,
+        36,
+        231
+      ],
+      "operator": "北海道旅客鉄道",
+      "line": "札沼線",
+      "name": "中徳富",
+      "qid": "Q11365023",
+      "note": "Historical/closed station: exact Japanese station entity, Japan country and neighboring source-line positions reviewed. Does not assert current passenger service.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q11365023",
+        "https://ja.wikipedia.org/wiki/%E4%B8%AD%E5%BE%B3%E5%AF%8C%E9%A7%85"
+      ]
+    },
+    {
+      "code": [
+        0,
+        42,
+        12
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東海道線",
+      "name": "武蔵小杉",
+      "qid": "Q801207",
+      "note": "P625 P518=Q1190152 (Tokaido Main Line); source code is the Yokosuka/Tokaido section. Select the separated eastern JR position.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q801207",
+        "https://www.jreast.co.jp/estation/stations/1527.html"
+      ],
+      "point": {
+        "lat": 35.574722222,
+        "lon": 139.663333333
+      }
+    },
+    {
+      "code": [
+        0,
+        90,
+        16
+      ],
+      "operator": "WILLER TRAINS",
+      "line": "宮津線",
+      "name": "天橋立",
+      "qid": "Q4739922",
+      "note": "Amanohashidate on the former Miyazu-line naming; public entity still lists Kitakinki Tango ownership while source operator is WILLER. Same station/location reviewed.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q4739922"
+      ]
+    },
+    {
+      "code": [
+        0,
+        127,
+        20
+      ],
+      "operator": "連絡駅",
+      "line": "JR東、埼玉新、東武",
+      "name": "大宮",
+      "qid": "Q801692",
+      "note": "Single-name interchange code: reviewed the station-complex entity using all listed operator/locality context. Representative complex point, not a specific operator entrance. Multi-name/route codes are excluded.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q801692"
+      ]
+    },
+    {
+      "code": [
+        0,
+        128,
+        14
+      ],
+      "operator": "連絡駅",
+      "line": "JR西、大阪メ、京阪",
+      "name": "京橋",
+      "qid": "Q1073400",
+      "note": "Single-name interchange code: reviewed the station-complex entity using all listed operator/locality context. Representative complex point, not a specific operator entrance. Multi-name/route codes are excluded.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q1073400"
+      ]
+    },
+    {
+      "code": [
+        0,
+        128,
+        43
+      ],
+      "operator": "連絡駅",
+      "line": "大阪メ、近鉄",
+      "name": "長田",
+      "qid": "Q126064",
+      "note": "Single-name interchange code: reviewed the station-complex entity using all listed operator/locality context. Representative complex point, not a specific operator entrance. Multi-name/route codes are excluded.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q126064"
+      ]
+    },
+    {
+      "code": [
+        0,
+        128,
+        58
+      ],
+      "operator": "連絡駅",
+      "line": "JR西、近鉄",
+      "name": "柏原",
+      "qid": "Q856463",
+      "note": "Single-name interchange code: reviewed the station-complex entity using all listed operator/locality context. Representative complex point, not a specific operator entrance. Multi-name/route codes are excluded.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q856463"
+      ]
+    },
+    {
+      "code": [
+        0,
+        128,
+        66
+      ],
+      "operator": "連絡駅",
+      "line": "JR西、近鉄",
+      "name": "桜井",
+      "qid": "Q5361714",
+      "note": "Single-name interchange code: reviewed the station-complex entity using all listed operator/locality context. Representative complex point, not a specific operator entrance. Multi-name/route codes are excluded.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q5361714"
+      ]
+    },
+    {
+      "code": [
+        0,
+        128,
+        68
+      ],
+      "operator": "連絡駅",
+      "line": "JR西、南海",
+      "name": "橋本",
+      "qid": "Q3558008",
+      "note": "Single-name interchange code: reviewed the station-complex entity using all listed operator/locality context. Representative complex point, not a specific operator entrance. Multi-name/route codes are excluded.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q3558008"
+      ]
+    },
+    {
+      "code": [
+        0,
+        128,
+        83
+      ],
+      "operator": "連絡駅",
+      "line": "阪神、阪急",
+      "name": "今津",
+      "qid": "Q6622053",
+      "note": "Single-name interchange code: reviewed the station-complex entity using all listed operator/locality context. Representative complex point, not a specific operator entrance. Multi-name/route codes are excluded.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q6622053"
+      ]
+    },
+    {
+      "code": [
+        0,
+        128,
+        92
+      ],
+      "operator": "連絡駅",
+      "line": "京都市、近鉄",
+      "name": "竹田",
+      "qid": "Q1952588",
+      "note": "Single-name interchange code: reviewed the station-complex entity using all listed operator/locality context. Representative complex point, not a specific operator entrance. Multi-name/route codes are excluded.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q1952588"
+      ]
+    },
+    {
+      "code": [
+        0,
+        128,
+        102
+      ],
+      "operator": "連絡駅",
+      "line": "JR西、WILLER",
+      "name": "豊岡",
+      "qid": "Q871612",
+      "note": "Single-name interchange code: reviewed the station-complex entity using all listed operator/locality context. Representative complex point, not a specific operator entrance. Multi-name/route codes are excluded.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q871612"
+      ]
+    },
+    {
+      "code": [
+        0,
+        128,
+        140
+      ],
+      "operator": "連絡駅",
+      "line": "JR西、錦川",
+      "name": "川西",
+      "qid": "Q8192994",
+      "note": "Single-name interchange code: reviewed the station-complex entity using all listed operator/locality context. Representative complex point, not a specific operator entrance. Multi-name/route codes are excluded.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q8192994"
+      ]
+    },
+    {
+      "code": [
+        0,
+        128,
+        155
+      ],
+      "operator": "連絡駅",
+      "line": "JR九、おれんじ",
+      "name": "川内",
+      "qid": "Q1136688",
+      "note": "Single-name interchange code: reviewed the station-complex entity using all listed operator/locality context. Representative complex point, not a specific operator entrance. Multi-name/route codes are excluded.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q1136688"
+      ]
+    },
+    {
+      "code": [
+        0,
+        128,
+        168
+      ],
+      "operator": "連絡駅",
+      "line": "JR海、大鉄",
+      "name": "金谷",
+      "qid": "Q871116",
+      "note": "Single-name interchange code: reviewed the station-complex entity using all listed operator/locality context. Representative complex point, not a specific operator entrance. Multi-name/route codes are excluded.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q871116"
+      ]
+    },
+    {
+      "code": [
+        0,
+        128,
+        228
+      ],
+      "operator": "連絡駅",
+      "line": "JR西、ふくい",
+      "name": "福井",
+      "qid": "Q867992",
+      "note": "Single-name interchange code: reviewed the station-complex entity using all listed operator/locality context. Representative complex point, not a specific operator entrance. Multi-name/route codes are excluded.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q867992"
+      ]
+    },
+    {
+      "code": [
+        0,
+        206,
+        20
+      ],
+      "operator": "東急電鉄",
+      "line": "東横線",
+      "name": "武蔵小杉",
+      "qid": "Q801207",
+      "note": "P625 P518=Q80229029 (Tokyu Corporation); select the Tokyu position rather than either JR location.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q801207",
+        "https://www.tokyu.co.jp/area/musashi-kosugi/station/"
+      ],
+      "point": {
+        "lat": 35.575694444,
+        "lon": 139.659722222
+      }
+    },
+    {
+      "code": [
+        1,
+        167,
+        34
+      ],
+      "operator": "名古屋鉄道",
+      "line": "西尾線",
+      "name": "三河荻原",
+      "qid": "Q11356240",
+      "note": "Historical/closed station: exact Japanese station entity, Japan country and neighboring source-line positions reviewed. Does not assert current passenger service.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q11356240",
+        "https://ja.wikipedia.org/wiki/%E4%B8%89%E6%B2%B3%E8%8D%BB%E5%8E%9F%E9%A7%85"
+      ]
+    },
+    {
+      "code": [
+        1,
+        199,
+        16
+      ],
+      "operator": "桃花台新交通",
+      "line": "桃花台線",
+      "name": "桃花台センター",
+      "qid": "Q6583400",
+      "note": "Historical/closed station: exact Japanese station entity, Japan country and neighboring source-line positions reviewed. Does not assert current passenger service.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q6583400",
+        "https://ja.wikipedia.org/wiki/%E6%A1%83%E8%8A%B1%E5%8F%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E9%A7%85"
+      ]
+    },
+    {
+      "code": [
+        2,
+        143,
+        68
+      ],
+      "operator": "神戸高速鉄道",
+      "line": "東西線",
+      "name": "元町",
+      "qid": "Q59520",
+      "note": "Kobe Kosoku through-service/ownership context; selected Motomachi in Kobe, not the Sapporo homonym. Station-complex reference position.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q59520"
+      ]
+    },
+    {
+      "code": [
+        2,
+        176,
+        3
+      ],
+      "operator": "紀州鉄道",
+      "line": "紀州鉄道線",
+      "name": "学問",
+      "qid": "Q5517707",
+      "note": "Source spelling 学問 corresponds to 学門 between 御坊 and 紀伊御坊 on the Kishu railway. Explicit code-scoped correction for coordinate matching only; original displayed name is not changed.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q5517707",
+        "https://ja.wikipedia.org/wiki/%E5%AD%A6%E9%96%80%E9%A7%85"
+      ]
+    },
+    {
+      "code": [
+        2,
+        201,
+        170
+      ],
+      "operator": "京阪電気鉄道",
+      "line": "石山坂本線",
+      "name": "京阪石山",
+      "qid": "Q11375858",
+      "note": "Two source coordinates differ by about 2 km. The southern point by JR Ishiyama matches the official Awazucho 2-28 address/transfer and neighboring Awazu/Ishiyamadera positions; reject the unrelated northern point.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q11375858",
+        "https://www.keihan.co.jp/traffic/station/602/info.html"
+      ],
+      "point": {
+        "lat": 34.97963889,
+        "lon": 135.8996528
+      }
+    },
+    {
+      "code": [
+        2,
+        241,
+        9
+      ],
+      "operator": "近畿日本鉄道",
+      "line": "内部線",
+      "name": "追分",
+      "qid": "Q7081569",
+      "note": "Legacy Kintetsu Utsube-line code; same physical Yokkaichi Asunarou station after operator transfer, not homonymous stations elsewhere.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q7081569",
+        "https://www.kintetsu.jp/kouhou/Train/B42.html"
+      ]
+    },
+    {
+      "code": [
+        2,
+        241,
+        10
+      ],
+      "operator": "近畿日本鉄道",
+      "line": "内部線",
+      "name": "小古曽",
+      "qid": "Q7080219",
+      "note": "Legacy Kintetsu Utsube-line code; same physical Yokkaichi Asunarou station after operator transfer, not homonymous stations elsewhere.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q7080219",
+        "https://www.kintetsu.jp/kouhou/Train/B42.html"
+      ]
+    },
+    {
+      "code": [
+        2,
+        241,
+        11
+      ],
+      "operator": "近畿日本鉄道",
+      "line": "内部線",
+      "name": "内部",
+      "qid": "Q7903270",
+      "note": "Legacy Kintetsu Utsube-line code; same physical Yokkaichi Asunarou station after operator transfer, not homonymous stations elsewhere.",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q7903270",
+        "https://www.kintetsu.jp/kouhou/Train/B42.html"
+      ]
+    }
+  ]
+}

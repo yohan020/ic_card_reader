@@ -1,0 +1,70 @@
+{
+  "proof": [
+    {
+      "view": "main",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "mainOverflow": false
+    },
+    {
+      "view": "stamps",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "mainOverflow": false
+    },
+    {
+      "view": "route",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "mainOverflow": false
+    },
+    {
+      "view": "main",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "mainOverflow": false
+    },
+    {
+      "view": "stamps",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "mainOverflow": false
+    },
+    {
+      "view": "route",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "mainOverflow": false
+    },
+    {
+      "view": "main",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "mainOverflow": false
+    },
+    {
+      "view": "stamps",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "mainOverflow": false
+    },
+    {
+      "view": "route",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "mainOverflow": false
+    }
+  ],
+  "pageErrors": [],
+  "clickChecks": 3,
+  "assertions": "30 coordinates/12 demo collected/closed polyline/isotropic scale/nine 360x800 panels/zero horizontal overflow"
+}

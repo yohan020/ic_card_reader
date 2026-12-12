@@ -1,0 +1,50 @@
+[
+  {
+    "number": "TA22",
+    "code": [
+      1,
+      172,
+      52
+    ],
+    "source": "png/meitetsu-airport-tokoname.png",
+    "asset": "webp/meitetsu-airport-tokoname.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 58960,
+    "sha256": "0e631ace6e1e4f3a972a4f135637354531a041ec3d2892df701f112b72b32f31",
+    "sourceSha256": "b906ce1b5f2248a03845cceb166268abf7a8cab35fc53a885a2f057d6b51ca64"
+  },
+  {
+    "number": "TA23",
+    "code": [
+      1,
+      172,
+      54
+    ],
+    "source": "png/meitetsu-airport-rinku-tokoname.png",
+    "asset": "webp/meitetsu-airport-rinku-tokoname.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 31046,
+    "sha256": "b77dddeb0e831b82c73e47b05ba2ee2ca02f1de9e9ea267cc5c2d22962120195",
+    "sourceSha256": "15033ee67d235064483debd888133ddf3e717599a28531e589585d876dee5e0c"
+  },
+  {
+    "number": "TA24",
+    "code": [
+      1,
+      172,
+      56
+    ],
+    "source": "png/meitetsu-airport-central-japan-international-airport.png",
+    "asset": "webp/meitetsu-airport-central-japan-international-airport.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 59252,
+    "sha256": "a096d698f3de4dbed52f7ca75f6eec1d1c83648d6a9d5c42633e5f706bb76035",
+    "sourceSha256": "652ea6b88ae4058a3cc828936013107934949ac3bf6bb236b6201f76a2eed7ec"
+  }
+]

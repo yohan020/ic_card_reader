@@ -1123,7 +1123,8 @@ IconData _typeIcon(TransitTransactionType type) => switch (type) {
 
 String _amountText(AmountCalculation calculation, AppLocalizations l10n) =>
     switch (calculation.status) {
-      AmountCalculationStatus.calculated => '-${yen(calculation.amount!)}',
+      AmountCalculationStatus.calculated =>
+        calculation.amount == 0 ? yen(0) : '-${yen(calculation.amount!)}',
       AmountCalculationStatus.balanceIncrease => '+${yen(calculation.amount!)}',
       AmountCalculationStatus.unavailable => l10n.unavailableAmount,
       AmountCalculationStatus.suspicious => l10n.checkAmount,
