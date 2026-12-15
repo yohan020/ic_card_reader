@@ -8,7 +8,7 @@ import '../data/station_map_repository.dart';
 import '../domain/station_map_catalog.dart';
 import 'station_map_link_title.dart';
 
-/// Uses the same approved region rail, search, cards and typography as lockers.
+/// Uses the same approved region filters, search, sheets and typography as lockers.
 class StationMapPage extends StatefulWidget {
   const StationMapPage({
     super.key,
@@ -135,7 +135,7 @@ class _StationMapPageState extends State<StationMapPage> {
       titleKo: '역 구내도',
       titleEn: 'Station maps',
       titleJa: '駅構内図',
-      showFooter: false,
+      linkCount: (place) => _catalog!.links[place.id]!.length,
       helpButton: SizedBox.square(
         dimension: 48,
         child: IconButton(
@@ -160,11 +160,7 @@ class _StationMapPageState extends State<StationMapPage> {
           ),
         ),
       ),
-      footerKo: '확인된 공식 구내도를 연결해요.\n지도는 운영사별 범위이며 전체 환승역을 포함하지 않을 수 있어요.',
-      footerEn:
-          'Verified official station maps. Each map covers its operator’s area, not necessarily the whole interchange.',
-      footerJa: '確認済みの公式構内図です。事業者の案内範囲によっては、乗換駅全体を含まない場合があります。',
-      expandedContent: (context, place) => _MapLinks(
+      content: (place) => _MapLinks(
         key: ValueKey('station-maps-${place.id}'),
         place: place,
         links: _catalog!.links[place.id]!,
@@ -192,7 +188,8 @@ class _MapLinks extends StatefulWidget {
 }
 
 class _MapLinksState extends State<_MapLinks> {
-  String? _opening, _failed;
+  String? _opening;
+  String? _failed;
   Future<void> _open(StationMapLink link) async {
     if (_opening != null || !isAllowedStationMapUri(link.uri)) return;
     setState(() {
@@ -212,25 +209,11 @@ class _MapLinksState extends State<_MapLinks> {
     });
   }
 
-  String _station(StationMapLink link) {
-    final place = widget.place;
-    final same = place.nameJa == link.stationJa;
-    final ko =
-        link.stationKo ??
-        (same && RegExp(r'[가-힣]').hasMatch(place.nameKo) ? place.nameKo : null);
-    return displayStationName(
-      japanese: link.stationJa,
-      korean: ko,
-      english: link.stationEn ?? (same ? place.nameEn : null),
-      mode: widget.mode,
-    );
-  }
-
   String _title(StationMapLink link) => stationMapLinkTitle(
     link: link,
     links: widget.links,
     placeStationJa: widget.place.nameJa,
-    stationName: _station,
+    stationName: (row) => _station(row, widget.place, widget.mode),
     english: usesEnglish(context),
     japanese: usesJapanese(context),
   );
@@ -242,7 +225,7 @@ class _MapLinksState extends State<_MapLinks> {
       (groups[link.operatorJa] ??= []).add(link);
     }
     return Padding(
-      padding: const EdgeInsets.fromLTRB(13, 12, 13, 12),
+      padding: const EdgeInsets.only(bottom: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -332,4 +315,21 @@ class _MapLinksState extends State<_MapLinks> {
       ),
     );
   }
+}
+
+String _station(
+  StationMapLink link,
+  CoinLockerPlace place,
+  StationNameDisplayMode mode,
+) {
+  final same = place.nameJa == link.stationJa;
+  final ko =
+      link.stationKo ??
+      (same && RegExp(r'[가-힣]').hasMatch(place.nameKo) ? place.nameKo : null);
+  return displayStationName(
+    japanese: link.stationJa,
+    korean: ko,
+    english: link.stationEn ?? (same ? place.nameEn : null),
+    mode: mode,
+  );
 }

@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ic_card_reader/src/features/station_stamps/data/stamp_collection_store.dart';
 import 'package:ic_card_reader/src/features/station_stamps/domain/station_stamp_session.dart';
 import 'package:ic_card_reader/src/features/station_stamps/domain/stamp_book_catalog.dart';
+import '../../../tool/station_stamp_archive/catalog.dart' show rawStampLines;
 
 class MemoryStampStore implements StampCollectionStore {
   List<String> ids = [];
@@ -78,7 +79,10 @@ void main() {
   test(
     'old nationwide awards stay on disk while only current book IDs are visible',
     () async {
-      final expected = {...stampBookStationIds, 'stamp:0123456789abcdef'};
+      final expected = rawStampLines
+          .expand((line) => line.stations)
+          .map((s) => s.id)
+          .toSet();
       const newAward = 'jr-east:ueno';
       final previous = expected.difference({newAward});
       final store = MemoryStampStore()..ids = [...previous, 'invalid'];
@@ -127,6 +131,27 @@ void main() {
       cleared.dispose();
     },
   );
+  test('persisted order survives restart, duplicates, and clearing', () async {
+    final store = MemoryStampStore();
+    final first = StationStampSession(store: store);
+    addTearDown(first.dispose);
+    await first.restore();
+    first.collect(['jr-east:ueno', 'jr-east:tokyo']);
+    first.collect(['jr-east:shibuya', 'jr-east:ueno']);
+    await first.pendingSave;
+    final restored = StationStampSession(store: store);
+    addTearDown(restored.dispose);
+    await restored.restore();
+    expect(restored.recentlyCollected, [
+      'jr-east:shibuya',
+      'jr-east:tokyo',
+      'jr-east:ueno',
+    ]);
+    restored.clear();
+    await restored.pendingSave;
+    expect(restored.recentlyCollected, isEmpty);
+    expect(store.ids, isEmpty);
+  });
   test(
     'restart restores only whitelisted unique station IDs; no auto collect',
     () async {

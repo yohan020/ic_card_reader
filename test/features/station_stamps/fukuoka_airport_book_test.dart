@@ -151,8 +151,11 @@ void main() {
         expect(find.byKey(ValueKey(line)), findsNothing);
         await tap('stamp-book-company-福岡市交通局');
         await tap(line);
-        expect(find.text('0 / 13'), findsOneWidget);
-        await tap('stamp-book-tab-map');
+        expect(
+          find.textContaining('0 / 13', findRichText: true),
+          findsOneWidget,
+        );
+        await tap('stamp-book-tab-list');
         await showStampBookDiagram(tester);
         final map = find.byType(YamanoteStampMap);
         expect(
@@ -248,7 +251,7 @@ void main() {
           find.byKey(const ValueKey('stamp-book-section-overview')),
           findsNothing,
         );
-        await tap('stamp-book-toggle-station-list');
+        await tap('stamp-book-tab-list');
         expect(
           find.byKey(
             ValueKey('stamp-book-list-${fukuokaAirportBookStations.first.id}'),

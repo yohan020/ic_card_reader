@@ -36,6 +36,70 @@ void main() {
     });
   }
 
+  testWidgets('selected history filter leaves room for its check', (
+    tester,
+  ) async {
+    await _pump(tester, _records(), size: const Size(360, 800));
+    final chips = find.byType(FilterChip);
+    expect(chips, findsNWidgets(5));
+    final transport = chips.at(1);
+    final initial = tester.getSize(transport);
+    final allWidth = tester.getSize(chips.first).width;
+    await tester.tap(transport);
+    // With reduced motion the new selection is full width on the first frame.
+    await tester.pump();
+    expect(tester.widget<FilterChip>(transport).selected, isTrue);
+    expect(tester.getSize(transport).width, greaterThan(initial.width + 10));
+    expect(tester.getSize(transport).height, greaterThanOrEqualTo(48));
+    expect(tester.getSize(chips.first).width, lessThan(allWidth));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'history filters exchange check space continuously on rapid taps',
+    (tester) async {
+      await _pump(
+        tester,
+        _records(),
+        size: const Size(360, 800),
+        disableAnimations: false,
+      );
+      final chips = find.byType(FilterChip);
+      double width(int i) => tester.getSize(chips.at(i)).width;
+      double rowWidth() =>
+          tester.getTopRight(chips.last).dx - tester.getTopLeft(chips.first).dx;
+      final full = width(0);
+      final idle = width(1);
+      final total = rowWidth();
+      await tester.tap(chips.at(1));
+      await tester.pump();
+      expect(width(1), closeTo(idle, .01));
+      await tester.pump(const Duration(milliseconds: 80));
+      expect(width(0), inExclusiveRange(idle, full));
+      expect(width(1), inExclusiveRange(idle, full));
+      expect(rowWidth(), closeTo(total, .01));
+      final inFlight = [width(0), width(1), width(2)];
+      await tester.tap(chips.at(2));
+      await tester.pump();
+      for (var i = 0; i < 3; i++) {
+        expect(width(i), closeTo(inFlight[i], .01));
+      }
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(width(0), lessThan(inFlight[0]));
+      expect(width(1), lessThan(inFlight[1]));
+      expect(width(2), greaterThan(inFlight[2]));
+      expect(rowWidth(), closeTo(total, .01));
+      await tester.pump(const Duration(milliseconds: 140));
+      expect(width(0), closeTo(idle, .01));
+      expect(width(1), closeTo(idle, .01));
+      expect(width(2), closeTo(full, .01));
+      expect(tester.widget<FilterChip>(chips.at(2)).selected, isTrue);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   for (final dark in [false, true]) {
     for (final (size, scale) in [
       (const Size(390, 844), 1.0),
@@ -44,7 +108,7 @@ void main() {
       (const Size(800, 1024), 1.0),
     ]) {
       testWidgets(
-        'A2 balance and daily rows dark=$dark size=$size scale=$scale',
+        'Blue header balance and daily rows dark=$dark size=$size scale=$scale',
         (tester) async {
           final records = _records();
           await _pump(tester, records, dark: dark, size: size, scale: scale);
@@ -55,15 +119,29 @@ void main() {
           final cardIcon = find.byType(CardBrandIcon);
           expect(tester.getSize(cardIcon), cardBrandBalanceSize);
           expect(find.byKey(const ValueKey('toica-icon-tile')), findsNothing);
+          final art = tester.getRect(cardIcon);
+          final value = tester.getRect(amount);
+          final area = tester.getRect(hero);
+          expect(value.left, closeTo(area.left, .1));
+          expect(art.right, lessThanOrEqualTo(area.right + .1));
+          expect(tester.widget<Text>(amount).style!.color, Colors.white);
+          final background = find
+              .ancestor(of: hero, matching: find.byType(Material))
+              .first;
           expect(
-            tester.getRect(cardIcon).center.dx,
-            closeTo(size.width / 2, .1),
+            tester.widget<Material>(background).color,
+            AppColors.hero(tester.element(hero)),
           );
-          expect(tester.getRect(amount).center.dx, closeTo(size.width / 2, .1));
-          expect(
-            tester.getRect(amount).top,
-            greaterThan(tester.getRect(cardIcon).bottom),
-          );
+          expect(tester.getSize(background).width, size.width);
+          if (scale > 1) {
+            expect(art.top, greaterThan(value.bottom));
+            expect(art.left, closeTo(area.left, .1));
+          } else {
+            expect(art.left, greaterThan(value.right));
+            expect(art.right, closeTo(area.right, .1));
+            expect(art.top, lessThan(value.center.dy));
+            expect(art.bottom, greaterThan(value.center.dy));
+          }
           expect(tester.widget<Text>(amount).style!.fontSize, 40);
           expect(
             tester.widget<Text>(amount).style!.fontWeight,
@@ -80,7 +158,7 @@ void main() {
           );
           expect(
             Theme.of(context).navigationBarTheme.backgroundColor,
-            dark ? const Color(0xFF151E24) : Colors.white,
+            dark ? AppColors.night : Colors.white,
           );
           expect(tester.takeException(), isNull);
           await _preview(
@@ -100,15 +178,17 @@ void main() {
               findsOneWidget,
             );
             final tile = find.byKey(ValueKey('history-type-icon-$index'));
-            expect(tester.getSize(tile), const Size(44, 44));
+            expect(tester.getSize(tile), const Size.square(36));
+            final row = find.byKey(ValueKey('history-row-$index'));
+            expect(tester.getSize(row).height, greaterThanOrEqualTo(48));
+            final decoration =
+                tester.widget<Container>(tile).decoration! as BoxDecoration;
+            expect(decoration.shape, BoxShape.circle);
             final icon = tester.widget<Icon>(
               find.descendant(of: tile, matching: find.byType(Icon)),
             );
-            expect(
-              icon.size,
-              isNull,
-            ); // Preserve inherited Material glyph size.
-            expect(IconTheme.of(tester.element(tile)).size, 24);
+            expect(icon.size, 20);
+            expect(icon.color, isNot(decoration.color));
           }
           expect(
             find.descendant(of: firstGroup, matching: find.text('2026.10.02')),
@@ -302,6 +382,7 @@ Future<void> _pump(
   WidgetTester tester,
   List<ParsedTransitHistory> records, {
   bool dark = false,
+  bool disableAnimations = true,
   Size size = const Size(390, 844),
   double scale = 1,
   int? balance = 3240,
@@ -328,7 +409,7 @@ Future<void> _pump(
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(
           textScaler: TextScaler.linear(scale),
-          disableAnimations: true,
+          disableAnimations: disableAnimations,
         ),
         child: RepaintBoundary(
           key: const ValueKey('history-preview'),
@@ -374,7 +455,9 @@ Future<void> _preview(WidgetTester tester, String name) async {
     final image = await boundary.toImage(pixelRatio: 2);
     try {
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      final directory = Directory('.dart_tool/history_balance_preview');
+      final directory = Directory(
+        '.dart_tool/platform-a/history_balance_preview',
+      );
       await directory.create(recursive: true);
       await File(
         '${directory.path}/$name.png',

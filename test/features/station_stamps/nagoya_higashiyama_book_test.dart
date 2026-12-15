@@ -127,7 +127,7 @@ void main() {
     expect(find.byKey(ValueKey(line)), findsNothing);
     await tap('stamp-book-company-名古屋市交通局');
     await tap(line);
-    await tap('stamp-book-tab-map');
+    await tap('stamp-book-tab-list');
     expect(
       find.byKey(const ValueKey('stamp-book-station-list')),
       findsOneWidget,
@@ -165,7 +165,7 @@ void main() {
     await tap('stamp-book-section-overview');
     expect(currentMap().fitWhole, isTrue);
     expect(find.byKey(const ValueKey('stamp-book-section-next')), findsNothing);
-    await tap('stamp-book-toggle-station-list');
+    await tap('stamp-book-tab-list');
     expect(
       find.byKey(const ValueKey('stamp-book-station-list')),
       findsOneWidget,
@@ -198,7 +198,7 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      await tap('stamp-book-tab-map');
+      await tap('stamp-book-tab-list');
       await showStampBookDiagram(tester);
       final diagram = StampBookDiagramKind.nagoyaHigashiyama;
       expect(diagram.sectionStationIndices(0, overview: false), [

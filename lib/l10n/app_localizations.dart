@@ -553,13 +553,13 @@ abstract class AppLocalizations {
   /// No description provided for @cardConnectionLost.
   ///
   /// In ko, this message translates to:
-  /// **'카드와 통신을 완료하지 못했어요'**
+  /// **'카드 연결이 끊겼어요'**
   String get cardConnectionLost;
 
   /// No description provided for @cardConnectionLostHint.
   ///
   /// In ko, this message translates to:
-  /// **'카드 한 장을 NFC 위치에 가까이 대고 완료될 때까지 움직이지 말아 주세요.'**
+  /// **'카드를 휴대폰 뒷면에 다시 대고\n스캔이 끝날 때까지 움직이지 마세요.'**
   String get cardConnectionLostHint;
 
   /// No description provided for @couldNotReadCard.

@@ -258,6 +258,8 @@ void main() {
                 image.dispose();
               });
             }
+            await tester.tap(find.byTooltip(language == 'en' ? 'Close' : '닫기'));
+            await tester.pumpAndSettle();
             final help = find.byKey(const ValueKey('station-map-help'));
             expect(tester.getSize(help).width, greaterThanOrEqualTo(48));
             expect(tester.getSize(help).height, greaterThanOrEqualTo(48));
@@ -303,7 +305,7 @@ void main() {
             await tester.pumpAndSettle();
             expect(
               find.text(language == 'en' ? 'JR East' : 'JR 동일본'),
-              findsOneWidget,
+              findsNothing,
             );
             semantics.dispose();
           },
@@ -436,6 +438,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('locker-toggle-tokyo')));
     await tester.pump();
+    await tester.tap(find.byTooltip('닫기'));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'not-an-existing-station');
     await tester.pumpAndSettle();
     expect(find.textContaining('연결된 안내를 찾지 못했어요'), findsOneWidget);

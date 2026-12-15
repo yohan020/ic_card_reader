@@ -64,8 +64,8 @@ void main() {
         expect(find.text('버스 이용'), findsNothing);
         await tapVisible(find.text('카드 충전'));
         expect(find.text('이용내역 상세'), findsOneWidget);
-        expect(find.text('거래 유형'), findsOneWidget);
-        expect(find.text('충전'), findsNWidgets(2));
+        expect(find.text('거래 유형'), findsNothing);
+        expect(find.text('충전'), findsOneWidget);
         expect(find.text('확인할 수 없음'), findsNWidgets(2));
         expect(find.text('승차역'), findsNothing);
         await tester.pageBack();
@@ -109,7 +109,8 @@ void main() {
         await tester.pump();
         await tester.tap(find.text('IC 카드 스캔'));
         await tester.pumpAndSettle();
-        expect(find.text('ICa 카드를 읽었습니다'), findsOneWidget);
+        expect(find.text('현재 ICa 잔액'), findsOneWidget);
+        expect(find.text('¥1,234'), findsOneWidget);
         await tester.scrollUntilVisible(
           find.text('이용내역 보기'),
           200,
@@ -142,7 +143,8 @@ void main() {
         await tester.tap(find.text('유형 미확인'));
         await tester.pumpAndSettle();
         expect(find.text('이용내역 상세'), findsOneWidget);
-        expect(find.text('이용 후 잔액 ¥1234'), findsOneWidget);
+        expect(find.text('이용 후 잔액'), findsOneWidget);
+        expect(find.text('¥1,234'), findsOneWidget);
         expect(find.text('승차역'), findsNothing);
         expect(find.text('하차역'), findsNothing);
         expect(tester.takeException(), isNull);

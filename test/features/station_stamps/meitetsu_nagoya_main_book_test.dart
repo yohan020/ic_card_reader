@@ -131,7 +131,7 @@ void main() {
     expect(find.byKey(ValueKey(line)), findsNothing);
     await tap('stamp-book-company-名古屋鉄道');
     await tap(line);
-    await tap('stamp-book-tab-map');
+    await tap('stamp-book-tab-list');
     expect(
       find.byKey(const ValueKey('stamp-book-station-list')),
       findsOneWidget,
@@ -224,7 +224,7 @@ void main() {
     expect(currentMap().fitWhole, isTrue);
     expect(markerCenters(recordMap()), hasLength(4));
     expect(find.byKey(const ValueKey('stamp-book-section-next')), findsNothing);
-    await tap('stamp-book-toggle-station-list');
+    await tap('stamp-book-tab-list');
     expect(
       find.byKey(const ValueKey('stamp-book-station-list')),
       findsOneWidget,
@@ -259,7 +259,7 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      await tap('stamp-book-tab-map');
+      await tap('stamp-book-tab-list');
       await showStampBookDiagram(tester);
       expect(
         find.text('4 key stations shown · Choose a station to view a section'),

@@ -165,8 +165,8 @@ void main() {
         findsOneWidget,
       );
       await tap(line);
-      expect(find.text('1 / 18'), findsOneWidget);
-      await tap('stamp-book-tab-map');
+      expect(find.textContaining('1 / 18', findRichText: true), findsOneWidget);
+      await tap('stamp-book-tab-list');
       await showStampBookDiagram(tester);
       final map = find.byType(YamanoteStampMap);
       expect(
@@ -201,7 +201,7 @@ void main() {
       expect(tester.widget<YamanoteStampMap>(map).selected, 10);
       await tap('stamp-book-section-overview');
       expect(tester.widget<YamanoteStampMap>(map).fitWhole, isTrue);
-      await tap('stamp-book-toggle-station-list');
+      await tap('stamp-book-tab-list');
       expect(
         find.byKey(
           ValueKey('stamp-book-list-${fukuokaNanakumaBookStations.first.id}'),

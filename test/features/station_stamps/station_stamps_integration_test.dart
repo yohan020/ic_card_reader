@@ -74,6 +74,9 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('stamp-book-collect')));
     await _frame(tester);
     expect(page.session.count, 2);
+    expect(find.text('새 도장 2개를 모았어요!'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('stamp-result-confirm')));
+    await _frame(tester);
     await tester.tap(find.byType(BackButton));
     await _frame(tester);
     await tester.tap(
@@ -81,6 +84,16 @@ void main() {
     );
     await _frame(tester);
     await tester.scrollUntilVisible(find.text('역 스탬프 전체 삭제'), 200);
+    await tester.ensureVisible(find.text('역 스탬프 전체 삭제'));
+    await _frame(tester);
+    await tester.tap(find.text('역 스탬프 전체 삭제'));
+    await _frame(tester);
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(find.byType(BottomSheet), findsNothing);
+    expect(find.text('삭제한 스탬프는 복구할 수 없어요.'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('stamps-cancel-delete')));
+    await _frame(tester);
+    expect(page.session.count, 2);
     await tester.tap(find.text('역 스탬프 전체 삭제'));
     await _frame(tester);
     await tester.tap(find.byKey(const ValueKey('stamps-confirm-delete')));

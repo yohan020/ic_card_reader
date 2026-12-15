@@ -8,10 +8,10 @@ import 'package:ic_card_reader/src/features/station_resolver/domain/station_name
 const preview = bool.fromEnvironment('STAMP_PREVIEW');
 
 Future<void> showStampBookDiagram(WidgetTester tester) async {
-  final toggle = find.byKey(const ValueKey('stamp-book-toggle-station-list'));
-  await tester.ensureVisible(toggle);
+  final mapTab = find.byKey(const ValueKey('stamp-book-tab-map'));
+  await tester.ensureVisible(mapTab);
   await tester.pumpAndSettle();
-  await tester.tap(toggle);
+  await tester.tap(mapTab);
   await tester.pumpAndSettle();
 }
 
@@ -43,6 +43,7 @@ Widget app(
   Widget page, {
   String language = 'ko',
   bool dark = false,
+  bool disableAnimations = true,
   double scale = 1,
   StationNameDisplayMode mode = StationNameDisplayMode.korean,
 }) {
@@ -81,7 +82,7 @@ Widget app(
         child: MediaQuery(
           data: MediaQuery.of(context).copyWith(
             textScaler: TextScaler.linear(scale),
-            disableAnimations: true,
+            disableAnimations: disableAnimations,
           ),
           child: child!,
         ),

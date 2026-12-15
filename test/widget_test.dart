@@ -413,6 +413,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('The card connection was interrupted'), findsOneWidget);
+    expect(find.byType(BottomSheet), findsOneWidget);
     expect(find.text('Scan again'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -447,7 +448,8 @@ void main() {
       await tester.tap(find.text('Scan IC card'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.text('Card scanned'), findsOneWidget);
+      expect(find.text('Current card balance'), findsOneWidget);
+      expect(find.text('¥994'), findsOneWidget);
       await tester.scrollUntilVisible(find.text('View transactions'), 150);
       await Scrollable.ensureVisible(
         tester.element(find.text('View transactions')),
@@ -732,7 +734,12 @@ void main() {
     await tester.tap(find.text('IC 카드 스캔'));
     await tester.pumpAndSettle();
 
-    expect(find.text('카드를 읽었습니다'), findsOneWidget);
+    expect(find.text('현재 카드 잔액'), findsOneWidget);
+    expect(find.text('¥994'), findsOneWidget);
+    expect(find.text('읽은 블록'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('scan-details')));
+    await tester.pumpAndSettle();
+    expect(find.text('읽은 블록'), findsOneWidget);
     expect(find.text('0'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('이용내역 보기'), 200);
     expect(find.text('이용내역 보기'), findsOneWidget);
@@ -765,7 +772,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('금액을 계산할 수 없습니다'), findsOneWidget);
-    expect(find.byType(ExpansionTile), findsNothing);
+    expect(find.text('거래 유형'), findsNothing);
     expect(find.text('기술 정보'), findsNothing);
     expect(find.text('단말 / 처리 코드'), findsNothing);
     expect(find.textContaining('그보다 오래된 잔액 기록이 없어'), findsOneWidget);
@@ -773,13 +780,13 @@ void main() {
     expect(routeNames, hasLength(2));
     expect(routeNames.every((text) => text.style?.fontSize == 18), isTrue);
     expect(
-      routeNames.every((text) => text.style?.fontWeight == FontWeight.w900),
+      routeNames.every((text) => text.style?.fontWeight == FontWeight.w700),
       isTrue,
     );
 
     await tester.dragUntilVisible(
       find.text('이 내역의 오류 제보하기'),
-      find.byType(ListView),
+      find.byKey(const ValueKey('receipt-scroll')),
       const Offset(0, -200),
     );
     await Scrollable.ensureVisible(
@@ -837,7 +844,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump();
-    expect(find.text('카드를 읽었습니다'), findsOneWidget);
+    expect(find.text('현재 카드 잔액'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.close_rounded));
     await tester.pump();
 
@@ -978,7 +985,13 @@ void main() {
       ),
     );
 
-    expect(find.text('물품 구매'), findsNWidgets(2));
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('history-row-0')),
+        matching: find.text('물품 구매'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('-¥1030'), findsOneWidget);
     expect(find.textContaining('9B-0A'), findsNothing);
     expect(find.textContaining('편의점'), findsNothing);
@@ -1014,7 +1027,7 @@ void main() {
     await _tapHistoryItem(tester, find.text('+¥2000'));
     await tester.pumpAndSettle();
 
-    final detailAmount = tester.widget<Text>(find.text('+¥2000'));
+    final detailAmount = tester.widget<Text>(find.text('+¥2,000'));
     expect(detailAmount.style?.color, AppColors.success);
     expect(find.text('매장 단말'), findsOneWidget);
     expect(find.text('확인할 수 없음'), findsOneWidget);
@@ -1263,8 +1276,8 @@ void main() {
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     await tester.pumpAndSettle();
     expect(find.text('伊予鉄道 · 郡中線'), findsNWidgets(2));
-    expect(find.text('郡中港 · 郡中線'), findsOneWidget);
-    expect(find.text('松山市 · 郡中線'), findsOneWidget);
+    expect(find.text('郡中港'), findsOneWidget);
+    expect(find.text('松山市'), findsOneWidget);
     expect(find.text('-¥560'), findsOneWidget);
     expect(find.textContaining('高浜線'), findsNothing);
   });

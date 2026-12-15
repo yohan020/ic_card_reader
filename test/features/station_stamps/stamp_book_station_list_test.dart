@@ -20,9 +20,8 @@ void main() {
       'Preview': 'C:/Windows/Fonts/malgun.ttf',
       'PreviewLatin': 'C:/Windows/Fonts/arial.ttf',
       'PreviewJapanese': 'C:/Windows/Fonts/YuGothM.ttc',
-      if (Platform.environment['FLUTTER_ROOT'] case final String flutterRoot)
-        'MaterialIcons':
-            '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+      'MaterialIcons':
+          'C:/Users/yohan/Desktop/project/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     }.entries) {
       await (FontLoader(font.key)..addFont(
             Future.value(
@@ -32,6 +31,54 @@ void main() {
           .load();
     }
   });
+  testWidgets(
+    'three tabs open directly and seal previews leave collection intact',
+    (tester) async {
+      final session = StationStampSession()
+        ..collect([yamanoteStampStations.first.id]);
+      addTearDown(session.dispose);
+      await tester.pumpWidget(app(YamanoteStampBookLinePage(session: session)));
+      final map = find.byKey(const ValueKey('stamp-book-tab-map'));
+      final list = find.byKey(const ValueKey('stamp-book-tab-list'));
+      final stamps = find.byKey(const ValueKey('stamp-book-tab-stamps'));
+      expect(find.text('남은 역 29개'), findsOneWidget);
+      await tester.tap(find.byType(StampBookSeal).first);
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(of: find.byType(Dialog), matching: find.text('수집 완료')),
+        findsOneWidget,
+      );
+      await tester.tap(find.byType(CloseButton));
+      await tester.pumpAndSettle();
+      await tester.tap(map);
+      await tester.pumpAndSettle();
+      expect(find.byType(YamanoteStampMap), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('stamp-book-station-list')),
+        findsNothing,
+      );
+      await tester.tap(list);
+      await tester.pumpAndSettle();
+      final station = yamanoteStampStations[1];
+      final row = find.byKey(ValueKey('stamp-book-list-${station.id}'));
+      expect(
+        find.descendant(of: row, matching: find.text(station.japanese)),
+        findsOneWidget,
+      );
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(of: find.byType(Dialog), matching: find.text('미수집')),
+        findsOneWidget,
+      );
+      await tester.tap(find.byType(CloseButton));
+      await tester.pumpAndSettle();
+      await tester.tap(stamps);
+      await tester.pumpAndSettle();
+      expect(find.byType(StampBookSeal), findsNWidgets(30));
+      expect(session.collected, {yamanoteStampStations.first.id});
+    },
+  );
   for (final line in stampBookLines) {
     for (final mode in StationNameDisplayMode.values) {
       testWidgets(
@@ -52,11 +99,9 @@ void main() {
               dark: mode == StationNameDisplayMode.japaneseEnglish,
             ),
           );
-          final toggle = find.byKey(
-            const ValueKey('stamp-book-toggle-station-list'),
-          );
-          expect(toggle, findsNothing);
-          await tester.tap(find.byKey(const ValueKey('stamp-book-tab-map')));
+          final toggle = find.byKey(const ValueKey('stamp-book-tab-list'));
+          expect(toggle, findsOneWidget);
+          await tester.tap(toggle);
           await tester.pumpAndSettle();
           expect(
             find.byKey(const ValueKey('stamp-book-station-list')),
@@ -77,31 +122,17 @@ void main() {
           await tester.pump();
           final transform = map.controller.value.clone();
           expect(tester.getSize(toggle).height, greaterThanOrEqualTo(48));
+          final mapTab = find.byKey(const ValueKey('stamp-book-tab-map'));
           expect(
-            tester.getTopLeft(toggle).dy -
-                tester
-                    .getBottomLeft(
-                      find.byKey(const ValueKey('stamp-book-tab-map')),
-                    )
-                    .dy,
-            closeTo(23, .01),
+            tester.getCenter(toggle).dy,
+            closeTo(tester.getCenter(mapTab).dy, .01),
           );
-          expect(tester.widget(toggle), isA<IconButton>());
           expect(
             find.descendant(of: toggle, matching: find.byType(Text)),
-            findsNothing,
+            findsOneWidget,
           );
-          expect(tester.widget<IconButton>(toggle).tooltip, isNotEmpty);
-          final mapTop = tester.getTopLeft(find.byType(YamanoteStampMap)).dy;
           final caption = find.byKey(const ValueKey('stamp-book-map-caption'));
-          expect(
-            tester.getCenter(caption).dy,
-            closeTo(tester.getCenter(toggle).dy, .01),
-          );
-          expect(
-            tester.getTopRight(caption).dx,
-            lessThan(tester.getTopLeft(toggle).dx),
-          );
+          expect(caption, findsOneWidget);
           if (preview &&
               line.id == chuoSobuBookLine.id &&
               (mode == StationNameDisplayMode.korean ||
@@ -112,17 +143,7 @@ void main() {
           await tester.pumpAndSettle();
           final list = find.byKey(const ValueKey('stamp-book-station-list'));
           expect(list, findsOneWidget);
-          expect(tester.getTopLeft(list).dy, closeTo(mapTop, .01));
-          expect(
-            tester
-                .widget<Visibility>(
-                  find
-                      .ancestor(of: caption, matching: find.byType(Visibility))
-                      .first,
-                )
-                .visible,
-            false,
-          );
+          expect(caption, findsNothing);
           final routeColor = line == jrKansaiAirportBookLine
               ? StampBookColors(tester.element(list)).jrKansaiRapid
               : StampBookDiagramKind.forLine(line).color;
@@ -205,7 +226,7 @@ void main() {
           expect(tester.takeException(), isNull);
           await tester.ensureVisible(toggle);
           await tester.pumpAndSettle();
-          await tester.tap(toggle);
+          await tester.tap(mapTab);
           await tester.pumpAndSettle();
           expect(find.byType(YamanoteStampMap), findsOneWidget);
           expect(map.controller.value, transform);
@@ -217,7 +238,7 @@ void main() {
           await tester.pumpAndSettle();
           await tester.tap(find.byKey(const ValueKey('stamp-book-tab-stamps')));
           await tester.pumpAndSettle();
-          expect(toggle, findsNothing);
+          expect(toggle, findsOneWidget);
           expect(tester.takeException(), isNull);
         },
       );
@@ -250,20 +271,15 @@ void main() {
       await tester.ensureVisible(tab);
       await tester.tap(tab);
       await tester.pumpAndSettle();
-      await showStampBookDiagram(tester);
-      final toggle = find.byKey(
-        const ValueKey('stamp-book-toggle-station-list'),
-      );
+
+      final toggle = find.byKey(const ValueKey('stamp-book-tab-list'));
       await tester.ensureVisible(toggle);
       await tester.pumpAndSettle();
-      final mapTop = tester.getTopLeft(find.byType(YamanoteStampMap)).dy;
       await tester.tap(toggle);
       await tester.pumpAndSettle();
       expect(
-        tester
-            .getTopLeft(find.byKey(const ValueKey('stamp-book-station-list')))
-            .dy,
-        closeTo(mapTop, .01),
+        find.byKey(const ValueKey('stamp-book-station-list')),
+        findsOneWidget,
       );
       await tester.ensureVisible(
         find.byKey(

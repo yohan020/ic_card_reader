@@ -62,7 +62,7 @@ void main() {
         await _pump(tester, reader, dark: dark);
         await _tap(tester, find.text('비교 열기'));
         for (var i = 0; i < 4; i++) {
-          await _tap(tester, find.text('카드 추가'));
+          await _tap(tester, find.byKey(const ValueKey('comparison-add')));
         }
         await tester.pump(const Duration(seconds: 5));
         await _frames(tester);
@@ -105,63 +105,62 @@ void main() {
     }
   }
   for (final dark in [false, true]) {
-    testWidgets('Suica names and compact vertically centered balance ($dark)', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(430, 950);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      final reader = _Reader()
-        ..incoming.addAll([(1, 900), (2, 800)])
-        ..brands.addAll({
-          1: CardBrandIdentity.suicaFamily,
-          2: CardBrandIdentity.suicaFamily,
-        });
-      await _pump(tester, reader, dark: dark);
-      await _tap(tester, find.text('비교 열기'));
-      await _tap(tester, find.text('카드 추가'));
-      await _tap(tester, find.text('카드 추가'));
-      expect(find.text('스이카'), findsOneWidget);
-      expect(find.text('스이카1'), findsOneWidget);
-      expect(find.text('스이카 계열'), findsNothing);
-      final first = find.byKey(const ValueKey('compared-card-1'));
-      final second = find.byKey(const ValueKey('compared-card-2'));
-      for (final entry in [(first, '¥900'), (second, '¥800')]) {
-        final amount = find.descendant(
-          of: entry.$1,
-          matching: find.text(entry.$2),
+    testWidgets(
+      'Suica names and real-ratio icons and highest balance ($dark)',
+      (tester) async {
+        tester.view.physicalSize = const Size(430, 950);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final reader = _Reader()
+          ..incoming.addAll([(1, 900), (2, 800)])
+          ..brands.addAll({
+            1: CardBrandIdentity.suicaFamily,
+            2: CardBrandIdentity.suicaFamily,
+          });
+        await _pump(tester, reader, dark: dark);
+        await _tap(tester, find.text('비교 열기'));
+        await _tap(tester, find.byKey(const ValueKey('comparison-add')));
+        await _tap(tester, find.byKey(const ValueKey('comparison-add')));
+        expect(find.text('스이카'), findsOneWidget);
+        expect(find.text('스이카1'), findsOneWidget);
+        expect(find.text('스이카 계열'), findsNothing);
+        final first = find.byKey(const ValueKey('compared-card-1'));
+        final second = find.byKey(const ValueKey('compared-card-2'));
+        for (final entry in [(first, '¥900'), (second, '¥800')]) {
+          final amount = find.descendant(
+            of: entry.$1,
+            matching: find.text(entry.$2),
+          );
+          expect(tester.widget<Text>(amount).style!.fontSize, 20);
+          expect(
+            tester
+                .widget<CardBrandIcon>(
+                  find.descendant(
+                    of: entry.$1,
+                    matching: find.byType(CardBrandIcon),
+                  ),
+                )
+                .prominent,
+            isTrue,
+          );
+        }
+        expect(find.text('¥1,700'), findsOneWidget);
+        expect(
+          find.descendant(of: first, matching: find.text('최고 잔액')),
+          findsOneWidget,
         );
         expect(
-          tester.getCenter(amount).dy,
-          closeTo(tester.getCenter(entry.$1).dy, .1),
+          find.descendant(of: second, matching: find.text('최고 잔액')),
+          findsNothing,
         );
-        final text = tester.widget<Text>(amount);
-        expect(text.style!.fontSize, 20);
-        expect(text.style!.fontWeight, FontWeight.w600);
-        final icon = find.descendant(
-          of: entry.$1,
-          matching: find.byType(CardBrandIcon),
-        );
-        expect(tester.getSize(icon), const Size(42, 42));
         expect(
-          tester
-              .widgetList<Padding>(
-                find.descendant(of: entry.$1, matching: find.byType(Padding)),
-              )
-              .any(
-                (padding) =>
-                    padding.padding == const EdgeInsets.fromLTRB(16, 12, 0, 12),
-              ),
-          isTrue,
+          tester.getRect(second).top,
+          closeTo(tester.getRect(first).bottom, .1),
         );
-      }
-      expect(
-        tester.getRect(second).top - tester.getRect(first).bottom,
-        closeTo(10, .1),
-      );
-      expect(tester.takeException(), isNull);
-    });
+        expect(tester.takeException(), isNull);
+      },
+    );
     testWidgets(
       'brand naming, icons, rename, unknown rescan and per-card details ($dark)',
       (tester) async {
@@ -175,23 +174,55 @@ void main() {
         await _pump(tester, reader, dark: dark);
         await _tap(tester, find.text('비교 열기'));
         for (var i = 0; i < 3; i++) {
-          await _tap(tester, find.text('카드 추가'));
+          await _tap(tester, find.byKey(const ValueKey('comparison-add')));
         }
         expect(find.text('이코카'), findsOneWidget);
         expect(find.text('이코카1'), findsOneWidget);
         expect(find.text('파스모'), findsOneWidget);
-        expect(find.byType(IcocaCardIcon), findsNWidgets(2));
-        expect(find.byType(PasmoCardIcon), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('compared-card-1')),
+            matching: find.byType(IcocaCardIcon),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('compared-card-2')),
+            matching: find.byType(IcocaCardIcon),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('compared-card-3')),
+            matching: find.byType(PasmoCardIcon),
+          ),
+          findsOneWidget,
+        );
         expect(find.byType(PitapaCardIcon), findsNothing);
         await _menu(tester, '이코카', '이름 변경');
         await tester.enterText(find.byType(TextFormField), '아빠 카드');
         await _tap(tester, find.text('변경'));
         reader.brands.remove(1); // optional probe unavailable on this rescan.
-        await _tap(tester, find.text('카드 추가'));
+        await _tap(tester, find.byKey(const ValueKey('comparison-add')));
         expect(find.text('비교 중인 카드 3장'), findsOneWidget);
         expect(find.text('아빠 카드'), findsOneWidget);
         expect(find.text('¥900'), findsOneWidget);
-        expect(find.byType(IcocaCardIcon), findsNWidgets(2));
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('compared-card-1')),
+            matching: find.byType(IcocaCardIcon),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('compared-card-2')),
+            matching: find.byType(IcocaCardIcon),
+          ),
+          findsOneWidget,
+        );
         await _tap(tester, find.text('아빠 카드'));
         expect(find.text('현재 이코카 잔액'), findsOneWidget);
         expect(find.byType(IcocaCardIcon), findsOneWidget);
@@ -200,7 +231,7 @@ void main() {
         await _menu(tester, '이코카1', '삭제');
         reader.incoming.add((4, 800));
         reader.brands[4] = CardBrandIdentity.icoca;
-        await _tap(tester, find.text('카드 추가'));
+        await _tap(tester, find.byKey(const ValueKey('comparison-add')));
         expect(find.text('이코카2'), findsOneWidget);
         expect(find.text('이코카1'), findsNothing);
         await _tap(tester, find.text('전체 삭제'));
@@ -217,7 +248,7 @@ void main() {
         );
         reader.incoming.add((5, 400));
         reader.brands[5] = CardBrandIdentity.icoca;
-        await _tap(tester, find.text('카드 추가'));
+        await _tap(tester, find.byKey(const ValueKey('comparison-add')));
         expect(find.text('이코카'), findsOneWidget);
         expect(find.text('비교 중인 카드 1장'), findsOneWidget);
         expect(tester.takeException(), isNull);
@@ -238,7 +269,7 @@ void main() {
         for (final brand in CardBrandIdentity.values) {
           reader.incoming.add((id, 65535));
           reader.brands[id++] = brand;
-          await _tap(tester, find.text('카드 추가'));
+          await _tap(tester, find.byKey(const ValueKey('comparison-add')));
           final tile = find.byKey(ValueKey('compared-card-${id - 1}'));
           await tester.scrollUntilVisible(
             tile,
@@ -255,7 +286,7 @@ void main() {
             of: tile,
             matching: find.byType(CardBrandIcon),
           );
-          expect(tester.getSize(icon), const Size(42, 42));
+          expect(tester.widget<CardBrandIcon>(icon).prominent, isTrue);
           expect(tester.widget<CardBrandIcon>(icon).identity, brand);
           expect(
             find.descendant(of: tile, matching: find.byType(PitapaCardIcon)),
@@ -278,17 +309,17 @@ void main() {
           ..incoming.addAll([(1, 1200), (2, 500), (1, 900)]);
         await _pump(tester, reader, dark: dark);
         await _tap(tester, find.text('비교 열기'));
-        await _tap(tester, find.text('카드 추가'));
-        await _tap(tester, find.text('카드 추가'));
+        await _tap(tester, find.byKey(const ValueKey('comparison-add')));
+        await _tap(tester, find.byKey(const ValueKey('comparison-add')));
         expect(find.text('비교 중인 카드 2장'), findsOneWidget);
         await _menu(tester, '카드 1', '이름 변경');
         await tester.enterText(find.byType(TextFormField), '엄마 카드');
         await _tap(tester, find.text('변경'));
-        await _tap(tester, find.text('카드 추가'));
+        await _tap(tester, find.byKey(const ValueKey('comparison-add')));
         expect(find.text('비교 중인 카드 2장'), findsOneWidget);
         expect(find.text('엄마 카드'), findsOneWidget);
         expect(find.text('¥900'), findsOneWidget);
-        expect(find.text('¥1200'), findsNothing);
+        expect(find.text('¥1,200'), findsNothing);
         await _tap(tester, find.text('엄마 카드'));
         expect(find.text('현재 카드 잔액'), findsOneWidget);
         expect(find.text('¥900'), findsOneWidget);
@@ -305,7 +336,7 @@ void main() {
           tester,
           find.byKey(const ValueKey('comparison-clear-confirm')),
         );
-        expect(find.text('비교 중인 카드 0장'), findsOneWidget);
+        expect(find.text('첫 번째 카드 추가'), findsOneWidget);
         expect(find.text('엄마 카드'), findsNothing);
         expect(tester.takeException(), isNull);
       },
@@ -321,8 +352,8 @@ void main() {
         final reader = _Reader()..incoming.add((1, 65535));
         await _pump(tester, reader, dark: dark, scale: 1.5);
         await _tap(tester, find.text('비교 열기'));
-        await _tap(tester, find.text('카드 추가'));
-        expect(find.text('¥65535'), findsOneWidget);
+        await _tap(tester, find.byKey(const ValueKey('comparison-add')));
+        expect(find.text('¥65,535'), findsNWidgets(2));
         await _menu(tester, '카드 1', '이름 변경');
         await tester.enterText(find.byType(TextFormField), '이름이 긴 가족의 교통카드');
         await _tap(tester, find.text('변경'));
@@ -338,16 +369,16 @@ void main() {
       final reader = _Reader()..incoming.add((1, 700));
       await _pump(tester, reader);
       await _tap(tester, find.text('비교 열기'));
-      await _tap(tester, find.text('카드 추가'));
+      await _tap(tester, find.byKey(const ValueKey('comparison-add')));
       reader.pending = Completer<CardScanResult>();
-      await _tap(tester, find.text('카드 추가'));
+      await _tap(tester, find.byKey(const ValueKey('comparison-add')));
       expect(find.text('비교 스캔 중'), findsOneWidget);
       await _tap(tester, find.text('취소'));
       expect(find.text('비교 중인 카드 1장'), findsOneWidget);
       expect(reader.cancelCalls, 1);
       reader.pending = null;
       reader.incoming.add((2, 800));
-      await _tap(tester, find.text('카드 추가'));
+      await _tap(tester, find.byKey(const ValueKey('comparison-add')));
       expect(find.text('비교 중인 카드 2장'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
@@ -359,13 +390,14 @@ void main() {
     final reader = _Reader()..incoming.add((1, 700));
     await _pump(tester, reader);
     await _tap(tester, find.text('비교 열기'));
-    await _tap(tester, find.text('카드 추가'));
+    await _tap(tester, find.byKey(const ValueKey('comparison-add')));
     reader.failure = CardScanFailureKind.tagLost;
-    await _tap(tester, find.text('카드 추가'));
-    expect(find.text('카드와 통신을 완료하지 못했어요'), findsOneWidget);
+    await _tap(tester, find.byKey(const ValueKey('comparison-add')));
+    expect(find.text('카드 연결이 끊겼어요'), findsOneWidget);
     reader.failure = null;
     reader.incoming.add((2, 800));
-    await _tap(tester, find.widgetWithText(FilledButton, '다시 스캔'));
+    expect(find.byType(BottomSheet), findsOneWidget);
+    await _tap(tester, find.byKey(const ValueKey('scan-failure-primary')));
     expect(find.text('비교 중인 카드 2장'), findsOneWidget);
     reader.incoming.add((2, 100));
     await _menu(tester, '카드 1', '다시 스캔');
@@ -380,7 +412,7 @@ void main() {
     final reader = _Reader()..incoming.addAll([(1, 1000), (1, 900)]);
     await _pump(tester, reader);
     await _tap(tester, find.text('비교 열기'));
-    await _tap(tester, find.text('카드 추가'));
+    await _tap(tester, find.byKey(const ValueKey('comparison-add')));
     final previousKey = reader.keys.single;
     await _tap(tester, find.byTooltip('비교 종료'));
     await _tap(tester, find.text('취소'));
@@ -388,12 +420,69 @@ void main() {
     await _tap(tester, find.byTooltip('비교 종료'));
     await _tap(tester, find.text('종료'));
     await _tap(tester, find.text('비교 열기'));
-    expect(find.text('비교 중인 카드 0장'), findsOneWidget);
-    await _tap(tester, find.text('카드 추가'));
+    expect(find.text('첫 번째 카드 추가'), findsOneWidget);
+    await _tap(tester, find.byKey(const ValueKey('comparison-add')));
     expect(reader.keys.last, isNot(previousKey));
     expect(find.text('카드 1'), findsOneWidget);
-    expect(find.text('¥900'), findsOneWidget);
+    expect(find.text('¥900'), findsNWidgets(2));
   });
+
+  testWidgets(
+    'balance order, ties, rescan and removal update total without renaming',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final reader = _Reader()
+        ..incoming.addAll([(1, 800), (2, 3200), (3, 3200), (1, 4100)]);
+      await _pump(tester, reader);
+      await _tap(tester, find.text('비교 열기'));
+      expect(find.text('전체 삭제'), findsNothing);
+      final add = find.byKey(const ValueKey('comparison-add'));
+      final offset = tester.getCenter(add);
+      expect(
+        tester.getCenter(find.text('어떤 카드에 잔액이 많을까요?')).dx,
+        closeTo(offset.dx, 0.1),
+      );
+      expect(
+        tester
+            .widgetList<CardBrandIcon>(find.byType(CardBrandIcon))
+            .map((icon) => icon.identity),
+        orderedEquals([
+          CardBrandIdentity.icoca,
+          CardBrandIdentity.pasmo,
+          CardBrandIdentity.suicaFamily,
+        ]),
+      );
+      for (var i = 0; i < 3; i++) {
+        await _tap(tester, add);
+        expect(tester.getCenter(add), offset);
+        if (i == 0) expect(find.text('최고 잔액'), findsNothing);
+      }
+      expect(find.text('최고 잔액'), findsNWidgets(2));
+      expect(find.text('¥7,200'), findsOneWidget);
+      double top(int i) =>
+          tester.getTopLeft(find.byKey(ValueKey('compared-card-$i'))).dy;
+      Future<void> sort(String s) async {
+        await _tap(tester, find.byKey(const ValueKey('comparison-sort')));
+        await _tap(tester, find.text(s).last);
+      }
+
+      await sort('잔액 높은 순');
+      expect(top(2), lessThan(top(3)));
+      expect(top(3), lessThan(top(1)));
+      await _tap(tester, add);
+      expect(top(1), lessThan(top(2)));
+      expect(find.text('¥10,500'), findsOneWidget);
+      await sort('잔액 낮은 순');
+      expect(top(3), lessThan(top(1)));
+      await sort('추가순');
+      expect(top(1), lessThan(top(2)));
+      await _menu(tester, '카드 1', '삭제');
+      expect(find.text('¥6,400'), findsOneWidget);
+    },
+  );
 
   testWidgets('comparison never replaces the home single-card result', (
     tester,
@@ -405,8 +494,8 @@ void main() {
     expect(find.text('¥4321'), findsOneWidget);
     await _tap(tester, find.text('홈').last);
     await _tap(tester, find.text('여러 카드 잔액 비교'));
-    await _tap(tester, find.text('카드 추가'));
-    expect(find.text('¥100'), findsOneWidget);
+    await _tap(tester, find.byKey(const ValueKey('comparison-add')));
+    expect(find.text('¥100'), findsNWidgets(2));
     await _tap(tester, find.byTooltip('비교 종료'));
     await _tap(tester, find.text('종료'));
     await _tap(tester, find.text('이용내역').last);

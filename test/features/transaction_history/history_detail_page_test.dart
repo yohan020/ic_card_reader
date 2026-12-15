@@ -3,7 +3,8 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ic_card_reader/src/core/design/app_theme.dart';
-import 'package:ic_card_reader/src/core/widgets/app_ui.dart';
+import 'package:ic_card_reader/l10n/app_localizations.dart';
+import 'package:ic_card_reader/src/features/station_resolver/domain/station_name_display.dart';
 import 'package:ic_card_reader/src/features/card_reader/domain/raw_history_block.dart';
 import 'package:ic_card_reader/src/features/station_resolver/domain/station_resolution.dart';
 import 'package:ic_card_reader/src/features/transaction_history/data/transit_history_parser.dart';
@@ -26,24 +27,107 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(home: HistoryDetailPage(history: sample)),
       );
-      final children = tester.widget<AppPage>(find.byType(AppPage)).children;
-      final mapIndex = children.indexWhere(
-        (child) => child is HistoryStationMap,
-      );
+      final map = find.byType(HistoryStationMap);
       if (sample.transactionType == TransitTransactionType.rail) {
-        final detailIndex = children.indexWhere(
-          (child) => child is SectionLabel && child.text == '상세 정보',
+        expect(map, findsOneWidget);
+        expect(
+          tester.getTopLeft(map).dy,
+          greaterThan(tester.getBottomLeft(find.text('하차')).dy),
         );
-        final reportIndex = children.lastIndexWhere(
-          (child) => child is OutlinedButton,
+        expect(find.text('상세 정보'), findsNothing);
+        await tester.scrollUntilVisible(
+          find.text('역 코드'),
+          120,
+          scrollable: find.byType(Scrollable).first,
         );
-        expect(mapIndex, greaterThan(detailIndex));
-        expect(mapIndex, lessThan(reportIndex));
+        await tester.pumpAndSettle();
+        expect(find.text('50-A5-78'), findsNothing);
+        await tester.ensureVisible(find.text('역 코드'));
+        await tester.tap(find.text('역 코드'));
+        await tester.pumpAndSettle();
+        expect(find.text('50-A5-78'), findsOneWidget);
+        expect(find.text('50-AC-38'), findsOneWidget);
+        final report = find.byKey(const ValueKey('receipt-report'));
+        await tester.scrollUntilVisible(
+          report,
+          100,
+          scrollable: find.byType(Scrollable).first,
+        );
+        expect(
+          tester.getTopLeft(report).dy,
+          greaterThan(tester.getBottomLeft(find.text('50-AC-38')).dy),
+        );
       } else {
-        expect(mapIndex, -1);
+        expect(map, findsNothing);
+        expect(find.text('역 코드'), findsNothing);
       }
     }
   });
+
+  for (final locale in AppLocalizations.supportedLocales) {
+    testWidgets(
+      'Receipt wraps bilingual stations at 200% on a small phone $locale',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 740);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final stop = _location(
+          region: 0,
+          line: 1,
+          station: 2,
+          stationName: '東京国際クルーズターミナル',
+          korean: '도쿄 국제 크루즈 터미널',
+          lineName: '東京臨海新交通臨海線',
+        );
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.dark,
+            locale: locale,
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.linear(2)),
+              child: child!,
+            ),
+            home: HistoryDetailPage(
+              history: _history(
+                amountCalculation: const AmountCalculation.calculated(12345),
+              ),
+              stations: ResolvedStationPair(
+                boarding: stop,
+                alighting: _location(
+                  region: 0,
+                  line: 1,
+                  station: 3,
+                  stationName: '青海',
+                  lineName: '東京臨海新交通臨海線',
+                ),
+              ),
+              stationNameDisplayMode: StationNameDisplayMode.both,
+            ),
+          ),
+        );
+        await tester.scrollUntilVisible(
+          find.text('東京国際クルーズターミナル'),
+          120,
+          scrollable: find.byType(Scrollable).first,
+        );
+        expect(find.text('도쿄 국제 크루즈 터미널'), findsWidgets);
+        await tester.scrollUntilVisible(
+          find.byKey(const ValueKey('receipt-report')),
+          120,
+          scrollable: find.byType(Scrollable).first,
+        );
+        // Allow the mocked device's map network check to expire.
+        await tester.pump(const Duration(seconds: 3));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
 
   for (final dark in [false, true]) {
     testWidgets(
@@ -75,8 +159,15 @@ void main() {
         expect(listAmount.style?.fontSize, 14);
         expect(listAmount.style?.fontWeight, FontWeight.w500);
         final type = tester.widget<Text>(find.text('철도 이용'));
-        expect(type.style?.fontSize, 15);
-        expect(type.style?.fontWeight, FontWeight.w600);
+        expect(type.style?.fontSize, 13);
+        expect(type.style?.color, theme.colorScheme.onSurfaceVariant);
+        final route = tester.widget<Text>(
+          find.text('역 정보 확인 불가  →  역 정보 확인 불가'),
+        );
+        expect(route.style?.fontSize, 16);
+        expect(route.style?.fontWeight, FontWeight.w600);
+        expect(route.maxLines, isNull);
+        expect(route.overflow, isNot(TextOverflow.ellipsis));
         await tester.pumpWidget(
           MaterialApp(
             theme: theme,
@@ -123,7 +214,7 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('잔액 ¥994'), findsOneWidget);
-    _expectRightAlignedBalance(tester);
+    _expectBalanceBelowRoute(tester, stacked: true);
     final padding = find.ancestor(
       of: find.text('철도 이용'),
       matching: find.byType(Padding),
@@ -133,8 +224,7 @@ void main() {
           .widgetList<Padding>(padding)
           .any(
             (widget) =>
-                widget.padding ==
-                const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                widget.padding == const EdgeInsets.symmetric(vertical: 11),
           ),
       isTrue,
     );
@@ -142,7 +232,7 @@ void main() {
   });
 
   testWidgets(
-    'history balance and chevron stay at the lower right at normal text',
+    'history keeps route and balance left, transaction amount right',
     (tester) async {
       tester.view.physicalSize = const Size(360, 740);
       tester.view.devicePixelRatio = 1;
@@ -166,7 +256,7 @@ void main() {
         100,
         scrollable: find.byType(Scrollable).first,
       );
-      _expectRightAlignedBalance(tester);
+      _expectBalanceBelowRoute(tester, stacked: false);
     },
   );
 
@@ -178,13 +268,13 @@ void main() {
     );
 
     final detailSafeArea = find.ancestor(
-      of: find.byType(AppPage),
+      of: find.byKey(const ValueKey('receipt-scroll')),
       matching: find.byType(SafeArea),
     );
     final safeArea = tester.widget<SafeArea>(detailSafeArea);
     expect(safeArea.top, isFalse);
     expect(safeArea.bottom, isTrue);
-    expect(safeArea.child, isA<AppPage>());
+    expect(safeArea.child, isA<CustomScrollView>());
   });
 
   testWidgets('shows gate-window processing without a false rail route', (
@@ -263,14 +353,20 @@ void main() {
   });
 }
 
-void _expectRightAlignedBalance(WidgetTester tester) {
+void _expectBalanceBelowRoute(WidgetTester tester, {required bool stacked}) {
   final amount = tester.getRect(find.text('-¥980'));
   final balance = tester.getRect(find.text('잔액 ¥994'));
-  final arrow = tester.getRect(find.byIcon(Icons.chevron_right_rounded));
-  expect(arrow.right, closeTo(amount.right, .1));
-  expect(balance.right, closeTo(arrow.left - 4, .1));
-  expect(balance.top, greaterThan(amount.top));
-  expect(tester.widget<Text>(find.text('잔액 ¥994')).textAlign, TextAlign.end);
+  final route = tester.getRect(find.text('역 정보 확인 불가  →  역 정보 확인 불가'));
+  final row = tester.getRect(find.byKey(const ValueKey('history-row-0')));
+  expect(balance.left, closeTo(route.left, .1));
+  expect(balance.top, greaterThan(route.bottom));
+  expect(amount.right, closeTo(row.right, .1));
+  if (stacked) {
+    expect(amount.top, greaterThan(balance.bottom));
+  } else {
+    expect(amount.left, greaterThan(route.right));
+    expect(amount.center.dy, closeTo(row.center.dy, .1));
+  }
 }
 
 RawHistoryBlock _rawBlock(String hexadecimal) => RawHistoryBlock(
@@ -286,6 +382,7 @@ StationResolution _location({
   required int line,
   required int station,
   required String stationName,
+  String? korean,
   required String lineName,
 }) {
   final code = StationCode(
@@ -301,6 +398,7 @@ StationResolution _location({
       operatorName: '',
       lineName: lineName,
       stationName: stationName,
+      stationNameKorean: korean,
       source: 'test',
     ),
   );

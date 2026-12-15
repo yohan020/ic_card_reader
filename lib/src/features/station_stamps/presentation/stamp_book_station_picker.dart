@@ -61,39 +61,42 @@ class StampBookStationPicker extends StatelessWidget {
         key: const ValueKey('stamp-book-station-picker'),
         onTap: () => _choose(context),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           child: Row(
             children: [
-              ExcludeSemantics(
-                child: Icon(
-                  session.collected.contains(line.stations[selected].id)
-                      ? Icons.check_circle_outline_rounded
-                      : Icons.circle_outlined,
-                  color: c.teal,
-                  size: 20,
-                ),
-              ),
+              Icon(Icons.map_outlined, color: c.teal, size: 21),
               const SizedBox(width: 12),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (externalLabel == null) ...[
-                      Text(
-                        localized(context, '역 선택', 'Select station', '駅を選択'),
-                        style: TextStyle(color: c.muted, fontSize: 12),
-                      ),
-                      const SizedBox(height: 4),
-                    ],
-                    Text(
-                      names[selected],
-                      style: TextStyle(
-                        color: c.ink,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 14,
-                      ),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 42),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Wrap(
+                      spacing: 12,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        if (externalLabel == null)
+                          Text(
+                            localized(
+                              context,
+                              '역 선택',
+                              'Select station',
+                              '駅を選択',
+                            ),
+                            style: TextStyle(color: c.muted, fontSize: 13),
+                          ),
+                        Text(
+                          names[selected],
+                          style: TextStyle(
+                            color: c.ink,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
               const SizedBox(width: 12),

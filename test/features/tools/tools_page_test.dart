@@ -15,7 +15,8 @@ void main() {
   if (preview) {
     setUpAll(() async {
       for (final font in {
-        'ToolsPreview': 'C:/Windows/Fonts/malgun.ttf',
+        'ToolsPreview': 'C:/Windows/Fonts/NotoSansKR-VF.ttf',
+        'ToolsPreviewJa': 'C:/Windows/Fonts/NotoSansJP-VF.ttf',
         'MaterialIcons':
             'C:/Users/yohan/Desktop/project/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
       }.entries) {
@@ -31,6 +32,7 @@ void main() {
   for (final locale in ['ko', 'en', 'ja']) {
     for (final dark in [false, true]) {
       for (final spec in [
+        (const Size(360, 800), 1.0),
         (const Size(390, 844), 1.0),
         (const Size(375, 812), 1.0),
         (const Size(320, 740), 2.0),
@@ -39,15 +41,16 @@ void main() {
         (const Size(390, 844), 3.0),
       ]) {
         testWidgets(
-          'compact A $locale dark=$dark size=${spec.$1} text=${spec.$2}',
+          'platform A $locale dark=$dark size=${spec.$1} text=${spec.$2}',
           (tester) async {
             tester.view.physicalSize = spec.$1;
             tester.view.devicePixelRatio = 1;
             addTearDown(tester.view.resetPhysicalSize);
             addTearDown(tester.view.resetDevicePixelRatio);
             final semantics = tester.ensureSemantics();
-            var pass = 0, contactless = 0, locker = 0, alighting = 0;
+            var pass = 0, contactless = 0, locker = 0, alighting = 0, maps = 0;
             final theme = dark ? AppTheme.dark : AppTheme.light;
+            final labels = await AppLocalizations.delegate.load(Locale(locale));
             await tester.pumpWidget(
               MaterialApp(
                 locale: Locale(locale),
@@ -56,7 +59,9 @@ void main() {
                 theme: preview
                     ? theme.copyWith(
                         textTheme: theme.textTheme.apply(
-                          fontFamily: 'ToolsPreview',
+                          fontFamily: locale == 'ja'
+                              ? 'ToolsPreviewJa'
+                              : 'ToolsPreview',
                         ),
                       )
                     : theme,
@@ -73,27 +78,28 @@ void main() {
                           onOpenPassComparison: () => pass++,
                           onOpenContactless: () => contactless++,
                           onOpenCoinLocker: () => locker++,
+                          onOpenStationMaps: () => maps++,
                           onOpenAlightingTimer: () => alighting++,
                         ),
                       ),
                       bottomNavigationBar: NavigationBar(
                         selectedIndex: 2,
-                        destinations: const [
+                        destinations: [
                           NavigationDestination(
-                            icon: Icon(Icons.home_outlined),
-                            label: '홈',
+                            icon: const Icon(Icons.home_outlined),
+                            label: labels.home,
                           ),
                           NavigationDestination(
-                            icon: Icon(Icons.receipt_long_outlined),
-                            label: '이용내역',
+                            icon: const Icon(Icons.receipt_long_outlined),
+                            label: labels.history,
                           ),
                           NavigationDestination(
-                            icon: Icon(Icons.grid_view_rounded),
-                            label: '도구',
+                            icon: const Icon(Icons.grid_view_rounded),
+                            label: labels.tools,
                           ),
                           NavigationDestination(
-                            icon: Icon(Icons.settings_outlined),
-                            label: '설정',
+                            icon: const Icon(Icons.settings_outlined),
+                            label: labels.settings,
                           ),
                         ],
                       ),
@@ -107,6 +113,9 @@ void main() {
             final second = find.byKey(const ValueKey('tools-contactless'));
             final third = find.byKey(const ValueKey('tools-coin-locker'));
             final fourth = find.byKey(const ValueKey('tools-alighting-timer'));
+            final stationMaps = find.byKey(
+              const ValueKey('tools-station-maps'),
+            );
             final alertTitle = switch (locale) {
               'ko' => '하차 알림',
               'en' => 'Alighting alerts',
@@ -114,7 +123,7 @@ void main() {
             };
             final alertDescription = switch (locale) {
               'ko' => '시간표 기준으로\n하차 알림을 예약해요',
-              'en' => 'Schedule a timetable-based\nalert before your stop',
+              'en' => 'Set a reminder using\nthe train timetable',
               _ => '時刻表に合わせて\n降車通知を予約',
             };
             expect(find.text(alertTitle), findsOneWidget);
@@ -124,6 +133,14 @@ void main() {
                 .getSemanticsData();
             expect(alertSemantics.label, alertTitle);
             expect(alertSemantics.hint, alertDescription.replaceAll('\n', ' '));
+            expect(alertSemantics.hasAction(ui.SemanticsAction.tap), isTrue);
+            expect(tester.getSize(fourth).width, spec.$1.width - 40);
+            expect(
+              tester.getTopLeft(first).dy - tester.getBottomLeft(fourth).dy,
+              closeTo(14, .01),
+            );
+            await tester.ensureVisible(first);
+            await tester.pumpAndSettle();
             final firstSemantics = tester
                 .getSemantics(first)
                 .getSemanticsData();
@@ -138,26 +155,24 @@ void main() {
             expect(find.text(l10n.comparePasses), findsOneWidget);
             expect(find.text(l10n.contactlessRoutes), findsOneWidget);
             expect(find.text(l10n.findLockers), findsOneWidget);
-            final icon = find.descendant(
-              of: first,
-              matching: find.byType(Icon),
+            final symbols = find.byWidgetPredicate(
+              (widget) =>
+                  widget is CustomPaint &&
+                  widget.size == const Size.square(56) &&
+                  widget.painter != null,
             );
-            expect(tester.widget<Icon>(icon).size, 27);
-            final iconBackground = find.descendant(
-              of: first,
-              matching: find.byType(Container),
-            );
-            expect(tester.getSize(iconBackground), const Size(44, 44));
-            expect(tester.getSize(first).height, greaterThanOrEqualTo(176));
+            expect(symbols, findsNWidgets(4));
+            final passArt = find.descendant(of: first, matching: symbols);
+            expect(tester.getSize(passArt), const Size.square(56));
+            expect(tester.getSize(first).height, greaterThanOrEqualTo(168));
             final title = find.text(l10n.comparePasses);
             expect(
               tester.getTopLeft(title).dx - tester.getTopLeft(first).dx,
               16,
             );
             expect(
-              tester.getTopLeft(title).dy -
-                  tester.getBottomLeft(iconBackground).dy,
-              closeTo(14, .01),
+              tester.getTopLeft(title).dy - tester.getBottomLeft(passArt).dy,
+              closeTo(12, .01),
             );
             final oneColumn = spec.$1.width - 40 < 300 || spec.$2 > 1.4;
             if (oneColumn) {
@@ -172,6 +187,10 @@ void main() {
             } else {
               expect(tester.getTopLeft(first).dy, tester.getTopLeft(second).dy);
               expect(
+                tester.getTopLeft(title).dy,
+                tester.getTopLeft(find.text(l10n.contactlessRoutes)).dy,
+              );
+              expect(
                 tester.getSize(first).height,
                 tester.getSize(second).height,
               );
@@ -184,7 +203,7 @@ void main() {
                 closeTo(12, .01),
               );
             }
-            for (final tile in [first, second, third, fourth]) {
+            for (final tile in [first, second, third, stationMaps, fourth]) {
               await Scrollable.ensureVisible(
                 tester.element(tile),
                 alignment: 0.2,
@@ -198,6 +217,7 @@ void main() {
             expect(pass, 1);
             expect(contactless, 1);
             expect(locker, 1);
+            expect(maps, 1);
             expect(alighting, 1);
             expect(tester.takeException(), isNull);
             if (preview && spec.$1.width != 768 && spec.$2 != 3) {
@@ -214,7 +234,7 @@ void main() {
                 final bytes = await image.toByteData(
                   format: ui.ImageByteFormat.png,
                 );
-                final dir = Directory('.dart_tool/tools-spacing-A-2026-11-12');
+                final dir = Directory('.dart_tool/platform-a/tools');
                 await dir.create(recursive: true);
                 await File(
                   '${dir.path}/$locale-${spec.$1.width.toInt()}-${spec.$2}-${dark ? 'dark' : 'light'}.png',

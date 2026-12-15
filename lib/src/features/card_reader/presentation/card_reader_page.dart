@@ -1,6 +1,11 @@
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kDebugMode, kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:intl/intl.dart' show NumberFormat;
+
+import 'widgets/card_brand_icon.dart';
+import 'widgets/reader_illustration.dart';
 
 import '../../../core/localization/app_language.dart';
 import '../../../core/localization/app_strings.dart';
@@ -428,6 +433,7 @@ class _CardReaderPageState extends State<CardReaderPage>
     if (_flow == _ReaderFlow.success) {
       return _ScanSuccessScreen(
         result: _result!,
+        balance: _currentBalance,
         histories: _histories,
         onOpenHistory: _openHistory,
         onScanAgain: _startScan,
@@ -452,7 +458,7 @@ class _CardReaderPageState extends State<CardReaderPage>
         onOpenNfcSettings: _openNfcSettings,
         onRefreshNfc: _refreshNfcStatus,
         appUpdateStatus: _appUpdateStatus,
-        animateCard: _selectedTab == 0,
+        currentBalance: _currentBalance,
         onScan: _startScan,
         onOpenHistory: _openHistory,
         onOpenCardComparison: _openCardComparison,
@@ -597,35 +603,58 @@ class _CardReaderPageState extends State<CardReaderPage>
         const SizedBox.shrink(),
     ];
 
+    final blueHeader =
+        _selectedTab == 0 || _selectedTab == 1 || _selectedTab == 3;
+    final canvas = Theme.of(context).colorScheme.surface;
     return Scaffold(
-      body: SafeArea(
-        child: IndexedStack(index: _selectedTab, children: pages),
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: blueHeader || AppColors.isDark(context)
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
+        child: ColoredBox(
+          color: blueHeader ? AppColors.hero(context) : canvas,
+          child: SafeArea(
+            bottom: false,
+            child: Material(
+              color: canvas,
+              child: IndexedStack(index: _selectedTab, children: pages),
+            ),
+          ),
+        ),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedTab,
-        onDestinationSelected: _selectTab,
-        destinations: [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home_rounded),
-            label: strings(context).home,
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border(top: Divider.createBorderSide(context)),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.only(top: 1),
+          child: NavigationBar(
+            selectedIndex: _selectedTab,
+            onDestinationSelected: _selectTab,
+            destinations: [
+              NavigationDestination(
+                icon: Icon(Icons.home_outlined),
+                selectedIcon: Icon(Icons.home_rounded),
+                label: strings(context).home,
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.receipt_long_outlined),
+                selectedIcon: Icon(Icons.receipt_long_rounded),
+                label: strings(context).history,
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.grid_view_outlined),
+                selectedIcon: Icon(Icons.grid_view_rounded),
+                label: strings(context).tools,
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.settings_outlined),
+                selectedIcon: Icon(Icons.settings_rounded),
+                label: strings(context).settings,
+              ),
+            ],
           ),
-          NavigationDestination(
-            icon: Icon(Icons.receipt_long_outlined),
-            selectedIcon: Icon(Icons.receipt_long_rounded),
-            label: strings(context).history,
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.grid_view_outlined),
-            selectedIcon: Icon(Icons.grid_view_rounded),
-            label: strings(context).tools,
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            selectedIcon: Icon(Icons.settings_rounded),
-            label: strings(context).settings,
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -646,7 +675,7 @@ class _HomePage extends StatelessWidget {
     required this.onOpenNfcSettings,
     required this.onRefreshNfc,
     required this.appUpdateStatus,
-    required this.animateCard,
+    required this.currentBalance,
     required this.onScan,
     required this.onOpenHistory,
     required this.onOpenCardComparison,
@@ -669,7 +698,7 @@ class _HomePage extends StatelessWidget {
   final VoidCallback onOpenNfcSettings;
   final VoidCallback onRefreshNfc;
   final AppUpdateStatus appUpdateStatus;
-  final bool animateCard;
+  final int? currentBalance;
   final VoidCallback onScan;
   final VoidCallback onOpenHistory;
   final VoidCallback onOpenCardComparison;
@@ -688,259 +717,432 @@ class _HomePage extends StatelessWidget {
     final latestTransactionLocation = latest == null
         ? null
         : transactionLocations[latest.rawBlock.index];
+    final l10n = strings(context);
+    final muted = AppColors.mutedText(context);
+    final large = MediaQuery.textScalerOf(context).scale(14) > 19;
+    final help = TextButton.icon(
+      onPressed: () => showScanHelp(context),
+      style: TextButton.styleFrom(
+        foregroundColor: Colors.white,
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+        minimumSize: const Size(48, 48),
+        textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      icon: const Icon(Icons.help_outline_rounded, size: 18),
+      label: Tooltip(
+        message: l10n.whereToTap,
+        child: Text(localized(context, '스캔 방법', 'How to scan', '読み取り方')),
+      ),
+    );
     return AppPage(
-      padding: MainPageHeader.pagePadding,
+      padding: EdgeInsets.zero,
       children: [
-        MainPageHeader(title: strings(context).homeTitle),
-        if (appUpdateStatus.hasUpdate) ...[
-          _HomeUpdateBanner(
-            onStartUpdate: onStartUpdate,
-            isStartingUpdate: isStartingUpdate,
-          ),
-          const SizedBox(height: 14),
-        ],
-        Center(child: IcCardArt(animated: animateCard, size: 300)),
-        Text(
-          strings(context).scanPrompt,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.5,
-          ),
-        ),
-        const SizedBox(height: 7),
-        Text(
-          strings(context).homeNfcHint,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-            height: 1.5,
-          ),
-        ),
-        const SizedBox(height: 13),
-        NfcStatusView(
-          availability: nfcAvailability,
-          onOpenSettings: onOpenNfcSettings,
-          onRefresh: onRefreshNfc,
-        ),
-        const SizedBox(height: 16),
-        FilledButton.icon(
-          onPressed: nfcAvailability == CardReaderAvailability.unsupported
-              ? null
-              : onScan,
-          icon: const Icon(Icons.nfc_rounded),
-          label: Text(strings(context).scanCard),
-        ),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          onPressed: onOpenCardComparison,
-          icon: const Icon(Icons.account_balance_wallet_outlined, size: 18),
-          label: Text(strings(context).compareBalances),
-        ),
-        TextButton.icon(
-          onPressed: () => showScanHelp(context),
-          icon: const Icon(Icons.help_outline_rounded, size: 18),
-          label: Text(strings(context).whereToTap),
-        ),
-        if (scanFailure == CardScanFailureKind.noHistory) ...[
-          const SizedBox(height: 8),
-          NoticeBanner(
-            title: strings(context).noReadableHistory,
-            text: strings(context).noReadableHistoryHint,
-          ),
-        ],
-        if (scanFailure == CardScanFailureKind.nfcUnavailable &&
-            nfcAvailability == CardReaderAvailability.enabled) ...[
-          const SizedBox(height: 8),
-          NoticeBanner(text: strings(context).nfcStartRetry),
-        ],
-        if (message != null) ...[
-          const SizedBox(height: 13),
-          NoticeBanner(
-            title: strings(context).notice,
-            text: message!,
-            tone: NoticeTone.danger,
-          ),
-        ],
-        if (activeCurrentGateTravel != null) ...[
-          const SizedBox(height: 18),
-          _CurrentGateTravelCard(
-            travel: activeCurrentGateTravel,
-            station: currentGateEntryStation,
-            stationNameDisplayMode: stationNameDisplayMode,
-          ),
-        ],
-        const SizedBox(height: 26),
-        SectionLabel(
-          strings(context).recentHistory,
-          trailing: result == null
-              ? null
-              : TextButton(
-                  onPressed: onOpenHistory,
-                  child: Text(strings(context).viewAll),
-                ),
-        ),
-        if (result == null)
-          AppSurface(
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 18),
-              child: Row(
-                children: [
-                  Icon(Icons.history_rounded, color: AppColors.skyDark),
-                  SizedBox(width: 12),
-                  Expanded(child: Text(strings(context).noScannedCard)),
-                ],
-              ),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: AppColors.hero(context),
+            borderRadius: const BorderRadius.vertical(
+              bottom: Radius.circular(28),
             ),
-          )
-        else if (latest == null)
-          AppSurface(
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 18),
-              child: Text(strings(context).noHistoryFound),
-            ),
-          )
-        else
-          AppSurface(
+          ),
+          child: _HomeInset(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 48,
-                      height: 48,
-                      decoration: BoxDecoration(
-                        color: AppColors.skySoft,
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: const Icon(
-                        Icons.receipt_long_rounded,
-                        color: AppColors.skyDark,
-                      ),
-                    ),
-                    const SizedBox(width: 13),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            formatDate(latest.usageDate),
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w900,
-                            ),
+                const SizedBox(height: 12),
+                MainPageHeader(
+                  title: l10n.homeTitle,
+                  foregroundColor: Colors.white,
+                  bottomSpacing: 0,
+                  action: large
+                      ? null
+                      : ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxWidth: MediaQuery.sizeOf(context).width * .46,
                           ),
-                          const SizedBox(height: 3),
-                          Text(
-                            _homeHistorySummary(
-                              strings(context),
-                              latest,
-                              latestStations,
-                              latestTransactionLocation,
-                              stationNameDisplayMode,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurfaceVariant,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      _homeAmountText(
-                        latest.amountCalculation,
-                        strings(context),
-                      ),
-                      style: TextStyle(
-                        fontSize:
-                            latest.amountCalculation.status ==
-                                AmountCalculationStatus.unavailable
-                            ? 14
-                            : 16,
-                        fontWeight:
-                            latest.amountCalculation.status ==
-                                AmountCalculationStatus.unavailable
-                            ? FontWeight.w500
-                            : FontWeight.w900,
-                        color:
-                            latest.amountCalculation.status ==
-                                AmountCalculationStatus.unavailable
-                            ? Theme.of(context).colorScheme.onSurfaceVariant
-                            : null,
-                      ),
-                    ),
-                  ],
+                          child: help,
+                        ),
                 ),
-                const SizedBox(height: 15),
-                const Divider(),
-                const SizedBox(height: 13),
-                Row(
-                  children: [
-                    Text(
-                      strings(context).balanceAfterLabel,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
+                if (large) Align(alignment: Alignment.centerLeft, child: help),
+                if (result == null) ...[
+                  const ReaderIllustration(),
+                  const SizedBox(height: 6),
+                  Text(
+                    l10n.scanPrompt,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      height: 1.32,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -.5,
                     ),
-                    const Spacer(),
-                    Text(
-                      yen(latest.balance),
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w900,
-                      ),
+                  ),
+                  const SizedBox(height: 7),
+                  Text(
+                    l10n.homeNfcHint,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      height: 1.5,
+                      color: Color(0xffedf4ff),
                     ),
-                  ],
+                  ),
+                ] else ...[
+                  const SizedBox(height: 22),
+                  _ScannedBalance(result: result!, balance: currentBalance),
+                ],
+                const SizedBox(height: 7),
+                NfcStatusView(
+                  availability: nfcAvailability,
+                  onOpenSettings: onOpenNfcSettings,
+                  onRefresh: onRefreshNfc,
+                  onBlue: true,
                 ),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  onPressed:
+                      nfcAvailability == CardReaderAvailability.unsupported
+                      ? null
+                      : onScan,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: AppColors.skyDark,
+                    disabledBackgroundColor: Colors.white24,
+                    disabledForegroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    minimumSize: const Size.fromHeight(54),
+                  ),
+                  icon: const Icon(Icons.crop_free_rounded, size: 22),
+                  label: Text(l10n.scanCard),
+                ),
+                const SizedBox(height: 20),
               ],
             ),
           ),
-        const SizedBox(height: 16),
-        StampBookHomeCard(session: stationStamps, onTap: onOpenStampBook),
-        const SizedBox(height: 16),
-        AppSurface(
+        ),
+        _HomeInset(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                strings(context).supportedCards,
-                style: TextStyle(fontWeight: FontWeight.w900),
+              TextButton.icon(
+                onPressed: onOpenCardComparison,
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.accent(context),
+                  minimumSize: const Size.fromHeight(58),
+                  textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15,
+                  ),
+                ),
+                icon: const Icon(Icons.layers_outlined, size: 21),
+                label: Text(l10n.compareBalances, textAlign: TextAlign.center),
               ),
-              SizedBox(height: 7),
-              Text(
-                strings(context).supportedCardsHint,
-                style: TextStyle(fontSize: 13, height: 1.4),
+              if (appUpdateStatus.hasUpdate) ...[
+                _HomeUpdateBanner(
+                  onStartUpdate: onStartUpdate,
+                  isStartingUpdate: isStartingUpdate,
+                ),
+                const SizedBox(height: 14),
+              ],
+              if (scanFailure == CardScanFailureKind.noHistory) ...[
+                const SizedBox(height: 8),
+                NoticeBanner(
+                  title: strings(context).noReadableHistory,
+                  text: strings(context).noReadableHistoryHint,
+                ),
+              ],
+              if (scanFailure == CardScanFailureKind.nfcUnavailable &&
+                  nfcAvailability == CardReaderAvailability.enabled) ...[
+                const SizedBox(height: 8),
+                NoticeBanner(text: strings(context).nfcStartRetry),
+              ],
+              if (message != null) ...[
+                const SizedBox(height: 13),
+                NoticeBanner(
+                  title: strings(context).notice,
+                  text: message!,
+                  tone: NoticeTone.danger,
+                ),
+              ],
+              if (activeCurrentGateTravel != null) ...[
+                const SizedBox(height: 18),
+                _CurrentGateTravelCard(
+                  travel: activeCurrentGateTravel,
+                  station: currentGateEntryStation,
+                  stationNameDisplayMode: stationNameDisplayMode,
+                ),
+              ],
+
+              if (scanFailure != null ||
+                  message != null ||
+                  activeCurrentGateTravel != null)
+                const SizedBox(height: 16),
+              SectionLabel(
+                l10n.recentHistory,
+                trailing: result == null
+                    ? null
+                    : TextButton(
+                        onPressed: onOpenHistory,
+                        child: Text(l10n.viewAll),
+                      ),
               ),
-              SizedBox(height: 7),
+              if (latest == null)
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: AppColors.panel(context),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 15,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.receipt_long_outlined,
+                          size: 19,
+                          color: muted,
+                        ),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            result == null
+                                ? l10n.noScannedCard
+                                : l10n.noHistoryFound,
+                            style: TextStyle(fontSize: 14, color: muted),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              else
+                _RecentTransaction(
+                  latest: latest,
+                  summary: _homeHistorySummary(
+                    l10n,
+                    latest,
+                    latestStations,
+                    latestTransactionLocation,
+                    stationNameDisplayMode,
+                  ),
+                ),
+              const SizedBox(height: 16),
+              StampBookHomeCard(session: stationStamps, onTap: onOpenStampBook),
+              const SizedBox(height: 18),
+              const Divider(),
+              const SizedBox(height: 14),
               Text(
-                strings(context).pitapaLimit,
-                style: TextStyle(fontSize: 12, height: 1.4),
+                l10n.supportedCards,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 15,
+                ),
               ),
+              const SizedBox(height: 6),
+              Text(
+                l10n.supportedCardsHint,
+                style: TextStyle(fontSize: 13, height: 1.5, color: muted),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                l10n.pitapaLimit,
+                style: TextStyle(fontSize: 13, height: 1.5, color: muted),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.shield_outlined, size: 15, color: muted),
+                  const SizedBox(width: 5),
+                  Flexible(
+                    child: Text(
+                      l10n.localCardData,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 13, color: muted),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24),
             ],
           ),
         ),
-        const SizedBox(height: 12),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+      ],
+    );
+  }
+}
+
+class _HomeInset extends StatelessWidget {
+  const _HomeInset({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 720),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: child,
+      ),
+    ),
+  );
+}
+
+class _ScannedBalance extends StatelessWidget {
+  const _ScannedBalance({required this.result, required this.balance});
+  final CardScanResult result;
+  final int? balance;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = strings(context);
+    final brand = result.brandIdentity;
+    final title = brand == null
+        ? l10n.currentBalance
+        : l10n.currentBrandBalance(cardBrandName(brand, l10n));
+    return OverflowBar(
+      alignment: MainAxisAlignment.spaceBetween,
+      spacing: 12,
+      overflowSpacing: 12,
+      children: [
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
-              Icons.lock_outline_rounded,
-              size: 14,
-              color: AppColors.skyDark,
+            Text(
+              title,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-            SizedBox(width: 5),
-            Flexible(
-              child: Text(
-                strings(context).localCardData,
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 12, color: AppColors.skyDark),
+            const SizedBox(height: 4),
+            Text(
+              balance == null
+                  ? l10n.unknown
+                  : '¥${NumberFormat.decimalPattern('en_US').format(balance)}',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: balance == null ? 19 : 40,
+                height: 1.18,
+                fontWeight: FontWeight.w700,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ],
+        ),
+        if (brand != null)
+          ExcludeSemantics(
+            child: CardBrandIcon(identity: brand, prominent: true),
+          )
+        else
+          const Icon(
+            Icons.credit_card_rounded,
+            size: 52,
+            color: Colors.white70,
+          ),
+      ],
+    );
+  }
+}
+
+class _RecentTransaction extends StatelessWidget {
+  const _RecentTransaction({required this.latest, required this.summary});
+  final ParsedTransitHistory latest;
+  final String summary;
+  @override
+  Widget build(BuildContext context) {
+    final l10n = strings(context);
+    final muted = AppColors.mutedText(context);
+    final status = latest.amountCalculation.status;
+    final unconfirmed =
+        status == AmountCalculationStatus.unavailable ||
+        status == AmountCalculationStatus.suspicious;
+    final icon = switch (latest.transactionType) {
+      TransitTransactionType.rail => Icons.train_outlined,
+      TransitTransactionType.bus => Icons.directions_bus_outlined,
+      TransitTransactionType.purchase => Icons.shopping_bag_outlined,
+      TransitTransactionType.charge => Icons.add_circle_outline,
+      TransitTransactionType.unknown => Icons.help_outline_rounded,
+      _ => Icons.receipt_long_outlined,
+    };
+    final amount = Text(
+      _homeAmountText(latest.amountCalculation, l10n),
+      style: TextStyle(
+        color: unconfirmed
+            ? muted
+            : status == AmountCalculationStatus.balanceIncrease
+            ? AppColors.positive(context)
+            : null,
+        fontSize: unconfirmed ? 14 : 17,
+        fontWeight: FontWeight.w700,
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          latest.usageDate == null
+              ? l10n.unknown
+              : formatDate(latest.usageDate),
+          style: TextStyle(
+            color: muted,
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            CircleAvatar(
+              radius: 18,
+              backgroundColor: AppColors.softSurface(context),
+              child: Icon(icon, size: 20, color: AppColors.accent(context)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  OverflowBar(
+                    spacing: 8,
+                    overflowSpacing: 4,
+                    alignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        summary,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 16,
+                        ),
+                      ),
+                      amount,
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: 5,
+                    children: [
+                      Text(
+                        l10n.balanceAfterLabel,
+                        style: TextStyle(color: muted, fontSize: 13),
+                      ),
+                      Text(
+                        yen(latest.balance),
+                        style: TextStyle(color: muted, fontSize: 13),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ],
@@ -983,12 +1185,12 @@ class _CurrentGateTravelCard extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: AppColors.success.withValues(alpha: .13),
+              color: AppColors.positive(context).withValues(alpha: .13),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.directions_railway_rounded,
-              color: AppColors.success,
+              color: AppColors.positive(context),
             ),
           ),
           const SizedBox(width: 13),
@@ -1014,7 +1216,7 @@ class _CurrentGateTravelCard extends StatelessWidget {
                   detail,
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    fontSize: 11,
+                    fontSize: 12,
                   ),
                 ),
               ],
@@ -1099,8 +1301,21 @@ class _ScanScreen extends StatefulWidget {
 class _ScanScreenState extends State<_ScanScreen>
     with SingleTickerProviderStateMixin {
   static const _scanDuration = Duration(seconds: 30);
+  static const _motionCycle = Duration(milliseconds: 2400);
 
   late final AnimationController _progressController;
+
+  // Reuse the scan timer so an illustration loop never restarts NFC or the
+  // countdown. Pause at the phone long enough to show where to hold the card.
+  double get _cardPosition {
+    final elapsed = _progressController.lastElapsedDuration ?? Duration.zero;
+    final phase =
+        (elapsed.inMicroseconds % _motionCycle.inMicroseconds) /
+        _motionCycle.inMicroseconds;
+    const approach = Interval(0, .30, curve: Curves.easeInOutCubic);
+    const withdraw = Interval(.72, .96, curve: Curves.easeInOutCubic);
+    return approach.transform(phase) - withdraw.transform(phase);
+  }
 
   @override
   void initState() {
@@ -1132,7 +1347,14 @@ class _ScanScreenState extends State<_ScanScreen>
       child: ListView(
         padding: const EdgeInsets.fromLTRB(24, 10, 24, 28),
         children: [
-          const Center(child: IcCardArt(animated: true, size: 250)),
+          if (MediaQuery.disableAnimationsOf(context))
+            const ReaderIllustration(scanPosition: 1)
+          else
+            AnimatedBuilder(
+              animation: _progressController,
+              builder: (context, _) =>
+                  ReaderIllustration(scanPosition: _cardPosition),
+            ),
           const SizedBox(height: 10),
           Center(
             child: StatusPill(
@@ -1177,7 +1399,7 @@ class _ScanScreenState extends State<_ScanScreen>
                   Text(
                     strings(context).scanTimeLeft(remainingSeconds),
                     style: TextStyle(
-                      color: Theme.of(context).colorScheme.outline,
+                      color: AppColors.mutedText(context),
                       fontSize: 12,
                     ),
                   ),
@@ -1195,10 +1417,7 @@ class _ScanScreenState extends State<_ScanScreen>
           Text(
             strings(context).retryWithoutClosing,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.outline,
-              fontSize: 11,
-            ),
+            style: TextStyle(color: AppColors.mutedText(context), fontSize: 12),
           ),
         ],
       ),
@@ -1206,163 +1425,434 @@ class _ScanScreenState extends State<_ScanScreen>
   );
 }
 
-class _ScanSuccessScreen extends StatelessWidget {
+class _ScanSuccessScreen extends StatefulWidget {
   const _ScanSuccessScreen({
     required this.result,
+    required this.balance,
     required this.histories,
     required this.onOpenHistory,
     required this.onScanAgain,
     required this.onClose,
   });
-
   final CardScanResult result;
+  final int? balance;
   final List<ParsedTransitHistory> histories;
-  final VoidCallback onOpenHistory;
-  final VoidCallback onScanAgain;
-  final VoidCallback onClose;
+  final VoidCallback onOpenHistory, onScanAgain, onClose;
+  @override
+  State<_ScanSuccessScreen> createState() => _ScanSuccessScreenState();
+}
+
+class _ScanSuccessScreenState extends State<_ScanSuccessScreen> {
+  bool _expanded = false;
+  final _detailsKey = GlobalKey();
+
+  void _toggleDetails() {
+    setState(() => _expanded = !_expanded);
+    if (!_expanded) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = _detailsKey.currentContext;
+      if (!mounted || target == null) return;
+      Scrollable.ensureVisible(
+        target,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 200),
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    final unresolved = histories.where(_needsReview).length;
+    final l = strings(context);
+    final surface = AppColors.toolRegionBackground(context);
+    final muted = AppColors.mutedText(context);
+    final brand = widget.result.brandIdentity;
+    final balance = widget.balance;
+    final unresolved = widget.histories.where(_needsReview).length;
+    final date = widget.result.scannedAt.toLocal();
+    final time = formatDateTime(date).split(' ').last;
+    final stamp = DateUtils.isSameDay(date, DateTime.now())
+        ? localized(context, '오늘 $time 확인', 'Today at $time', '本日 $time 確認')
+        : l.checkedAt(formatDateTime(date));
+    final title = brand == null
+        ? l.currentBalance
+        : l.currentBrandBalance(cardBrandName(brand, l));
+    final compact = MediaQuery.sizeOf(context).height < 750;
     return Scaffold(
+      backgroundColor: surface,
       appBar: AppBar(
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
         leading: IconButton(
-          onPressed: onClose,
+          tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+          onPressed: widget.onClose,
           icon: const Icon(Icons.close_rounded),
         ),
-        title: Text(strings(context).scanComplete),
+        title: Text(l.scanComplete),
       ),
-      body: AppPage(
-        children: [
-          const SizedBox(height: 10),
-          Center(
-            child: Container(
-              width: 82,
-              height: 82,
-              decoration: BoxDecoration(
-                color: AppColors.success.withValues(alpha: .12),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.check_rounded,
-                color: AppColors.success,
-                size: 46,
-              ),
-            ),
-          ),
-          const SizedBox(height: 18),
-          Text(
-            result.brandIdentity?.label == null
-                ? strings(context).cardRead
-                : strings(context).brandCardRead(
-                    cardBrandName(result.brandIdentity!, strings(context)),
-                  ),
-            textAlign: TextAlign.center,
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 7),
-          Text(
-            formatDateTime(result.scannedAt),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 24),
-          AppSurface(
-            child: Row(
+      body: SafeArea(
+        top: false,
+        child: LayoutBuilder(
+          builder: (context, space) {
+            final actions = Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  child: _SuccessMetric(
-                    icon: Icons.view_module_outlined,
-                    value: '${result.blocks.length}',
-                    label: strings(context).blocksRead,
-                  ),
+                FilledButton.icon(
+                  onPressed: widget.onOpenHistory,
+                  icon: const Icon(Icons.receipt_long_rounded, size: 20),
+                  label: Text(l.viewHistory, textAlign: TextAlign.center),
                 ),
-                const SizedBox(height: 62, child: VerticalDivider()),
-                Expanded(
-                  child: _SuccessMetric(
-                    icon: Icons.receipt_long_outlined,
-                    value: '${histories.length}',
-                    label: strings(context).decodedRecords,
-                  ),
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  onPressed: widget.onScanAgain,
+                  icon: const Icon(Icons.refresh_rounded, size: 20),
+                  label: Text(l.scanAgain, textAlign: TextAlign.center),
                 ),
-                const SizedBox(height: 62, child: VerticalDivider()),
-                Expanded(
-                  child: _SuccessMetric(
-                    icon: Icons.help_outline_rounded,
-                    value: '$unresolved',
-                    label: strings(context).needsReview,
+              ],
+            );
+            final pin =
+                space.maxHeight >= MediaQuery.textScalerOf(context).scale(275);
+            final content = SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(height: compact ? 16 : 36),
+                  Center(
+                    child: _ScanSuccessArt(
+                      result: widget.result,
+                      surface: surface,
+                    ),
+                  ),
+                  SizedBox(height: compact ? 18 : 30),
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  if (balance != null)
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        '¥${NumberFormat.decimalPattern('en_US').format(balance)}',
+                        key: const ValueKey('scan-balance'),
+                        style: const TextStyle(
+                          fontSize: 46,
+                          fontWeight: FontWeight.w700,
+                          height: 1.15,
+                          fontFeatures: [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    )
+                  else
+                    Text(
+                      localized(
+                        context,
+                        '잔액을 확인할 수 없어요',
+                        'Balance unavailable',
+                        '残高を確認できません',
+                      ),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  const SizedBox(height: 8),
+                  Text(
+                    stamp,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 13, color: muted),
+                  ),
+                  if (unresolved > 0) ...[
+                    const SizedBox(height: 16),
+                    _reviewNotice(context, unresolved),
+                  ],
+                  SizedBox(height: compact || unresolved > 0 ? 16 : 30),
+                  _scanDetails(context, unresolved),
+                  const SizedBox(height: 18),
+                  if (!pin) ...[
+                    _privacy(context),
+                    const SizedBox(height: 12),
+                    actions,
+                  ],
+                ],
+              ),
+            );
+            if (!pin) return content;
+            return Column(
+              children: [
+                Expanded(child: content),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 6, 18, 12),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _privacy(context),
+                      const SizedBox(height: 14),
+                      actions,
+                    ],
                   ),
                 ),
               ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _reviewNotice(BuildContext context, int unresolved) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: AppColors.warning.withValues(alpha: .10),
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.all(14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.error_outline_rounded,
+            size: 19,
+            color: AppColors.isDark(context)
+                ? const Color(0xFFFFCC84)
+                : AppColors.warning,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              localized(
+                context,
+                '이용내역 $unresolved건은 일부 정보가 정확하지 않을 수 있어요.',
+                'Some details may be inaccurate in ${unresolved == 1 ? "1 transaction" : "$unresolved transactions"}.',
+                '利用履歴のうち$unresolved件は一部の情報が正しくない可能性があります。',
+              ),
+              style: const TextStyle(fontSize: 14, height: 1.45),
             ),
           ),
-          if (unresolved > 0) ...[
-            const SizedBox(height: 14),
-            NoticeBanner(
-              title: strings(context).someDataUnconfirmed,
-              text: strings(context).someDataUnconfirmedHint,
-              tone: NoticeTone.warning,
+        ],
+      ),
+    ),
+  );
+
+  Widget _scanDetails(BuildContext context, int unresolved) {
+    final count = widget.histories.length;
+    final muted = AppColors.mutedText(context);
+    final l = strings(context);
+    return Material(
+      color: AppColors.panel(context),
+      borderRadius: BorderRadius.circular(16),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            button: true,
+            expanded: _expanded,
+            child: InkWell(
+              key: const ValueKey('scan-details'),
+              onTap: _toggleDetails,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 16,
+                ),
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.receipt_long_outlined,
+                          color: AppColors.accent(context),
+                          size: 19,
+                        ),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            localized(
+                              context,
+                              '이용내역 $count건',
+                              count == 1
+                                  ? '1 transaction'
+                                  : '$count transactions',
+                              '利用履歴 $count件',
+                            ),
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            localized(
+                              context,
+                              '스캔 상세 정보',
+                              'Scan details',
+                              '読み取り詳細',
+                            ),
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: muted,
+                            ),
+                          ),
+                        ),
+                        Icon(
+                          _expanded ? Icons.expand_less : Icons.expand_more,
+                          color: muted,
+                          size: 20,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
             ),
-          ],
-          const SizedBox(height: 14),
-          NoticeBanner(
-            title: strings(context).historyOnDevice,
-            text: strings(context).idmNotStored,
-            tone: NoticeTone.privacy,
           ),
-          const SizedBox(height: 26),
-          FilledButton.icon(
-            onPressed: onOpenHistory,
-            icon: const Icon(Icons.receipt_long_rounded),
-            label: Text(strings(context).viewHistory),
-          ),
-          const SizedBox(height: 10),
-          OutlinedButton.icon(
-            onPressed: onScanAgain,
-            icon: const Icon(Icons.refresh_rounded),
-            label: Text(strings(context).scanAgain),
-          ),
+          if (_expanded)
+            Padding(
+              key: _detailsKey,
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Divider(height: 12),
+                  for (final metric in [
+                    (l.blocksRead, widget.result.blocks.length),
+                    (l.decodedRecords, count),
+                    (l.needsReview, unresolved),
+                  ])
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              metric.$1,
+                              style: TextStyle(fontSize: 13, color: muted),
+                            ),
+                          ),
+                          Text(
+                            '${metric.$2}',
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                        ],
+                      ),
+                    ),
+                  const SizedBox(height: 8),
+                  Text(
+                    l.idmNotStored,
+                    style: TextStyle(fontSize: 12, height: 1.5, color: muted),
+                  ),
+                ],
+              ),
+            ),
         ],
       ),
     );
   }
-}
 
-class _SuccessMetric extends StatelessWidget {
-  const _SuccessMetric({
-    required this.icon,
-    required this.value,
-    required this.label,
-  });
-
-  final IconData icon;
-  final String value;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) => Column(
+  Widget _privacy(BuildContext context) => Row(
+    mainAxisAlignment: MainAxisAlignment.center,
     children: [
-      Icon(icon, color: Theme.of(context).colorScheme.primary, size: 22),
-      const SizedBox(height: 6),
-      Text(
-        value,
-        style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900),
+      Icon(
+        Icons.shield_outlined,
+        color: AppColors.mutedText(context),
+        size: 16,
       ),
-      const SizedBox(height: 2),
-      Text(
-        label,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
-          fontSize: 11,
+      const SizedBox(width: 5),
+      Flexible(
+        child: Text(
+          localized(
+            context,
+            '이용내역은 이 기기에서만 확인할 수 있어요.',
+            'Your transactions stay on this device.',
+            '利用履歴はこの端末でのみ確認できます。',
+          ),
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 12, color: AppColors.mutedText(context)),
         ),
       ),
     ],
   );
+}
+
+class _ScanSuccessArt extends StatelessWidget {
+  const _ScanSuccessArt({required this.result, required this.surface});
+  final CardScanResult result;
+  final Color surface;
+  @override
+  Widget build(BuildContext context) {
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    return ExcludeSemantics(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: reduced ? 1.0 : 0.0, end: 1.0),
+        duration: reduced ? Duration.zero : const Duration(milliseconds: 440),
+        child: SizedBox(
+          width: 168,
+          child: FittedBox(
+            child: CardBrandIcon(
+              identity: result.brandIdentity,
+              prominent: true,
+            ),
+          ),
+        ),
+        builder: (context, t, face) {
+          final pop = Curves.easeOutCubic.transform((t / .75).clamp(0.0, 1.0));
+          final check = Curves.easeOutBack.transform(
+            ((t - .33) / .67).clamp(0.0, 1.0),
+          );
+          return Transform.scale(
+            scale: .92 + .08 * pop,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                face!,
+                Positioned(
+                  right: -11,
+                  bottom: -10,
+                  child: Transform.scale(
+                    scale: check,
+                    child: CircleAvatar(
+                      radius: 21,
+                      backgroundColor: surface,
+                      child: const CircleAvatar(
+                        radius: 17,
+                        backgroundColor: AppColors.success,
+                        child: Icon(
+                          Icons.check_rounded,
+                          color: Colors.white,
+                          size: 24,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
 }
 
 enum _ReaderFlow { main, scanning, success }

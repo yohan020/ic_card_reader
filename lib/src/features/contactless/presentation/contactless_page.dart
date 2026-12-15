@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../../core/design/app_theme.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/widgets/app_ui.dart';
+import '../../../core/widgets/tool_region_filter.dart';
+import '../../station_resolver/domain/english_station_search.dart';
 import '../data/contactless_repository.dart';
 import '../domain/contactless_catalog.dart';
 import '../domain/contactless_english_details.dart';
@@ -65,7 +67,7 @@ class _ContactlessPageState extends State<ContactlessPage> {
   final _repository = ContactlessRepository();
   final _query = TextEditingController();
   final _scroll = ScrollController();
-  final _regionScroll = ScrollController();
+
   final _expanded = <String>{};
   final _searchCollapsed = <String>{};
   String? _region;
@@ -80,17 +82,37 @@ class _ContactlessPageState extends State<ContactlessPage> {
   void dispose() {
     _query.dispose();
     _scroll.dispose();
-    _regionScroll.dispose();
+
     super.dispose();
   }
 
-  void _changed() => setState(() => _searchCollapsed.clear());
+  void _changed() {
+    setState(_searchCollapsed.clear);
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  Key _filterKey = UniqueKey();
+  void _open(ContactlessCatalog catalog, ContactlessLine line) {
+    FocusScope.of(context).unfocus();
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => ContactlessDetailPage(
+          line: line,
+          attribution: catalog.attribution,
+          stationNameDisplayMode: widget.stationNameDisplayMode,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final colors = _ListColors.of(context);
+    final surface = AppColors.toolRegionBackground(context);
     return Scaffold(
-      backgroundColor: colors.canvas,
+      backgroundColor: surface,
       appBar: AppBar(
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
         title: Text(
           localized(context, '컨택리스 노선', 'Contactless routes', 'タッチ決済対応路線'),
         ),
@@ -152,12 +174,68 @@ class _ContactlessPageState extends State<ContactlessPage> {
             final catalog = snapshot.requireData;
             final matches = catalog.search(_query.text, _region);
             final groups = <String, List<ContactlessLine>>{};
+            final query = _query.text.trim();
             for (final line in matches) {
               groups.putIfAbsent(line.operatorId, () => []).add(line);
             }
+            String regionName(String? id) => localized(
+              context,
+              _regions[id]!,
+              _englishRegions[id]!,
+              _japaneseRegions[id]!,
+            );
+            final entries = <Widget>[];
+
+            if (groups.isNotEmpty) {
+              final n = groups.length, count = matches.length;
+              entries.add(
+                Padding(
+                  padding: const EdgeInsets.only(top: 14, bottom: 6),
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        query.isNotEmpty
+                            ? localized(
+                                context,
+                                '검색 결과',
+                                'Search results',
+                                '検索結果',
+                              )
+                            : localized(
+                                context,
+                                '${regionName(_region)} 노선',
+                                regionName(_region),
+                                '${regionName(_region)}の路線',
+                              ),
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        localized(
+                          context,
+                          '$n개 운영사 · $count개 노선',
+                          'Operators $n · Routes $count',
+                          '$n事業者 · $count路線',
+                        ),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.mutedText(context),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }
             final ordered = groups.values.toList()
               ..sort((a, b) => compareContactlessOperators(a.first, b.first));
-            final entries = <Widget>[];
+
             for (final group in ordered) {
               group.sort((a, b) => a.name.compareTo(b.name));
               final id = group.first.operatorId;
@@ -167,7 +245,7 @@ class _ContactlessPageState extends State<ContactlessPage> {
               entries.add(
                 Padding(
                   key: ValueKey('group-$id'),
-                  padding: const EdgeInsets.only(bottom: 8),
+                  padding: EdgeInsets.zero,
                   child: Material(
                     color: Colors.transparent,
                     child: Semantics(
@@ -212,38 +290,16 @@ class _ContactlessPageState extends State<ContactlessPage> {
                         bottom: identical(line, group.last) ? 10 : 0,
                       ),
                       child: Card(
-                        color: colors.card,
+                        color: surface,
                         elevation: 0,
                         margin: EdgeInsets.zero,
                         surfaceTintColor: Colors.transparent,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.vertical(
-                            top: Radius.circular(
-                              identical(line, group.first) ? 14 : 0,
-                            ),
-                            bottom: Radius.circular(
-                              identical(line, group.last) ? 14 : 0,
-                            ),
-                          ),
-                        ),
+                        shape: const RoundedRectangleBorder(),
                         key: ValueKey('line-${line.id}'),
                         clipBehavior: Clip.antiAlias,
                         child: InkWell(
-                          onTap: () => Navigator.of(context).push<void>(
-                            MaterialPageRoute(
-                              builder: (_) => ContactlessDetailPage(
-                                line: line,
-                                attribution: catalog.attribution,
-                                stationNameDisplayMode:
-                                    widget.stationNameDisplayMode,
-                              ),
-                            ),
-                          ),
-                          child: _RouteRow(
-                            line: line,
-                            colors: colors,
-                            separator: !identical(line, group.first),
-                          ),
+                          onTap: () => _open(catalog, line),
+                          child: _RouteRow(line: line),
                         ),
                       ),
                     ),
@@ -252,40 +308,79 @@ class _ContactlessPageState extends State<ContactlessPage> {
               }
             }
             if (matches.isEmpty) {
+              final hasData = catalog.lines.isNotEmpty;
               entries.add(
-                AppSurface(
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 48, 16, 56),
                   child: Column(
                     children: [
-                      Text(
-                        catalog.lines.isEmpty
-                            ? localized(
-                                context,
-                                '등록된 노선 정보가 없어요.',
-                                'No routes are listed.',
-                                '表示できる路線はありません。',
-                              )
-                            : localized(
-                                context,
-                                '일치하는 노선이 없어요.',
-                                'No matching routes.',
-                                '該当する路線がありません。',
-                              ),
+                      Icon(
+                        Icons.search_rounded,
+                        size: 36,
+                        color: AppColors.mutedText(
+                          context,
+                        ).withValues(alpha: .65),
                       ),
-                      if (_query.text.isNotEmpty)
+                      const SizedBox(height: 14),
+                      Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          hasData
+                              ? localized(
+                                  context,
+                                  '검색 결과가 없어요',
+                                  'No results found',
+                                  '検索結果がありません',
+                                )
+                              : localized(
+                                  context,
+                                  '등록된 노선 정보가 없어요.',
+                                  'No routes are listed.',
+                                  '表示できる路線がありません。',
+                                ),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      if (hasData && query.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          localized(
+                            context,
+                            '노선명이나 철도회사 이름을 다시 확인해 주세요.',
+                            'Check the line or railway company name.',
+                            '路線名または鉄道会社名をご確認ください。',
+                          ),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 13,
+                            height: 1.55,
+                            color: AppColors.mutedText(context),
+                          ),
+                        ),
+                      ],
+                      if (hasData && _region != null) ...[
+                        const SizedBox(height: 12),
                         TextButton(
                           onPressed: () {
-                            _query.clear();
+                            FocusScope.of(context).unfocus();
+                            _region = null;
+                            _filterKey = UniqueKey();
                             _changed();
                           },
                           child: Text(
                             localized(
                               context,
-                              '검색 지우기',
-                              'Clear search',
-                              '検索をクリア',
+                              '전국에서 검색',
+                              'Search all regions',
+                              '全国で検索',
                             ),
                           ),
                         ),
+                      ],
                     ],
                   ),
                 ),
@@ -303,158 +398,135 @@ class _ContactlessPageState extends State<ContactlessPage> {
                   ),
                   style: TextStyle(
                     fontSize: 12,
-                    color: colors.muted,
+                    color: AppColors.mutedText(context),
                     height: 1.6,
                   ),
                 ),
               ),
             );
-            return Column(
-              children: [
-                ColoredBox(
-                  color: colors.header,
+            return CustomScrollView(
+              key: const ValueKey('contactless-companies'),
+              controller: _scroll,
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              slivers: [
+                SliverToBoxAdapter(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-                    child: TextField(
-                      controller: _query,
-                      onChanged: (_) => _changed(),
-                      style: const TextStyle(fontSize: 15),
-                      decoration: InputDecoration(
-                        hintText: localized(
-                          context,
-                          '노선명·회사명·역명 검색',
-                          'Search lines, operators or stations',
-                          '路線名・事業者名・駅名で検索',
-                        ),
-                        hintStyle: TextStyle(color: colors.muted),
-                        filled: true,
-                        fillColor: colors.card,
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 14,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(13),
-                          borderSide: BorderSide(
-                            color: AppColors.outline(context),
-                          ),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(13),
-                          borderSide: BorderSide(
-                            color: AppColors.outline(context),
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(13),
-                          borderSide: BorderSide(
-                            color: AppColors.accent(context),
-                            width: 2,
-                          ),
-                        ),
-                        prefixIcon: Icon(Icons.search, color: colors.muted),
-                        suffixIcon: _query.text.isEmpty
-                            ? null
-                            : IconButton(
-                                tooltip: localized(
-                                  context,
-                                  '검색 지우기',
-                                  'Clear search',
-                                  '検索をクリア',
-                                ),
-                                onPressed: () {
-                                  _query.clear();
-                                  _changed();
-                                },
-                                icon: const Icon(Icons.close),
+                    padding: const EdgeInsets.fromLTRB(18, 8, 18, 8),
+                    child: Column(
+                      children: [
+                        TextField(
+                          controller: _query,
+                          textInputAction: TextInputAction.search,
+                          onChanged: (_) => _changed(),
+                          style: const TextStyle(fontSize: 15),
+                          decoration: InputDecoration(
+                            hintText: localized(
+                              context,
+                              '노선명·철도회사명 검색',
+                              'Search lines or railway companies',
+                              '路線名・鉄道会社名で検索',
+                            ),
+                            hintStyle: TextStyle(
+                              color: AppColors.mutedText(context),
+                            ),
+                            filled: true,
+                            fillColor: AppColors.panel(context),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 14,
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(13),
+                              borderSide: BorderSide(
+                                color: AppColors.outline(context),
                               ),
-                      ),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(13),
+                              borderSide: BorderSide(
+                                color: AppColors.outline(context),
+                              ),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(13),
+                              borderSide: BorderSide(
+                                color: AppColors.accent(context),
+                                width: 2,
+                              ),
+                            ),
+                            prefixIcon: Icon(
+                              Icons.search,
+                              color: AppColors.mutedText(context),
+                            ),
+                            suffixIcon: _query.text.isEmpty
+                                ? null
+                                : IconButton(
+                                    tooltip: localized(
+                                      context,
+                                      '검색 지우기',
+                                      'Clear search',
+                                      '検索をクリア',
+                                    ),
+                                    onPressed: () {
+                                      _query.clear();
+                                      _changed();
+                                    },
+                                    icon: const Icon(Icons.close),
+                                  ),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(
+                              Icons.credit_card_rounded,
+                              size: 16,
+                              color: AppColors.accent(context),
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                localized(
+                                  context,
+                                  '은행카드를 개찰구에 태그하는 승차 방식이에요.',
+                                  'Tap a bank card directly at the ticket gate.',
+                                  '改札に銀行カードをタッチして乗車します。',
+                                ),
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  height: 1.45,
+                                  color: AppColors.mutedText(context),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
                 ),
-                Expanded(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SizedBox(
-                        width: usesEnglish(context) ? 88 : 76,
-                        child: Material(
-                          key: const ValueKey('contactless-region-rail'),
-                          color: colors.card,
-                          borderRadius: const BorderRadius.only(
-                            topRight: Radius.circular(17),
-                          ),
-                          clipBehavior: Clip.antiAlias,
-                          child: ListView(
-                            controller: _regionScroll,
-                            padding: const EdgeInsets.fromLTRB(6, 12, 6, 16),
-                            children: [
-                              for (final region in _regions.entries)
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 8),
-                                  child: Semantics(
-                                    key: ValueKey(
-                                      'region-${region.key ?? 'all'}',
-                                    ),
-                                    selected: _region == region.key,
-                                    child: TextButton(
-                                      style: TextButton.styleFrom(
-                                        backgroundColor: _region == region.key
-                                            ? AppColors.softSurface(context)
-                                            : Colors.transparent,
-                                        foregroundColor: _region == region.key
-                                            ? AppColors.accent(context)
-                                            : colors.muted,
-                                        minimumSize: const Size(48, 49),
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 3,
-                                          vertical: 12,
-                                        ),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            10,
-                                          ),
-                                        ),
-                                        textStyle: Theme.of(context)
-                                            .textTheme
-                                            .labelLarge
-                                            ?.copyWith(
-                                              fontSize: 14,
-                                              fontWeight: _region == region.key
-                                                  ? FontWeight.w700
-                                                  : FontWeight.w500,
-                                            ),
-                                      ),
-                                      onPressed: () => setState(() {
-                                        _region = region.key;
-                                        _searchCollapsed.clear();
-                                      }),
-                                      child: Text(
-                                        localized(
-                                          context,
-                                          region.value,
-                                          _englishRegions[region.key]!,
-                                          _japaneseRegions[region.key]!,
-                                        ),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: ListView.builder(
-                          key: const ValueKey('contactless-companies'),
-                          controller: _scroll,
-                          padding: const EdgeInsets.fromLTRB(12, 12, 20, 28),
-                          itemCount: entries.length,
-                          itemBuilder: (_, i) => entries[i],
-                        ),
-                      ),
-                    ],
+                SliverToBoxAdapter(
+                  child: ColoredBox(
+                    key: const ValueKey('station-guide-region-background'),
+                    color: surface,
+                    child: ToolRegionFilter(
+                      key: _filterKey,
+                      label: regionName,
+                      regions: _regions.keys.whereType<String>().toList(),
+                      selected: _region,
+                      onSelect: (r) {
+                        _region = r;
+                        _changed();
+                      },
+                    ),
+                  ),
+                ),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(18, 0, 18, 28),
+                  sliver: SliverList.builder(
+                    itemCount: entries.length,
+                    itemBuilder: (_, i) => entries[i],
                   ),
                 ),
               ],
@@ -464,25 +536,6 @@ class _ContactlessPageState extends State<ContactlessPage> {
       ),
     );
   }
-}
-
-// Shared stamp-browser surfaces; route/status content keeps its own semantics.
-class _ListColors {
-  const _ListColors(
-    this.canvas,
-    this.header,
-    this.card,
-    this.muted,
-    this.separator,
-  );
-  factory _ListColors.of(BuildContext context) => _ListColors(
-    AppColors.toolListBackground(context),
-    AppColors.toolListBackground(context),
-    AppColors.toolRegionBackground(context),
-    AppColors.mutedText(context),
-    AppColors.outline(context),
-  );
-  final Color canvas, header, card, muted, separator;
 }
 
 class _CompanyHeading extends StatelessWidget {
@@ -496,33 +549,38 @@ class _CompanyHeading extends StatelessWidget {
   final bool expanded;
   @override
   Widget build(BuildContext context) {
-    final foreground = AppColors.isDark(context)
-        ? AppColors.mutedText(context)
-        : const Color(0xFF60717C);
+    final foreground = AppColors.mutedText(context);
     final nameWidget = Text(
       name,
       style: TextStyle(
-        fontSize: 13,
+        fontSize: 16,
         fontWeight: FontWeight.w700,
-        color: foreground,
+        color: expanded
+            ? AppColors.accent(context)
+            : Theme.of(context).colorScheme.onSurface,
       ),
     );
     final countWidget = Semantics(
       label: localized(context, '$count개 노선', '$count routes', '$count路線'),
       excludeSemantics: true,
       child: Text(
-        localized(context, '$count개', '$count', '$count'),
+        localized(
+          context,
+          '$count개 노선',
+          count == 1 ? '1 route' : '$count routes',
+          '$count路線',
+        ),
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: FontWeight.w600,
           color: foreground,
         ),
       ),
     );
     return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 48),
+      constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 10),
         child: LayoutBuilder(
           builder: (context, constraints) {
             final stacked =
@@ -568,37 +626,58 @@ class _CompanyHeading extends StatelessWidget {
 }
 
 class _RouteRow extends StatelessWidget {
-  const _RouteRow({
-    required this.line,
-    required this.colors,
-    required this.separator,
-  });
+  const _RouteRow({required this.line});
   final ContactlessLine line;
-  final _ListColors colors;
-  final bool separator;
+
   @override
   Widget build(BuildContext context) => Container(
-    constraints: const BoxConstraints(minHeight: 55),
+    constraints: const BoxConstraints(minHeight: 62),
     decoration: BoxDecoration(
-      border: separator
-          ? Border(top: BorderSide(color: colors.separator))
-          : null,
+      border: Border(bottom: BorderSide(color: AppColors.outline(context))),
     ),
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
+    padding: const EdgeInsets.fromLTRB(12, 12, 0, 12),
     child: LayoutBuilder(
       builder: (context, constraints) {
         final stacked =
-            constraints.maxWidth < 225 ||
+            constraints.maxWidth < 245 ||
             MediaQuery.textScalerOf(context).scale(14) > 19;
-        final name = Text(
-          usesJapanese(context)
-              ? line.japaneseName
-              : line.nameFor(english: usesEnglish(context)),
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
-            height: 1.55,
-          ),
+        final name = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              usesJapanese(context)
+                  ? line.japaneseName
+                  : line.nameFor(english: usesEnglish(context)),
+              style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                height: 1.55,
+              ),
+            ),
+            if (line.status == 'partial')
+              Padding(
+                padding: const EdgeInsets.only(top: 3),
+                child: Text(
+                  line.connectionOnly
+                      ? localized(
+                          context,
+                          '접속역 1곳만 대상',
+                          'One connecting station only',
+                          '接続駅1駅のみ',
+                        )
+                      : localized(
+                          context,
+                          '대상 역 ${line.eligibleCount}곳',
+                          'Eligible stations · ${line.eligibleCount}',
+                          '対象駅 ${line.eligibleCount}駅',
+                        ),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.mutedText(context),
+                  ),
+                ),
+              ),
+          ],
         );
         final badge = ContactlessBadge(line: line, compact: true);
         return Row(
@@ -622,7 +701,11 @@ class _RouteRow extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             ExcludeSemantics(
-              child: Icon(Icons.chevron_right, size: 18, color: colors.muted),
+              child: Icon(
+                Icons.chevron_right,
+                size: 18,
+                color: AppColors.mutedText(context),
+              ),
             ),
           ],
         );
@@ -672,6 +755,206 @@ class ContactlessBadge extends StatelessWidget {
   }
 }
 
+bool _stationMatches(
+  ContactlessLine line,
+  Map<String, dynamic> station,
+  String query,
+) {
+  final ja = station['name'] as String;
+  final id = station['id'] as String;
+  String normalize(String value) =>
+      value.toLowerCase().replaceAll(RegExp(r'\s+'), '');
+  final key = normalize(query);
+  if (key.isEmpty || normalize(ja).contains(key)) return true;
+  final ko = contactlessStationKoreanName(line.id, id, ja);
+  if (ko != null && normalize(ko).contains(key)) return true;
+  final en = englishStationSearchKey(query);
+  if (en.isEmpty) return false;
+  final english = contactlessStationEnglishName(line.id, id, ja);
+  return english != null && englishStationSearchKey(english).contains(en);
+}
+
+class _StationStatus extends StatelessWidget {
+  const _StationStatus({required this.eligible, required this.connection});
+  final bool eligible, connection;
+  @override
+  Widget build(BuildContext context) {
+    final color = !eligible
+        ? AppColors.mutedText(context)
+        : connection
+        ? (AppColors.isDark(context)
+              ? const Color(0xffffd09a)
+              : AppColors.warning)
+        : AppColors.positive(context);
+    final status = !eligible
+        ? localized(context, '대상 아님', 'Not covered', '対象外')
+        : connection
+        ? localized(context, '접속역만 해당', 'Connection only', '接続駅のみ')
+        : localized(context, '전용 단말 이용', 'Designated reader', '専用読み取り機を利用');
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          !eligible
+              ? Icons.remove_circle_outline
+              : connection
+              ? Icons.info_outline
+              : Icons.check_circle_outline,
+          size: 15,
+          color: color,
+        ),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text(
+            status,
+            style: TextStyle(
+              fontSize: 12,
+              height: 1.4,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Coverage extends StatefulWidget {
+  const _Coverage({
+    required this.line,
+    required this.stations,
+    required this.name,
+  });
+  final ContactlessLine line;
+  final List<Map<String, dynamic>> stations;
+  final String Function(Map<String, dynamic>) name;
+  @override
+  State<_Coverage> createState() => _CoverageState();
+}
+
+class _CoverageState extends State<_Coverage> {
+  final query = TextEditingController();
+  bool showAll = false;
+  @override
+  void dispose() {
+    query.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = widget.stations
+        .where((s) => _stationMatches(widget.line, s, query.text))
+        .toList();
+
+    final n = rows.length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          key: const ValueKey('contactless-station-search'),
+          controller: query,
+          onChanged: (_) => setState(() => showAll = false),
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: AppColors.panel(context),
+            hintText: localized(
+              context,
+              '이 노선에서 역 찾기',
+              'Find a station on this line',
+              'この路線の駅を検索',
+            ),
+            prefixIcon: const Icon(Icons.search),
+            suffixIcon: query.text.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: localized(
+                      context,
+                      '검색 지우기',
+                      'Clear search',
+                      '検索をクリア',
+                    ),
+                    onPressed: () {
+                      query.clear();
+                      setState(() => showAll = false);
+                    },
+                    icon: const Icon(Icons.close),
+                  ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(13),
+              borderSide: BorderSide(color: AppColors.outline(context)),
+            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(13)),
+          ),
+        ),
+        const SizedBox(height: 8),
+        if (rows.isEmpty)
+          Text(
+            localized(
+              context,
+              '일치하는 역이 없어요.',
+              'No matching stations.',
+              '該当する駅がありません。',
+            ),
+          ),
+        for (final s in rows.take(showAll ? n : 5))
+          Container(
+            key: ValueKey('contactless-station-${s['id']}'),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(color: AppColors.outline(context)),
+              ),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    widget.name(s),
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.sizeOf(context).width * .4,
+                  ),
+                  child: _StationStatus(
+                    eligible: s['eligible'] == true,
+                    connection: widget.line.connectionOnly,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        if (n > 5)
+          TextButton(
+            key: const ValueKey('contactless-stations-more'),
+            onPressed: () => setState(() => showAll = !showAll),
+            child: Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  showAll
+                      ? localized(context, '접기', 'Show less', '閉じる')
+                      : localized(
+                          context,
+                          '역 $n곳 모두 보기',
+                          'Show all $n stations',
+                          '$n駅すべて表示',
+                        ),
+                ),
+                Icon(showAll ? Icons.expand_less : Icons.expand_more),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 class ContactlessDetailPage extends StatelessWidget {
   const ContactlessDetailPage({
     super.key,
@@ -701,37 +984,113 @@ class ContactlessDetailPage extends StatelessWidget {
     final knownGates = stations
         .where((s) => (s['gates'] as List).isNotEmpty)
         .toList();
+    final surface = AppColors.toolRegionBackground(context);
     return Scaffold(
+      backgroundColor: surface,
       appBar: AppBar(
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
         title: Text(localized(context, '노선 상세', 'Route details', '路線の詳細')),
       ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
           children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: ContactlessBadge(line: line),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              usesJapanese(context)
-                  ? line.japaneseName
-                  : line.nameFor(english: usesEnglish(context)),
-              style: Theme.of(
-                context,
-              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              localized(
-                context,
-                '${line.operatorDisplayName} · ${line.nameJa}',
-                line.operatorNameFor(english: true),
-                line.japaneseOperatorName,
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppColors.softSurface(context),
+                borderRadius: BorderRadius.circular(18),
               ),
-              style: TextStyle(color: AppColors.mutedText(context)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: double.infinity,
+                    child: Wrap(
+                      spacing: 10,
+                      runSpacing: 6,
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          localized(
+                            context,
+                            line.operatorDisplayName,
+                            line.operatorNameFor(english: true),
+                            line.japaneseOperatorName,
+                          ),
+                          style: TextStyle(
+                            color: AppColors.mutedText(context),
+                            fontSize: 13,
+                          ),
+                        ),
+                        ContactlessBadge(line: line, compact: true),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    usesJapanese(context)
+                        ? line.japaneseName
+                        : line.nameFor(english: usesEnglish(context)),
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  if (!usesJapanese(context))
+                    Text(
+                      line.nameJa,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.mutedText(context),
+                      ),
+                    ),
+                  const Divider(height: 26),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.train_outlined,
+                        size: 19,
+                        color: AppColors.accent(context),
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          usesJapanese(context)
+                              ? line.japaneseSummaryLabel
+                              : line.summaryLabelFor(
+                                  english: usesEnglish(context),
+                                ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Flexible(
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: Text(
+                            usesJapanese(context)
+                                ? line.japaneseSummaryValue
+                                : line.summaryValueFor(
+                                    english: usesEnglish(context),
+                                  ),
+                            textAlign: TextAlign.end,
+                            style: TextStyle(
+                              fontSize: 19,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.accent(context),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
+
             if (line.lineAliases.any((alias) => alias.section != null)) ...[
               const SizedBox(height: 12),
               for (final alias in line.lineAliases.where(
@@ -750,45 +1109,7 @@ class ContactlessDetailPage extends StatelessWidget {
                   ),
                 ),
             ],
-            const SizedBox(height: 20),
-            Container(
-              padding: const EdgeInsets.all(17),
-              decoration: BoxDecoration(
-                color: AppColors.softSurface(context),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      usesJapanese(context)
-                          ? line.japaneseSummaryLabel
-                          : line.summaryLabelFor(english: usesEnglish(context)),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Flexible(
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: Text(
-                        usesJapanese(context)
-                            ? line.japaneseSummaryValue
-                            : line.summaryValueFor(
-                                english: usesEnglish(context),
-                              ),
-                        textAlign: TextAlign.end,
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.accent(context),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
             if (line.connectionOnly)
               NoticeBanner(
                 text: localized(
@@ -827,97 +1148,43 @@ class ContactlessDetailPage extends StatelessWidget {
                 ),
               ),
             if (line.strings('conditions').isNotEmpty) ...[
-              const SizedBox(height: 20),
+              const SizedBox(height: 18),
               SectionLabel(
                 localized(context, '이용 전 확인', 'Before you travel', 'ご利用前に'),
               ),
-              AppSurface(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: line
-                      .strings('conditions')
-                      .map(
-                        (s) => Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: Text(
-                            localized(
-                              context,
-                              s,
-                              contactlessEnglishCondition(s),
-                              contactlessJapaneseCondition(s),
-                            ),
-                            style: const TextStyle(height: 1.6),
+              for (final condition in line.strings('conditions'))
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.check_rounded,
+                        size: 19,
+                        color: AppColors.accent(context),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          localized(
+                            context,
+                            condition,
+                            contactlessEnglishCondition(condition),
+                            contactlessJapaneseCondition(condition),
                           ),
+                          style: const TextStyle(fontSize: 14, height: 1.5),
                         ),
-                      )
-                      .toList(),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
             ],
             if (stations.isNotEmpty) ...[
-              const SizedBox(height: 24),
+              const SizedBox(height: 18),
               SectionLabel(
                 localized(context, '역별 지원 여부', 'Station coverage', '駅ごとの対応状況'),
               ),
-              Text(
-                localized(
-                  context,
-                  '해당 운영사 전용 단말 기준 · 역 이름순',
-                  'Designated readers only · sorted by station name',
-                  '専用読み取り機のみ · 駅名順',
-                ),
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.mutedText(context),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Column(
-                    children: stations
-                        .map(
-                          (s) => Padding(
-                            key: ValueKey('contactless-station-${s['id']}'),
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(child: Text(_stationName(s))),
-                                const SizedBox(width: 10),
-                                Flexible(
-                                  child: Text(
-                                    s['eligible'] == true
-                                        ? localized(
-                                            context,
-                                            '대상 단말 이용',
-                                            'Use a designated reader',
-                                            '専用読み取り機を利用',
-                                          )
-                                        : localized(
-                                            context,
-                                            '대상 아님',
-                                            'Not covered',
-                                            '対象外',
-                                          ),
-                                    textAlign: TextAlign.end,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: s['eligible'] == true
-                                          ? AppColors.accent(context)
-                                          : AppColors.mutedText(context),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ),
-              ),
+              _Coverage(line: line, stations: stations, name: _stationName),
               const SizedBox(height: 10),
               Text(
                 localized(

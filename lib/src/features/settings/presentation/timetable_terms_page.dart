@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/localization/app_strings.dart';
-import '../../../core/widgets/app_ui.dart';
+import '../../../core/design/app_theme.dart';
+import 'settings_layout.dart';
 import '../../alighting_timer/data/hanzomon_metadata.g.dart';
 import '../../alighting_timer/data/tokyo_metro_metadata.g.dart';
 import '../../alighting_timer/data/rinkai_metadata.g.dart';
@@ -83,36 +84,28 @@ class TimetableTermsPage extends StatelessWidget {
         '$contact\niccardreader10@gmail.com\nhttps://www.odpt.org/\nhttps://developer.odpt.org/terms/data_basic_license.html',
       ),
     ];
-    return Scaffold(
-      appBar: AppBar(title: Text(title(context))),
-      body: AppPage(
-        children: [
-          Text(
-            l('시행일: 2026-12-09', 'Effective: 2026-12-09', '適用開始日：2026-12-09'),
-            style: Theme.of(context).textTheme.bodySmall,
+    return SettingsDocument(
+      title: title(context),
+      children: [
+        Text(
+          l('시행일: 2026-12-09', 'Effective: 2026-12-09', '適用開始日：2026-12-09'),
+          style: TextStyle(
+            fontSize: 12,
+            height: 1.45,
+            color: AppColors.mutedText(context),
           ),
-          const SizedBox(height: 20),
-          for (final section in sections) ...[
-            Semantics(
-              header: true,
-              child: Text(
-                section.$1,
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-              ),
-            ),
-            const SizedBox(height: 7),
-            SelectableText(
-              section.$2,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(height: 1.55),
-            ),
-            const SizedBox(height: 22),
-          ],
+        ),
+        const SizedBox(height: 10),
+        for (final section in sections) ...[
+          DocumentHeading(section.$1, first: section == sections.first),
+          SelectableText(
+            section.$2,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(height: 1.55),
+          ),
         ],
-      ),
+      ],
     );
   }
 }

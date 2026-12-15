@@ -95,7 +95,7 @@ void main() {
           expect(tester.getRect(heading).height, greaterThanOrEqualTo(48));
           final title = metro.operatorNameFor(english: language == 'en');
           final text = tester.widget<Text>(find.text(title));
-          expect(text.style!.fontSize, 13);
+          expect(text.style!.fontSize, 16);
           expect(text.style!.fontWeight, FontWeight.w700);
           expect(find.byType(Divider), findsWidgets);
           if (preview && scale == 1) {
@@ -104,7 +104,15 @@ void main() {
           await tester.tap(heading);
           await tester.pumpAndSettle();
           expect(find.byType(ContactlessBadge), findsWidgets);
-          expect(find.byType(Card), findsNWidgets(2));
+          for (final line in source.lines) {
+            final row = find.byKey(ValueKey('line-${line.id}'));
+            await tester.scrollUntilVisible(
+              row,
+              110,
+              scrollable: find.byType(Scrollable).first,
+            );
+            expect(row, findsOneWidget);
+          }
           expect(tester.takeException(), isNull);
           if (preview) await capture(tester, 'open-$language-$dark-$scale');
         });

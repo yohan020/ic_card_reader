@@ -10,6 +10,7 @@ import 'package:ic_card_reader/src/features/card_reader/domain/card_scan_result.
 import 'package:ic_card_reader/src/features/card_reader/domain/current_gate_travel.dart';
 import 'package:ic_card_reader/src/features/card_reader/presentation/card_reader_page.dart';
 import 'package:ic_card_reader/src/features/card_reader/presentation/scan_guidance.dart';
+import 'package:ic_card_reader/src/features/card_reader/presentation/widgets/reader_illustration.dart';
 import 'package:ic_card_reader/src/features/settings/presentation/settings_page.dart';
 import 'package:ic_card_reader/src/features/station_resolver/data/asset_station_database.dart';
 import 'package:ic_card_reader/src/features/station_resolver/domain/station_name_display.dart';
@@ -195,6 +196,9 @@ void main() {
       await _tapVisible(tester, find.text('IC 카드 스캔'));
       await tester.pump();
       expect(find.text('스캔 완료'), findsOneWidget);
+      expect(find.text('잔액을 확인할 수 없어요'), findsOneWidget);
+      expect(find.text('¥0'), findsNothing);
+      expect(find.text('이용내역 보기'), findsOneWidget);
       await tester.tap(find.byIcon(Icons.close_rounded).first);
       await tester.pump();
       final navigation = find.byType(NavigationBar);
@@ -215,8 +219,9 @@ void main() {
       reader.failure = CardScanFailureKind.tagLost;
       await _tapVisible(tester, find.text('IC 카드 스캔'));
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.text('카드와 통신을 완료하지 못했어요'), findsOneWidget);
+      expect(find.text('카드 연결이 끊겼어요'), findsOneWidget);
       expect(find.byType(BottomSheet), findsOneWidget);
+      expect(find.byType(SnackBarAction), findsNothing);
       expect(
         tester
             .widget<SettingsPage>(
@@ -265,11 +270,12 @@ void main() {
   testWidgets('dismissed error does not return on resume or rebuild', (
     tester,
   ) async {
-    final reader = _Reader()..failure = CardScanFailureKind.tagLost;
+    final reader = _Reader()..failure = CardScanFailureKind.invalidResponse;
     await _pumpHome(tester, reader);
     await _tapVisible(tester, find.text('IC 카드 스캔'));
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byType(BottomSheet), findsOneWidget);
+    expect(find.text('카드를 인식하지 못했어요'), findsOneWidget);
     await tester.tap(find.byTooltip('안내 닫기'));
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump();
@@ -279,13 +285,16 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byType(BottomSheet), findsNothing);
     expect(reader.scans, 1);
-    expect(find.text('카드와 통신을 완료하지 못했어요'), findsNothing);
+    expect(find.text('카드를 인식하지 못했어요'), findsNothing);
   });
 
   testWidgets('failure help replaces the sheet instead of stacking it', (
     tester,
   ) async {
-    await _pumpHome(tester, _Reader()..failure = CardScanFailureKind.tagLost);
+    await _pumpHome(
+      tester,
+      _Reader()..failure = CardScanFailureKind.invalidResponse,
+    );
     await _tapVisible(tester, find.text('IC 카드 스캔'));
     await tester.pump(const Duration(milliseconds: 400));
     await _tapVisible(tester, find.text('스캔 도움말'));
@@ -302,10 +311,44 @@ void main() {
     expect(find.byType(BottomSheet), findsNothing);
   });
 
+  for (final reduced in [false, true]) {
+    testWidgets('only the scan hint repeats, reduced motion=$reduced', (
+      tester,
+    ) async {
+      final reader = _Reader()..pending = Completer<CardScanResult>();
+      await _pumpHome(tester, reader, disableAnimations: reduced);
+      double? position() => tester
+          .widget<ReaderIllustration>(find.byType(ReaderIllustration))
+          .scanPosition;
+      expect(position(), isNull);
+      await _tapVisible(tester, find.text('IC 카드 스캔'));
+      for (var loop = 0; loop < 2; loop++) {
+        expect(position(), reduced ? 1 : 0);
+        await tester.pump(const Duration(milliseconds: 360));
+        expect(position(), reduced ? 1 : closeTo(.5, .02));
+        await tester.pump(const Duration(milliseconds: 440));
+        expect(position(), 1);
+        await tester.pump(const Duration(milliseconds: 800));
+        expect(position(), 1);
+        await tester.pump(const Duration(milliseconds: 800));
+      }
+      expect(reader.scans, 1);
+      final progress = tester.widget<LinearProgressIndicator>(
+        find.byType(LinearProgressIndicator),
+      );
+      expect(progress.value, closeTo(4.8 / 30, .001));
+      await tester.tap(find.byTooltip('스캔 취소'));
+      await tester.pumpAndSettle();
+      expect(position(), isNull);
+      expect(reader.pending!.isCompleted, isTrue);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('retry closes the outgoing sheet before scanning again', (
     tester,
   ) async {
-    final reader = _Reader()..failure = CardScanFailureKind.tagLost;
+    final reader = _Reader()..failure = CardScanFailureKind.invalidResponse;
     await _pumpHome(tester, reader);
     await _tapVisible(tester, find.text('IC 카드 스캔'));
     await tester.pump(const Duration(milliseconds: 400));
@@ -399,7 +442,8 @@ void main() {
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
         await _pumpHome(tester, _Reader(), dark: dark, textScale: 1.5);
-        await _tapVisible(tester, find.text('카드를 어디에 대야 하나요?'));
+        expect(find.byTooltip('카드를 어디에 대야 하나요?'), findsOneWidget);
+        await _tapVisible(tester, find.text('스캔 방법'));
         await tester.pump(const Duration(milliseconds: 400));
         expect(find.text('카드 스캔 방법'), findsOneWidget);
         expect(
@@ -436,14 +480,16 @@ Future<void> _pumpHome(
   _Reader reader, {
   bool dark = false,
   double textScale = 1,
+  bool disableAnimations = false,
 }) async {
   await tester.pumpWidget(
     MaterialApp(
       theme: dark ? AppTheme.dark : AppTheme.light,
       builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(
-          context,
-        ).copyWith(textScaler: TextScaler.linear(textScale)),
+        data: MediaQuery.of(context).copyWith(
+          textScaler: TextScaler.linear(textScale),
+          disableAnimations: disableAnimations,
+        ),
         child: child!,
       ),
       home: CardReaderPage(

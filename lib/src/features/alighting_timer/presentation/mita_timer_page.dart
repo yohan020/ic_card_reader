@@ -56,7 +56,7 @@ class _MitaTimerPageState extends State<MitaTimerPage>
   bool _showReservation = false, _loadedReservations = false, _arriveBy = false;
   String? _editingId;
   int _leadSeconds = 120;
-  static const _gutters = 24.0;
+  static const _gutters = 20.0;
   List<Map<String, Object?>> _reservations = [];
   String? _activeIssue, _interruption;
   Timer? _expiration;
@@ -498,6 +498,7 @@ class _MitaTimerPageState extends State<MitaTimerPage>
     final code = await Navigator.of(context).push<String>(
       MaterialPageRoute(
         builder: (context) => _TimerStationPicker(
+          origin: from == null ? null : _station(timetable.station(from)),
           title: departure
               ? _l('출발역 검색', 'Find departure station', '出発駅を検索')
               : _l('도착역 검색', 'Find arrival station', '到着駅を検索'),
@@ -527,11 +528,68 @@ class _MitaTimerPageState extends State<MitaTimerPage>
     });
   }
 
+  Widget _stationPanel(ToeiAlertTimetables timetable) => Material(
+    color: AppColors.panel(context),
+    borderRadius: BorderRadius.circular(18),
+    clipBehavior: Clip.antiAlias,
+    child: LayoutBuilder(
+      builder: (context, constraints) {
+        // Keep the compact horizontal picker on tablets and in landscape.
+        final wide = constraints.maxWidth >= 580;
+        final from = _stationField(timetable, departure: true, wide: wide);
+        final to = _stationField(timetable, departure: false, wide: wide);
+        if (wide) {
+          return IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: from),
+                Icon(
+                  Icons.arrow_forward_rounded,
+                  color: AppColors.accent(context),
+                ),
+                Expanded(child: to),
+              ],
+            ),
+          );
+        }
+        return Column(
+          children: [from, const Divider(indent: 36, endIndent: 16), to],
+        );
+      },
+    ),
+  );
+
   Widget _stationField(
     ToeiAlertTimetables timetable, {
     required bool departure,
+    required bool wide,
   }) {
     final code = departure ? _from : _to;
+    final theme = Theme.of(context);
+    final accent = AppColors.accent(context);
+    final muted = AppColors.mutedText(context);
+    final stackLabel =
+        wide ||
+        MediaQuery.textScalerOf(context).scale(14) > 17 ||
+        Localizations.localeOf(context).languageCode == 'en' ||
+        MediaQuery.sizeOf(context).width < 335;
+    final label = Text(
+      departure
+          ? _l('출발역', 'Departure station', '出発駅')
+          : _l('도착역', 'Arrival station', '到着駅'),
+      style: theme.textTheme.bodyMedium?.copyWith(color: muted),
+    );
+    final value = Text(
+      code == null
+          ? _l('역 이름 검색', 'Search stations', '駅名を検索')
+          : _station(timetable.station(code)),
+      style: theme.textTheme.titleMedium?.copyWith(
+        fontSize: code == null ? 16 : 18,
+        color: code == null ? muted : theme.colorScheme.onSurface,
+        fontWeight: code == null ? FontWeight.w500 : FontWeight.w700,
+      ),
+    );
     return InkWell(
       key: ValueKey(departure ? 'mita-from' : 'mita-to'),
       onTap: () {
@@ -547,75 +605,118 @@ class _MitaTimerPageState extends State<MitaTimerPage>
         }
         _pickStation(timetable, departure);
       },
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              departure
-                  ? _l('출발역', 'Departure station', '出発駅')
-                  : _l('도착역', 'Arrival station', '到着駅'),
-              style: Theme.of(context).textTheme.bodySmall,
+      child: Stack(
+        alignment: Alignment.centerLeft,
+        children: [
+          if (!wide)
+            Positioned.fill(
+              left: 21,
+              child: Align(
+                alignment: departure ? Alignment.bottomLeft : Alignment.topLeft,
+                child: FractionallySizedBox(
+                  heightFactor: .5,
+                  child: Container(
+                    width: 2,
+                    color: accent.withValues(alpha: .45),
+                  ),
+                ),
+              ),
             ),
-            const SizedBox(height: 8),
-            code == null
-                ? Text(
-                    _l('역 이름 검색', 'Search stations', '駅名を検索'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: !departure && _from == null
-                          ? Theme.of(context).disabledColor
-                          : null,
-                    ),
-                  )
-                : Text(
-                    _station(timetable.station(code)),
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 58),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              child: Row(
+                children: [
+                  Container(
+                    width: 12,
+                    height: 12,
+                    decoration: BoxDecoration(
+                      border: Border.all(color: accent, width: 3),
+                      borderRadius: BorderRadius.circular(departure ? 6 : 2),
+                      color: departure ? AppColors.panel(context) : accent,
                     ),
                   ),
-            const SizedBox(height: 8),
-            const Divider(height: 1),
-          ],
-        ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: stackLabel
+                        ? Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [label, const SizedBox(height: 3), value],
+                          )
+                        : Row(
+                            children: [
+                              label,
+                              const SizedBox(width: 16),
+                              Expanded(child: value),
+                            ],
+                          ),
+                  ),
+                  const SizedBox(width: 6),
+                  const Icon(Icons.expand_more_rounded, size: 21),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _departureControl() => Align(
-    alignment: Alignment.centerLeft,
-    child: FilledButton.tonal(
-      style: FilledButton.styleFrom(
-        minimumSize: const Size(0, 44),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        textStyle: Theme.of(
-          context,
-        ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-        backgroundColor: Theme.of(context).colorScheme.surface,
-        foregroundColor: Theme.of(context).colorScheme.primary,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-      onPressed: _pickDepartureTime,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Flexible(
-            child: Text(
-              _departureAfter == null
-                  ? (_arriveBy
-                        ? _l('지금까지 도착', 'Arrive by now', '現在時刻までに到着')
-                        : _l('지금 이후', 'From now', '現在時刻以降'))
-                  : '${_arriveBy ? _l('도착 이전 · ', 'Arrive by · ', '到着まで · ') : ''}${_jst(_departureAfter!)} JST',
-            ),
+  Widget _departureControl() => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    child: Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 8,
+      children: [
+        FilledButton.tonal(
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(0, 40),
+            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+            textStyle: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+            backgroundColor: AppColors.softSurface(context),
+            foregroundColor: AppColors.accent(context),
+            shape: const StadiumBorder(),
           ),
-          const SizedBox(width: 4),
-          const Icon(Icons.expand_more, size: 18),
-        ],
-      ),
+          onPressed: _pickDepartureTime,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.schedule_rounded, size: 18),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  _departureAfter == null
+                      ? (_arriveBy
+                            ? _l('지금까지 도착', 'Arrive by now', '現在時刻までに到着')
+                            : _l('지금 이후', 'From now', '現在時刻以降'))
+                      : '${_arriveBy ? _l('도착 이전 · ', 'Arrive by · ', '到着まで · ') : ''}${_jst(_departureAfter!)} JST',
+                ),
+              ),
+              const SizedBox(width: 4),
+              const Icon(Icons.expand_more, size: 18),
+            ],
+          ),
+        ),
+        if (_departureAfter == null)
+          Text(
+            _l('일본 시간 · JST', 'Japan time · JST', '日本時間 · JST'),
+            style: _supportStyle,
+          ),
+      ],
     ),
   );
+
+  TextStyle? get _supportStyle =>
+      Theme.of(context).textTheme.bodySmall?.copyWith(
+        fontSize: 13,
+        color: AppColors.mutedText(context),
+        height: 1.45,
+      );
 
   Future<void> _pickDepartureTime() async {
     final clock = (_departureAfter ?? widget.now()).toUtc().add(_jstOffset);
@@ -817,10 +918,10 @@ class _MitaTimerPageState extends State<MitaTimerPage>
                         painter: _RouteHintPainter(
                           color: Color.lerp(
                             AppColors.accent(context),
-                            AppColors.toolListBackground(context),
+                            Theme.of(context).scaffoldBackgroundColor,
                             .2,
                           )!,
-                          surface: AppColors.toolListBackground(context),
+                          surface: Theme.of(context).scaffoldBackgroundColor,
                         ),
                       ),
                       Row(
@@ -916,160 +1017,249 @@ class _MitaTimerPageState extends State<MitaTimerPage>
                     ))
             : null,
     };
-    final theme = Theme.of(context);
+    final departureLabel = _l('출발', 'Departure', '出発');
+    final referenceLabel =
+        result.journeys.any((j) => j.timetable.usesDepartureReference)
+        ? _l('도착역 발차', 'Departure at destination', '到着駅の発車')
+        : result.journeys.any((j) => j.timetable.usesEstimatedArrivals)
+        ? _arrivalLabel(true)
+        : _l('도착 예정', 'Arrival', '到着予定');
     return [
       const SizedBox(height: 12),
       if (_from?.startsWith('NG-H-') ?? false) ...[
-        Text(_nagoyaNotice, style: theme.textTheme.bodySmall),
+        Text(_nagoyaNotice, style: _supportStyle),
         const SizedBox(height: 8),
       ],
       if (result.journeys.any((j) => j.timetable.usesEstimatedArrivals)) ...[
-        Text(_fukuokaNotice, style: theme.textTheme.bodySmall),
+        Text(_fukuokaNotice, style: _supportStyle),
         const SizedBox(height: 8),
       ],
       if (notice != null)
         Text(notice)
-      else
-        Card(
-          margin: EdgeInsets.zero,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                child: Text(
-                  _l('열차 선택', 'Choose a train', '列車を選択'),
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 56, 6),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        _l('출발', 'Departure', '出発'),
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: AppColors.mutedText(context),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 34),
-                    Expanded(
-                      child: Text(
-                        result.journeys.any(
-                              (j) => j.timetable.usesDepartureReference,
-                            )
-                            ? _l('도착역 발차', 'Departure at destination', '到着駅の発車')
-                            : result.journeys.any(
-                                (j) => j.timetable.usesEstimatedArrivals,
-                              )
-                            ? _arrivalLabel(true)
-                            : _l('도착 예정', 'Arrival', '到着予定'),
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: AppColors.mutedText(context),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              for (final (index, selection) in result.journeys.indexed) ...[
-                ..._trainTile(selection, index),
-              ],
-            ],
-          ),
-        ),
-    ];
-  }
-
-  List<Widget> _trainTile(ToeiAlertJourney selection, int index) {
-    final (timetable: timetable, trip: journey) = selection;
-    return [
-      if (index != 0) const Divider(height: 1, indent: 16, endIndent: 16),
-      ListTile(
-        minTileHeight: 76,
-        minVerticalPadding: 10,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-        key: ValueKey(
-          'train-${journey.tripId}-${journey.serviceDateJst}-${journey.departureUtc.millisecondsSinceEpoch}',
-        ),
-        title: Row(
+      else ...[
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          runSpacing: 4,
           children: [
-            Expanded(
-              child: _resultTime(
-                journey.departureUtc,
-                _l('출발', 'Departure', '出発'),
+            Text(
+              _l('열차 선택', 'Choose a train', '列車を選択'),
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
               ),
             ),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8),
-              child: Icon(Icons.arrow_forward, size: 18),
-            ),
-            Expanded(
-              child: _resultTime(
-                journey.arrivalUtc,
-                _referenceLabel(timetable),
-                nextDay:
-                    _jst(journey.departureUtc).split(' ').first !=
-                    _jst(journey.arrivalUtc).split(' ').first,
-              ),
+            Text(
+              _jst(
+                _arriveBy
+                    ? result.journeys.first.trip.arrivalUtc
+                    : result.journeys.first.trip.departureUtc,
+              ).split(' ').first,
+              style: _supportStyle,
             ),
           ],
         ),
-        subtitle: Text(
-          '${_line(timetable.route)} · ${_headsign(timetable, journey.headsignJapanese)}',
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall?.copyWith(color: AppColors.mutedText(context)),
+        const SizedBox(height: 12),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            // Use the same widths for the headings and every train.
+            final scale = MediaQuery.textScalerOf(context).scale(22) / 22;
+            final compact =
+                constraints.maxWidth < 316 * scale ||
+                Localizations.localeOf(context).languageCode == 'en';
+            final heading = _supportStyle?.copyWith(
+              fontWeight: FontWeight.w600,
+            );
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  padding: const EdgeInsets.fromLTRB(16, 7, 44, 7),
+                  decoration: BoxDecoration(
+                    color: AppColors.panel(context),
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                  child: _trainColumns(
+                    departure: Text(departureLabel, style: heading),
+                    arrival: Text(referenceLabel, style: heading),
+                    compact: compact,
+                    header: true,
+                    service: Text(
+                      _l('노선 · 행선지', 'Line · destination', '路線・行先'),
+                      style: heading,
+                    ),
+                  ),
+                ),
+                for (final (index, selection) in result.journeys.indexed) ...[
+                  if (index != 0) const Divider(),
+                  _trainTile(selection, compact),
+                ],
+              ],
+            );
+          },
         ),
-        trailing: Icon(
-          Icons.chevron_right,
-          size: 20,
-          color: Theme.of(context).colorScheme.primary,
-        ),
-        onTap: _working
-            ? null
-            : () => setState(() {
-                _leadSeconds = 120;
-                _selected = selection;
-              }),
-      ),
+      ],
     ];
   }
 
-  Widget _resultTime(
-    DateTime time,
-    String label, {
-    bool nextDay = false,
-  }) => Semantics(
-    label:
-        '$label ${_timeOf(time)}${nextDay ? ' · ${_l('다음 날', 'Next day', '翌日')}' : ''}',
-    excludeSemantics: true,
-    child: Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _trainColumns({
+    required Widget departure,
+    required Widget arrival,
+    required Widget service,
+    required bool compact,
+    bool header = false,
+  }) {
+    final times = Row(
+      children: [
+        Expanded(child: departure),
+        SizedBox(
+          width: 24,
+          child: header
+              ? null
+              : Icon(
+                  Icons.arrow_forward_rounded,
+                  color: AppColors.mutedText(context),
+                  size: 17,
+                ),
+        ),
+        Expanded(child: arrival),
+      ],
+    );
+    if (compact) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
+          times,
+          if (!header) ...[const SizedBox(height: 3), service],
+        ],
+      );
+    }
+    return Row(
+      children: [
+        SizedBox(
+          width: MediaQuery.textScalerOf(context).scale(22) * 6 + 24,
+          child: times,
+        ),
+        const SizedBox(width: 12),
+        Expanded(child: service),
+      ],
+    );
+  }
+
+  Widget _lineBadge(String route) => Container(
+    width: 12,
+    height: 12,
+    decoration: BoxDecoration(
+      border: Border.all(
+        color: route == 'TokyoMetro.Ginza'
+            ? const Color(0xFFF7981E)
+            : AppColors.accent(context),
+        width: 3.5,
+      ),
+      shape: BoxShape.circle,
+    ),
+  );
+
+  Widget _trainTile(ToeiAlertJourney selection, bool compact) {
+    final (timetable: timetable, trip: journey) = selection;
+    final line = _line(timetable.route);
+    final headsign = _headsign(timetable, journey.headsignJapanese);
+    final crossingMidnight =
+        _jst(journey.departureUtc).split(' ').first !=
+        _jst(journey.arrivalUtc).split(' ').first;
+    return ListTile(
+      minTileHeight: 62,
+      minVerticalPadding: 8,
+      horizontalTitleGap: 8,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+      key: ValueKey(
+        'train-${journey.tripId}-${journey.serviceDateJst}-${journey.departureUtc.millisecondsSinceEpoch}',
+      ),
+      title: _trainColumns(
+        compact: compact,
+        departure: _resultTime(
+          journey.departureUtc,
+          _l('출발', 'Departure', '出発'),
+          day: crossingMidnight && _arriveBy
+              ? _l('전날', 'Previous day', '前日')
+              : null,
+        ),
+        arrival: _resultTime(
+          journey.arrivalUtc,
+          _referenceLabel(timetable),
+          day: crossingMidnight && !_arriveBy
+              ? _l('다음 날', 'Next day', '翌日')
+              : null,
+        ),
+        service: compact
+            ? Row(
+                children: [
+                  _lineBadge(timetable.route),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text('$line · $headsign', style: _supportStyle),
+                  ),
+                ],
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      _lineBadge(timetable.route),
+                      const SizedBox(width: 5),
+                      Expanded(
+                        child: Text(
+                          line,
+                          style: Theme.of(context).textTheme.titleSmall
+                              ?.copyWith(fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    _l('$headsign행', headsign, '$headsign行'),
+                    style: _supportStyle,
+                  ),
+                ],
+              ),
+      ),
+      trailing: Icon(
+        Icons.chevron_right,
+        size: 20,
+        color: AppColors.mutedText(context),
+      ),
+      onTap: _working
+          ? null
+          : () => setState(() {
+              _leadSeconds = 120;
+              _selected = selection;
+            }),
+    );
+  }
+
+  Widget _resultTime(DateTime time, String label, {String? day}) => Semantics(
+    label: '$label ${_timeOf(time)}${day == null ? '' : ' · $day'}',
+    excludeSemantics: true,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
             _timeOf(time),
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
               fontSize: 22,
               fontWeight: FontWeight.w600,
+              letterSpacing: -.4,
+              fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
-          if (nextDay)
-            Text(
-              _l('다음 날', 'Next day', '翌日'),
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AppColors.mutedText(context),
-              ),
-            ),
-        ],
-      ),
+        ),
+        if (day != null) Text(day, style: _supportStyle),
+      ],
     ),
   );
 
@@ -1087,317 +1277,456 @@ class _MitaTimerPageState extends State<MitaTimerPage>
       now: widget.now(),
     );
     final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ColoredBox(
-          color: AppColors.toolListBackground(context),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(_gutters, 28, _gutters, 32),
-            child: _AlertTicket(
-              notched: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                width: 4,
-                                height: 20,
-                                margin: const EdgeInsets.only(right: 10),
-                                decoration: BoxDecoration(
-                                  color: theme.colorScheme.primary,
-                                  borderRadius: BorderRadius.circular(3),
-                                ),
-                              ),
-                              Flexible(
-                                child: Text(
-                                  _line(selection.timetable.route),
-                                  style: theme.textTheme.titleMedium,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Flexible(
-                          child: OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              minimumSize: const Size(0, 32),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 4,
-                              ),
-                              textStyle: theme.textTheme.labelMedium,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                            ),
-                            onPressed: () => setState(() => _selected = null),
-                            child: Text(_l('열차 변경', 'Change train', '列車を変更')),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    const _TicketPerforation(edgeNotches: true),
-                    const SizedBox(height: 20),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                from,
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(height: 12),
-                              Text(_l('출발', 'Departure', '出発')),
-                              Text(
-                                _timeOf(trip.departureUtc),
-                                style: theme.textTheme.headlineSmall?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              Text(
-                                '${_jst(trip.departureUtc).split(' ').first} JST',
-                                style: theme.textTheme.labelSmall,
-                              ),
-                            ],
-                          ),
-                        ),
-                        const Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 10),
-                          child: Icon(Icons.arrow_forward),
-                        ),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                to,
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(height: 12),
-                              Text(_referenceLabel(selection.timetable)),
-                              Text(
-                                _timeOf(trip.arrivalUtc),
-                                style: theme.textTheme.headlineSmall?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              Text(
-                                '${_jst(trip.arrivalUtc).split(' ').first} JST',
-                                style: theme.textTheme.labelSmall,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.fromLTRB(_gutters, 24, _gutters, 32),
-          decoration: BoxDecoration(color: AppColors.fieldSurface(context)),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                _l('언제 알려드릴까요?', 'When should we alert you?', 'いつ通知しますか？'),
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              Text(
-                departureReference
-                    ? _l(
-                        '도착역 발차 시각 기준',
-                        'Before departure at destination',
-                        '到着駅の発車時刻が基準',
-                      )
-                    : estimated
-                    ? _l(
-                        '추정 도착 2분 전',
-                        '2 minutes before estimated arrival',
-                        '推定到着の2分前',
-                      )
-                    : _l('도착 예정 시각 기준', 'Before scheduled arrival', '到着予定時刻の前'),
-                style: theme.textTheme.bodySmall,
-              ),
-              if (departureReference || estimated) ...[
-                const SizedBox(height: 6),
-                Text(
-                  departureReference ? _nagoyaNotice : _fukuokaNotice,
-                  key: const ValueKey('timer-timing-notice'),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: AppColors.mutedText(context),
-                  ),
-                ),
-              ],
-              const SizedBox(height: 12),
-              LayoutBuilder(
-                builder: (context, constraints) {
-                  final columns = departureReference
-                      ? 2
-                      : conservative
-                      ? 1
-                      : (MediaQuery.textScalerOf(context).scale(14) > 21
-                            ? 2
-                            : 3);
-                  final width =
-                      (constraints.maxWidth - 8 * (columns - 1)) / columns;
-                  return Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
+    final accent = AppColors.accent(context);
+    final date = _jst(trip.departureUtc).split(' ').first;
+    final endDate = _jst(trip.arrivalUtc).split(' ').first;
+    final headsign = _headsign(selection.timetable, trip.headsignJapanese);
+    final dateLabel = date == endDate
+        ? '$date · ${_l('일본 시간', 'Japan time', '日本時間')} (JST)'
+        : '$date → $endDate JST';
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(_gutters, 12, _gutters, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Material(
+            color: AppColors.panel(context),
+            borderRadius: BorderRadius.circular(18),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(18, 6, 18, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
                     children: [
-                      for (final seconds
-                          in selection.timetable.allowedLeadSeconds)
-                        SizedBox(
-                          width: width,
-                          child: OutlinedButton(
-                            key: ValueKey('lead-$seconds'),
-                            style: OutlinedButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 6,
-                                vertical: 8,
-                              ),
-                              minimumSize: const Size(0, 44),
-                              foregroundColor: _leadSeconds == seconds
-                                  ? theme.colorScheme.primary
-                                  : theme.colorScheme.onSurface,
-                              backgroundColor: _leadSeconds == seconds
-                                  ? theme.colorScheme.primaryContainer
-                                  : Colors.transparent,
-                              side: BorderSide(
-                                color: _leadSeconds == seconds
-                                    ? Colors.transparent
-                                    : theme.colorScheme.outlineVariant,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            onPressed: _working
-                                ? null
-                                : () => setState(() => _leadSeconds = seconds),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  _leadSeconds == seconds
-                                      ? Icons.check_circle
-                                      : Icons.radio_button_unchecked,
-                                  size: 16,
-                                ),
-                                const SizedBox(width: 6),
-                                Flexible(
-                                  child: Text(
-                                    _leadLabel(seconds),
-                                    style: theme.textTheme.bodyMedium?.copyWith(
-                                      fontWeight: FontWeight.w500,
-                                      color: _leadSeconds == seconds
-                                          ? theme.colorScheme.primary
-                                          : theme.colorScheme.onSurface,
+                      Expanded(
+                        child: Row(
+                          children: [
+                            _lineBadge(selection.timetable.route),
+                            const SizedBox(width: 7),
+                            Flexible(
+                              child: Wrap(
+                                spacing: 4,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  Text(
+                                    _line(selection.timetable.route),
+                                    style: theme.textTheme.titleSmall?.copyWith(
+                                      fontWeight: FontWeight.w700,
                                     ),
                                   ),
+                                  Text(
+                                    _l(
+                                      '· $headsign행',
+                                      '· To $headsign',
+                                      '· $headsign行',
+                                    ),
+                                    style: _supportStyle,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: MediaQuery.sizeOf(context).width * .36,
+                        ),
+                        child: TextButton(
+                          style: TextButton.styleFrom(
+                            minimumSize: const Size(48, 48),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 4,
+                              vertical: 8,
+                            ),
+                            foregroundColor: accent,
+                          ),
+                          onPressed: () => setState(() => _selected = null),
+                          child: Text(_l('열차 변경', 'Change train', '列車を変更')),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final stack =
+                          constraints.maxWidth <
+                          MediaQuery.textScalerOf(context).scale(28) * 8;
+                      final origin = _bookingStop(
+                        from,
+                        trip.departureUtc,
+                        _l('출발', 'Departure', '出発'),
+                      );
+                      final destination = _bookingStop(
+                        to,
+                        trip.arrivalUtc,
+                        _referenceLabel(selection.timetable),
+                        alignRight: !stack,
+                      );
+                      if (stack) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            origin,
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 6),
+                              child: Icon(
+                                Icons.arrow_downward_rounded,
+                                color: accent,
+                              ),
+                            ),
+                            destination,
+                          ],
+                        );
+                      }
+                      return Row(
+                        children: [
+                          Expanded(child: origin),
+                          SizedBox(
+                            width: 52,
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.circle_outlined,
+                                  color: accent,
+                                  size: 10,
+                                ),
+                                Expanded(
+                                  child: Divider(thickness: 2, color: accent),
+                                ),
+                                Icon(
+                                  Icons.arrow_forward_ios_rounded,
+                                  color: accent,
+                                  size: 12,
                                 ),
                               ],
                             ),
                           ),
-                        ),
-                    ],
-                  );
-                },
-              ),
-              const SizedBox(height: 24),
-              const Divider(),
-              const SizedBox(height: 12),
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Text(
-                    _l('알림 시각', 'Alert time', '通知時刻'),
-                    style: theme.textTheme.titleMedium,
+                          Expanded(child: destination),
+                        ],
+                      );
+                    },
                   ),
+                  const SizedBox(height: 16),
+                  const Divider(),
+                  const SizedBox(height: 12),
                   Text(
-                    '${_timeOf(at, seconds: true)} JST',
-                    key: const ValueKey('alert-preview'),
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w500,
-                    ),
+                    dateLabel,
+                    textAlign: TextAlign.center,
+                    style: _supportStyle,
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
-              FilledButton(
-                key: const ValueKey('schedule-reservation'),
-                style: FilledButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                onPressed: _working || !canSchedule
-                    ? null
-                    : () => _alarm(
-                        at: at,
-                        closeBookingOnSuccess: true,
-                        body:
-                            '$from → $to\n${_line(selection.timetable.route)} · ${_timeOf(trip.departureUtc)} → ${departureReference || estimated ? '${_referenceLabel(selection.timetable)} ' : ''}${_jst(trip.arrivalUtc)} JST',
+            ),
+          ),
+          const SizedBox(height: 24),
+          Text(
+            departureReference
+                ? _l(
+                    '도착역 발차 시각 기준',
+                    'Before departure at destination',
+                    '到着駅の発車時刻が基準',
+                  )
+                : estimated
+                ? _l(
+                    '추정 도착 2분 전',
+                    '2 minutes before estimated arrival',
+                    '推定到着の2分前',
+                  )
+                : _l('도착 예정 시각 기준', 'Before scheduled arrival', '到着予定時刻の前'),
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          if (departureReference || estimated) ...[
+            const SizedBox(height: 6),
+            Text(
+              departureReference ? _nagoyaNotice : _fukuokaNotice,
+              key: const ValueKey('timer-timing-notice'),
+              style: _supportStyle,
+            ),
+          ],
+          const SizedBox(height: 14),
+          _leadChoices(selection.timetable.allowedLeadSeconds),
+          const SizedBox(height: 24),
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: AppColors.softSurface(context),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.notifications_active_outlined,
+                          size: 19,
+                          color: accent,
+                        ),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            _l('알림 시각', 'Alert time', '通知時刻'),
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              color: accent,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Semantics(
+                      liveRegion: true,
+                      child: Text(
+                        '${_timeOf(at, seconds: true)} JST',
+                        key: const ValueKey('alert-preview'),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: accent,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
                       ),
-                child: Text(
-                  _editingId == null
-                      ? _l('알림 예약', 'Schedule alert', '通知を予約')
-                      : _l('예약 변경', 'Replace alert', '予約を変更'),
+                    ),
+                  ],
                 ),
-              ),
-              if (!at.isAfter(widget.now()))
-                Text(
-                  _l(
-                    '알림 시각이 지났어요. 시간을 바꿔 주세요.',
-                    'That alert time has passed. Choose another time.',
-                    '通知時刻を過ぎています。別の時刻を選んでください。',
+                const SizedBox(height: 12),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Icon(
+                        Icons.info_outline_rounded,
+                        size: 16,
+                        color: AppColors.mutedText(context),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        _l(
+                          '시간표를 기준으로 기기 알림을 예약해요.\n실시간 지연·운휴는 반영하지 않아요.',
+                          'This device alert uses the timetable. Live delays and cancellations are not included.',
+                          '時刻表をもとに端末に通知を予約します。リアルタイムの遅延・運休は反映されません。',
+                        ),
+                        style: _supportStyle?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          FilledButton.icon(
+            key: const ValueKey('schedule-reservation'),
+            onPressed: _working || !canSchedule
+                ? null
+                : () => _alarm(
+                    at: at,
+                    closeBookingOnSuccess: true,
+                    body:
+                        '$from → $to\n${_line(selection.timetable.route)} · ${_timeOf(trip.departureUtc)} → ${departureReference || estimated ? '${_referenceLabel(selection.timetable)} ' : ''}${_jst(trip.arrivalUtc)} JST',
                   ),
-                ),
-              if (conservative && at.isBefore(trip.departureUtc))
-                Text(
-                  _l(
-                    '${_leadLabel(_leadSeconds)} 전 알림이 출발 전이 되어 예약할 수 없어요. 더 긴 구간을 선택해 주세요.',
-                    'The ${_leadLabel(_leadSeconds)} alert would occur before departure. Choose a longer journey.',
-                    '${_leadLabel(_leadSeconds)}前の通知が出発前になるため予約できません。より長い区間を選んでください。',
-                  ),
-                ),
-              const SizedBox(height: 8),
-              Text(
-                _l(
-                  '실시간 지연은 반영하지 않아요.',
-                  'Live delays are not included.',
-                  'リアルタイムの遅延は反映されません。',
-                ),
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall,
+            icon: const Icon(Icons.notifications_outlined),
+            label: Text(
+              _editingId == null
+                  ? _l('알림 예약', 'Schedule alert', '通知を予約')
+                  : _l('예약 변경', 'Replace alert', '予約を変更'),
+            ),
+          ),
+          if (!at.isAfter(widget.now()))
+            Text(
+              _l(
+                '알림 시각이 지났어요. 시간을 바꿔 주세요.',
+                'That alert time has passed. Choose another time.',
+                '通知時刻を過ぎています。別の時刻を選んでください。',
               ),
-            ],
+            ),
+          if (conservative && at.isBefore(trip.departureUtc))
+            Text(
+              _l(
+                '${_leadLabel(_leadSeconds)} 전 알림이 출발 전이 되어 예약할 수 없어요. 더 긴 구간을 선택해 주세요.',
+                'The ${_leadLabel(_leadSeconds)} alert would occur before departure. Choose a longer journey.',
+                '${_leadLabel(_leadSeconds)}前の通知が出発前になるため予約できません。より長い区間を選んでください。',
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _bookingStop(
+    String name,
+    DateTime instant,
+    String label, {
+    bool alignRight = false,
+  }) {
+    final theme = Theme.of(context);
+    final align = alignRight ? TextAlign.end : TextAlign.start;
+    return Column(
+      crossAxisAlignment: alignRight
+          ? CrossAxisAlignment.end
+          : CrossAxisAlignment.start,
+      children: [
+        Text(
+          name,
+          textAlign: align,
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
           ),
         ),
+        const SizedBox(height: 4),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            _timeOf(instant),
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontSize: 28,
+              fontWeight: FontWeight.w700,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(label, textAlign: align, style: _supportStyle),
       ],
+    );
+  }
+
+  Widget _leadChoices(List<int> leads) => LayoutBuilder(
+    builder: (context, constraints) {
+      // Seconds and minutes form separate rows. Keep their order and labels
+      // when a long translation or a large type scale needs extra lines.
+      final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+      final groups = [
+        leads.where((s) => s < 60).toList(),
+        leads.where((s) => s >= 60).toList(),
+      ].where((group) => group.isNotEmpty);
+      final accent = AppColors.accent(context);
+      final colors = Theme.of(context).colorScheme;
+      return Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final group in groups)
+            for (final seconds in group)
+              SizedBox(
+                width:
+                    constraints.maxWidth <
+                        (group.any((s) => s % 60 != 0 && s > 60) ? 130 : 92) *
+                            group.length *
+                            scale
+                    ? constraints.maxWidth
+                    : (constraints.maxWidth - 8 * (group.length - 1)) /
+                          group.length,
+                child: Semantics(
+                  selected: seconds == _leadSeconds,
+                  inMutuallyExclusiveGroup: true,
+                  child: OutlinedButton(
+                    key: ValueKey('lead-$seconds'),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 5,
+                        vertical: 10,
+                      ),
+                      minimumSize: const Size(0, 56),
+                      foregroundColor: _leadSeconds == seconds
+                          ? accent
+                          : colors.onSurface,
+                      backgroundColor: _leadSeconds == seconds
+                          ? AppColors.softSurface(context)
+                          : Colors.transparent,
+                      side: BorderSide(
+                        width: _leadSeconds == seconds ? 2 : 1,
+                        color: _leadSeconds == seconds
+                            ? accent
+                            : colors.outline,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(13),
+                      ),
+                    ),
+                    onPressed: _working
+                        ? null
+                        : () => setState(() => _leadSeconds = seconds),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          _leadSeconds == seconds
+                              ? Icons.check_circle
+                              : Icons.radio_button_unchecked,
+                          size: 19,
+                          color: _leadSeconds == seconds
+                              ? accent
+                              : colors.outline,
+                        ),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            _leadLabel(seconds),
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: _leadSeconds == seconds
+                                      ? accent
+                                      : colors.onSurface,
+                                ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+        ],
+      );
+    },
+  );
+
+  Widget _reservationAction() {
+    const key = ValueKey('open-reservations');
+    final label = _l('예약 내역', 'Reservations', '予約一覧');
+    void open() => setState(() => _showReservation = true);
+    if (MediaQuery.sizeOf(context).width < 350 ||
+        MediaQuery.textScalerOf(context).scale(14) > 16 ||
+        Localizations.localeOf(context).languageCode == 'en') {
+      return IconButton(
+        key: key,
+        tooltip: label,
+        onPressed: open,
+        icon: const Icon(Icons.event_note_outlined),
+      );
+    }
+    return TextButton(
+      key: key,
+      onPressed: open,
+      style: TextButton.styleFrom(
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
+        textStyle: Theme.of(
+          context,
+        ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+      ),
+      child: Text(label),
     );
   }
 
@@ -1422,8 +1751,8 @@ class _MitaTimerPageState extends State<MitaTimerPage>
     final seconds = referenceTime?.difference(time).inSeconds;
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: AppColors.mutedText(context),
-      fontSize: 12,
-      height: 1.6,
+      fontSize: 13,
+      height: 1.45,
     );
 
     final route = Text(
@@ -1440,9 +1769,9 @@ class _MitaTimerPageState extends State<MitaTimerPage>
       children: [
         Icon(
           _activeIssue == null
-              ? Icons.circle
+              ? Icons.check_circle_outline_rounded
               : Icons.notifications_off_outlined,
-          size: _activeIssue == null ? 6 : 14,
+          size: 15,
           color: _activeIssue == null
               ? AppColors.accent(context)
               : theme.colorScheme.error,
@@ -1452,7 +1781,7 @@ class _MitaTimerPageState extends State<MitaTimerPage>
               ? _l('예약됨', 'Scheduled', '予約済み')
               : _l('알림 차단됨', 'Alert blocked', '通知が無効'),
           style: muted?.copyWith(
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: FontWeight.w600,
             color: _activeIssue == null
                 ? AppColors.accent(context)
@@ -1469,13 +1798,15 @@ class _MitaTimerPageState extends State<MitaTimerPage>
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: 5,
           children: [
-            Text(_l('알림', 'Alert', '通知'), style: muted?.copyWith(fontSize: 11)),
+            Text(_l('알림', 'Alert', '通知'), style: muted?.copyWith(fontSize: 12)),
             Text(
               _timeOf(time, seconds: true),
               key: ValueKey('reservation-time-${active['id']}'),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontSize: 19,
-                fontWeight: FontWeight.w600,
+                color: AppColors.accent(context),
+                fontFeatures: const [FontFeature.tabularFigures()],
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],
@@ -1626,24 +1957,18 @@ class _MitaTimerPageState extends State<MitaTimerPage>
         }
       },
       child: Scaffold(
-        backgroundColor: _selected == null
-            ? AppColors.toolListBackground(context)
-            : AppColors.fieldSurface(context),
         appBar: AppBar(
           leading: BackButton(onPressed: _backToPreviousStep),
+          titleSpacing: 0,
           title: Text(
-            _showReservation && _selected == null
+            _selected != null
+                ? _l('알림 시점 설정', 'Alert timing', '通知時刻の設定')
+                : _showReservation
                 ? _l('예약 내역', 'Reservations', '予約一覧')
                 : _l('하차 알림', 'Alighting alert', '降車通知'),
           ),
           actions: [
-            if (!_showReservation && _selected == null)
-              IconButton(
-                key: const ValueKey('open-reservations'),
-                tooltip: _l('예약 내역', 'Reservations', '予約一覧'),
-                onPressed: () => setState(() => _showReservation = true),
-                icon: const Icon(Icons.event_note_outlined),
-              ),
+            if (!_showReservation && _selected == null) _reservationAction(),
             if (_selected == null)
               const Padding(
                 padding: EdgeInsets.only(right: 8),
@@ -1706,7 +2031,7 @@ class _MitaTimerPageState extends State<MitaTimerPage>
                     padding: const EdgeInsets.symmetric(horizontal: _gutters),
                     child: Material(
                       key: const ValueKey('reservation-list-surface'),
-                      color: AppColors.fieldSurface(context),
+                      color: AppColors.panel(context),
                       borderRadius: BorderRadius.circular(18),
                       clipBehavior: Clip.antiAlias,
                       child: Padding(
@@ -1733,9 +2058,9 @@ class _MitaTimerPageState extends State<MitaTimerPage>
                   child: OutlinedButton.icon(
                     key: const ValueKey('add-reservation'),
                     style: OutlinedButton.styleFrom(
-                      backgroundColor: AppColors.fieldSurface(context),
+                      backgroundColor: AppColors.softSurface(context),
                       foregroundColor: AppColors.accent(context),
-                      side: BorderSide(color: AppColors.outline(context)),
+                      side: BorderSide.none,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
                       ),
@@ -1762,7 +2087,28 @@ class _MitaTimerPageState extends State<MitaTimerPage>
                 ),
               ],
               if ((reservationWarning ?? _message) case final message?)
-                Semantics(liveRegion: true, child: Text(message)),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: _gutters,
+                    vertical: 8,
+                  ),
+                  child: Semantics(
+                    liveRegion: true,
+                    child: Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.errorContainer,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Text(
+                        message,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onErrorContainer,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               if (permission != null)
                 TextButton(
                   onPressed: _working
@@ -1773,7 +2119,6 @@ class _MitaTimerPageState extends State<MitaTimerPage>
                   ),
                 ),
               if (_working) const LinearProgressIndicator(),
-              if (_selected == null) const SizedBox(height: 16),
               if (!_showReservation || _selected != null)
                 FutureBuilder<ToeiAlertTimetables>(
                   future: _loading,
@@ -1807,44 +2152,9 @@ class _MitaTimerPageState extends State<MitaTimerPage>
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
-                          _AlertTicket(
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 20,
-                                vertical: 4,
-                              ),
-                              child: Column(
-                                children: [
-                                  Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      Expanded(
-                                        child: _stationField(
-                                          timetable,
-                                          departure: true,
-                                        ),
-                                      ),
-                                      const Padding(
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: 12,
-                                        ),
-                                        child: Icon(Icons.arrow_forward),
-                                      ),
-                                      Expanded(
-                                        child: _stationField(
-                                          timetable,
-                                          departure: false,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 10),
+                          _stationPanel(timetable),
                           _departureControl(),
+                          const Divider(),
                           if (pending)
                             Padding(
                               key: const ValueKey('selected-timetable-loading'),
@@ -2164,87 +2474,6 @@ class _TimeWheel extends StatelessWidget {
   }
 }
 
-class _AlertTicket extends StatelessWidget {
-  const _AlertTicket({required this.child, this.notched = true});
-  final Widget child;
-  final bool notched;
-
-  @override
-  Widget build(BuildContext context) => ClipPath(
-    clipper: _TicketClipper(notched: notched),
-    child: Material(color: AppColors.fieldSurface(context), child: child),
-  );
-}
-
-class _TicketClipper extends CustomClipper<Path> {
-  const _TicketClipper({this.notched = true});
-  final bool notched;
-  @override
-  Path getClip(Size size) {
-    final outline = Path()
-      ..addRRect(
-        RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(16)),
-      );
-    if (!notched) return outline;
-    final holes = Path()
-      ..addOval(
-        Rect.fromCircle(center: Offset(0, size.height * .42), radius: 8),
-      )
-      ..addOval(
-        Rect.fromCircle(
-          center: Offset(size.width, size.height * .42),
-          radius: 8,
-        ),
-      );
-    return Path.combine(PathOperation.difference, outline, holes);
-  }
-
-  @override
-  bool shouldReclip(_TicketClipper oldClipper) => oldClipper.notched != notched;
-}
-
-class _TicketPerforation extends StatelessWidget {
-  const _TicketPerforation({this.edgeNotches = false});
-  final bool edgeNotches;
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) => Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            for (var i = 0; i < constraints.maxWidth ~/ 5; i++)
-              Container(
-                width: 1.5,
-                height: 1.5,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Theme.of(context).colorScheme.outlineVariant,
-                ),
-              ),
-          ],
-        ),
-        if (edgeNotches)
-          for (final left in [true, false])
-            Positioned(
-              left: left ? -24 : null,
-              right: left ? null : -24,
-              top: -7,
-              child: Container(
-                width: 16,
-                height: 16,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.toolListBackground(context),
-                ),
-              ),
-            ),
-      ],
-    ),
-  );
-}
-
 const _names = [
   ('메구로', 'Meguro'),
   ('시로카네다이', 'Shirokanedai'),
@@ -2492,7 +2721,9 @@ class _TimerStationPicker extends StatefulWidget {
     required this.label,
     required this.nameMode,
     this.supportedRoutes,
+    required this.origin,
   });
+  final String? origin;
   final String title;
   final Iterable<({String route, String code})> Function(MitaStation) lines;
   final String Function(String) lineName;
@@ -2506,19 +2737,24 @@ class _TimerStationPicker extends StatefulWidget {
 }
 
 class _TimerStationPickerState extends State<_TimerStationPicker> {
-  String _query = '';
+  final _query = TextEditingController();
+  @override
+  void dispose() {
+    _query.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final options = widget.stations.where((s) {
       final (ko, en) = _stationNames(s);
       return matchesTimerStationSearch(
-        _query,
+        _query.text,
         [ko, en, s.japanese],
         codes: [s.code, ...widget.lines(s).map((line) => line.code)],
       );
     }).toList();
-    if (_query.trim().isEmpty) {
+    if (_query.text.trim().isEmpty) {
       options.sort((a, b) {
         String key(MitaStation station) {
           final (ko, en) = _stationNames(station);
@@ -2563,196 +2799,338 @@ class _TimerStationPickerState extends State<_TimerStationPicker> {
       56.0,
       titleHeight + 12,
     ].reduce((a, b) => a > b ? a : b);
-    return Scaffold(
-      backgroundColor: AppColors.toolHeaderBackground(context),
-      appBar: AppBar(
-        toolbarHeight: toolbarHeight,
-        title: Text(
-          widget.title,
-          maxLines: 2,
-          softWrap: true,
-          overflow: TextOverflow.ellipsis,
-        ),
-        backgroundColor: AppColors.toolHeaderBackground(context),
-      ),
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                24,
-                12,
-                24,
-                widget.supportedRoutes == null ? 20 : 4,
-              ),
-              child: TextField(
-                key: const ValueKey('timer-station-query'),
-                decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search),
-                  filled: true,
-                  fillColor: AppColors.fieldSurface(context),
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 16,
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(28),
-                    borderSide: BorderSide.none,
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(28),
-                    borderSide: BorderSide.none,
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(28),
-                    borderSide: BorderSide(
-                      color: Theme.of(context).colorScheme.primary,
+    final surface = AppColors.toolRegionBackground(context);
+    final muted = AppColors.mutedText(context);
+    final accent = AppColors.accent(context);
+    final origin = widget.origin;
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(15),
+      borderSide: BorderSide(color: AppColors.outline(context)),
+    );
+    final header = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(18, 4, 18, 0),
+          child: TextField(
+            controller: _query,
+            key: const ValueKey('timer-station-query'),
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(
+              prefixIcon: Icon(Icons.search_rounded, color: muted),
+              suffixIcon: _query.text.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: localized(
+                        context,
+                        '검색 지우기',
+                        'Clear search',
+                        '検索をクリア',
+                      ),
+                      icon: Icon(Icons.close_rounded, color: muted),
+                      onPressed: () => setState(_query.clear),
                     ),
-                  ),
-                  hintText: localized(
-                    context,
-                    '역 이름 검색',
-                    'Search stations',
-                    '駅名を検索',
-                  ),
-                ),
-                onChanged: (value) => setState(() => _query = value),
+              hintText: localized(
+                context,
+                '역 이름 또는 역 번호 검색',
+                'Station name or number',
+                '駅名または駅番号で検索',
+              ),
+              hintMaxLines: 2,
+              filled: true,
+              fillColor: AppColors.panel(context),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 14,
+              ),
+              border: border,
+              enabledBorder: border,
+              focusedBorder: border.copyWith(
+                borderSide: BorderSide(color: accent),
               ),
             ),
-            if (widget.supportedRoutes case final routes?)
-              Padding(
-                key: const ValueKey('alighting-supported-lines-row'),
-                padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final hint = localized(
-                      context,
-                      '이용 가능한 노선이 궁금하다면',
-                      'Check which lines are supported',
-                      '対応路線を確認できます',
+          ),
+        ),
+        if (widget.supportedRoutes case final routes?)
+          Padding(
+            key: const ValueKey('alighting-supported-lines-row'),
+            padding: const EdgeInsets.fromLTRB(18, 4, 18, 4),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final hint = localized(
+                  context,
+                  '이용 가능한 노선이 궁금하다면',
+                  'Check which lines are supported',
+                  '対応路線を確認できます',
+                );
+                final hintStyle = Theme.of(context).textTheme.bodySmall!
+                    .copyWith(
+                      fontSize: 13,
+                      color: AppColors.mutedText(context),
                     );
-                    final hintStyle = Theme.of(context).textTheme.bodySmall!
-                        .copyWith(
-                          fontSize: 12,
-                          color: AppColors.mutedText(context),
-                        );
-                    final explanation = Text(hint, style: hintStyle);
-                    final action = _SupportedAlertLines(
-                      routes: routes,
-                      lineName: widget.lineName,
-                      label: buttonLabel,
-                    );
-                    final fits =
-                        textSize(hint, hintStyle, double.infinity).width +
-                            textSize(
-                              buttonLabel,
-                              buttonStyle,
-                              double.infinity,
-                            ).width +
-                            34 <=
-                        constraints.maxWidth;
-                    // No divider: the approved B variant uses spacing alone.
-                    return fits
-                        ? Row(
-                            children: [
-                              Expanded(child: explanation),
-                              const SizedBox(width: 12),
-                              action,
-                            ],
+                final explanation = Text(hint, style: hintStyle);
+                final action = _SupportedAlertLines(
+                  routes: routes,
+                  lineName: widget.lineName,
+                  label: buttonLabel,
+                );
+                final fits =
+                    textSize(hint, hintStyle, double.infinity).width +
+                        textSize(
+                          buttonLabel,
+                          buttonStyle,
+                          double.infinity,
+                        ).width +
+                        34 <=
+                    constraints.maxWidth;
+
+                return fits
+                    ? Row(
+                        children: [
+                          Expanded(child: explanation),
+                          const SizedBox(width: 12),
+                          action,
+                        ],
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          explanation,
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxWidth: constraints.maxWidth,
+                              ),
+                              child: action,
+                            ),
+                          ),
+                        ],
+                      );
+              },
+            ),
+          ),
+        if (origin != null)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+            child: Wrap(
+              spacing: 10,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.location_on_outlined, color: accent, size: 18),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        localized(
+                          context,
+                          '$origin 출발',
+                          'From $origin',
+                          '$origin 発',
+                        ),
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: accent,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Text(
+                  localized(
+                    context,
+                    '같은 노선의 도착 가능 역만 보여요.',
+                    'Only destinations on the same line are shown.',
+                    '同じ路線で選べる到着駅のみ表示します。',
+                  ),
+                  style: TextStyle(fontSize: 13, color: muted),
+                ),
+              ],
+            ),
+          ),
+        Divider(
+          height: 1,
+          indent: 18,
+          endIndent: 18,
+          color: AppColors.outline(context),
+        ),
+      ],
+    );
+    final results = Material(
+      key: const ValueKey('timer-station-sheet'),
+      color: surface,
+      child: options.isEmpty
+          ? SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 52, 20, 24),
+              child: Column(
+                children: [
+                  Icon(
+                    Icons.search_rounded,
+                    size: 36,
+                    color: muted.withValues(alpha: .65),
+                  ),
+                  const SizedBox(height: 14),
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      localized(
+                        context,
+                        '검색 결과가 없어요',
+                        'No results found',
+                        '検索結果がありません',
+                      ),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    origin == null
+                        ? localized(
+                            context,
+                            '역 이름이나 역 번호, 지원 노선을 확인해 주세요.',
+                            'Check the station name, number or supported lines.',
+                            '駅名・駅番号や対応路線をご確認ください。',
                           )
-                        : Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                        : localized(
+                            context,
+                            '역 이름이나 출발역을 확인해 주세요.',
+                            'Check the station name or departure station.',
+                            '駅名や出発駅をご確認ください。',
+                          ),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 13, height: 1.55, color: muted),
+                  ),
+                ],
+              ),
+            )
+          : ListView.builder(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              itemCount: options.length,
+              itemBuilder: (context, index) {
+                final s = options[index];
+                final routes = widget
+                    .lines(s)
+                    .map((line) => line.route)
+                    .toSet();
+                return ListTile(
+                  key: ValueKey('timer-station-${s.code}'),
+                  minTileHeight: 71,
+                  title: Text(
+                    widget.label(s),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+                  trailing: Icon(
+                    Icons.chevron_right_rounded,
+                    size: 20,
+                    color: muted.withValues(alpha: .7),
+                  ),
+                  subtitle: Padding(
+                    padding: const EdgeInsets.only(top: 3),
+                    child: Wrap(
+                      spacing: 11,
+                      runSpacing: 4,
+                      children: [
+                        for (final route in routes)
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
                             children: [
-                              explanation,
-                              Align(
-                                alignment: Alignment.centerRight,
-                                child: ConstrainedBox(
-                                  constraints: BoxConstraints(
-                                    maxWidth: constraints.maxWidth,
+                              DecoratedBox(
+                                key: ValueKey('station-dot-${s.code}-$route'),
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: alightingLineColors[route] ?? muted,
+                                ),
+                                child: const SizedBox.square(dimension: 7),
+                              ),
+                              const SizedBox(width: 5),
+                              Flexible(
+                                child: Text(
+                                  widget.lineName(route),
+                                  style: TextStyle(
+                                    color: muted,
+                                    fontSize: 13,
+                                    height: 1.5,
                                   ),
-                                  child: action,
                                 ),
                               ),
                             ],
-                          );
-                  },
-                ),
-              ),
-            Expanded(
-              child: Material(
-                key: const ValueKey('timer-station-sheet'),
-                clipBehavior: Clip.antiAlias,
-                color: AppColors.fieldSurface(context),
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(24),
-                ),
-                child: SafeArea(
-                  top: false,
-                  child: options.isEmpty
-                      ? Padding(
-                          padding: const EdgeInsets.all(24),
-                          child: Text(
-                            localized(
-                              context,
-                              '조건에 맞는 역이 없어요.',
-                              'No matching stations.',
-                              '一致する駅はありません。',
-                            ),
-                            textAlign: TextAlign.center,
                           ),
-                        )
-                      : ListView.builder(
-                          padding: const EdgeInsets.fromLTRB(0, 12, 0, 16),
-                          keyboardDismissBehavior:
-                              ScrollViewKeyboardDismissBehavior.onDrag,
-                          itemCount: options.length,
-                          itemBuilder: (context, index) {
-                            final s = options[index];
-                            return ListTile(
-                              key: ValueKey('timer-station-${s.code}'),
-                              minTileHeight: 64,
-                              title: Text(
-                                widget.label(s),
-                                style: Theme.of(context).textTheme.titleMedium
-                                    ?.copyWith(fontWeight: FontWeight.w700),
-                              ),
-                              subtitleTextStyle: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.copyWith(
-                                    color: AppColors.mutedText(context),
-                                  ),
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 24,
-                                vertical: 0,
-                              ),
-                              trailing: Icon(
-                                Icons.chevron_right,
-                                size: 20,
-                                color: AppColors.accent(context),
-                              ),
-                              subtitle: Text(
-                                widget
-                                    .lines(s)
-                                    .map((line) => widget.lineName(line.route))
-                                    .toSet()
-                                    .join(' · '),
-                              ),
-                              onTap: () => Navigator.pop(context, s.code),
-                            );
-                          },
-                        ),
-                ),
-              ),
+                      ],
+                    ),
+                  ),
+                  onTap: () => Navigator.pop(context, s.code),
+                );
+              },
             ),
-          ],
+    );
+    return Scaffold(
+      backgroundColor: surface,
+      appBar: AppBar(
+        toolbarHeight: toolbarHeight,
+        title: Text(widget.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+      ),
+      body: SafeArea(
+        top: false,
+
+        child: LayoutBuilder(
+          builder: (context, space) {
+            // Keep results reachable when the keyboard leaves little vertical space.
+            final reserve = (space.maxHeight * .4).clamp(0.0, 92.0);
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: space.maxHeight - reserve,
+                  ),
+                  child: SingleChildScrollView(primary: false, child: header),
+                ),
+                Expanded(child: results),
+              ],
+            );
+          },
         ),
       ),
     );
   }
 }
+
+// Display colors for the station picker, keyed by timetable route ID.
+const alightingLineColors = <String, Color>{
+  'Toei.Mita': Color(0xFF0079C2),
+  'Toei.Shinjuku': Color(0xFF78B42F),
+  'Toei.Asakusa': Color(0xFFE8526D),
+  'Toei.Oedo': Color(0xFFCE327A),
+  'Nagoya.Higashiyama': Color(0xFFF2C318),
+  'Fukuoka.Airport': Color(0xFFE87520),
+  'Fukuoka.Hakozaki': Color(0xFF1877BF),
+  'Fukuoka.Nanakuma': Color(0xFF16A05B),
+  'TokyoMetro.Hanzomon': Color(0xFF8F76D6),
+  'TokyoMetro.Ginza': Color(0xFFF7981E),
+  'TokyoMetro.Marunouchi': Color(0xFFF62E36),
+  'TokyoMetro.Hibiya': Color(0xFF98A6B0),
+  'TokyoMetro.Tozai': Color(0xFF009BBF),
+  'TokyoMetro.Chiyoda': Color(0xFF00A77B),
+  'TokyoMetro.Yurakucho': Color(0xFFC1A470),
+  'TokyoMetro.Namboku': Color(0xFF00ADA9),
+  'TokyoMetro.Fukutoshin': Color(0xFF9C5E31),
+  'TWR.Rinkai': Color(0xFF0082A1),
+};
 
 class _SupportedAlertLines extends StatelessWidget {
   const _SupportedAlertLines({

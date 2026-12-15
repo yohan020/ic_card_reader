@@ -249,9 +249,9 @@ void main() {
         expect(empty.width, 360);
         expect(
           find.text(switch (language) {
-            'ko' => '조건에 맞는 역이 없어요.',
-            'ja' => '一致する駅はありません。',
-            _ => 'No matching stations.',
+            'ko' => '검색 결과가 없어요',
+            'ja' => '検索結果がありません',
+            _ => 'No results found',
           }),
           findsOneWidget,
         );
@@ -468,7 +468,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.enterText(query, 'ㅎㅋㅌ');
       await tester.pumpAndSettle();
-      expect(find.text('조건에 맞는 역이 없어요.'), findsOneWidget);
+      expect(find.text('검색 결과가 없어요'), findsOneWidget);
       await tester.enterText(query, 'ㄱㅁㅈㅁ');
       await tester.pumpAndSettle();
       expect(find.text('가메지마'), findsOneWidget);
@@ -833,14 +833,24 @@ void main() {
     await tester.enterText(query, 'S-06');
     await tester.pumpAndSettle();
     expect(find.text('Jimbocho'), findsOneWidget);
-    expect(find.text('Mita Line · Shinjuku Line'), findsOneWidget);
+    for (final route in ['Toei.Mita', 'Toei.Shinjuku']) {
+      final dot = tester.widget<DecoratedBox>(
+        find.byKey(ValueKey('station-dot-I-10-$route')),
+      );
+      expect(
+        (dot.decoration as BoxDecoration).color,
+        alightingLineColors[route],
+      );
+    }
+    expect(find.text('Mita Line'), findsOneWidget);
+    expect(find.text('Shinjuku Line'), findsOneWidget);
     final sheetFinder = find.byKey(const ValueKey('timer-station-sheet'));
     final sheet = tester.widget<Material>(sheetFinder);
-    expect(sheet.color, AppColors.fieldSurface(tester.element(sheetFinder)));
     expect(
-      sheet.borderRadius,
-      const BorderRadius.vertical(top: Radius.circular(24)),
+      sheet.color,
+      AppColors.toolRegionBackground(tester.element(sheetFinder)),
     );
+    expect(sheet.borderRadius, isNull);
     expect(tester.getSize(sheetFinder).width, tester.view.physicalSize.width);
     expect(
       find.byWidgetPredicate(
@@ -852,6 +862,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('mita-to')));
     await tester.pumpAndSettle();
+    expect(find.text('From Jimbocho'), findsOneWidget);
+    await tester.enterText(query, 'xyz');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Clear search'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextField>(query).controller!.text, isEmpty);
     await tester.enterText(query, 'Otemachi');
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('timer-station-I-09')), findsOneWidget);

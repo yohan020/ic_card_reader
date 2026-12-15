@@ -248,11 +248,11 @@ class AppLocalizationsKo extends AppLocalizations {
       '카드를 지갑에서 꺼내 휴대폰 뒷면의 위치를 조금씩 바꿔 다시 시도해 주세요. 카드 종류나 기기의 NFC-F 지원 여부도 영향을 줄 수 있습니다.';
 
   @override
-  String get cardConnectionLost => '카드와 통신을 완료하지 못했어요';
+  String get cardConnectionLost => '카드 연결이 끊겼어요';
 
   @override
   String get cardConnectionLostHint =>
-      '카드 한 장을 NFC 위치에 가까이 대고 완료될 때까지 움직이지 말아 주세요.';
+      '카드를 휴대폰 뒷면에 다시 대고\n스캔이 끝날 때까지 움직이지 마세요.';
 
   @override
   String get couldNotReadCard => '카드 정보를 읽지 못했어요';

@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:flutter/material.dart';
 
 import '../../../core/localization/app_strings.dart';
@@ -116,115 +117,158 @@ class _HistoryListPageState extends State<HistoryListPage> {
   Widget build(BuildContext context) {
     final filtered = widget.histories.where(_filter.matches).toList();
     final dateGroups = _groupByDate(filtered);
+
+    final label = strings(context).exportCsv;
+    final showCsvLabel = MediaQuery.textScalerOf(context).scale(14) <= 19;
     return AppPage(
-      padding: MainPageHeader.pagePadding,
+      padding: const EdgeInsets.only(bottom: 28),
       children: [
-        MainPageHeader(
-          title: strings(context).history,
-          action: widget.histories.isEmpty
-              ? null
-              : Semantics(
-                  container: true,
-                  label: strings(context).exportCsv,
-                  button: true,
-                  enabled: !_exporting,
-                  onTap: _exporting ? null : _exportCsv,
-                  excludeSemantics: true,
-                  child: SizedBox.square(
-                    dimension: 48,
-                    child: IconButton(
-                      key: const ValueKey('history-export'),
-                      tooltip: strings(context).exportCsv,
-                      onPressed: _exporting ? null : _exportCsv,
-                      style: IconButton.styleFrom(
-                        foregroundColor: AppColors.accent(context),
-                      ),
-                      icon: _saving
-                          ? const SizedBox.square(
-                              dimension: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(Icons.ios_share_rounded, size: 23),
-                    ),
-                  ),
-                ),
-        ),
-        _CurrentBalanceCard(
-          balance: widget.currentBalance,
-          brandIdentity: widget.brandIdentity,
-          isInitializationBalance:
-              widget.currentBalance != null && widget.histories.isEmpty,
-        ),
-        const SizedBox(height: 16),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              for (final filter in _HistoryFilter.values) ...[
-                FilterChip(
-                  label: Text(filter.label(strings(context))),
-                  selected: _filter == filter,
-                  onSelected: (_) => setState(() {
-                    _filter = filter;
-                    _totalExpanded = false;
-                  }),
-                ),
-                const SizedBox(width: 8),
-              ],
-            ],
-          ),
-        ),
-        const SizedBox(height: 18),
-        if (filtered.isNotEmpty) ...[
-          _HistoryTotalCard(
-            title: _filter.totalLabel(strings(context)),
-            total: HistoryTotal.calculate(filtered, kind: _filter.totalKind),
-            expanded: _totalExpanded,
-            onToggle: () => setState(() => _totalExpanded = !_totalExpanded),
-          ),
-          const SizedBox(height: 14),
-        ],
-        if (widget.histories.isEmpty)
-          _EmptyHistory(hasCardData: widget.currentBalance != null)
-        else if (filtered.isEmpty)
-          AppSurface(
+        Material(
+          color: AppColors.hero(context),
+          child: _HistoryInset(
             child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 28),
-              child: Center(child: Text(strings(context).noMatchingHistory)),
+              padding: const EdgeInsets.only(top: 12, bottom: 18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  MainPageHeader(
+                    bottomSpacing: 6,
+                    foregroundColor: Colors.white,
+                    title: strings(context).history,
+                    action: widget.histories.isEmpty
+                        ? null
+                        : Semantics(
+                            container: true,
+                            label: label,
+                            button: true,
+                            enabled: !_exporting,
+                            onTap: _exporting ? null : _exportCsv,
+                            excludeSemantics: true,
+                            child: IconButton(
+                              key: const ValueKey('history-export'),
+                              tooltip: label,
+                              onPressed: _exporting ? null : _exportCsv,
+                              style: IconButton.styleFrom(
+                                minimumSize: const Size(48, 48),
+                                foregroundColor: Colors.white,
+                                disabledForegroundColor: Colors.white70,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                ),
+                              ),
+                              icon: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (_saving)
+                                    const SizedBox.square(
+                                      dimension: 20,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  else
+                                    const Icon(
+                                      Icons.file_download_outlined,
+                                      size: 22,
+                                    ),
+                                  if (showCsvLabel) ...[
+                                    const SizedBox(width: 4),
+                                    const Text(
+                                      'CSV',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ),
+                  ),
+                  _CurrentBalanceCard(
+                    balance: widget.currentBalance,
+                    brandIdentity: widget.brandIdentity,
+                    isInitializationBalance:
+                        widget.currentBalance != null &&
+                        widget.histories.isEmpty,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        _HistoryInset(
+          child: _HistoryFilters(
+            selected: _filter,
+            onSelected: (filter) => setState(() {
+              _filter = filter;
+              _totalExpanded = false;
+            }),
+          ),
+        ),
+        if (filtered.isNotEmpty)
+          _HistoryInset(
+            child: _HistoryTotalCard(
+              title: _filter.totalLabel(strings(context)),
+              total: HistoryTotal.calculate(filtered, kind: _filter.totalKind),
+              expanded: _totalExpanded,
+              onToggle: () => setState(() => _totalExpanded = !_totalExpanded),
+            ),
+          ),
+        if (widget.histories.isEmpty)
+          _HistoryInset(
+            child: _EmptyHistory(hasCardData: widget.currentBalance != null),
+          )
+        else if (filtered.isEmpty)
+          _HistoryInset(
+            child: Material(
+              color: AppColors.panel(context),
+              borderRadius: BorderRadius.circular(16),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: 28,
+                  horizontal: 16,
+                ),
+                child: Text(
+                  strings(context).noMatchingHistory,
+                  textAlign: TextAlign.center,
+                ),
+              ),
             ),
           )
         else
           for (final group in dateGroups)
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      group.label,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+            _HistoryInset(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 14, bottom: 4),
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        group.label,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.mutedText(context),
+                        ),
                       ),
                     ),
                   ),
-                ),
-                AppSurface(
-                  key: ValueKey(
-                    'history-date-group-${group.records.first.rawBlock.index}',
-                  ),
-                  padding: EdgeInsets.zero,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(18),
+                  Material(
+                    type: MaterialType.transparency,
+                    key: ValueKey(
+                      'history-date-group-${group.records.first.rawBlock.index}',
+                    ),
                     child: Column(
                       children: [
                         for (final (index, history)
                             in group.records.indexed) ...[
-                          if (index > 0)
-                            const Divider(height: 1, indent: 14, endIndent: 14),
+                          if (index > 0) const Divider(height: 1),
                           _HistoryTile(
                             key: ValueKey(
                               'history-row-${history.rawBlock.index}',
@@ -258,13 +302,175 @@ class _HistoryListPageState extends State<HistoryListPage> {
                       ],
                     ),
                   ),
-                ),
-                const SizedBox(height: 18),
-              ],
+                ],
+              ),
             ),
       ],
     );
   }
+}
+
+// Keep date rows, controls and the balance aligned without constraining the
+// full-width colour behind the toolbar on tablets.
+class _HistoryInset extends StatelessWidget {
+  const _HistoryInset({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 720),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: SizedBox(width: double.infinity, child: child),
+      ),
+    ),
+  );
+}
+
+class _HistoryFilters extends StatefulWidget {
+  const _HistoryFilters({required this.selected, required this.onSelected});
+  final _HistoryFilter selected;
+  final ValueChanged<_HistoryFilter> onSelected;
+
+  @override
+  State<_HistoryFilters> createState() => _HistoryFiltersState();
+}
+
+class _HistoryFiltersState extends State<_HistoryFilters>
+    with SingleTickerProviderStateMixin {
+  static final _noChipAnimation = ChipAnimationStyle(
+    selectAnimation: AnimationStyle.noAnimation,
+    avatarDrawerAnimation: AnimationStyle.noAnimation,
+  );
+
+  late final _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 240),
+    value: 1,
+  );
+  final _start = List.filled(_HistoryFilter.values.length, 0.0);
+  bool _reduceMotion = false;
+
+  double _share(_HistoryFilter filter, _HistoryFilter selected) {
+    final t = Curves.fastOutSlowIn.transform(_controller.value);
+    return _start[filter.index] * (1 - t) + (filter == selected ? t : 0);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = MediaQuery.disableAnimationsOf(context);
+    if (_reduceMotion) _controller.value = 1;
+  }
+
+  @override
+  void didUpdateWidget(_HistoryFilters oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selected == widget.selected || _reduceMotion) return;
+    // A new tap redistributes the same 20dp, even mid-transition.
+    for (final filter in _HistoryFilter.values) {
+      _start[filter.index] = _share(filter, oldWidget.selected);
+    }
+    _controller.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    child: LayoutBuilder(
+      builder: (context, constraints) {
+        const gap = 6.0;
+        final count = _HistoryFilter.values.length;
+        // Reserve room for one check across the row, not inside the label.
+        const checkSpace = 20.0;
+        final slot =
+            ((constraints.maxWidth - gap * (count - 1) - checkSpace) / count)
+                .clamp(48.0, 136.0);
+        final selectedInk = AppColors.isDark(context)
+            ? AppColors.ink
+            : Colors.white;
+        final idleInk = AppColors.mutedText(context);
+        final idleFill = AppColors.panel(context);
+        final accent = AppColors.accent(context);
+        Widget chip(_HistoryFilter filter) {
+          final share = _share(filter, widget.selected);
+          final highlighted = share >= .5;
+          final ink = highlighted ? selectedInk : idleInk;
+          return ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: FilterChip(
+              // Material's built-in check retracts faster than it expands.
+              showCheckmark: false,
+              chipAnimationStyle: _noChipAnimation,
+              label: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (share > 0)
+                    SizedBox(
+                      width: checkSpace * share,
+                      child: Opacity(
+                        // Fade through zero so two checks never read as selected.
+                        opacity: (share * 2 - 1).clamp(0.0, 1.0),
+                        child: Icon(
+                          Icons.check_rounded,
+                          size: 16 * share,
+                          color: ink,
+                        ),
+                      ),
+                    ),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(minWidth: slot - 12),
+                    child: Text(
+                      filter.label(strings(context)),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ],
+              ),
+              selected: widget.selected == filter,
+              side: BorderSide.none,
+              shape: const StadiumBorder(),
+              color: WidgetStatePropertyAll(
+                Color.lerp(idleFill, accent, share),
+              ),
+              materialTapTargetSize: MaterialTapTargetSize.padded,
+              labelStyle: TextStyle(
+                fontWeight: highlighted ? FontWeight.w700 : FontWeight.w600,
+                fontSize: 14,
+                color: ink,
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 9),
+              labelPadding: const EdgeInsets.symmetric(horizontal: 2),
+              onSelected: (_) => widget.onSelected(filter),
+            ),
+          );
+        }
+
+        // Keep the original horizontal filter strip for longer translations.
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (context, _) => Row(
+              children: [
+                for (final filter in _HistoryFilter.values) ...[
+                  if (filter.index != 0) const SizedBox(width: gap),
+                  chip(filter),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+  );
 }
 
 class _HistoryDateGroup {
@@ -311,18 +517,19 @@ class _HistoryTotalCard extends StatelessWidget {
         : isCharge
         ? strings(context).topUpTotalExplanation
         : strings(context).spendingTotalExplanation;
-    return AppSurface(
+    return Material(
       key: const ValueKey('history-filter-total'),
-      padding: EdgeInsets.zero,
+      color: AppColors.panel(context),
+      borderRadius: BorderRadius.circular(14),
       child: Semantics(
         button: true,
         expanded: expanded,
         child: InkWell(
           key: const ValueKey('history-filter-total-toggle'),
           onTap: onToggle,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(14),
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: _HistoryTotalTransition(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -369,7 +576,9 @@ class _HistoryTotalCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
-                              color: Theme.of(context).colorScheme.onSurface,
+                              color: isCharge
+                                  ? AppColors.positive(context)
+                                  : Theme.of(context).colorScheme.onSurface,
                             ),
                           ),
                         ),
@@ -413,8 +622,8 @@ class _HistoryTotalCard extends StatelessWidget {
                       strings(context).recentTotalHint(explanation),
                       key: const ValueKey('history-filter-total-details'),
                       style: TextStyle(
-                        fontSize: 11,
-                        height: 1.4,
+                        fontSize: 13,
+                        height: 1.45,
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
@@ -457,49 +666,72 @@ class _CurrentBalanceCard extends StatelessWidget {
   final CardBrandIdentity? brandIdentity;
 
   @override
-  Widget build(BuildContext context) => AppSurface(
-    key: const ValueKey('history-current-balance'),
-    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-    child: Column(
+  Widget build(BuildContext context) {
+    final l10n = strings(context);
+    final balanceLabel = brandIdentity?.label == null
+        ? l10n.currentBalance
+        : l10n.currentBrandBalance(cardBrandName(brandIdentity!, l10n));
+    final basis = balance == null
+        ? l10n.balanceAfterScan
+        : isInitializationBalance
+        ? l10n.initialBalanceBasis
+        : l10n.latestBalanceBasis;
+    final card = CardBrandIcon(identity: brandIdentity, prominent: true);
+
+    return OverflowBar(
+      key: const ValueKey('history-current-balance'),
+      alignment: MainAxisAlignment.spaceBetween,
+      spacing: 12,
+      overflowSpacing: 14,
       children: [
-        CardBrandIcon(identity: brandIdentity, prominent: true),
-        const SizedBox(height: 10),
-        Text(
-          brandIdentity?.label == null
-              ? strings(context).currentBalance
-              : strings(context).currentBrandBalance(
-                  cardBrandName(brandIdentity!, strings(context)),
-                ),
-          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-          textAlign: TextAlign.center,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              balanceLabel,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 3),
+            Text(
+              balance == null ? '—' : yen(balance!),
+              key: const ValueKey('history-current-balance-amount'),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 40,
+                fontWeight: FontWeight.w600,
+                height: 1.15,
+                fontFeatures: [FontFeature.tabularFigures()],
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              basis,
+              style: const TextStyle(
+                color: AppColors.skySoft,
+                fontSize: 12,
+                height: 1.3,
+              ),
+            ),
+          ],
         ),
-        const SizedBox(height: 4),
-        Text(
-          balance == null ? '—' : yen(balance!),
-          key: const ValueKey('history-current-balance-amount'),
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 40,
-            fontWeight: FontWeight.w600,
-            height: 1.15,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          balance == null
-              ? strings(context).balanceAfterScan
-              : isInitializationBalance
-              ? strings(context).initialBalanceBasis
-              : strings(context).latestBalanceBasis,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-            fontSize: 11,
-          ),
-          textAlign: TextAlign.center,
-        ),
+        if (brandIdentity == null)
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: card,
+          )
+        else
+          card,
       ],
-    ),
-  );
+    );
+  }
 }
 
 class _EmptyHistory extends StatelessWidget {
@@ -508,9 +740,11 @@ class _EmptyHistory extends StatelessWidget {
   final bool hasCardData;
 
   @override
-  Widget build(BuildContext context) => AppSurface(
+  Widget build(BuildContext context) => Material(
+    color: AppColors.panel(context),
+    borderRadius: BorderRadius.circular(16),
     child: Padding(
-      padding: const EdgeInsets.symmetric(vertical: 34),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 34),
       child: Column(
         children: [
           Icon(
@@ -523,13 +757,15 @@ class _EmptyHistory extends StatelessWidget {
             hasCardData
                 ? strings(context).noDisplayableHistory
                 : strings(context).noHistoryYet,
-            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 6),
           Text(
             hasCardData
                 ? strings(context).initialBalanceOnly
                 : strings(context).scanFromHome,
+            textAlign: TextAlign.center,
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
@@ -558,124 +794,100 @@ class _HistoryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final amount = _amountText(history.amountCalculation, strings(context));
-    final typeColors = _typeColors(
-      history.transactionType,
-      Theme.of(context).brightness,
+    final l10n = strings(context);
+    final type = history.transactionType;
+    final colors = _typeColors(type, Theme.of(context).brightness);
+    final typeName = transactionTypeLabel(history, l10n);
+    final summary = _routeSummary(
+      l10n,
+      history,
+      stations,
+      transactionLocation,
+      stationNameDisplayMode,
+    );
+    final status = history.amountCalculation.status;
+    final unavailable = status == AmountCalculationStatus.unavailable;
+    final muted = AppColors.mutedText(context);
+    final metaStyle = TextStyle(color: muted, fontSize: 13, height: 1.35);
+    final amount = Text(
+      _amountText(history.amountCalculation, l10n),
+      textAlign: TextAlign.end,
+      style: TextStyle(
+        fontWeight: unavailable ? FontWeight.w500 : FontWeight.w700,
+        fontSize: unavailable ? 14 : 17,
+        fontFeatures: const [FontFeature.tabularFigures()],
+        color: unavailable
+            ? muted
+            : type == TransitTransactionType.charge
+            ? AppColors.positive(context)
+            : Theme.of(context).colorScheme.onSurface,
+      ),
+    );
+    final description = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          summary,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            height: 1.35,
+          ),
+        ),
+        const SizedBox(height: 3),
+        Wrap(
+          spacing: 10,
+          runSpacing: 2,
+          children: [
+            Text(l10n.balanceValue(yen(history.balance)), style: metaStyle),
+            if (typeName != summary) Text(typeName, style: metaStyle),
+          ],
+        ),
+      ],
     );
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(12),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(vertical: 11),
         child: Row(
           children: [
             Container(
               key: ValueKey('history-type-icon-${history.rawBlock.index}'),
-              width: 44,
-              height: 44,
+              width: 36,
+              height: 36,
               decoration: BoxDecoration(
-                color: typeColors.background,
-                borderRadius: BorderRadius.circular(14),
+                color: colors.background,
+                shape: BoxShape.circle,
               ),
-              child: Icon(
-                _typeIcon(history.transactionType),
-                color: typeColors.foreground,
-              ),
+              child: Icon(_typeIcon(type), size: 20, color: colors.foreground),
             ),
-            const SizedBox(width: 13),
+            const SizedBox(width: 12),
             Expanded(
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   final stacked =
-                      constraints.maxWidth < 200 ||
-                      MediaQuery.textScalerOf(context).scale(15) > 20;
-                  final title = Text(
-                    transactionTypeLabel(history, strings(context)),
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      height: 1.3,
-                    ),
-                  );
-                  final amountLabel = Text(
-                    amount,
-                    textAlign: TextAlign.end,
-                    style: TextStyle(
-                      color:
-                          history.amountCalculation.status ==
-                              AmountCalculationStatus.unavailable
-                          ? Theme.of(context).colorScheme.onSurfaceVariant
-                          : history.transactionType ==
-                                TransitTransactionType.charge
-                          ? AppColors.success
-                          : null,
-                      fontWeight:
-                          history.amountCalculation.status ==
-                              AmountCalculationStatus.unavailable
-                          ? FontWeight.w500
-                          : FontWeight.w700,
-                      fontSize:
-                          history.amountCalculation.status ==
-                              AmountCalculationStatus.unavailable
-                          ? 14
-                          : 16,
-                    ),
-                  );
-                  final route = Text(
-                    _routeSummary(
-                      strings(context),
-                      history,
-                      stations,
-                      transactionLocation,
-                      stationNameDisplayMode,
-                    ),
-                    maxLines: stacked ? null : 1,
-                    overflow: stacked ? null : TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontSize: 13,
-                      height: 1.3,
-                    ),
-                  );
-                  final balance = Text(
-                    strings(context).balanceValue(yen(history.balance)),
-                    textAlign: TextAlign.end,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontSize: 12,
-                    ),
-                  );
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                      constraints.maxWidth < 210 ||
+                      MediaQuery.textScalerOf(context).scale(15) > 19;
+                  if (stacked) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        description,
+                        const SizedBox(height: 5),
+                        Align(alignment: Alignment.centerRight, child: amount),
+                      ],
+                    );
+                  }
+                  return Row(
                     children: [
-                      if (stacked) ...[
-                        title,
-                        Align(
+                      Expanded(flex: 2, child: description),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Align(
                           alignment: Alignment.centerRight,
-                          child: amountLabel,
+                          child: amount,
                         ),
-                      ] else
-                        Row(
-                          children: [
-                            Expanded(child: title),
-                            const SizedBox(width: 8),
-                            amountLabel,
-                          ],
-                        ),
-                      const SizedBox(height: 2),
-                      if (stacked) route,
-                      if (stacked) const SizedBox(height: 3),
-                      Row(
-                        children: [
-                          if (!stacked) ...[
-                            Expanded(child: route),
-                            const SizedBox(width: 8),
-                          ],
-                          Expanded(child: balance),
-                          const SizedBox(width: 4),
-                          const Icon(Icons.chevron_right_rounded, size: 18),
-                        ],
                       ),
                     ],
                   );
@@ -706,322 +918,553 @@ class HistoryDetailPage extends StatelessWidget {
   final StationNameDisplayMode stationNameDisplayMode;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(strings(context).historyDetail)),
-    body: SafeArea(
-      top: false,
-      child: AppPage(
+  Widget build(BuildContext context) {
+    final l = strings(context);
+    final type = history.transactionType;
+    final rail = type == TransitTransactionType.rail;
+    final charge = type == TransitTransactionType.charge;
+    final purchase = type == TransitTransactionType.purchase;
+    final combined = purchase && isCashCombinedPurchase(history);
+    final calculation = history.amountCalculation;
+    final unavailable =
+        calculation.status == AmountCalculationStatus.unavailable;
+    final muted = AppColors.mutedText(context);
+    final paper = AppColors.isDark(context)
+        ? AppColors.darkPanel
+        : Colors.white;
+    final formatter = NumberFormat.decimalPattern('en_US');
+    String money(int value) => '¥${formatter.format(value)}';
+    final date = history.usageDate;
+    final time = history.transactionDateTime;
+    final amount = Text(
+      _amountText(calculation, l, format: money),
+      textAlign: TextAlign.center,
+      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+        fontSize: calculation.isResolved ? 40 : 18,
+        height: 1.18,
+        fontWeight: calculation.isResolved ? FontWeight.w700 : FontWeight.w500,
+        color: !calculation.isResolved
+            ? muted
+            : charge
+            ? AppColors.positive(context)
+            : null,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      ),
+    );
+    final details = <Widget>[
+      if (type == TransitTransactionType.bus)
+        _ReceiptField(
+          Icons.directions_bus_outlined,
+          l.busOperator,
+          busOperatorLabel(history, l),
+        ),
+      if (combined)
+        _ReceiptField(
+          Icons.account_balance_wallet_outlined,
+          l.paymentMethod,
+          l.combinedCash,
+        ),
+      if (charge)
+        _ReceiptField(
+          Icons.confirmation_number_outlined,
+          l.topUpMethod,
+          chargeMethodLabel(history, l),
+        ),
+      if (charge || type == TransitTransactionType.gateWindowProcessing)
+        _ReceiptField(
+          Icons.location_on_outlined,
+          charge ? l.topUpLocation : l.processingLocation,
+          chargeLocationDetail(
+            history,
+            l10n: l,
+            transactionLocation: transactionLocation,
+            stationNameDisplayMode: stationNameDisplayMode,
+          ),
+        ),
+      if (type == TransitTransactionType.gateWindowProcessing)
+        _ReceiptField(Icons.info_outline, l.processingDetail, l.unknown),
+    ];
+    return Scaffold(
+      backgroundColor: paper,
+      appBar: AppBar(backgroundColor: paper, title: Text(l.historyDetail)),
+      body: SafeArea(
+        top: false,
+        child: CustomScrollView(
+          key: const ValueKey('receipt-scroll'),
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+              sliver: SliverList.list(
+                children: [
+                  Center(child: _DetailTypeBadge(history: history)),
+                  const SizedBox(height: 14),
+                  if (calculation.isResolved)
+                    Center(
+                      child: FittedBox(fit: BoxFit.scaleDown, child: amount),
+                    )
+                  else
+                    amount,
+                  const SizedBox(height: 10),
+                  DefaultTextStyle.merge(
+                    style: TextStyle(fontSize: 14, height: 1.4, color: muted),
+                    child: Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 10,
+                      children: [
+                        Text(
+                          date == null
+                              ? localized(
+                                  context,
+                                  '날짜 확인 불가',
+                                  'Date unavailable',
+                                  '日付不明',
+                                )
+                              : formatDate(date),
+                        ),
+                        if (purchase && time != null) ...[
+                          const Text('·'),
+                          Text(_formatTime(time)),
+                        ],
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 22),
+                  Container(
+                    key: const ValueKey('receipt-balance'),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 15,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).scaffoldBackgroundColor,
+                      borderRadius: BorderRadius.circular(13),
+                    ),
+                    child: Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        Text(
+                          charge
+                              ? localized(
+                                  context,
+                                  '충전 후 잔액',
+                                  'Balance after top-up',
+                                  'チャージ後残高',
+                                )
+                              : l.balanceAfterLabel,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: muted,
+                          ),
+                        ),
+                        SelectableText(
+                          money(history.balance),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 19,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (unavailable) ...[
+                    const SizedBox(height: 14),
+                    NoticeBanner(
+                      title: l.cantCalculateAmount,
+                      text: history.rawBlock.format == HistoryRecordFormat.ica
+                          ? l.icaZeroAmount
+                          : _amountUnavailableExplanation(calculation, l),
+                    ),
+                  ],
+                  if (rail) ...[
+                    const SizedBox(height: 20),
+                    _RouteSummaryPanel(
+                      stations: stations,
+                      mode: stationNameDisplayMode,
+                    ),
+                    if (!_bothStationsResolved(stations)) ...[
+                      const SizedBox(height: 14),
+                      NoticeBanner(
+                        title: _hasMultipleCandidates(stations)
+                            ? l.multipleStationCandidates
+                            : l.stationInfoNeedsReview,
+                        text: _hasMultipleCandidates(stations)
+                            ? l.multipleStationHint
+                            : l.stationInfoNeedsReviewHint,
+                        tone: NoticeTone.warning,
+                      ),
+                    ],
+                    const SizedBox(height: 18),
+                    const Divider(height: 1),
+                    const SizedBox(height: 16),
+                    HistoryStationMap(
+                      stations: stations,
+                      displayMode: stationNameDisplayMode,
+                    ),
+                    const SizedBox(height: 6),
+                    ExpansionTile(
+                      key: const PageStorageKey('receipt-station-codes'),
+                      tilePadding: EdgeInsets.zero,
+                      shape: const Border(),
+                      collapsedShape: const Border(),
+                      minTileHeight: 48,
+                      leading: const Icon(Icons.tag_rounded, size: 19),
+                      title: Text(
+                        localized(context, '역 코드', 'Station codes', '駅コード'),
+                        style: TextStyle(
+                          color: muted,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      children: [
+                        // SelectableText scroll offsets must not share the tile's boolean state.
+                        DetailLine(
+                          key: const PageStorageKey('receipt-boarding-code'),
+                          label: l.boardingStation,
+                          value: _boardingCode(history),
+                          monospace: true,
+                        ),
+                        DetailLine(
+                          key: const PageStorageKey('receipt-alighting-code'),
+                          label: l.alightingStation,
+                          value: _alightingCode(history),
+                          monospace: true,
+                        ),
+                      ],
+                    ),
+                    const Divider(height: 1),
+                  ],
+                  if (details.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    for (final field in details) ...[
+                      field,
+                      const Divider(height: 1),
+                    ],
+                  ],
+                  if (combined &&
+                      calculation.status == AmountCalculationStatus.calculated)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 14),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(Icons.info_outline, size: 17, color: muted),
+                          const SizedBox(width: 7),
+                          Expanded(
+                            child: Text(
+                              localized(
+                                context,
+                                'IC카드로 결제한 금액만 표시했어요.',
+                                'Only the amount paid with the IC card is shown.',
+                                'ICカードで支払った金額のみ表示しています。',
+                              ),
+                              style: TextStyle(
+                                fontSize: 13,
+                                height: 1.45,
+                                color: muted,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 8,
+                  ),
+                  child: TextButton.icon(
+                    key: const ValueKey('receipt-report'),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => IssueReportPage(
+                          history: history,
+                          stations: stations,
+                          transactionLocation: transactionLocation,
+                          repository: issueReportRepository,
+                        ),
+                      ),
+                    ),
+                    style: TextButton.styleFrom(
+                      foregroundColor: muted,
+                      minimumSize: const Size(48, 48),
+                    ),
+                    icon: const Icon(Icons.flag_outlined, size: 17),
+                    label: Text(
+                      l.reportTransaction,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ReceiptField extends StatelessWidget {
+  const _ReceiptField(this.icon, this.label, this.value);
+  final IconData icon;
+  final String label, value;
+
+  @override
+  Widget build(BuildContext context) {
+    final muted = AppColors.mutedText(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 4),
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 12,
+        runSpacing: 6,
         children: [
           Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              StatusPill(
-                label: transactionTypeLabel(history, strings(context)),
-                icon: _typeIcon(history.transactionType),
-              ),
-              const Spacer(),
-              Text(
-                formatDate(history.usageDate),
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+              Icon(icon, size: 18, color: muted),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  label,
+                  style: TextStyle(color: muted, fontSize: 15),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 20),
-          AppSurface(
-            child: Column(
-              children: [
-                if (history.transactionType == TransitTransactionType.rail) ...[
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      _RoutePoint(
-                        label: strings(context).boarding,
-                        code: _boardingCode(history),
-                        resolution: stations?.boarding,
-                        routeOperatorName: stations?.routeOperatorName,
-                        routeLineName: stations?.routeLineName,
-                        stationNameDisplayMode: stationNameDisplayMode,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: Icon(
-                          Icons.arrow_forward_rounded,
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                      ),
-                      _RoutePoint(
-                        label: strings(context).alighting,
-                        code: _alightingCode(history),
-                        resolution: stations?.alighting,
-                        routeOperatorName: stations?.routeOperatorName,
-                        routeLineName: stations?.routeLineName,
-                        stationNameDisplayMode: stationNameDisplayMode,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  const Divider(),
-                  const SizedBox(height: 16),
-                ],
-                Text(
-                  _amountText(history.amountCalculation, strings(context)),
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    color:
-                        history.amountCalculation.status ==
-                            AmountCalculationStatus.unavailable
-                        ? Theme.of(context).colorScheme.onSurfaceVariant
-                        : history.transactionType ==
-                              TransitTransactionType.charge
-                        ? AppColors.success
-                        : null,
-                    fontSize:
-                        history.amountCalculation.status ==
-                            AmountCalculationStatus.unavailable
-                        ? 18
-                        : null,
-                    fontWeight:
-                        history.amountCalculation.status ==
-                            AmountCalculationStatus.unavailable
-                        ? FontWeight.w500
-                        : FontWeight.w900,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  strings(context).balanceAfterValue(yen(history.balance)),
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (history.amountCalculation.status ==
-              AmountCalculationStatus.unavailable) ...[
-            const SizedBox(height: 14),
-            NoticeBanner(
-              title: strings(context).cantCalculateAmount,
-              text: history.rawBlock.format == HistoryRecordFormat.ica
-                  ? strings(context).icaZeroAmount
-                  : _amountUnavailableExplanation(
-                      history.amountCalculation,
-                      strings(context),
-                    ),
-            ),
-          ],
-          if (history.transactionType == TransitTransactionType.rail &&
-              !_bothStationsResolved(stations)) ...[
-            const SizedBox(height: 14),
-            NoticeBanner(
-              title: _hasMultipleCandidates(stations)
-                  ? strings(context).multipleStationCandidates
-                  : strings(context).stationInfoNeedsReview,
-              text: _hasMultipleCandidates(stations)
-                  ? strings(context).multipleStationHint
-                  : strings(context).stationInfoNeedsReviewHint,
-              tone: NoticeTone.warning,
-            ),
-          ],
-          const SizedBox(height: 24),
-          SectionLabel(strings(context).details),
-          AppSurface(
-            child: Column(
-              children: [
-                DetailLine(
-                  label: strings(context).transactionType,
-                  value: transactionTypeLabel(history, strings(context)),
-                ),
-                if (history.transactionType == TransitTransactionType.rail) ...[
-                  const Divider(),
-                  DetailLine(
-                    label: strings(context).boardingStation,
-                    value: _stationDetail(
-                      strings(context),
-                      stations?.boarding,
-                      _boardingCode(history),
-                      routeLineName: stations?.routeLineName,
-                      stationNameDisplayMode: stationNameDisplayMode,
-                    ),
-                  ),
-                  const Divider(),
-                  DetailLine(
-                    label: strings(context).alightingStation,
-                    value: _stationDetail(
-                      strings(context),
-                      stations?.alighting,
-                      _alightingCode(history),
-                      routeLineName: stations?.routeLineName,
-                      stationNameDisplayMode: stationNameDisplayMode,
-                    ),
-                  ),
-                ],
-                if (history.transactionType == TransitTransactionType.bus) ...[
-                  const Divider(),
-                  DetailLine(
-                    label: strings(context).busOperator,
-                    value: busOperatorLabel(history, strings(context)),
-                  ),
-                ],
-                if (history.transactionType ==
-                    TransitTransactionType.purchase) ...[
-                  if (isCashCombinedPurchase(history)) ...[
-                    const Divider(),
-                    DetailLine(
-                      label: strings(context).paymentMethod,
-                      value: strings(context).combinedCash,
-                    ),
-                  ],
-                  if (history.transactionDateTime != null) ...[
-                    const Divider(),
-                    DetailLine(
-                      label: strings(context).transactionTime,
-                      value: _formatTime(history.transactionDateTime!),
-                    ),
-                  ],
-                ],
-                if (history.transactionType ==
-                    TransitTransactionType.charge) ...[
-                  const Divider(),
-                  DetailLine(
-                    label: strings(context).topUpMethod,
-                    value: chargeMethodLabel(history, strings(context)),
-                  ),
-                  const Divider(),
-                  DetailLine(
-                    label: strings(context).topUpLocation,
-                    value: chargeLocationDetail(
-                      l10n: strings(context),
-                      history,
-                      transactionLocation: transactionLocation,
-                      stationNameDisplayMode: stationNameDisplayMode,
-                    ),
-                  ),
-                ],
-                if (history.transactionType ==
-                    TransitTransactionType.gateWindowProcessing) ...[
-                  const Divider(),
-                  DetailLine(
-                    label: strings(context).processingLocation,
-                    value: chargeLocationDetail(
-                      l10n: strings(context),
-                      history,
-                      transactionLocation: transactionLocation,
-                      stationNameDisplayMode: stationNameDisplayMode,
-                    ),
-                  ),
-                  const Divider(),
-                  DetailLine(
-                    label: strings(context).processingDetail,
-                    value: strings(context).unknown,
-                  ),
-                ],
-                const Divider(),
-                DetailLine(
-                  label: strings(context).balance,
-                  value: yen(history.balance),
-                ),
-              ],
-            ),
-          ),
-          if (history.transactionType == TransitTransactionType.rail) ...[
-            const SizedBox(height: 24),
-            HistoryStationMap(
-              stations: stations,
-              displayMode: stationNameDisplayMode,
-            ),
-          ],
-          const SizedBox(height: 24),
-          OutlinedButton.icon(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => IssueReportPage(
-                  history: history,
-                  stations: stations,
-                  transactionLocation: transactionLocation,
-                  repository: issueReportRepository,
-                ),
-              ),
-            ),
-            icon: const Icon(Icons.flag_outlined),
-            label: Text(strings(context).reportTransaction),
+          SelectableText(
+            value,
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
           ),
         ],
       ),
-    ),
-  );
+    );
+  }
 }
 
-class _RoutePoint extends StatelessWidget {
-  const _RoutePoint({
-    required this.label,
-    required this.code,
-    this.resolution,
-    this.routeOperatorName,
-    this.routeLineName,
-    required this.stationNameDisplayMode,
-  });
-
-  final String label;
-  final String code;
-  final StationResolution? resolution;
-  final String? routeOperatorName;
-  final String? routeLineName;
-  final StationNameDisplayMode stationNameDisplayMode;
+class _DetailTypeBadge extends StatelessWidget {
+  const _DetailTypeBadge({required this.history});
+  final ParsedTransitHistory history;
 
   @override
-  Widget build(BuildContext context) => Expanded(
-    child: Column(
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-            fontSize: 12,
-          ),
+  Widget build(BuildContext context) {
+    final type = history.transactionType;
+    final colors = _typeColors(type, Theme.of(context).brightness);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.background,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(_typeIcon(type), size: 18, color: colors.foreground),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                transactionTypeLabel(history, strings(context)),
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: colors.foreground,
+                ),
+              ),
+            ),
+          ],
         ),
-        const SizedBox(height: 5),
-        Text(
-          resolution?.station == null
+      ),
+    );
+  }
+}
+
+class _RouteSummaryPanel extends StatelessWidget {
+  const _RouteSummaryPanel({required this.stations, required this.mode});
+  final ResolvedStationPair? stations;
+  final StationNameDisplayMode mode;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = AppColors.accent(context);
+    final muted = AppColors.mutedText(context);
+    final labelHeight = MediaQuery.textScalerOf(context).scale(13) * 1.3 + 8;
+    Widget point(StationRecord? station, String label, bool boarding) {
+      final japanese = station?.stationName;
+      final english = station?.stationNameEnglish?.trim();
+      final korean = station?.stationNameKorean;
+      final (name, secondary) = switch (mode) {
+        StationNameDisplayMode.both when korean != null && korean.isNotEmpty =>
+          (korean, japanese),
+        StationNameDisplayMode.japaneseEnglish
+            when japanese != null &&
+                english != null &&
+                english.isNotEmpty &&
+                english != japanese =>
+          (japanese, english),
+        _ => (
+          station == null
               ? strings(context).stationNotRegistered
               : displayStationName(
-                  japanese: resolution!.station!.stationName,
-                  korean: resolution!.station!.stationNameKorean,
-                  english: resolution!.station!.stationNameEnglish,
-                  mode: stationNameDisplayMode,
+                  japanese: station.stationName,
+                  korean: korean,
+                  english: english,
+                  mode: mode,
                 ),
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+          null,
         ),
-        if (resolution?.station case final station?) ...[
-          const SizedBox(height: 2),
-          Text(
-            routeLineName == null
-                ? (station.operatorName.isEmpty
-                      ? station.lineName
-                      : '${station.operatorName} · ${station.lineName}')
-                : '${routeOperatorName ?? station.operatorName} · $routeLineName',
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-              fontSize: 11,
+      };
+      final line = station == null
+          ? ''
+          : [
+              stations?.routeLineName == null
+                  ? station.operatorName
+                  : stations?.routeOperatorName ?? station.operatorName,
+              stations?.routeLineName ?? station.lineName,
+            ].where((s) => s.isNotEmpty).join(' · ');
+      return Stack(
+        children: [
+          Positioned(
+            left: 6,
+            width: 2,
+            top: boarding ? labelHeight / 2 : 0,
+            bottom: boarding ? 0 : null,
+            height: boarding ? null : labelHeight / 2,
+            child: ColoredBox(color: accent),
+          ),
+          Padding(
+            padding: EdgeInsets.only(bottom: boarding ? 18 : 0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  height: labelHeight,
+                  child: Center(
+                    child: Container(
+                      width: 14,
+                      height: 14,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: accent, width: 3),
+                        color: boarding
+                            ? Theme.of(context).scaffoldBackgroundColor
+                            : accent,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      final tag = Container(
+                        decoration: BoxDecoration(
+                          color: AppColors.softSurface(context),
+                          borderRadius: BorderRadius.circular(7),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 4,
+                          horizontal: 8,
+                        ),
+                        child: Text(
+                          label,
+                          style: TextStyle(
+                            fontSize: 13,
+                            height: 1.3,
+                            fontWeight: FontWeight.w600,
+                            color: accent,
+                          ),
+                        ),
+                      );
+                      final stationInfo = Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Wrap(
+                            spacing: 7,
+                            runSpacing: 2,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Text(
+                                name,
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                  height: 1.38,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              if (secondary != null)
+                                Text(
+                                  secondary,
+                                  style: TextStyle(fontSize: 14, color: muted),
+                                ),
+                            ],
+                          ),
+                          if (line.isNotEmpty) ...[
+                            const SizedBox(height: 3),
+                            Text(
+                              line,
+                              style: TextStyle(
+                                fontSize: 13,
+                                height: 1.35,
+                                color: muted,
+                              ),
+                            ),
+                          ],
+                        ],
+                      );
+                      if (MediaQuery.textScalerOf(context).scale(14) > 20 ||
+                          box.maxWidth < 220) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            tag,
+                            const SizedBox(height: 5),
+                            stationInfo,
+                          ],
+                        );
+                      }
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          tag,
+                          const SizedBox(width: 10),
+                          Expanded(child: stationInfo),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
           ),
         ],
-        const SizedBox(height: 4),
-        Text(
-          code,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.outline,
-            fontFamily: 'monospace',
-            fontSize: 11,
-          ),
-        ),
+      );
+    }
+
+    return Column(
+      children: [
+        point(stations?.boarding.station, strings(context).boarding, true),
+        point(stations?.alighting.station, strings(context).alighting, false),
       ],
-    ),
-  );
+    );
+  }
 }
 
 enum _HistoryFilter { all, transport, purchase, charge, unknown }
@@ -1066,10 +1509,10 @@ extension on _HistoryFilter {
 }
 
 IconData _typeIcon(TransitTransactionType type) => switch (type) {
-  TransitTransactionType.rail => Icons.train_rounded,
+  TransitTransactionType.rail => Icons.train_outlined,
   TransitTransactionType.bus => Icons.directions_bus_rounded,
   TransitTransactionType.purchase => Icons.shopping_bag_outlined,
-  TransitTransactionType.charge => Icons.add_card_rounded,
+  TransitTransactionType.charge => Icons.add_circle_outline_rounded,
   TransitTransactionType.gateWindowProcessing => Icons.meeting_room_outlined,
   TransitTransactionType.refund => Icons.currency_yen_rounded,
   TransitTransactionType.adjustment => Icons.tune_rounded,
@@ -1082,20 +1525,20 @@ IconData _typeIcon(TransitTransactionType type) => switch (type) {
 ) {
   final colors = switch (type) {
     TransitTransactionType.rail => (
-      background: const Color(0xFFDDF7F4),
-      foreground: const Color(0xFF07877F),
+      background: const Color(0xFFEAF1FF),
+      foreground: AppColors.skyDark,
     ),
     TransitTransactionType.bus => (
       background: const Color(0xFFE1F1FD),
-      foreground: const Color(0xFF2E8DD5),
+      foreground: const Color(0xFF12578D),
     ),
     TransitTransactionType.purchase => (
-      background: const Color(0xFFE3F5F2),
-      foreground: const Color(0xFF318B83),
+      background: const Color(0xFFFFF1DD),
+      foreground: const Color(0xFF97501A),
     ),
     TransitTransactionType.charge => (
-      background: const Color(0xFFDDF7E8),
-      foreground: const Color(0xFF219653),
+      background: const Color(0xFFDEF7EC),
+      foreground: const Color(0xFF08775D),
     ),
     TransitTransactionType.gateWindowProcessing => (
       background: const Color(0xFFE8EEF9),
@@ -1103,32 +1546,35 @@ IconData _typeIcon(TransitTransactionType type) => switch (type) {
     ),
     TransitTransactionType.refund => (
       background: const Color(0xFFFCE8EC),
-      foreground: const Color(0xFFD16B7B),
+      foreground: const Color(0xFFA13A50),
     ),
     TransitTransactionType.adjustment => (
       background: const Color(0xFFEDE7FB),
       foreground: const Color(0xFF7656C4),
     ),
     TransitTransactionType.unknown => (
-      background: const Color(0xFFFFEBCF),
-      foreground: const Color(0xFFB66A0C),
+      background: const Color(0xFFF3F6FB),
+      foreground: const Color(0xFF536781),
     ),
   };
   if (brightness == Brightness.light) return colors;
   return (
     background: colors.foreground.withValues(alpha: .22),
-    foreground: Color.lerp(colors.foreground, Colors.white, .28)!,
+    foreground: Color.lerp(colors.foreground, Colors.white, .60)!,
   );
 }
 
-String _amountText(AmountCalculation calculation, AppLocalizations l10n) =>
-    switch (calculation.status) {
-      AmountCalculationStatus.calculated =>
-        calculation.amount == 0 ? yen(0) : '-${yen(calculation.amount!)}',
-      AmountCalculationStatus.balanceIncrease => '+${yen(calculation.amount!)}',
-      AmountCalculationStatus.unavailable => l10n.unavailableAmount,
-      AmountCalculationStatus.suspicious => l10n.checkAmount,
-    };
+String _amountText(
+  AmountCalculation calculation,
+  AppLocalizations l10n, {
+  String Function(int) format = yen,
+}) => switch (calculation.status) {
+  AmountCalculationStatus.calculated =>
+    calculation.amount == 0 ? format(0) : '-${format(calculation.amount!)}',
+  AmountCalculationStatus.balanceIncrease => '+${format(calculation.amount!)}',
+  AmountCalculationStatus.unavailable => l10n.unavailableAmount,
+  AmountCalculationStatus.suspicious => l10n.checkAmount,
+};
 
 String _amountUnavailableExplanation(
   AmountCalculation calculation,
@@ -1177,18 +1623,6 @@ String _formatTime(DateTime value) =>
     '${value.hour.toString().padLeft(2, '0')}:'
     '${value.minute.toString().padLeft(2, '0')}:'
     '${value.second.toString().padLeft(2, '0')}';
-
-String _stationDetail(
-  AppLocalizations l10n,
-  StationResolution? resolution,
-  String fallbackCode, {
-  String? routeLineName,
-  required StationNameDisplayMode stationNameDisplayMode,
-}) {
-  final station = resolution?.station;
-  if (station == null) return l10n.stationUnavailable;
-  return '${displayStationName(japanese: station.stationName, korean: station.stationNameKorean, english: station.stationNameEnglish, mode: stationNameDisplayMode)} · ${routeLineName ?? station.lineName}';
-}
 
 String _displayStation(
   StationResolution? resolution,

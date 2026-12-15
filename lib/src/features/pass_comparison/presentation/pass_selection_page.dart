@@ -510,16 +510,11 @@ class _RegionChoiceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final isAvailable = passCount > 0;
     final accent = AppColors.accent(context);
-    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
-    final surface = isDark
-        ? Color(0xFF17242A)
-        : Theme.of(context).colorScheme.surface;
-    final border = isAvailable
-        ? (isDark ? accent.withValues(alpha: .38) : AppColors.skySoft)
-        : (isDark ? Colors.white.withValues(alpha: .12) : AppColors.border);
+    final muted = AppColors.mutedText(context);
+    final surface = AppColors.fieldSurface(context);
+    final border = AppColors.outline(context);
 
     return Semantics(
       button: isAvailable,
@@ -543,7 +538,7 @@ class _RegionChoiceCard extends StatelessWidget {
           ),
           child: InkWell(
             splashFactory: NoSplash.splashFactory,
-            highlightColor: Colors.transparent,
+            highlightColor: accent.withValues(alpha: .08),
             hoverColor: accent.withValues(alpha: .05),
             onTap: isAvailable ? () => onSelected(region) : null,
             child: Padding(
@@ -580,12 +575,8 @@ class _RegionChoiceCard extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: isAvailable
-                              ? (isDark
-                                    ? accent.withValues(alpha: .18)
-                                    : AppColors.skySoft)
-                              : (isDark
-                                    ? Colors.white.withValues(alpha: .08)
-                                    : AppColors.softSurface(context)),
+                              ? AppColors.softSurface(context)
+                              : Theme.of(context).scaffoldBackgroundColor,
                           borderRadius: BorderRadius.circular(99),
                         ),
                         child: Text(
@@ -636,7 +627,7 @@ class _ProgressSteps extends StatelessWidget {
                   height: 4,
                   decoration: BoxDecoration(
                     color: index + 1 <= activeStep
-                        ? AppColors.skyDark
+                        ? AppColors.accent(context)
                         : AppColors.softSurface(context),
                     borderRadius: BorderRadius.circular(99),
                   ),
@@ -689,34 +680,30 @@ class _PassChoiceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final color = teal
-        ? isDark
-              ? Color(0xFF35C4C7)
-              : Color(0xFF008E9B)
+        ? AppColors.positive(context)
         : AppColors.accent(context);
+    final tint = teal
+        ? color.withValues(alpha: .12)
+        : AppColors.softSurface(context);
     return Semantics(
       button: true,
       label: strings(context).passStartComparison(passText(context, title)),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(18),
         clipBehavior: Clip.antiAlias,
         child: Ink(
           decoration: BoxDecoration(
-            color: isDark
-                ? Color(0xFF17242A)
-                : Theme.of(context).colorScheme.surface,
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(
-              color: isDark ? color.withValues(alpha: .56) : AppColors.skySoft,
-            ),
+            color: AppColors.fieldSurface(context),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: AppColors.outline(context)),
           ),
           child: InkWell(
             // Cards must move as one unit when pressed. A separate splash on
             // the Ink background made the border and content appear detached.
             splashFactory: NoSplash.splashFactory,
-            highlightColor: Colors.transparent,
+            highlightColor: color.withValues(alpha: .08),
             hoverColor: color.withValues(alpha: .05),
             onTap: onTap,
             child: Padding(
@@ -725,18 +712,13 @@ class _PassChoiceCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    width: 64,
-                    height: 82,
+                    width: 52,
+                    height: 52,
                     decoration: BoxDecoration(
-                      color: color,
-                      borderRadius: BorderRadius.circular(15),
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [color, color.withValues(alpha: .72)],
-                      ),
+                      color: tint,
+                      borderRadius: BorderRadius.circular(16),
                     ),
-                    child: Icon(icon, color: Colors.white, size: 34),
+                    child: Icon(icon, color: color, size: 30),
                   ),
                   SizedBox(width: 14),
                   Expanded(
@@ -747,7 +729,7 @@ class _PassChoiceCard extends StatelessWidget {
                           passText(context, title),
                           style: TextStyle(
                             fontSize: 17,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                         SizedBox(height: 4),
@@ -776,16 +758,14 @@ class _PassChoiceCard extends StatelessWidget {
                                     vertical: 5,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: isDark
-                                        ? color.withValues(alpha: .18)
-                                        : AppColors.skySoft,
+                                    color: tint,
                                     borderRadius: BorderRadius.circular(9),
                                   ),
                                   child: Text(
                                     passText(context, period),
                                     style: TextStyle(
                                       color: color,
-                                      fontSize: 11,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),

@@ -16,7 +16,6 @@ const _browse = ValueKey('stamp-book-browse');
 const _line = ValueKey('stamp-book-yamanote');
 const _search = ValueKey('stamp-book-search');
 const _kantoCollection = ValueKey('stamp-book-region-kanto');
-const _regionPreviewDir = String.fromEnvironment('STAMP_REGION_REVIEW_DIR');
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -26,9 +25,8 @@ void main() {
       'Preview': 'C:/Windows/Fonts/malgun.ttf',
       'PreviewLatin': 'C:/Windows/Fonts/arial.ttf',
       'PreviewJapanese': 'C:/Windows/Fonts/YuGothM.ttc',
-      if (Platform.environment['FLUTTER_ROOT'] case final String flutterRoot)
-        'MaterialIcons':
-            '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+      'MaterialIcons':
+          'C:/Users/yohan/Desktop/project/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     }.entries) {
       await (FontLoader(font.key)..addFont(
             Future.value(
@@ -87,6 +85,8 @@ void main() {
               ),
             );
             await tester.pumpAndSettle();
+            expect(find.byKey(_line), findsOneWidget);
+            await tap(tester, _toggle);
             expect(find.byKey(_line), findsNothing);
             expect(find.byKey(_browse), findsOneWidget);
             expect(
@@ -127,11 +127,8 @@ void main() {
             }
             await tap(tester, _browse);
             expect(find.byType(StampBookBrowsePage), findsOneWidget);
-            expect(
-              find.byKey(_line),
-              findsNothing,
-              reason: 'company starts folded',
-            );
+            await tap(tester, _company);
+            expect(find.byKey(_line), findsNothing);
             expect(
               find.text(language == 'ko' ? 'JR 동일본' : 'JR East'),
               findsOneWidget,
@@ -247,7 +244,6 @@ void main() {
       expect(empty, findsOneWidget);
       await tap(tester, _toggle);
       await tap(tester, _browse);
-      await tap(tester, _company);
       expect(find.byKey(_line), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
@@ -276,12 +272,13 @@ void main() {
     expect(find.byKey(_line), findsNothing);
     expect(find.byKey(chuo), findsNothing);
     await tap(tester, _browse);
-    await tap(tester, _company);
     expect(find.byKey(_line), findsOneWidget);
     expect(find.byKey(chuo), findsOneWidget);
     Navigator.of(tester.element(find.byType(StampBookBrowsePage))).pop();
     await tester.pumpAndSettle();
     await tap(tester, const ValueKey('stamp-book-collect'));
+    expect(find.text('새 도장 1개를 모았어요!'), findsOneWidget);
+    await tap(tester, const ValueKey('stamp-result-confirm'));
     expect(empty, findsNothing);
     expect(find.byKey(_line), findsOneWidget);
     expect(find.byKey(chuo), findsNothing);
@@ -294,8 +291,96 @@ void main() {
     expect(find.byKey(_line), findsNothing);
     expect(find.byKey(chuo), findsNothing);
   });
+  testWidgets(
+    'new seals land in order with only affected lines and fresh IDs',
+    (tester) async {
+      size(tester, const Size(360, 800));
+      final session = StationStampSession()..collect(['jr-east:tokyo']);
+      addTearDown(session.dispose);
+      await tester.pumpWidget(
+        app(
+          StampBookPage(
+            session: session,
+            candidates: const {
+              'jr-east:tokyo',
+              'jr-east:shinjuku',
+              'jr-east:harajuku',
+            },
+            hasScan: true,
+          ),
+          disableAnimations: false,
+        ),
+      );
+      await tester.tap(find.byKey(const ValueKey('stamp-book-collect')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 210));
+      double opacity(String name) => tester
+          .widget<Opacity>(
+            find
+                .ancestor(
+                  of: find.byKey(ValueKey('stamp-result-jr-east:$name')),
+                  matching: find.byType(Opacity),
+                )
+                .first,
+          )
+          .opacity;
+      expect(opacity('shinjuku'), greaterThan(opacity('harajuku')));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('stamp-result-jr-east:tokyo')),
+        findsNothing,
+      );
+      expect(find.text('새 도장 2개를 모았어요!'), findsOneWidget);
+      final modal = find.byKey(const ValueKey('stamp-collection-result'));
+      for (final text in ['1 / 30', '3 / 30', '0 / 39', '1 / 39']) {
+        expect(
+          find.descendant(of: modal, matching: find.text(text)),
+          findsOneWidget,
+        );
+      }
+      await tester.tap(find.byType(CloseButton));
+      await tester.pumpAndSettle();
+      expect(session.count, 3);
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.byKey(const ValueKey('stamp-book-collect')),
+            )
+            .onPressed,
+        isNull,
+      );
+    },
+  );
 
-  testWidgets('book home scrolls through every distinct collected seal', (
+  testWidgets('large accessible result keeps confirmation reachable', (
+    tester,
+  ) async {
+    size(tester, const Size(320, 600));
+    final session = StationStampSession();
+    addTearDown(session.dispose);
+    await tester.pumpWidget(
+      app(
+        StampBookPage(
+          session: session,
+          candidates: yamanoteStampStations.take(12).map((s) => s.id).toSet(),
+          hasScan: true,
+        ),
+        dark: true,
+        language: 'en',
+        scale: 2,
+      ),
+    );
+    await tap(tester, const ValueKey('stamp-book-collect'));
+    expect(find.text('12 new stamps!'), findsOneWidget);
+    final confirm = find.byKey(const ValueKey('stamp-result-confirm'));
+    expect(confirm.hitTestable(), findsOneWidget);
+    await tester.tap(confirm);
+    await tester.pumpAndSettle();
+    expect(session.count, 12);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('gallery opens on a new page with every distinct stamp', (
     tester,
   ) async {
     size(tester, const Size(375, 812));
@@ -312,33 +397,16 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final kanto = find.byKey(_kantoCollection);
-    expect(kanto, findsOneWidget);
-    expect(find.text('간토'), findsOneWidget);
-    expect(find.text('${collected.length}개'), findsOneWidget);
-    expect(find.byType(StampBookSeal), findsNothing);
-    final semantics = tester.ensureSemantics();
-    try {
-      expect(
-        tester
-            .getSemantics(kanto)
-            .getSemanticsData()
-            .flagsCollection
-            .isExpanded,
-        ui.Tristate.isFalse,
-      );
-      await tap(tester, _kantoCollection);
-      expect(
-        tester
-            .getSemantics(kanto)
-            .getSemanticsData()
-            .flagsCollection
-            .isExpanded,
-        ui.Tristate.isTrue,
-      );
-    } finally {
-      semantics.dispose();
-    }
+    expect(find.byType(StampBookSeal), findsNWidgets(4));
+    await tap(tester, const ValueKey('stamp-book-all'));
+    expect(find.byKey(const ValueKey('stamp-book-gallery')), findsOneWidget);
+    expect(find.byKey(_browse), findsNothing);
+    expect(find.text('도장 ${collected.length}개'), findsOneWidget);
+    expect(find.byType(StampBookSeal).first, findsOneWidget);
+    expect(
+      tester.widget<StampBookSeal>(find.byType(StampBookSeal).first).key,
+      ValueKey('stamp-book-collected-${kantos.last.id}'),
+    );
     final scroll = find.byType(Scrollable);
     final position = tester.state<ScrollableState>(scroll).position;
     final seen = <Key>{};
@@ -359,13 +427,14 @@ void main() {
     );
     expect(
       find
-          .byKey(ValueKey('stamp-book-collected-${kantos.last.id}'))
+          .byKey(ValueKey('stamp-book-collected-${kantos.first.id}'))
           .hitTestable(),
       findsOneWidget,
     );
-    await tap(tester, _kantoCollection);
-    expect(find.byType(StampBookSeal), findsNothing);
-    expect(find.text('${collected.length}개'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.byKey(_browse), findsOneWidget);
+    expect(find.byType(StampBookSeal), findsNWidgets(4));
     expect(tester.takeException(), isNull);
   });
 
@@ -385,12 +454,10 @@ void main() {
       ),
     );
     final eighth = find.byKey(
-      ValueKey('stamp-book-collected-${stamps.last.id}'),
+      ValueKey('stamp-book-collected-${stamps.first.id}'),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(StampBookSeal), findsNothing);
-    await tap(tester, _kantoCollection);
-    expect(find.text('Kanto'), findsOneWidget);
+    await tap(tester, const ValueKey('stamp-book-all'));
     expect(find.text('8 stamps'), findsOneWidget);
     await tester.scrollUntilVisible(eighth, 220);
     await tester.pumpAndSettle();
@@ -400,11 +467,14 @@ void main() {
 
   for (final dark in [false, true]) {
     testWidgets(
-      'region tab keeps contrast and changes its surface dark=$dark',
+      'gallery filters collected stamps and opens prints dark=$dark',
       (tester) async {
         size(tester, const Size(390, 870));
+        final other = stampBookStations.firstWhere(
+          (s) => stampBookRegionByStationId[s.id] == 'kansai',
+        );
         final session = StationStampSession()
-          ..collect(yamanoteStampStations.take(8).map((station) => station.id));
+          ..collect([yamanoteStampStations.first.id, other.id]);
         addTearDown(session.dispose);
         await tester.pumpWidget(
           app(
@@ -416,69 +486,26 @@ void main() {
             dark: dark,
           ),
         );
-        await tester.pumpAndSettle();
-
-        final tab = find.byKey(_kantoCollection);
-        final button = find.descendant(
-          of: tab,
-          matching: find.byType(TextButton),
-        );
-        final count = find.descendant(of: tab, matching: find.text('8개'));
-        Color surface() => tester
-            .widget<TextButton>(button)
-            .style!
-            .backgroundColor!
-            .resolve({})!;
-        void expectReadableBadge() {
-          final badge = find
-              .ancestor(of: count, matching: find.byType(DecoratedBox))
-              .first;
-          final fill =
-              (tester.widget<DecoratedBox>(badge).decoration as BoxDecoration)
-                  .color!;
-          final ink = tester.widget<Text>(count).style!.color!;
-          final values = [ink.computeLuminance(), fill.computeLuminance()]
-            ..sort();
-          expect(
-            (values.last + .05) / (values.first + .05),
-            greaterThanOrEqualTo(4.5),
-          );
-        }
-
-        final closedSurface = surface();
-        expect(tester.getSize(button).height, greaterThanOrEqualTo(48));
-        expect(
-          find.descendant(
-            of: tab,
-            matching: find.byIcon(Icons.expand_more_rounded),
-          ),
-          findsOneWidget,
-        );
-        expectReadableBadge();
-        if (_preview && _regionPreviewDir.isNotEmpty) {
-          await capture(
-            tester,
-            'region-tab-closed-$dark',
-            directory: _regionPreviewDir,
-          );
-        }
+        await tap(tester, const ValueKey('stamp-book-all'));
+        expect(find.byType(StampBookSeal), findsNWidgets(2));
+        final filter = find.byKey(_kantoCollection);
+        expect(tester.getSize(filter).height, greaterThanOrEqualTo(48));
         await tap(tester, _kantoCollection);
-        expect(surface(), isNot(closedSurface));
+        expect(find.byType(StampBookSeal), findsOneWidget);
         expect(
           find.descendant(
-            of: tab,
-            matching: find.byIcon(Icons.expand_less_rounded),
+            of: filter,
+            matching: find.byIcon(Icons.check_rounded),
           ),
           findsOneWidget,
         );
-        expectReadableBadge();
-        if (_preview && _regionPreviewDir.isNotEmpty) {
-          await capture(
-            tester,
-            'region-tab-open-$dark',
-            directory: _regionPreviewDir,
-          );
-        }
+        await tap(tester, const ValueKey('stamp-book-collected-jr-east:tokyo'));
+        expect(find.byType(Dialog), findsOneWidget);
+        await tester.tap(find.byType(CloseButton));
+        await tester.pumpAndSettle();
+        await tap(tester, const ValueKey('stamp-book-region-all'));
+        expect(find.byType(StampBookSeal), findsNWidgets(2));
+        expect(session.count, 2);
       },
     );
   }

@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-import '../../../../core/widgets/app_ui.dart';
 import '../../../station_resolver/data/station_coordinate_repository.dart';
 import '../../../station_resolver/data/station_map_network.dart';
 import '../../../station_resolver/domain/station_name_display.dart';
@@ -259,161 +258,148 @@ class _HistoryStationMapState extends State<HistoryStationMap> {
           ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 10),
-        AppSurface(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (_visible) ...[
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: SizedBox(
-                    key: const ValueKey('history-station-map-viewport'),
-                    height: 220,
-                    // A refresh replaces the platform view instead of reusing a blank map.
-                    child: KeyedSubtree(
-                      key: ValueKey(_request),
-                      child: grouped
-                          ? (widget.groupMapBuilder ??
-                                (a, b, from, to) => buildStationGroupGoogleMap(
-                                  a,
-                                  b,
-                                  from,
-                                  to,
-                                  l10n: l10n,
-                                  englishStationNames:
-                                      widget.displayMode ==
-                                      StationNameDisplayMode.english,
-                                  bilingualStationNames:
-                                      widget.displayMode ==
-                                      StationNameDisplayMode.japaneseEnglish,
-                                ))(
-                              _boarding!,
-                              _alighting!,
-                              boardingName,
-                              alightingName,
-                            )
-                          : (widget.mapBuilder ??
-                                (a, b, from, to) => buildStationGoogleMap(
-                                  a,
-                                  b,
-                                  from,
-                                  to,
-                                  l10n: l10n,
-                                ))(
-                              _boarding!.points.single,
-                              _alighting!.points.single,
-                              boardingName,
-                              alightingName,
-                            ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  strings(context).mapLegend,
-                  style: TextStyle(
-                    fontSize: 12,
-                    height: 1.4,
-                    color: colors.onSurfaceVariant,
-                  ),
-                ),
-                if (grouped) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    strings(context).mapCandidates,
-                    key: const ValueKey('history-station-map-candidates'),
-                    style: TextStyle(
-                      fontSize: 12,
-                      height: 1.4,
-                      color: colors.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ] else if (_opening) ...[
-                SizedBox(
-                  height: 220,
-                  key: const ValueKey('history-station-map-loading'),
-                  child: Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const SizedBox(
-                          width: 22,
-                          height: 22,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          strings(context).mapLoading,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: colors.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ] else ...[
-                if (_message != null) ...[
-                  Text(
-                    switch (_message!) {
-                      _MapMessage.offline => l10n.mapOffline,
-                      _MapMessage.unknownStations =>
-                        l10n.mapStationsUnavailable,
-                      _MapMessage.configUnavailable =>
-                        l10n.mapConfigUnavailable,
-                      _MapMessage.preparationFailed =>
-                        l10n.mapPreparationFailed,
-                    },
-                    style: TextStyle(
-                      fontSize: 12,
-                      height: 1.45,
-                      color: colors.onSurfaceVariant,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                ],
-              ],
-              if (!_opening &&
-                  !_visible &&
-                  _message == _MapMessage.offline) ...[
-                const SizedBox(height: 8),
-                Center(
-                  child: OutlinedButton.icon(
-                    key: const ValueKey('history-station-map-refresh'),
-                    onPressed: _open,
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size(144, 40),
-                      tapTargetSize: MaterialTapTargetSize.padded,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 8,
+        if (_visible) ...[
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: SizedBox(
+              key: const ValueKey('history-station-map-viewport'),
+              height: 220,
+              // A refresh replaces the platform view instead of reusing a blank map.
+              child: KeyedSubtree(
+                key: ValueKey(_request),
+                child: grouped
+                    ? (widget.groupMapBuilder ??
+                          (a, b, from, to) => buildStationGroupGoogleMap(
+                            a,
+                            b,
+                            from,
+                            to,
+                            l10n: l10n,
+                            englishStationNames:
+                                widget.displayMode ==
+                                StationNameDisplayMode.english,
+                            bilingualStationNames:
+                                widget.displayMode ==
+                                StationNameDisplayMode.japaneseEnglish,
+                          ))(
+                        _boarding!,
+                        _alighting!,
+                        boardingName,
+                        alightingName,
+                      )
+                    : (widget.mapBuilder ??
+                          (a, b, from, to) => buildStationGoogleMap(
+                            a,
+                            b,
+                            from,
+                            to,
+                            l10n: l10n,
+                          ))(
+                        _boarding!.points.single,
+                        _alighting!.points.single,
+                        boardingName,
+                        alightingName,
                       ),
-                      foregroundColor: colors.primary,
-                      side: BorderSide(color: colors.primary, width: 1.3),
-                      textStyle: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    icon: const Icon(Icons.refresh, size: 16),
-                    label: Text(strings(context).refreshMap),
-                  ),
-                ),
-                const SizedBox(height: 8),
-              ],
-              const SizedBox(height: 4),
-              Text(
-                strings(context).mapAttribution,
-                style: TextStyle(fontSize: 11, color: colors.onSurfaceVariant),
               ),
-            ],
+            ),
           ),
+          const SizedBox(height: 8),
+          Text(
+            strings(context).mapLegend,
+            style: TextStyle(
+              fontSize: 12,
+              height: 1.4,
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+          if (grouped) ...[
+            const SizedBox(height: 4),
+            Text(
+              strings(context).mapCandidates,
+              key: const ValueKey('history-station-map-candidates'),
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.4,
+                color: colors.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ] else if (_opening) ...[
+          SizedBox(
+            height: 220,
+            key: const ValueKey('history-station-map-loading'),
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    strings(context).mapLoading,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ] else ...[
+          if (_message != null) ...[
+            Text(
+              switch (_message!) {
+                _MapMessage.offline => l10n.mapOffline,
+                _MapMessage.unknownStations => l10n.mapStationsUnavailable,
+                _MapMessage.configUnavailable => l10n.mapConfigUnavailable,
+                _MapMessage.preparationFailed => l10n.mapPreparationFailed,
+              },
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.45,
+                color: colors.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+        ],
+        if (!_opening && !_visible && _message == _MapMessage.offline) ...[
+          const SizedBox(height: 8),
+          Center(
+            child: OutlinedButton.icon(
+              key: const ValueKey('history-station-map-refresh'),
+              onPressed: _open,
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(144, 40),
+                tapTargetSize: MaterialTapTargetSize.padded,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                foregroundColor: colors.primary,
+                side: BorderSide(color: colors.primary, width: 1.3),
+                textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              icon: const Icon(Icons.refresh, size: 16),
+              label: Text(strings(context).refreshMap),
+            ),
+          ),
+          const SizedBox(height: 8),
+        ],
+        const SizedBox(height: 4),
+        Text(
+          strings(context).mapAttribution,
+          style: TextStyle(fontSize: 11, color: colors.onSurfaceVariant),
         ),
       ],
     );

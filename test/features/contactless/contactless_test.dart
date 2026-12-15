@@ -284,6 +284,69 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  test('main search ignores station-only matches in all languages', () {
+    final line = all.lines.firstWhere((l) => l.name == '가고시마 본선');
+    for (final q in ['구루메', '久留米', 'Kurume', '니시무타']) {
+      expect(line.matches(q), isFalse, reason: q);
+    }
+    expect(all.search('가고시마', null), contains(line));
+  });
+  testWidgets(
+    'scope and empty state preserve query when searching nationwide',
+    (tester) async {
+      await _pump(tester, ContactlessPage(load: () async => all));
+      expect(find.text('노선명·철도회사명 검색'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), '구루메');
+      await tester.pumpAndSettle();
+      expect(find.text('검색 결과가 없어요'), findsOneWidget);
+      expect(find.text('노선명이나 철도회사 이름을 다시 확인해 주세요.'), findsOneWidget);
+      expect(find.byType(Card), findsNothing);
+      expect(find.text('전국에서 검색'), findsNothing);
+      expect(find.text('검색 지우기'), findsNothing);
+      expect(find.text('다른 역 검색'), findsNothing);
+      await tester.tap(find.text('간토'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), '가고시마 본선');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('전국에서 검색'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        '가고시마 본선',
+      );
+      expect(find.text('전국에서 검색'), findsNothing);
+      await tester.tap(find.byType(ContactlessBadge).first);
+      await tester.pumpAndSettle();
+      expect(find.text('49곳'), findsOneWidget);
+      final field = find.byKey(const ValueKey('contactless-station-search'));
+      await tester.scrollUntilVisible(
+        field,
+        220,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(field);
+      await tester.pumpAndSettle();
+      for (final q in ['구루메', '久留米', 'Kurume']) {
+        await tester.enterText(field, q);
+        await tester.pumpAndSettle();
+        expect(
+          find.byWidgetPredicate((w) => w is Text && w.data == '久留米'),
+          findsOneWidget,
+        );
+        expect(find.text('전용 단말 이용'), findsOneWidget);
+      }
+      await tester.enterText(field, '니시무타');
+      await tester.pumpAndSettle();
+      expect(find.text('대상 아님'), findsOneWidget);
+      expect(find.text('久留米'), findsNothing);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        '가고시마 본선',
+      );
+    },
+  );
   testWidgets('real nationwide first company is major and collapsed', (
     tester,
   ) async {
@@ -319,14 +382,20 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       await _pump(tester, ContactlessPage(load: () => Future.value(small)));
-      final rail = find.byKey(const ValueKey('contactless-region-rail'));
+      final rail = find.byKey(
+        const ValueKey('station-guide-region-background'),
+      );
       final companies = find.byKey(const ValueKey('contactless-companies'));
-      expect(tester.getSize(rail).width, 76);
-      expect(tester.getRect(rail).right, tester.getRect(companies).left);
+      expect(tester.getSize(rail).width, 390);
+      expect(
+        tester.getRect(rail).bottom,
+        lessThanOrEqualTo(tester.getTopLeft(find.text("도쿄메트로")).dy),
+      );
+      expect(tester.getSize(companies).width, 390);
       expect(find.text('어느 노선을 이용하나요?'), findsNothing);
       expect(find.byType(Card), findsNothing);
       final name = tester.widget<Text>(find.text('도쿄메트로'));
-      expect(name.style!.fontSize, 13);
+      expect(name.style!.fontSize, 16);
       expect(name.style!.fontWeight, FontWeight.w700);
       expect(find.byType(Divider), findsWidgets);
       await tester.tap(find.text('도쿄메트로'));
@@ -365,7 +434,9 @@ void main() {
       final last = find.byKey(ValueKey('line-${jr.last.id}'));
       final scrollable = find.descendant(
         of: find.byKey(const ValueKey('contactless-companies')),
-        matching: find.byType(Scrollable),
+        matching: find.byWidgetPredicate(
+          (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+        ),
       );
       await tester.scrollUntilVisible(
         last,
@@ -391,7 +462,7 @@ void main() {
     (const Size(844, 390), 1.0),
   ]) {
     testWidgets(
-      'left rail reaches final region independently size=${params.$1}',
+      'Horizontal filter reaches final region independently size=${params.$1}',
       (tester) async {
         tester.view.physicalSize = params.$1;
         tester.view.devicePixelRatio = 1;
@@ -404,16 +475,13 @@ void main() {
           scale: params.$2,
         );
         final railScrollable = find.descendant(
-          of: find.byKey(const ValueKey('contactless-region-rail')),
+          of: find.byKey(const ValueKey('station-guide-region-background')),
           matching: find.byType(Scrollable),
         );
         final companies = find.byKey(const ValueKey('contactless-companies'));
         final companyPosition = tester.getTopLeft(find.text('도쿄메트로'));
-        await tester.scrollUntilVisible(
-          find.byKey(const ValueKey('region-okinawa')),
-          180,
-          scrollable: railScrollable,
-        );
+        // A horizontal drag should not move the outer results viewport.
+        await tester.drag(railScrollable, const Offset(-2200, 0));
         await tester.pumpAndSettle();
         expect(tester.getTopLeft(find.text('도쿄메트로')), companyPosition);
         final last = find.byKey(const ValueKey('region-okinawa'));
@@ -426,7 +494,7 @@ void main() {
           ui.Tristate.isTrue,
         );
         expect(
-          find.descendant(of: companies, matching: find.text('일치하는 노선이 없어요.')),
+          find.descendant(of: companies, matching: find.text('검색 결과가 없어요')),
           findsOneWidget,
         );
         expect(tester.takeException(), isNull);
@@ -519,7 +587,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), '아무노선없음');
     await tester.pumpAndSettle();
-    expect(find.text('일치하는 노선이 없어요.'), findsOneWidget);
+    expect(find.text('검색 결과가 없어요'), findsOneWidget);
     expect(find.text('미지원'), findsNothing);
   });
   testWidgets(

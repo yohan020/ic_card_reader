@@ -87,7 +87,7 @@ void main() {
       expect(find.text('Tokyo'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('locker-place-shinagawa')));
       await tester.pumpAndSettle();
-      expect(find.text('品川'), findsOneWidget);
+      expect(find.text('品川'), findsNWidgets(2)); // Row and sheet title.
       expect(find.text('Shinagawa'), findsWidgets);
       expect(find.text('Coin Locker Miitsuketa'), findsOneWidget);
       expect(find.text('Coin Locker Shiori'), findsOneWidget);

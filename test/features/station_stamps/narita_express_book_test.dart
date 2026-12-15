@@ -25,9 +25,8 @@ void main() {
       'Preview': 'C:/Windows/Fonts/malgun.ttf',
       'PreviewLatin': 'C:/Windows/Fonts/arial.ttf',
       'PreviewJapanese': 'C:/Windows/Fonts/YuGothM.ttc',
-      if (Platform.environment['FLUTTER_ROOT'] case final String flutterRoot)
-        'MaterialIcons':
-            '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+      'MaterialIcons':
+          'C:/Users/yohan/Desktop/project/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     }.entries) {
       await (FontLoader(font.key)..addFont(
             Future.value(
@@ -161,7 +160,10 @@ void main() {
         scale: 2,
       ),
     );
-    await tester.tap(find.byKey(const ValueKey('stamp-book-tab-map')));
+    final tab = find.byKey(const ValueKey('stamp-book-tab-list'));
+    await tester.ensureVisible(tab);
+    await tester.pumpAndSettle();
+    await tester.tap(tab);
     await tester.pumpAndSettle();
     expect(find.text('Shared stops'), findsOneWidget);
     expect(find.text('Toward Shinjuku'), findsOneWidget);

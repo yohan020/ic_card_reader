@@ -965,50 +965,52 @@ class _StationScopeSheet extends StatelessWidget {
           color: colorScheme.surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 38,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: colorScheme.outlineVariant,
-                  borderRadius: BorderRadius.circular(99),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 38,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: colorScheme.outlineVariant,
+                    borderRadius: BorderRadius.circular(99),
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              reportText(
-                context,
-                isStationNameRequest ? '어느 역의 한글 표기인가요?' : '어느 역 정보인가요?',
+              const SizedBox(height: 20),
+              Text(
+                reportText(
+                  context,
+                  isStationNameRequest ? '어느 역의 한글 표기인가요?' : '어느 역 정보인가요?',
+                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
               ),
-              style: Theme.of(
-                context,
-              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 5),
-            Text(
-              reportText(
-                context,
-                isStationNameRequest
-                    ? '한글 표기를 추가할 역을 선택해 주세요.'
-                    : '표시되지 않거나 잘못된 역 정보를 선택해 주세요.',
+              const SizedBox(height: 5),
+              Text(
+                reportText(
+                  context,
+                  isStationNameRequest
+                      ? '한글 표기를 추가할 역을 선택해 주세요.'
+                      : '표시되지 않거나 잘못된 역 정보를 선택해 주세요.',
+                ),
+                style: TextStyle(color: colorScheme.onSurfaceVariant),
               ),
-              style: TextStyle(color: colorScheme.onSurfaceVariant),
-            ),
-            const SizedBox(height: 16),
-            for (final scope in StationIssueScope.values) ...[
-              _StationScopeOption(
-                scope: scope,
-                selected: selected == scope,
-                onTap: () => Navigator.pop(context, scope),
-              ),
-              if (scope != StationIssueScope.both) const SizedBox(height: 8),
+              const SizedBox(height: 16),
+              for (final scope in StationIssueScope.values) ...[
+                _StationScopeOption(
+                  scope: scope,
+                  selected: selected == scope,
+                  onTap: () => Navigator.pop(context, scope),
+                ),
+                if (scope != StationIssueScope.both) const SizedBox(height: 8),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );
@@ -1030,7 +1032,9 @@ class _StationScopeOption extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return Material(
-      color: selected ? AppColors.skySoft : colorScheme.surfaceContainerLow,
+      color: selected
+          ? AppColors.softSurface(context)
+          : AppColors.panel(context),
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: onTap,
@@ -1044,7 +1048,7 @@ class _StationScopeOption extends StatelessWidget {
                     ? Icons.compare_arrows_rounded
                     : Icons.train_outlined,
                 color: selected
-                    ? AppColors.skyDark
+                    ? AppColors.accent(context)
                     : colorScheme.onSurfaceVariant,
               ),
               const SizedBox(width: 12),
@@ -1052,13 +1056,18 @@ class _StationScopeOption extends StatelessWidget {
                 child: Text(
                   reportText(context, _stationIssueScopeLabel(scope)),
                   style: TextStyle(
-                    color: selected ? AppColors.skyDark : colorScheme.onSurface,
+                    color: selected
+                        ? AppColors.accent(context)
+                        : colorScheme.onSurface,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
               if (selected)
-                Icon(Icons.check_circle_rounded, color: AppColors.skyDark),
+                Icon(
+                  Icons.check_circle_rounded,
+                  color: AppColors.accent(context),
+                ),
             ],
           ),
         ),
@@ -1086,49 +1095,45 @@ class _TransactionTypeSheet extends StatelessWidget {
           color: colorScheme.surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 38,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: colorScheme.outlineVariant,
-                  borderRadius: BorderRadius.circular(99),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 38,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: colorScheme.outlineVariant,
+                    borderRadius: BorderRadius.circular(99),
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              reportText(context, '올바른 거래 유형을 선택해 주세요'),
-              style: Theme.of(
-                context,
-              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 5),
-            Text(
-              reportText(context, '목록에 없는 유형은 직접 입력할 수 있습니다.'),
-              style: TextStyle(color: colorScheme.onSurfaceVariant),
-            ),
-            const SizedBox(height: 16),
-            Flexible(
-              child: ListView.separated(
-                shrinkWrap: true,
-                itemCount: _suggestedTransactionTypes.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 8),
-                itemBuilder: (context, index) {
-                  final type = _suggestedTransactionTypes[index];
-                  return _TransactionTypeOption(
-                    type: type,
-                    selected: selected == type,
-                    onTap: () => Navigator.pop(context, type),
-                  );
-                },
+              const SizedBox(height: 20),
+              Text(
+                reportText(context, '올바른 거래 유형을 선택해 주세요'),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
               ),
-            ),
-          ],
+              const SizedBox(height: 5),
+              Text(
+                reportText(context, '목록에 없는 유형은 직접 입력할 수 있습니다.'),
+                style: TextStyle(color: colorScheme.onSurfaceVariant),
+              ),
+              const SizedBox(height: 16),
+              for (final type in _suggestedTransactionTypes) ...[
+                if (type != _suggestedTransactionTypes.first)
+                  const SizedBox(height: 8),
+                _TransactionTypeOption(
+                  type: type,
+                  selected: selected == type,
+                  onTap: () => Navigator.pop(context, type),
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );
@@ -1150,7 +1155,9 @@ class _TransactionTypeOption extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return Material(
-      color: selected ? AppColors.skySoft : colorScheme.surfaceContainerLow,
+      color: selected
+          ? AppColors.softSurface(context)
+          : AppColors.panel(context),
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: onTap,
@@ -1162,7 +1169,7 @@ class _TransactionTypeOption extends StatelessWidget {
               Icon(
                 _suggestedTransactionTypeIcon(type),
                 color: selected
-                    ? AppColors.skyDark
+                    ? AppColors.accent(context)
                     : colorScheme.onSurfaceVariant,
               ),
               const SizedBox(width: 12),
@@ -1170,13 +1177,18 @@ class _TransactionTypeOption extends StatelessWidget {
                 child: Text(
                   reportText(context, _suggestedTransactionTypeLabel(type)),
                   style: TextStyle(
-                    color: selected ? AppColors.skyDark : colorScheme.onSurface,
+                    color: selected
+                        ? AppColors.accent(context)
+                        : colorScheme.onSurface,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
               if (selected)
-                Icon(Icons.check_circle_rounded, color: AppColors.skyDark),
+                Icon(
+                  Icons.check_circle_rounded,
+                  color: AppColors.accent(context),
+                ),
             ],
           ),
         ),

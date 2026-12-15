@@ -4,7 +4,7 @@ import 'package:ic_card_reader/src/features/station_stamps/domain/station_stamp_
 import 'package:ic_card_reader/src/features/station_stamps/presentation/stamp_book_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'stamp_test_support.dart' show app, showStampBookDiagram;
+import 'stamp_test_support.dart' show app;
 
 const _coach = ValueKey('stamp-book-coach');
 const _action = ValueKey('stamp-book-coach-action');
@@ -85,11 +85,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('stamp-book-tab-map')));
     await tester.pumpAndSettle();
     expect(find.byKey(_coach), findsNothing);
-    expect(
-      find.byKey(const ValueKey('stamp-book-station-list')),
-      findsOneWidget,
-    );
-    await showStampBookDiagram(tester);
+    expect(find.byKey(const ValueKey('stamp-book-station-list')), findsNothing);
     expect(find.byKey(const ValueKey('stamp-book-map-0')), findsOneWidget);
     expect(session.collected, isEmpty);
 

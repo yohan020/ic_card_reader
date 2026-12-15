@@ -307,7 +307,7 @@ void main() {
             });
           }
           await tester.ensureVisible(toggle);
-          await tester.tap(toggle);
+          await tester.tap(find.byTooltip('닫기'));
           await tester.pumpAndSettle();
           expect(find.text('코인락커 시오리'), findsNothing);
           await tester.enterText(find.byType(TextField), '없는역');

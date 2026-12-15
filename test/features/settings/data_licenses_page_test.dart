@@ -102,7 +102,13 @@ void main() {
             });
             await tester.pumpAndSettle();
             final entry = find.byKey(const ValueKey('data-licenses-entry'));
-            await tester.ensureVisible(entry);
+            // With large type, the app-info group can be outside the ListView
+            // cache. Scroll until it is built before looking up its context.
+            await tester.scrollUntilVisible(
+              entry,
+              160,
+              scrollable: find.byType(Scrollable).first,
+            );
             await tester.pumpAndSettle();
             final context = tester.element(entry),
                 l10n = strings(tester.element(entry));
@@ -126,6 +132,8 @@ void main() {
               }
             }
             expect(tester.takeException(), isNull);
+            final settingsRow = tester.getRect(entry);
+            final surface = Theme.of(context).colorScheme.surface;
             await tester.tap(entry);
             await tester.pumpAndSettle();
             expect(find.byType(DataLicensesPage), findsOneWidget);
@@ -136,6 +144,19 @@ void main() {
               '3.2.1 (99)',
             );
             expect(find.byType(ListTile), findsNWidgets(3));
+            expect(
+              tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor,
+              surface,
+            );
+            expect(
+              tester.widget<AppBar>(find.byType(AppBar)).backgroundColor,
+              surface,
+            );
+            for (final row in find.byType(ListTile).evaluate()) {
+              final rect = tester.getRect(find.byWidget(row.widget));
+              expect(rect.left, settingsRow.left);
+              expect(rect.right, settingsRow.right);
+            }
             for (final tile in tester.widgetList<ListTile>(
               find.byType(ListTile),
             )) {
@@ -170,12 +191,45 @@ void main() {
               await tester.tap(link);
               await tester.pumpAndSettle();
               expect(find.byType(type), findsOneWidget);
+              if (type == PassDataSourcesPage) {
+                final passes = find.byType(ListTile);
+                expect(passes, findsNWidgets(17));
+                expect(tester.getRect(passes.first).left, settingsRow.left);
+                await tester.ensureVisible(passes.first);
+                await tester.pumpAndSettle();
+                await tester.tap(passes.first);
+                await tester.pumpAndSettle();
+                expect(find.byType(SelectionArea), findsOneWidget);
+                expect(find.byType(SelectableText), findsWidgets);
+                expect(
+                  tester.widget<AppBar>(find.byType(AppBar)).backgroundColor,
+                  surface,
+                );
+                await tester.binding.handlePopRoute();
+                await tester.pumpAndSettle();
+              }
               if (type == LicensePage) {
+                final theme = Theme.of(
+                  tester.element(find.byType(LicensePage)),
+                );
+                expect(theme.cardColor, surface);
+                expect(theme.appBarTheme.backgroundColor, surface);
                 expect(
                   tester
                       .widget<LicensePage>(find.byType(LicensePage))
                       .applicationVersion,
                   '3.2.1 (99)',
+                );
+              } else {
+                expect(
+                  tester
+                      .widget<Scaffold>(find.byType(Scaffold))
+                      .backgroundColor,
+                  surface,
+                );
+                expect(
+                  tester.widget<AppBar>(find.byType(AppBar)).backgroundColor,
+                  surface,
                 );
               }
               expect(tester.takeException(), isNull);

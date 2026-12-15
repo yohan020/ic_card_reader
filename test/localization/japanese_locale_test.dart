@@ -239,6 +239,7 @@ void main() {
       await _tap(tester, find.byKey(const ValueKey('locker-toggle-tokyo')));
       expect(find.text('コインロッカーのしおり'), findsOneWidget);
       expect(find.text('JR東京駅'), findsOneWidget);
+      await _tap(tester, find.byTooltip('閉じる'));
       await tester.pumpWidget(_app(StationMapPage(load: () async => maps)));
       await tester.pumpAndSettle();
       await _tap(tester, find.byKey(const ValueKey('station-map-help')));

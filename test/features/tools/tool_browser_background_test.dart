@@ -51,61 +51,27 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        final canvas = dark ? const Color(0xFF10171C) : const Color(0xFFF1F6FA);
-        final rail = dark ? const Color(0xFF182229) : Colors.white;
+        final surface = dark ? const Color(0xFF182229) : Colors.white;
         expect(
           tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor,
-          canvas,
+          surface,
         );
-        if (kind == 'contactless') {
-          expect(
-            tester
-                .widget<Material>(
-                  find.byKey(const ValueKey('contactless-region-rail')),
-                )
-                .color,
-            rail,
-          );
-        } else {
-          final key = const ValueKey('station-guide-region-background');
-          await tester.ensureVisible(find.byKey(key));
-          expect(tester.widget<ColoredBox>(find.byKey(key)).color, rail);
-        }
+        expect(
+          tester.widget<AppBar>(find.byType(AppBar)).backgroundColor,
+          surface,
+        );
+        final filter = find.byKey(
+          const ValueKey('station-guide-region-background'),
+        );
+        expect(tester.widget<ColoredBox>(filter).color, surface);
+        final rect = tester.getRect(filter);
+        expect(rect.width, tester.getSize(find.byType(Scaffold)).width);
+        expect(rect.height, greaterThanOrEqualTo(48));
+        expect(
+          rect.top,
+          greaterThan(tester.getBottomLeft(find.byType(TextField)).dy),
+        );
         expect(tester.takeException(), isNull);
-        // A shared color alone is insufficient: the rail must reach the
-        // viewport edge/bottom rather than form an inset white rectangle.
-        final regionFinder = find.byKey(
-          ValueKey(
-            kind == 'contactless'
-                ? 'contactless-region-rail'
-                : 'station-guide-region-background',
-          ),
-        );
-        final railRect = tester.getRect(regionFinder);
-        {
-          final appBar = tester.widget<AppBar>(find.byType(AppBar));
-          expect(
-            appBar.backgroundColor ??
-                Theme.of(
-                  tester.element(find.byType(AppBar)),
-                ).appBarTheme.backgroundColor,
-            dark ? const Color(0xFF10171C) : AppColors.canvas,
-          );
-        }
-        final pageRect = tester.getRect(find.byType(Scaffold));
-        expect(railRect.left, pageRect.left);
-        expect(railRect.width, 76);
-        expect(railRect.bottom, pageRect.bottom);
-        final clip = find.ancestor(
-          of: regionFinder,
-          matching: find.byType(ClipRRect),
-        );
-        if (kind != 'contactless') {
-          expect(
-            tester.widget<ClipRRect>(clip.first).borderRadius,
-            const BorderRadius.only(topRight: Radius.circular(17)),
-          );
-        }
       });
     }
   }

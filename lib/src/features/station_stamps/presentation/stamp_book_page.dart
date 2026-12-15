@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../pass_comparison/presentation/pass_name_scope.dart';
@@ -14,6 +13,11 @@ import 'yamanote_stamp_map.dart';
 import 'stamp_book_seal.dart';
 export 'stamp_book_seal.dart' show StampBookSeal;
 export 'stamp_book_home_card.dart' show StampBookHomeCard;
+part 'stamp_book_summary.dart';
+part 'stamp_book_record.dart';
+part 'stamp_book_detail.dart';
+part 'stamp_book_gallery.dart';
+part 'stamp_book_result.dart';
 
 /// Curated illustrated book, available from Home.
 class StampBookPage extends StatefulWidget {
@@ -40,8 +44,7 @@ class _StampBookPageState extends State<StampBookPage> {
   final _collectAnchor = GlobalKey();
   final _browseAnchor = GlobalKey();
   StampBookCoachStep? _coachStep;
-  bool _collectionExpanded = false;
-  final _expandedStampRegions = <String?>{};
+  bool? _collectionExpanded;
   StationStampSession get session => widget.session;
   Set<String> get candidates => widget.candidates;
   // The developer preview exercises the guided flow without importing a scan.
@@ -96,74 +99,15 @@ class _StampBookPageState extends State<StampBookPage> {
         builder: (context, _) {
           final c = StampBookColors(context);
           final collected = session.collected;
-          final count = stampBookCollectedCount(session);
           final collectedLines = stampBookLines
               .where((line) => session.countFor(line) > 0)
               .toList();
           final fresh = candidates
               .intersection(stampBookStationIds)
               .difference(collected);
-          final stampsByRegion = <String?, List<StampStation>>{};
-          for (final station in stampBookStations) {
-            if (!collected.contains(station.id)) continue;
-            final region = stampBookRegionByStationId[station.id];
-            final bucket = _bookStampRegions.containsKey(region)
-                ? region
-                : null;
-            (stampsByRegion[bucket] ??= []).add(station);
-          }
+          final expanded = _collectionExpanded ?? collectedLines.isNotEmpty;
           final header = <Widget>[
-            _Paper(
-              child: IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(
-                      child: Align(
-                        key: const ValueKey('stamp-summary-collected'),
-                        alignment: Alignment.centerLeft,
-                        child: _metric(
-                          context,
-                          localized(
-                            context,
-                            '모은 역',
-                            'Collected stations',
-                            '集めた駅',
-                          ),
-                          session.ready ? '$count' : '—',
-                        ),
-                      ),
-                    ),
-                    VerticalDivider(
-                      key: const ValueKey('stamp-summary-divider'),
-                      width: 32,
-                      thickness: 1,
-                      indent: 4,
-                      endIndent: 4,
-                      color: c.line,
-                    ),
-                    Expanded(
-                      child: Align(
-                        key: const ValueKey('stamp-summary-completed'),
-                        alignment: Alignment.centerLeft,
-                        child: _metric(
-                          context,
-                          localized(
-                            context,
-                            '완료 노선',
-                            'Completed lines',
-                            '達成した路線',
-                          ),
-                          session.ready
-                              ? '${stampBookCompletedCount(session)}'
-                              : '—',
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            _BookSummary(session),
             const SizedBox(height: 12),
             KeyedSubtree(
               key: _collectAnchor,
@@ -171,32 +115,72 @@ class _StampBookPageState extends State<StampBookPage> {
                 key: const ValueKey('stamp-book-collect'),
                 onPressed: !hasScan || !session.ready || fresh.isEmpty
                     ? null
-                    : () {
-                        final added = session.collect(fresh);
-                        if (_coachStep == StampBookCoachStep.collect) {
+                    : () async {
+                        final added = await _collectAndShowResult(
+                          context,
+                          session,
+                          fresh,
+                        );
+                        if (added &&
+                            mounted &&
+                            _coachStep == StampBookCoachStep.collect) {
                           _nextCoachStep();
                         }
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              localized(
-                                context,
-                                '$added개 역을 새롭게 수집했어요.',
-                                '$added new stations collected.',
-                                '新たに$added駅を集めました。',
-                              ),
+                      },
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(48, 52),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                icon: const Icon(Icons.approval_outlined, size: 21),
+                label: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        localized(
+                          context,
+                          '현재 스캔에서 수집',
+                          'Collect from current scan',
+                          '今回の読み取りから集める',
+                        ),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    if (hasScan && session.ready && fresh.isNotEmpty) ...[
+                      const SizedBox(width: 8),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: c.onTeal,
+                          borderRadius: BorderRadius.circular(9),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          child: Text(
+                            localized(
+                              context,
+                              '${fresh.length}개',
+                              '${fresh.length}',
+                              '${fresh.length}駅',
+                            ),
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: c.teal,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
-                        );
-                      },
-                icon: const Icon(Icons.add_task_rounded, size: 20),
-                label: Text(
-                  localized(
-                    context,
-                    '현재 스캔에서 수집',
-                    'Collect from current scan',
-                    '今回の読み取りから集める',
-                  ),
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
             ),
@@ -218,7 +202,20 @@ class _StampBookPageState extends State<StampBookPage> {
                 ),
               ),
             _CollectionStatus(session: session),
-            const SizedBox(height: 16),
+            if (session.ready) ...[
+              const SizedBox(height: 14),
+              _BookRecord(
+                stations: _orderedStamps(session).take(4).toList(),
+                onViewAll: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) => _StampGallery(session: session),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 5),
+            ],
+          ];
+          final lines = <Widget>[
             _BookDisclosureHeading(
               key: const ValueKey('stamp-book-collection-toggle'),
               title: localized(
@@ -227,17 +224,29 @@ class _StampBookPageState extends State<StampBookPage> {
                 'Your line collection',
                 '収集中の路線',
               ),
-              expanded: _collectionExpanded,
-              onTap: () =>
-                  setState(() => _collectionExpanded = !_collectionExpanded),
+              count: collectedLines.length,
+              expanded: expanded,
+              onTap: () => setState(() => _collectionExpanded = !expanded),
             ),
-            if (_collectionExpanded)
-              for (final line in collectedLines)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: _BookLineCard(session: session, line: line),
+            if (expanded && collectedLines.isNotEmpty)
+              _Paper(
+                padding: EdgeInsets.zero,
+                child: Column(
+                  children: [
+                    for (final line in collectedLines) ...[
+                      if (line != collectedLines.first)
+                        Divider(
+                          height: 1,
+                          indent: 14,
+                          endIndent: 14,
+                          color: c.line,
+                        ),
+                      _ProgressLine(session: session, line: line),
+                    ],
+                  ],
                 ),
-            if (_collectionExpanded && session.ready && collectedLines.isEmpty)
+              ),
+            if (expanded && session.ready && collectedLines.isEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 4, bottom: 8),
                 child: Text(
@@ -250,83 +259,45 @@ class _StampBookPageState extends State<StampBookPage> {
                   style: TextStyle(color: c.muted, fontSize: 14),
                 ),
               ),
-            const SizedBox(height: 12),
-            _Paper(
+            const SizedBox(height: 14),
+            KeyedSubtree(
               key: _browseAnchor,
-              padding: EdgeInsets.zero,
-              color: c.ticketStub,
-              child: InkWell(
+              child: OutlinedButton(
                 key: const ValueKey('stamp-book-browse'),
-                borderRadius: BorderRadius.circular(14),
-                onTap: () => _openBrowse(context),
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              localized(
-                                context,
-                                '전체 노선 둘러보기',
-                                'Browse all lines',
-                                'すべての路線を探す',
-                              ),
-                              style: const TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            const SizedBox(height: 5),
-                            Text(
-                              localized(
-                                context,
-                                '지역·회사별로 노선을 찾아보세요.',
-                                'Find lines by region and operator.',
-                                '地域・事業者別に路線を探せます。',
-                              ),
-                              style: TextStyle(fontSize: 12, color: c.muted),
-                            ),
-                          ],
+                onPressed: () => _openBrowse(context),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: c.teal,
+                  iconColor: c.teal,
+                  textStyle: Theme.of(context).textTheme.labelLarge,
+                  minimumSize: const Size(48, 50),
+                  side: BorderSide(color: c.ticketOutline),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(13),
+                  ),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.map_outlined, size: 21),
+                    const SizedBox(width: 9),
+                    Flexible(
+                      child: Text(
+                        localized(
+                          context,
+                          '전체 노선 둘러보기',
+                          'Browse all lines',
+                          'すべての路線を探す',
                         ),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
-                      const SizedBox(width: 8),
-                      Icon(Icons.chevron_right_rounded, color: c.teal),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(width: 8),
+                    const Icon(Icons.chevron_right_rounded, size: 19),
+                  ],
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Text(
-                localized(
-                  context,
-                  '수첩에 등록된 노선의 역을 수집할 수 있어요.',
-                  'Collect stations on the lines included in this book.',
-                  'スタンプ帳に掲載されている路線の駅を集めましょう。',
-                ),
-                style: TextStyle(fontSize: 12, color: c.muted),
-              ),
-            ),
-            _heading(
-              context,
-              localized(context, '수집한 스탬프', 'Collected stamps', '集めたスタンプ'),
-            ),
-            if (stampsByRegion.isEmpty)
-              _Paper(
-                child: Text(
-                  localized(
-                    context,
-                    '첫 역 스탬프를 모아 여행 수첩을 채워보세요.',
-                    'Collect your first station to start your travel book.',
-                    '最初の駅を集めて、旅の記録を始めましょう。',
-                  ),
-                  style: TextStyle(color: c.muted, height: 1.6),
-                ),
-              ),
           ];
           final page = Scaffold(
             key: const ValueKey('stamp-book-page'),
@@ -338,86 +309,21 @@ class _StampBookPageState extends State<StampBookPage> {
                 _help(
                   context,
                   onReplay: widget.enableTutorial
-                      ? () => setState(
-                          () => _coachStep = StampBookCoachStep.collect,
-                        )
+                      ? () => setState(() {
+                          _coachStep = StampBookCoachStep.collect;
+                        })
                       : null,
                 ),
               ],
             ),
             body: SafeArea(
               top: false,
-              child: CustomScrollView(
-                scrollCacheExtent: _coachStep == null
-                    ? null
-                    : const ScrollCacheExtent.pixels(800),
-                slivers: [
-                  SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-                    sliver: SliverMainAxisGroup(
-                      slivers: [
-                        SliverList.list(children: header),
-                        for (final MapEntry(key: region, value: names)
-                            in _bookStampRegions.entries)
-                          if (stampsByRegion[region] case final stamps?)
-                            SliverMainAxisGroup(
-                              key: ValueKey(region),
-                              slivers: [
-                                SliverPadding(
-                                  padding: EdgeInsets.only(
-                                    bottom:
-                                        _expandedStampRegions.contains(region)
-                                        ? 0
-                                        : 8,
-                                  ),
-                                  sliver: SliverToBoxAdapter(
-                                    child: _BookStampRegionHeading(
-                                      key: ValueKey(
-                                        'stamp-book-region-${region ?? 'other'}',
-                                      ),
-                                      title: localized(
-                                        context,
-                                        names.$1,
-                                        names.$2,
-                                        stampBookRegionJapanese(region),
-                                      ),
-                                      count: localized(
-                                        context,
-                                        '${stamps.length}개',
-                                        stamps.length == 1
-                                            ? '1 stamp'
-                                            : '${stamps.length} stamps',
-                                        '${stamps.length}個',
-                                      ),
-                                      expanded: _expandedStampRegions.contains(
-                                        region,
-                                      ),
-                                      onTap: () => setState(() {
-                                        if (!_expandedStampRegions.remove(
-                                          region,
-                                        )) {
-                                          _expandedStampRegions.add(region);
-                                        }
-                                      }),
-                                    ),
-                                  ),
-                                ),
-                                if (_expandedStampRegions.contains(region))
-                                  SliverPadding(
-                                    padding: const EdgeInsets.only(
-                                      top: 14,
-                                      bottom: 16,
-                                    ),
-                                    sliver: _CollectedStampRows(
-                                      stations: stamps,
-                                    ),
-                                  ),
-                              ],
-                            ),
-                      ],
-                    ),
-                  ),
-                ],
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [...header, ...lines],
+                ),
               ),
             ),
           );
@@ -487,12 +393,17 @@ class _CollectedStampRows extends StatelessWidget {
                 for (var index = start; index < end; index++)
                   SizedBox(
                     width: sealWidth,
-                    child: StampBookSeal.station(
-                      key: ValueKey(
-                        'stamp-book-collected-${stations[index].id}',
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () =>
+                          _showStationPrint(context, stations[index], true),
+                      child: StampBookSeal.station(
+                        key: ValueKey(
+                          'stamp-book-collected-${stations[index].id}',
+                        ),
+                        station: stations[index],
+                        collected: true,
                       ),
-                      station: stations[index],
-                      collected: true,
                     ),
                   ),
               ],
@@ -522,7 +433,9 @@ class _StampBookBrowsePageState extends State<StampBookBrowsePage> {
   final _search = TextEditingController();
   final _companyAnchor = GlobalKey();
   final _exampleAnchor = GlobalKey();
-  final _expandedOperators = <String>{};
+  late final _expandedOperators = <String>{
+    if (!widget.continueTutorial) yamanoteStampLine.operator,
+  };
   String? _selectedRegion;
   late bool _continueTutorial = widget.continueTutorial;
 
@@ -611,171 +524,167 @@ class _StampBookBrowsePageState extends State<StampBookBrowsePage> {
           ),
           body: SafeArea(
             top: false,
-            child: ListView(
-              scrollCacheExtent: coachCompany || coachExample
-                  ? const ScrollCacheExtent.pixels(500)
-                  : null,
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-              children: [
-                TextField(
-                  key: const ValueKey('stamp-book-search'),
-                  controller: _search,
-                  style: const TextStyle(fontSize: 14),
-                  onChanged: (query) => setState(() {
-                    if (query.trim().isNotEmpty) {
-                      _expandedOperators.addAll(
-                        stampBookLines
-                            .where(_matches)
-                            .map((line) => line.operator),
-                      );
-                    }
-                  }),
-                  decoration: InputDecoration(
-                    labelText: localized(
-                      context,
-                      '노선·회사·역 이름 검색',
-                      'Search lines, operators, stations',
-                      '路線・事業者・駅を検索',
-                    ),
-                    prefixIcon: const Icon(Icons.search_rounded),
-                    suffixIcon: _search.text.isEmpty
-                        ? null
-                        : IconButton(
-                            tooltip: localized(
-                              context,
-                              '검색어 지우기',
-                              'Clear search',
-                              '検索をクリア',
-                            ),
-                            onPressed: () => setState(_search.clear),
-                            icon: const Icon(Icons.close_rounded),
-                          ),
-                    filled: true,
-                    fillColor: c.paper,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: c.line),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: c.line),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final choice in [null, ...availableRegions])
-                      ChoiceChip(
-                        key: ValueKey('stamp-book-region-${choice ?? 'all'}'),
-                        label: Text(
-                          localized(
-                            context,
-                            choice == null
-                                ? '전체'
-                                : (_bookStampRegions[choice]?.$1 ?? choice),
-                            choice == null
-                                ? 'All'
-                                : (_bookStampRegions[choice]?.$2 ?? choice),
-                            choice == null
-                                ? 'すべて'
-                                : stampBookRegionJapanese(choice),
-                          ),
-                        ),
-                        selected: region == choice,
-                        onSelected: (_) =>
-                            setState(() => _selectedRegion = choice),
-                        selectedColor: c.teal,
-                        backgroundColor: c.background,
-                        checkmarkColor: c.onTeal,
-                        labelStyle: TextStyle(
-                          color: region == choice ? c.onTeal : c.ink,
-                        ),
-                        side: BorderSide(color: c.ticketOutline),
-                        materialTapTargetSize: MaterialTapTargetSize.padded,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 8,
-                        ),
-                      ),
-                  ],
-                ),
-                _heading(
-                  context,
-                  localized(context, '회사별 노선', 'Lines by operator', '事業者別の路線'),
-                ),
-                for (final MapEntry(key: operator, value: lines)
-                    in companies.entries) ...[
-                  KeyedSubtree(
-                    key: operator == jrEast
-                        ? _companyAnchor
-                        : ValueKey('stamp-book-operator-$operator'),
-                    child: _BookDisclosureHeading(
-                      key: ValueKey(
-                        operator == jrEast
-                            ? 'stamp-book-company-toggle'
-                            : 'stamp-book-company-$operator',
-                      ),
-                      title: localized(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  TextField(
+                    key: const ValueKey('stamp-book-search'),
+                    controller: _search,
+                    style: const TextStyle(fontSize: 14),
+                    onChanged: (query) => setState(() {
+                      if (query.trim().isNotEmpty) {
+                        _expandedOperators.addAll(
+                          stampBookLines
+                              .where(_matches)
+                              .map((line) => line.operator),
+                        );
+                      }
+                    }),
+                    decoration: InputDecoration(
+                      labelText: localized(
                         context,
-                        stampBookOperatorKorean(lines.first),
-                        lines.first.operatorEnglish,
-                        stampBookOperatorJapanese(lines.first),
+                        '노선·회사·역 이름 검색',
+                        'Search lines, operators, stations',
+                        '路線・事業者・駅を検索',
                       ),
-                      expanded: _expandedOperators.contains(operator),
-                      onTap: () => _toggleCompany(operator),
+                      prefixIcon: const Icon(Icons.search_rounded),
+                      suffixIcon: _search.text.isEmpty
+                          ? null
+                          : IconButton(
+                              tooltip: localized(
+                                context,
+                                '검색어 지우기',
+                                'Clear search',
+                                '検索をクリア',
+                              ),
+                              onPressed: () => setState(_search.clear),
+                              icon: const Icon(Icons.close_rounded),
+                            ),
+                      filled: true,
+                      fillColor: c.paper,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: c.line),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: c.line),
+                      ),
                     ),
                   ),
-                  if (_expandedOperators.contains(operator))
-                    ListenableBuilder(
-                      listenable: widget.session,
-                      builder: (context, _) => Column(
+                  const SizedBox(height: 12),
+                  _RegionChoices(
+                    regions: availableRegions,
+                    selected: region,
+                    onChanged: (choice) =>
+                        setState(() => _selectedRegion = choice),
+                  ),
+                  const SizedBox(height: 18),
+                  Wrap(
+                    spacing: 8,
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        localized(
+                          context,
+                          '회사별 노선',
+                          'Lines by operator',
+                          '事業者別の路線',
+                        ),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        _lineCountLabel(context, matches.length),
+                        style: TextStyle(color: c.muted, fontSize: 13),
+                      ),
+                    ],
+                  ),
+                  for (final MapEntry(key: operator, value: lines)
+                      in companies.entries) ...[
+                    const SizedBox(height: 10),
+                    _Paper(
+                      padding: const EdgeInsets.symmetric(horizontal: 13),
+                      child: Column(
                         children: [
-                          for (final line in lines)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 8),
-                              child: _BookLineCard(
-                                key: line.id == yamanoteStampLine.id
-                                    ? _exampleAnchor
-                                    : null,
-                                session: widget.session,
-                                line: line,
-                                showOperator: false,
-                                takeTutorial: line.id == yamanoteStampLine.id
-                                    ? _takeTutorial
-                                    : null,
+                          KeyedSubtree(
+                            key: operator == jrEast
+                                ? _companyAnchor
+                                : ValueKey('stamp-book-operator-$operator'),
+                            child: _BookDisclosureHeading(
+                              key: ValueKey(
+                                operator == jrEast
+                                    ? 'stamp-book-company-toggle'
+                                    : 'stamp-book-company-$operator',
+                              ),
+                              trailing: _lineCountLabel(context, lines.length),
+                              title: localized(
+                                context,
+                                stampBookOperatorKorean(lines.first),
+                                lines.first.operatorEnglish,
+                                stampBookOperatorJapanese(lines.first),
+                              ),
+                              expanded: _expandedOperators.contains(operator),
+                              onTap: () => _toggleCompany(operator),
+                            ),
+                          ),
+                          if (_expandedOperators.contains(operator))
+                            ListenableBuilder(
+                              listenable: widget.session,
+                              builder: (context, _) => Column(
+                                children: [
+                                  for (final line in lines) ...[
+                                    Divider(height: 1, color: c.line),
+                                    _ProgressLine(
+                                      key: line.id == yamanoteStampLine.id
+                                          ? _exampleAnchor
+                                          : null,
+                                      session: widget.session,
+                                      line: line,
+                                      insideCompany: true,
+                                      takeTutorial:
+                                          line.id == yamanoteStampLine.id
+                                          ? _takeTutorial
+                                          : null,
+                                    ),
+                                  ],
+                                ],
                               ),
                             ),
                         ],
                       ),
                     ),
-                ],
-                if (companies.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 24),
-                    child: Text(
-                      localized(
-                        context,
-                        '검색 결과가 없어요.',
-                        'No matching lines.',
-                        '該当する路線がありません。',
+                  ],
+                  if (companies.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 24),
+                      child: Text(
+                        localized(
+                          context,
+                          '검색 결과가 없어요.',
+                          'No matching lines.',
+                          '該当する路線がありません。',
+                        ),
+                        style: TextStyle(color: c.muted, fontSize: 14),
                       ),
-                      style: TextStyle(color: c.muted, fontSize: 14),
                     ),
+                  const SizedBox(height: 16),
+                  Text(
+                    localized(
+                      context,
+                      '같은 운영사의 공통역은 도장과 수집 기록을 공유해요.',
+                      'Lines from the same operator share stamps and collection records for common stations.',
+                      '同じ事業者の路線では、共通する駅のスタンプと収集記録を共有します。',
+                    ),
+                    style: TextStyle(color: c.muted, fontSize: 12, height: 1.6),
                   ),
-                const SizedBox(height: 16),
-                Text(
-                  localized(
-                    context,
-                    '같은 운영사의 공통역은 도장과 수집 기록을 공유해요.',
-                    'Lines from the same operator share stamps and collection records for common stations.',
-                    '同じ事業者の路線では、共通する駅のスタンプと収集記録を共有します。',
-                  ),
-                  style: TextStyle(color: c.muted, fontSize: 12, height: 1.6),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         );
@@ -803,102 +712,18 @@ class _StampBookBrowsePageState extends State<StampBookBrowsePage> {
   );
 }
 
-class _BookStampRegionHeading extends StatelessWidget {
-  const _BookStampRegionHeading({
-    required this.title,
-    required this.count,
-    required this.expanded,
-    required this.onTap,
-    super.key,
-  });
-
-  final String title;
-  final String count;
-  final bool expanded;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = StampBookColors(context);
-    final tint = c.stamp;
-    final surface = expanded
-        ? Color.alphaBlend(tint.withValues(alpha: .10), c.paper)
-        : c.paper;
-    // A slightly deeper ink preserves contrast over the expanded badge.
-    final countInk = c.dark ? tint : Color.lerp(tint, c.ink, .16)!;
-    return Semantics(
-      expanded: expanded,
-      child: TextButton(
-        style: TextButton.styleFrom(
-          foregroundColor: c.ink,
-          backgroundColor: surface,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-          minimumSize: const Size(48, 48),
-          visualDensity: VisualDensity.standard,
-          side: BorderSide(
-            color: expanded
-                ? Color.alphaBlend(tint.withValues(alpha: .30), c.line)
-                : c.line,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-        ),
-        onPressed: onTap,
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: Color.alphaBlend(tint.withValues(alpha: .075), surface),
-                borderRadius: BorderRadius.circular(24),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                child: Text(
-                  count,
-                  style: TextStyle(
-                    color: countInk,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            ExcludeSemantics(
-              child: Icon(
-                expanded
-                    ? Icons.expand_less_rounded
-                    : Icons.expand_more_rounded,
-                size: 20,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// A text-only disclosure, without the large company card surface.
 class _BookDisclosureHeading extends StatelessWidget {
+  final int? count;
   const _BookDisclosureHeading({
+    this.count,
+    this.trailing,
     required this.title,
     required this.expanded,
     required this.onTap,
     super.key,
   });
   final String title;
+  final String? trailing;
   final bool expanded;
   final VoidCallback onTap;
 
@@ -918,11 +743,25 @@ class _BookDisclosureHeading extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              title,
-              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+              count == null || count == 0 ? title : '$title $count',
+              style: TextStyle(
+                fontSize: count == null ? 14 : 16,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
-          const SizedBox(width: 12),
+          if (trailing != null) ...[
+            const SizedBox(width: 6),
+            Text(
+              trailing!,
+              textAlign: TextAlign.end,
+              style: TextStyle(
+                color: StampBookColors(context).muted,
+                fontSize: 13,
+              ),
+            ),
+          ],
+          const SizedBox(width: 8),
           ExcludeSemantics(
             child: Icon(
               expanded ? Icons.expand_less_rounded : Icons.expand_more_rounded,
@@ -933,95 +772,6 @@ class _BookDisclosureHeading extends StatelessWidget {
       ),
     ),
   );
-}
-
-class _BookLineCard extends StatelessWidget {
-  const _BookLineCard({
-    required this.session,
-    required this.line,
-    this.showOperator = true,
-    this.takeTutorial,
-    super.key,
-  });
-  final StationStampSession session;
-  final StampLine line;
-  final bool showOperator;
-  final bool Function()? takeTutorial;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = StampBookColors(context);
-    final count = session.countFor(line), total = line.stations.length;
-    return _Paper(
-      padding: EdgeInsets.zero,
-      child: InkWell(
-        key: ValueKey(switch (line.id) {
-          'yamanote' => 'stamp-book-yamanote',
-          'service:jr-east:chuo-sobu-local' => 'stamp-book-chuo-sobu',
-          _ => 'stamp-book-line-${line.id}',
-        }),
-        borderRadius: BorderRadius.circular(14),
-        onTap: () => _openBookLine(
-          context,
-          session,
-          line,
-          showTutorial: takeTutorial?.call() ?? false,
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      localized(
-                        context,
-                        stampBookLineKorean(line),
-                        stampBookLineEnglish(line),
-                        line.japanese,
-                      ),
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Icon(Icons.chevron_right_rounded, color: c.teal),
-                ],
-              ),
-              const SizedBox(height: 6),
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                spacing: 12,
-                runSpacing: 4,
-                children: [
-                  if (showOperator)
-                    Text(
-                      localized(
-                        context,
-                        stampBookOperatorKorean(line),
-                        line.operatorEnglish,
-                        stampBookOperatorJapanese(line),
-                      ),
-                      style: TextStyle(color: c.muted, fontSize: 12),
-                    ),
-                  Text(
-                    '$count / $total',
-                    style: TextStyle(color: c.muted, fontSize: 12),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 9),
-              _bar(context, count / total),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 void _openBookLine(
@@ -1071,16 +821,19 @@ class StampBookLinePage extends StatefulWidget {
 class _StampBookLinePageState extends State<StampBookLinePage> {
   final _mapAnchor = GlobalKey();
   late bool _showTutorial = widget.showTutorial;
-  bool _map = false;
-  bool _stationList = true;
+  bool _mapOpened = false;
+  _BookView _view = _BookView.stamps;
   int _selected = 0;
   int _mapRevision = 0;
   bool _fitWholeRoute = true;
   final _transform = TransformationController();
 
-  void _selectView(bool map) => setState(() {
-    _map = map;
-    if (map) _showTutorial = false;
+  void _selectView(_BookView view) => setState(() {
+    _view = view;
+    if (view == _BookView.map) {
+      _mapOpened = true;
+      _showTutorial = false;
+    }
   });
 
   void _selectDiagramStation(int index, StampBookDiagramKind diagram) {
@@ -1184,6 +937,10 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
             _ => null,
           };
           final total = stations.length;
+          final routeColor = diagram == StampBookDiagramKind.jrKansaiAirport
+              ? c.jrKansaiRapid
+              : diagram.color;
+          final collected = session.collected;
           final count = session.countFor(line),
               mode = PassNameScope.of(context);
           final names = stations.map((s) => stampStationName(s, mode)).toList();
@@ -1208,207 +965,86 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
             ),
             body: SafeArea(
               top: false,
-              child: ListView(
-                scrollCacheExtent: _showTutorial
-                    ? const ScrollCacheExtent.pixels(500)
-                    : null,
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-                children: [
-                  Text(
-                    localized(
-                      context,
-                      stampBookOperatorKorean(line),
-                      line.operatorEnglish,
-                      stampBookOperatorJapanese(line),
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _LineSummary(
+                      line: line,
+                      count: count,
+                      routeColor: routeColor,
+                      range: range == null
+                          ? null
+                          : localized(context, range.$1, range.$2, range.$3),
                     ),
-                    style: TextStyle(color: c.muted, fontSize: 12),
-                  ),
-                  if (range != null) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      localized(context, range.$1, range.$2, range.$3),
-                      style: TextStyle(color: c.muted, fontSize: 12),
+                    const SizedBox(height: 12),
+                    _LineTabs(
+                      view: _view,
+                      mapAnchor: _mapAnchor,
+                      onSelect: _selectView,
                     ),
-                  ],
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          '$count / $total',
-                          style: const TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        '${(count / total * 100).round()}%',
-                        style: TextStyle(
-                          color: c.teal,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
+                    const SizedBox(height: 14),
+                    if (_view != _BookView.map) ...[
+                      _StampLegend(remaining: total - count),
+                      const SizedBox(height: 12),
                     ],
-                  ),
-                  const SizedBox(height: 12),
-                  _bar(context, count / total),
-                  const SizedBox(height: 16),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: c.line,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    padding: const EdgeInsets.all(3),
-                    child: Row(
-                      children: [
-                        for (final map in [false, true])
-                          Expanded(
-                            child: Semantics(
-                              key: map ? _mapAnchor : null,
-                              selected: _map == map,
-                              child: TextButton(
-                                key: ValueKey(
-                                  map
-                                      ? 'stamp-book-tab-map'
-                                      : 'stamp-book-tab-stamps',
-                                ),
-                                style: TextButton.styleFrom(
-                                  backgroundColor: _map == map
-                                      ? c.teal
-                                      : Colors.transparent,
-                                  foregroundColor: _map == map
-                                      ? c.onTeal
-                                      : c.muted,
-                                  minimumSize: const Size(48, 48),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(9),
+                    if (_view == _BookView.stamps)
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final scale = MediaQuery.textScalerOf(
+                            context,
+                          ).scale(1);
+                          final bilingual =
+                              mode == StationNameDisplayMode.both ||
+                              mode == StationNameDisplayMode.japaneseEnglish;
+                          final columns =
+                              scale > 1.6 || constraints.maxWidth < 290
+                              ? 1
+                              : scale > 1.3
+                              ? 2
+                              : bilingual || scale > 1.1
+                              ? 3
+                              : 4;
+                          final width =
+                              (constraints.maxWidth - (columns - 1) * 8) /
+                              columns;
+                          return Wrap(
+                            spacing: 8,
+                            runSpacing: 16,
+                            children: [
+                              for (var i = 0; i < total; i++)
+                                SizedBox(
+                                  width: width,
+                                  child: InkWell(
+                                    borderRadius: BorderRadius.circular(12),
+                                    onTap: () => _showStationPrint(
+                                      context,
+                                      stations[i],
+                                      collected.contains(stations[i].id),
+                                    ),
+                                    child: StampBookSeal.station(
+                                      station: stations[i],
+                                      collected: collected.contains(
+                                        stations[i].id,
+                                      ),
+                                    ),
                                   ),
                                 ),
-                                onPressed: () => _selectView(map),
-                                child: Text(
-                                  localized(
-                                    context,
-                                    map ? '노선도' : '스탬프',
-                                    map ? 'Line diagram' : 'Stamps',
-                                    map ? '路線図' : 'スタンプ',
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  if (!_map)
-                    LayoutBuilder(
-                      builder: (context, constraints) {
-                        final scale = MediaQuery.textScalerOf(context).scale(1);
-                        final bilingual =
-                            mode == StationNameDisplayMode.both ||
-                            mode == StationNameDisplayMode.japaneseEnglish;
-                        final columns =
-                            scale > 1.6 || constraints.maxWidth < 290
-                            ? 1
-                            : scale > 1.3
-                            ? 2
-                            : bilingual || scale > 1.1
-                            ? 3
-                            : 4;
-                        final width =
-                            (constraints.maxWidth - (columns - 1) * 8) /
-                            columns;
-                        return Wrap(
-                          spacing: 8,
-                          runSpacing: 16,
-                          children: [
-                            for (var i = 0; i < total; i++)
-                              SizedBox(
-                                width: width,
-                                child: StampBookSeal.station(
-                                  station: stations[i],
-                                  collected: session.collected.contains(
-                                    stations[i].id,
-                                  ),
-                                ),
-                              ),
-                          ],
-                        );
-                      },
-                    )
-                  else ...[
+                            ],
+                          );
+                        },
+                      ),
                     Column(
+                      key: const ValueKey('stamp-book-detail-views'),
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Visibility(
-                                visible: !_stationList,
-                                maintainSize: true,
-                                maintainAnimation: true,
-                                maintainState: true,
-                                child: Text(
-                                  key: const ValueKey('stamp-book-map-caption'),
-                                  sectionCaption ??
-                                      localized(
-                                        context,
-                                        sectionMap
-                                            ? '전체 보기 · 주요 역'
-                                            : '실제 역 위치 기반 · 북쪽이 위',
-                                        sectionMap
-                                            ? 'Overview · key stations'
-                                            : 'Station locations · north is up',
-                                        sectionMap
-                                            ? '全体表示 · 主な駅'
-                                            : '駅の位置を使用 · 北が上',
-                                      ),
-                                  style: TextStyle(
-                                    color: c.muted,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            IconButton(
-                              key: const ValueKey(
-                                'stamp-book-toggle-station-list',
-                              ),
-                              style: IconButton.styleFrom(
-                                foregroundColor: c.teal,
-                                minimumSize: const Size(48, 48),
-                              ),
-                              onPressed: () =>
-                                  setState(() => _stationList = !_stationList),
-                              icon: Icon(
-                                _stationList
-                                    ? Icons.route_outlined
-                                    : Icons.format_list_bulleted_rounded,
-                                size: 20,
-                              ),
-                              tooltip: localized(
-                                context,
-                                _stationList ? '노선도로 보기' : '역 목록으로 보기',
-                                _stationList
-                                    ? 'Show line diagram'
-                                    : 'Show station list',
-                                _stationList ? '路線図を表示' : '駅一覧を表示',
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-                        if (_stationList)
+                        if (_view == _BookView.list)
                           _BookStationList(
                             stations: stations,
                             names: names,
-                            collected: session.collected,
-                            routeColor:
-                                diagram == StampBookDiagramKind.jrKansaiAirport
-                                ? c.jrKansaiRapid
-                                : diagram.color,
+                            collected: collected,
+                            routeColor: routeColor,
                             groupLabels: switch (diagram) {
                               StampBookDiagramKind.naritaExpress => {
                                 0: localized(
@@ -1490,336 +1126,368 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
                               _ => const {},
                             },
                           ),
-                        Visibility(
-                          visible: !_stationList,
-                          maintainState: true,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              YamanoteStampMap(
-                                key: ValueKey('stamp-book-map-$_mapRevision'),
-                                collected: session.collected,
-                                mode: mode,
-                                selected: _selected,
-                                controller: _transform,
-                                kind: diagram,
-                                fitWhole: _fitWholeRoute,
-                              ),
-                              if (diagram ==
-                                  StampBookDiagramKind.jrKansaiAirport)
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 8),
-                                  child: Wrap(
-                                    key: const ValueKey(
-                                      'jr-kansai-service-legend',
-                                    ),
-                                    spacing: 12,
-                                    runSpacing: 6,
+                        if (_mapOpened)
+                          Visibility(
+                            visible: _view == _BookView.map,
+                            maintainState: true,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                _Paper(
+                                  padding: EdgeInsets.zero,
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
                                     children: [
-                                      for (final (color, label) in [
-                                        (
-                                          c.teal,
-                                          localized(
-                                            context,
-                                            '공통 구간',
-                                            'Shared corridor',
-                                            '共通区間',
-                                          ),
+                                      Padding(
+                                        padding: const EdgeInsets.fromLTRB(
+                                          12,
+                                          8,
+                                          12,
+                                          0,
                                         ),
-                                        (
-                                          c.jrKansaiHaruka,
-                                          localized(
-                                            context,
-                                            '하루카',
-                                            'Haruka',
-                                            'はるか',
+                                        child: Text(
+                                          key: const ValueKey(
+                                            'stamp-book-map-caption',
                                           ),
-                                        ),
-                                        (
-                                          c.jrKansaiRapid,
-                                          localized(
-                                            context,
-                                            '간쿠쾌속',
-                                            'Airport Rapid',
-                                            '関空快速',
-                                          ),
-                                        ),
-                                      ])
-                                        Text.rich(
-                                          TextSpan(
-                                            children: [
-                                              WidgetSpan(
-                                                alignment:
-                                                    PlaceholderAlignment.middle,
-                                                child: ExcludeSemantics(
-                                                  child: Container(
-                                                    width: 14,
-                                                    height: 3,
-                                                    margin:
-                                                        const EdgeInsetsDirectional.only(
-                                                          end: 5,
-                                                        ),
-                                                    decoration: BoxDecoration(
-                                                      color: color,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            2,
-                                                          ),
-                                                    ),
-                                                  ),
-                                                ),
+                                          sectionCaption ??
+                                              localized(
+                                                context,
+                                                sectionMap
+                                                    ? '전체 보기 · 주요 역'
+                                                    : '실제 역 위치 기반 · 북쪽이 위',
+                                                sectionMap
+                                                    ? 'Overview · key stations'
+                                                    : 'Station locations · north is up',
+                                                sectionMap
+                                                    ? '全体表示 · 主な駅'
+                                                    : '駅の位置を使用 · 北が上',
                                               ),
-                                              TextSpan(text: label),
-                                            ],
-                                          ),
                                           style: TextStyle(
                                             color: c.muted,
                                             fontSize: 12,
                                           ),
                                         ),
-                                    ],
-                                  ),
-                                ),
-                              if (diagram == StampBookDiagramKind.keiseiAirport)
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 8),
-                                  child: Text(
-                                    localized(
-                                      context,
-                                      '스카이라이너는 아오토·신카마가야에 일부 편만 정차해요.',
-                                      'Only some Skyliner trains stop at Aoto and Shin-Kamagaya.',
-                                      '青砥・新鎌ヶ谷には一部のスカイライナーのみ停車します。',
-                                    ),
-                                    style: TextStyle(
-                                      color: c.muted,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                ),
-                              if (diagram ==
-                                  StampBookDiagramKind.jrKansaiAirport)
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 8),
-                                  child: Text(
-                                    localized(
-                                      context,
-                                      '하루카는 린쿠타운을 지나고, 히네노·이즈미후추에는 일부 편만 정차해요. 확대하면 역 이름이 더 보여요.',
-                                      'Haruka skips Rinku-town. Some trains stop at Hineno or Izumi-Fuchu. Zoom in to see more station names.',
-                                      'はるかはりんくうタウンに停車しません。日根野・和泉府中は一部列車のみ停車します。拡大すると、ほかの駅名を確認できます。',
-                                    ),
-                                    style: TextStyle(
-                                      color: c.muted,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                ),
-                              Wrap(
-                                alignment: WrapAlignment.spaceBetween,
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                children: [
-                                  Wrap(
-                                    spacing: 12,
-                                    runSpacing: 8,
-                                    children: [
-                                      for (final acquired in [true, false])
-                                        Wrap(
-                                          spacing: 4,
-                                          runSpacing: 4,
+                                      ),
+                                      YamanoteStampMap(
+                                        key: ValueKey(
+                                          'stamp-book-map-$_mapRevision',
+                                        ),
+                                        collected: session.collected,
+                                        mode: mode,
+                                        selected: _selected,
+                                        controller: _transform,
+                                        kind: diagram,
+                                        fitWhole: _fitWholeRoute,
+                                      ),
+
+                                      Divider(
+                                        height: 1,
+                                        indent: 12,
+                                        endIndent: 12,
+                                        color: c.line,
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 10,
+                                        ),
+                                        child: Wrap(
+                                          alignment: WrapAlignment.spaceBetween,
                                           crossAxisAlignment:
                                               WrapCrossAlignment.center,
                                           children: [
-                                            Icon(
-                                              acquired
-                                                  ? Icons
-                                                        .check_circle_outline_rounded
-                                                  : Icons.circle_outlined,
-                                              size: 14,
-                                              color: acquired
-                                                  ? c.teal
-                                                  : c.muted,
-                                            ),
-                                            Text(
-                                              localized(
-                                                context,
-                                                acquired ? '수집 완료' : '미수집',
-                                                acquired
-                                                    ? 'Collected'
-                                                    : 'Not collected',
-                                                acquired ? '収集済み' : '未収集',
-                                              ),
-                                              style: TextStyle(
-                                                color: c.muted,
-                                                fontSize: 12,
-                                              ),
+                                            const _StampLegend(),
+                                            Wrap(
+                                              crossAxisAlignment:
+                                                  WrapCrossAlignment.center,
+                                              children: [
+                                                IconButton(
+                                                  onPressed: () =>
+                                                      _zoom(1 / 1.25),
+                                                  tooltip: localized(
+                                                    context,
+                                                    '축소',
+                                                    'Zoom out',
+                                                    '縮小',
+                                                  ),
+                                                  icon: const Icon(
+                                                    Icons.remove_rounded,
+                                                  ),
+                                                ),
+                                                if (section != null)
+                                                  TextButton(
+                                                    key: const ValueKey(
+                                                      'stamp-book-section-overview',
+                                                    ),
+                                                    style: TextButton.styleFrom(
+                                                      foregroundColor: c.teal,
+                                                      minimumSize: const Size(
+                                                        48,
+                                                        48,
+                                                      ),
+                                                    ),
+                                                    onPressed: () =>
+                                                        setState(() {
+                                                          _fitWholeRoute = true;
+                                                          _mapRevision++;
+                                                        }),
+                                                    child: Text(
+                                                      localized(
+                                                        context,
+                                                        '전체 보기',
+                                                        'Show overview',
+                                                        '全体表示',
+                                                      ),
+                                                    ),
+                                                  )
+                                                else
+                                                  IconButton(
+                                                    onPressed: () =>
+                                                        setState(() {
+                                                          if (sectionMap) {
+                                                            _fitWholeRoute =
+                                                                !_fitWholeRoute;
+                                                          }
+                                                          _mapRevision++;
+                                                        }),
+                                                    tooltip: !sectionMap
+                                                        ? localized(
+                                                            context,
+                                                            '원래 크기',
+                                                            'Reset view',
+                                                            '表示をリセット',
+                                                          )
+                                                        : localized(
+                                                            context,
+                                                            _fitWholeRoute
+                                                                ? '역명 확대 보기'
+                                                                : '전체 노선 보기',
+                                                            _fitWholeRoute
+                                                                ? 'Readable station view'
+                                                                : 'Fit entire line',
+                                                            _fitWholeRoute
+                                                                ? '駅名が読みやすい表示'
+                                                                : '路線全体を表示',
+                                                          ),
+                                                    icon: const Icon(
+                                                      Icons
+                                                          .center_focus_strong_outlined,
+                                                    ),
+                                                  ),
+                                                IconButton(
+                                                  onPressed: () => _zoom(1.25),
+                                                  tooltip: localized(
+                                                    context,
+                                                    '확대',
+                                                    'Zoom in',
+                                                    '拡大',
+                                                  ),
+                                                  icon: const Icon(
+                                                    Icons.add_rounded,
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                           ],
                                         ),
-                                    ],
-                                  ),
-                                  Wrap(
-                                    crossAxisAlignment:
-                                        WrapCrossAlignment.center,
-                                    children: [
-                                      IconButton(
-                                        onPressed: () => _zoom(1 / 1.25),
-                                        tooltip: localized(
-                                          context,
-                                          '축소',
-                                          'Zoom out',
-                                          '縮小',
-                                        ),
-                                        icon: const Icon(Icons.remove_rounded),
                                       ),
-                                      if (section != null)
-                                        TextButton(
-                                          key: const ValueKey(
-                                            'stamp-book-section-overview',
-                                          ),
-                                          style: TextButton.styleFrom(
-                                            foregroundColor: c.teal,
-                                            minimumSize: const Size(48, 48),
-                                          ),
-                                          onPressed: () => setState(() {
-                                            _fitWholeRoute = true;
-                                            _mapRevision++;
-                                          }),
-                                          child: Text(
-                                            localized(
-                                              context,
-                                              '전체 보기',
-                                              'Show overview',
-                                              '全体表示',
-                                            ),
-                                          ),
-                                        )
-                                      else
-                                        IconButton(
-                                          onPressed: () => setState(() {
-                                            if (sectionMap) {
-                                              _fitWholeRoute = !_fitWholeRoute;
-                                            }
-                                            _mapRevision++;
-                                          }),
-                                          tooltip: !sectionMap
-                                              ? localized(
-                                                  context,
-                                                  '원래 크기',
-                                                  'Reset view',
-                                                  '表示をリセット',
-                                                )
-                                              : localized(
-                                                  context,
-                                                  _fitWholeRoute
-                                                      ? '역명 확대 보기'
-                                                      : '전체 노선 보기',
-                                                  _fitWholeRoute
-                                                      ? 'Readable station view'
-                                                      : 'Fit entire line',
-                                                  _fitWholeRoute
-                                                      ? '駅名が読みやすい表示'
-                                                      : '路線全体を表示',
-                                                ),
-                                          icon: const Icon(
-                                            Icons.center_focus_strong_outlined,
-                                          ),
-                                        ),
-                                      IconButton(
-                                        onPressed: () => _zoom(1.25),
-                                        tooltip: localized(
-                                          context,
-                                          '확대',
-                                          'Zoom in',
-                                          '拡大',
-                                        ),
-                                        icon: const Icon(Icons.add_rounded),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                              StampBookStationPicker(
-                                key: ValueKey('stamp-book-station-$mode'),
-                                names: names,
-                                line: line,
-                                session: session,
-                                selected: _selected,
-                                labelAbove: sectionMap && _fitWholeRoute
-                                    ? localized(
-                                        context,
-                                        diagram.showsOverviewLandmarksOnly
-                                            ? '주요 ${diagram.overviewLandmarkCount}역만 표시 · 역을 골라 구간 보기'
-                                            : '역을 골라 구간 보기',
-                                        diagram.showsOverviewLandmarksOnly
-                                            ? '${diagram.overviewLandmarkCount} key stations shown · Choose a station to view a section'
-                                            : 'Choose a station to view a section',
-                                        diagram.showsOverviewLandmarksOnly
-                                            ? '主な${diagram.overviewLandmarkCount}駅のみ表示 · 駅を選んで区間を表示'
-                                            : '駅を選んで区間を表示',
-                                      )
-                                    : null,
-                                onSelected: (i) =>
-                                    _selectDiagramStation(i, diagram),
-                              ),
-                              if (section != null)
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 8),
-                                  child: Wrap(
-                                    alignment: WrapAlignment.spaceBetween,
-                                    spacing: 8,
-                                    children: [
-                                      for (final direction in [-1, 1])
-                                        TextButton(
-                                          key: ValueKey(
-                                            direction < 0
-                                                ? 'stamp-book-section-previous'
-                                                : 'stamp-book-section-next',
-                                          ),
-                                          style: TextButton.styleFrom(
-                                            foregroundColor: c.teal,
-                                            minimumSize: const Size(48, 48),
-                                          ),
-                                          onPressed:
-                                              (direction < 0
-                                                  ? _selected == 0
-                                                  : _selected ==
-                                                        stations.length - 1)
-                                              ? null
-                                              : () => _selectDiagramStation(
-                                                  (_selected +
-                                                          direction *
-                                                              bookDiagramSectionStep)
-                                                      .clamp(
-                                                        0,
-                                                        stations.length - 1,
-                                                      ),
-                                                  diagram,
-                                                ),
-                                          child: Text(
-                                            direction < 0
-                                                ? localized(
-                                                    context,
-                                                    '‹ 이전 구간',
-                                                    '‹ Previous section',
-                                                    '‹ 前の区間',
-                                                  )
-                                                : localized(
-                                                    context,
-                                                    '다음 구간 ›',
-                                                    'Next section ›',
-                                                    '次の区間 ›',
-                                                  ),
-                                          ),
-                                        ),
                                     ],
                                   ),
                                 ),
-                            ],
+                                if (diagram ==
+                                    StampBookDiagramKind.jrKansaiAirport)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 8),
+                                    child: Wrap(
+                                      key: const ValueKey(
+                                        'jr-kansai-service-legend',
+                                      ),
+                                      spacing: 12,
+                                      runSpacing: 6,
+                                      children: [
+                                        for (final (color, label) in [
+                                          (
+                                            c.teal,
+                                            localized(
+                                              context,
+                                              '공통 구간',
+                                              'Shared corridor',
+                                              '共通区間',
+                                            ),
+                                          ),
+                                          (
+                                            c.jrKansaiHaruka,
+                                            localized(
+                                              context,
+                                              '하루카',
+                                              'Haruka',
+                                              'はるか',
+                                            ),
+                                          ),
+                                          (
+                                            c.jrKansaiRapid,
+                                            localized(
+                                              context,
+                                              '간쿠쾌속',
+                                              'Airport Rapid',
+                                              '関空快速',
+                                            ),
+                                          ),
+                                        ])
+                                          Text.rich(
+                                            TextSpan(
+                                              children: [
+                                                WidgetSpan(
+                                                  alignment:
+                                                      PlaceholderAlignment
+                                                          .middle,
+                                                  child: ExcludeSemantics(
+                                                    child: Container(
+                                                      width: 14,
+                                                      height: 3,
+                                                      margin:
+                                                          const EdgeInsetsDirectional.only(
+                                                            end: 5,
+                                                          ),
+                                                      decoration: BoxDecoration(
+                                                        color: color,
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                              2,
+                                                            ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                                TextSpan(text: label),
+                                              ],
+                                            ),
+                                            style: TextStyle(
+                                              color: c.muted,
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                if (diagram ==
+                                    StampBookDiagramKind.keiseiAirport)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 8),
+                                    child: Text(
+                                      localized(
+                                        context,
+                                        '스카이라이너는 아오토·신카마가야에 일부 편만 정차해요.',
+                                        'Only some Skyliner trains stop at Aoto and Shin-Kamagaya.',
+                                        '青砥・新鎌ヶ谷には一部のスカイライナーのみ停車します。',
+                                      ),
+                                      style: TextStyle(
+                                        color: c.muted,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                                if (diagram ==
+                                    StampBookDiagramKind.jrKansaiAirport)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 8),
+                                    child: Text(
+                                      localized(
+                                        context,
+                                        '하루카는 린쿠타운을 지나고, 히네노·이즈미후추에는 일부 편만 정차해요. 확대하면 역 이름이 더 보여요.',
+                                        'Haruka skips Rinku-town. Some trains stop at Hineno or Izumi-Fuchu. Zoom in to see more station names.',
+                                        'はるかはりんくうタウンに停車しません。日根野・和泉府中は一部列車のみ停車します。拡大すると、ほかの駅名を確認できます。',
+                                      ),
+                                      style: TextStyle(
+                                        color: c.muted,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                                const SizedBox(height: 12),
+                                StampBookStationPicker(
+                                  key: ValueKey('stamp-book-station-$mode'),
+                                  names: names,
+                                  line: line,
+                                  session: session,
+                                  selected: _selected,
+                                  labelAbove: sectionMap && _fitWholeRoute
+                                      ? localized(
+                                          context,
+                                          diagram.showsOverviewLandmarksOnly
+                                              ? '주요 ${diagram.overviewLandmarkCount}역만 표시 · 역을 골라 구간 보기'
+                                              : '역을 골라 구간 보기',
+                                          diagram.showsOverviewLandmarksOnly
+                                              ? '${diagram.overviewLandmarkCount} key stations shown · Choose a station to view a section'
+                                              : 'Choose a station to view a section',
+                                          diagram.showsOverviewLandmarksOnly
+                                              ? '主な${diagram.overviewLandmarkCount}駅のみ表示 · 駅を選んで区間を表示'
+                                              : '駅を選んで区間を表示',
+                                        )
+                                      : null,
+                                  onSelected: (i) =>
+                                      _selectDiagramStation(i, diagram),
+                                ),
+                                if (section != null)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 8),
+                                    child: Wrap(
+                                      alignment: WrapAlignment.spaceBetween,
+                                      spacing: 8,
+                                      children: [
+                                        for (final direction in [-1, 1])
+                                          TextButton(
+                                            key: ValueKey(
+                                              direction < 0
+                                                  ? 'stamp-book-section-previous'
+                                                  : 'stamp-book-section-next',
+                                            ),
+                                            style: TextButton.styleFrom(
+                                              foregroundColor: c.teal,
+                                              minimumSize: const Size(48, 48),
+                                            ),
+                                            onPressed:
+                                                (direction < 0
+                                                    ? _selected == 0
+                                                    : _selected ==
+                                                          stations.length - 1)
+                                                ? null
+                                                : () => _selectDiagramStation(
+                                                    (_selected +
+                                                            direction *
+                                                                bookDiagramSectionStep)
+                                                        .clamp(
+                                                          0,
+                                                          stations.length - 1,
+                                                        ),
+                                                    diagram,
+                                                  ),
+                                            child: Text(
+                                              direction < 0
+                                                  ? localized(
+                                                      context,
+                                                      '‹ 이전 구간',
+                                                      '‹ Previous section',
+                                                      '‹ 前の区間',
+                                                    )
+                                                  : localized(
+                                                      context,
+                                                      '다음 구간 ›',
+                                                      'Next section ›',
+                                                      '次の区間 ›',
+                                                    ),
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                              ],
+                            ),
                           ),
-                        ),
                       ],
                     ),
                   ],
-                ],
+                ),
               ),
             ),
           );
@@ -1827,7 +1495,7 @@ class _StampBookLinePageState extends State<StampBookLinePage> {
             step: _showTutorial ? StampBookCoachStep.diagram : null,
             anchor: _mapAnchor,
             onSkip: () => setState(() => _showTutorial = false),
-            onAction: () => _selectView(true),
+            onAction: () => _selectView(_BookView.map),
             hasScan: false,
             child: page,
           );
@@ -1860,9 +1528,10 @@ class _BookStationList extends StatelessWidget {
       key: const ValueKey('stamp-book-station-list'),
       decoration: BoxDecoration(
         color: c.paper,
-        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: c.line),
+        borderRadius: BorderRadius.circular(15),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Column(
         children: [
           for (var i = 0; i < stations.length; i++) ...[
@@ -1884,118 +1553,163 @@ class _BookStationList extends StatelessWidget {
                   ),
                 ),
               ),
-            IntrinsicHeight(
+            InkWell(
               key: ValueKey('stamp-book-list-${stations[i].id}'),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SizedBox(
-                    width: 28,
-                    child: ExcludeSemantics(
-                      child: Column(
-                        children: [
-                          Expanded(
-                            child: Center(
-                              child: Container(
-                                key: ValueKey('stamp-book-list-top-$i'),
-                                width: 3,
-                                color: i == 0 || groupLabels.containsKey(i)
-                                    ? Colors.transparent
-                                    : routeColor,
+              onTap: () => _showStationPrint(
+                context,
+                stations[i],
+                collected.contains(stations[i].id),
+              ),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(
+                      width: 28,
+                      child: ExcludeSemantics(
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: Center(
+                                child: Container(
+                                  key: ValueKey('stamp-book-list-top-$i'),
+                                  width: 3,
+                                  color: i == 0 || groupLabels.containsKey(i)
+                                      ? Colors.transparent
+                                      : routeColor,
+                                ),
                               ),
                             ),
-                          ),
-                          Container(
-                            key: ValueKey('stamp-book-list-dot-$i'),
-                            width: 18,
-                            height: 18,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: collected.contains(stations[i].id)
-                                  ? c.teal
-                                  : c.paper,
-                              border: Border.all(
+                            Container(
+                              key: ValueKey('stamp-book-list-dot-$i'),
+                              width: 18,
+                              height: 18,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
                                 color: collected.contains(stations[i].id)
                                     ? c.teal
-                                    : c.ink,
-                                width: 1.3,
+                                    : c.paper,
+                                border: Border.all(
+                                  color: collected.contains(stations[i].id)
+                                      ? c.teal
+                                      : c.ink,
+                                  width: 1.3,
+                                ),
                               ),
+                              child: collected.contains(stations[i].id)
+                                  ? Icon(
+                                      Icons.check_rounded,
+                                      size: 12,
+                                      color: c.onTeal,
+                                    )
+                                  : null,
                             ),
-                            child: collected.contains(stations[i].id)
-                                ? Icon(
-                                    Icons.check_rounded,
-                                    size: 12,
-                                    color: c.onTeal,
-                                  )
-                                : null,
-                          ),
-                          Expanded(
-                            child: Center(
-                              child: Container(
-                                key: ValueKey('stamp-book-list-bottom-$i'),
-                                width: 3,
-                                color:
-                                    i == stations.length - 1 ||
-                                        groupLabels.containsKey(i + 1)
-                                    ? Colors.transparent
-                                    : routeColor,
+                            Expanded(
+                              child: Center(
+                                child: Container(
+                                  key: ValueKey('stamp-book-list-bottom-$i'),
+                                  width: 3,
+                                  color:
+                                      i == stations.length - 1 ||
+                                          groupLabels.containsKey(i + 1)
+                                      ? Colors.transparent
+                                      : routeColor,
+                                ),
                               ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 18),
-                      decoration: BoxDecoration(
-                        border:
-                            i == stations.length - 1 ||
-                                groupLabels.containsKey(i + 1)
-                            ? null
-                            : Border(bottom: BorderSide(color: c.line)),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            names[i],
-                            style: TextStyle(
-                              color: c.ink,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            localized(
-                              context,
-                              collected.contains(stations[i].id)
-                                  ? '수집 완료'
-                                  : '미수집',
-                              collected.contains(stations[i].id)
-                                  ? 'Collected'
-                                  : 'Not collected',
-                              collected.contains(stations[i].id)
-                                  ? '収集済み'
-                                  : '未収集',
-                            ),
-                            style: TextStyle(color: c.muted, fontSize: 12),
-                          ),
-                          if (serviceNotes.containsKey(i)) ...[
-                            const SizedBox(height: 4),
-                            Text(
-                              serviceNotes[i]!,
-                              style: TextStyle(color: c.muted, fontSize: 12),
                             ),
                           ],
-                        ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: 11),
+                        decoration: BoxDecoration(
+                          border:
+                              i == stations.length - 1 ||
+                                  groupLabels.containsKey(i + 1)
+                              ? null
+                              : Border(bottom: BorderSide(color: c.line)),
+                        ),
+                        child: Builder(
+                          builder: (context) {
+                            final done = collected.contains(stations[i].id);
+                            final status = Text(
+                              localized(
+                                context,
+                                done ? '수집 완료' : '미수집',
+                                done ? 'Collected' : 'Not collected',
+                                done ? '収集済み' : '未収集',
+                              ),
+                              style: TextStyle(
+                                color: done ? c.teal : c.muted,
+                                fontSize: 12,
+                                fontWeight: done
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                              ),
+                            );
+                            final stack =
+                                MediaQuery.sizeOf(context).width - 100 <
+                                MediaQuery.textScalerOf(context).scale(185);
+                            return Row(
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        names[i],
+                                        style: TextStyle(
+                                          color: c.ink,
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                      if (PassNameScope.of(context) ==
+                                              StationNameDisplayMode.korean &&
+                                          stations[i].japanese != names[i])
+                                        Text(
+                                          stations[i].japanese,
+                                          style: TextStyle(
+                                            color: c.muted,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      if (serviceNotes.containsKey(i)) ...[
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          serviceNotes[i]!,
+                                          style: TextStyle(
+                                            color: c.muted,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ],
+                                      if (stack) status,
+                                    ],
+                                  ),
+                                ),
+                                if (!stack) ...[
+                                  const SizedBox(width: 6),
+                                  status,
+                                ],
+                                const SizedBox(width: 5),
+                                Icon(
+                                  Icons.chevron_right_rounded,
+                                  size: 17,
+                                  color: c.muted,
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -2006,20 +1720,14 @@ class _BookStationList extends StatelessWidget {
 }
 
 class _Paper extends StatelessWidget {
-  const _Paper({
-    required this.child,
-    this.padding = const EdgeInsets.all(18),
-    this.color,
-    super.key,
-  });
+  const _Paper({required this.child, this.padding = const EdgeInsets.all(18)});
   final Widget child;
   final EdgeInsets padding;
-  final Color? color;
   @override
   Widget build(BuildContext context) {
     final c = StampBookColors(context);
     return Material(
-      color: color ?? c.paper,
+      color: c.paper,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
         side: BorderSide(color: c.line),
@@ -2028,36 +1736,6 @@ class _Paper extends StatelessWidget {
     );
   }
 }
-
-Widget _metric(BuildContext context, String label, String value) => Wrap(
-  spacing: 12,
-  runSpacing: 4,
-  crossAxisAlignment: WrapCrossAlignment.center,
-  children: [
-    Text(
-      label,
-      style: TextStyle(fontSize: 12, color: StampBookColors(context).muted),
-    ),
-    Text(
-      value,
-      style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
-    ),
-  ],
-);
-Widget _heading(BuildContext context, String title) => Padding(
-  padding: const EdgeInsets.only(top: 24, bottom: 12),
-  child: Text(
-    title,
-    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
-  ),
-);
-Widget _bar(BuildContext context, double value) => LinearProgressIndicator(
-  value: value,
-  minHeight: 5,
-  borderRadius: BorderRadius.circular(8),
-  color: StampBookColors(context).stamp,
-  backgroundColor: StampBookColors(context).line,
-);
 
 class _CollectionStatus extends StatelessWidget {
   const _CollectionStatus({required this.session});

@@ -214,7 +214,9 @@ class StationStampSession extends ChangeNotifier {
 
   void _persist() {
     if (_store == null) return;
-    final ids = [..._collected, ..._retainedIds]..sort();
+    // Keep insertion order in the existing ID list. Retired awards predate
+    // new ones, even if a later catalog makes them visible again.
+    final ids = [..._retainedIds, ..._collected];
     final revision = ++_revision;
     _pendingSave = _pendingSave.then((_) async {
       try {
@@ -228,6 +230,10 @@ class StationStampSession extends ChangeNotifier {
   }
 
   final Set<String> _collected = {};
+
+  /// Newest first. Older releases sorted the saved list, so their original
+  /// collection order cannot be recovered. Repeated scans never move an ID.
+  Iterable<String> get recentlyCollected => _collected.toList().reversed;
   Set<String> get collected => Set.unmodifiable(_collected);
   int get count => _collected.length;
 

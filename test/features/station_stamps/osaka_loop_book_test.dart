@@ -26,9 +26,8 @@ void main() {
       'Preview': 'C:/Windows/Fonts/malgun.ttf',
       'PreviewLatin': 'C:/Windows/Fonts/arial.ttf',
       'PreviewJapanese': 'C:/Windows/Fonts/YuGothM.ttc',
-      if (Platform.environment['FLUTTER_ROOT'] case final String flutterRoot)
-        'MaterialIcons':
-            '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+      'MaterialIcons':
+          'C:/Users/yohan/Desktop/project/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     }.entries) {
       await (FontLoader(font.key)..addFont(
             Future.value(
@@ -162,7 +161,7 @@ void main() {
       expect(find.byKey(ValueKey(line)), findsNothing);
       await tap('stamp-book-company-西日本旅客鉄道');
       await tap(line);
-      expect(find.text('0 / 19'), findsOneWidget);
+      expect(find.textContaining('0 / 19', findRichText: true), findsOneWidget);
       if (preview && !english) {
         final context = tester.element(find.byType(Scaffold).last);
         final images = tester.widgetList<Image>(find.byType(Image)).toList();
@@ -174,7 +173,7 @@ void main() {
         await tester.pumpAndSettle();
         await _capture(tester, 'seals-ko');
       }
-      await tap('stamp-book-tab-map');
+      await tap('stamp-book-tab-list');
       await showStampBookDiagram(tester);
       expect(
         tester.widget<YamanoteStampMap>(find.byType(YamanoteStampMap)).kind,
@@ -183,7 +182,7 @@ void main() {
       if (preview && size.width < size.height) {
         await _capture(tester, 'diagram-${english ? 'en' : 'ko'}');
       }
-      await tap('stamp-book-toggle-station-list');
+      await tap('stamp-book-tab-list');
       expect(
         find.byKey(
           ValueKey('stamp-book-list-${osakaLoopBookStations.first.id}'),

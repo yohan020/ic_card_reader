@@ -49,30 +49,58 @@ Future<HistoryExportScope?> showHistoryExportSheet(
             ],
           ),
           const SizedBox(height: 8),
-          Text(
-            strings(context).exportCsvNotice,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: AppColors.mutedText(context),
-              height: 1.5,
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: AppColors.panel(context),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.shield_outlined,
+                    size: 20,
+                    color: AppColors.accent(context),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      strings(context).exportCsvNotice,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AppColors.mutedText(context),
+                        height: 1.5,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 16),
           for (final scope in HistoryExportScope.values) ...[
-            const Divider(height: 1),
+            if (scope == HistoryExportScope.filtered) const Divider(height: 1),
             ListTile(
               key: ValueKey('export-scope-${scope.name}'),
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 4,
                 vertical: 4,
               ),
-              minTileHeight: 56,
+              minTileHeight: 60,
+              leading: Icon(
+                scope == HistoryExportScope.all
+                    ? Icons.receipt_long_outlined
+                    : Icons.filter_alt_outlined,
+              ),
+              iconColor: AppColors.accent(context),
               enabled: scope == HistoryExportScope.all || filteredCount > 0,
               title: Text(
                 scope == HistoryExportScope.all
                     ? '${strings(context).exportAll} ($allCount)'
                     : '${strings(context).exportFiltered} ($filteredCount)',
                 style: const TextStyle(
-                  fontSize: 14,
+                  fontSize: 15,
                   fontWeight: FontWeight.w700,
                 ),
               ),

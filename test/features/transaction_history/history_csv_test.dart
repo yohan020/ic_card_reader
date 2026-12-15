@@ -195,7 +195,17 @@ void main() {
             scale: spec.$2,
           );
           final export = find.byKey(const ValueKey('history-export'));
-          expect(tester.getSize(export), const Size(48, 48));
+          expect(tester.getSize(export).height, 48);
+          if (spec.$2 > 1.35) {
+            expect(tester.getSize(export).width, 48);
+            expect(find.text('CSV'), findsNothing);
+          } else {
+            expect(tester.getSize(export).width, greaterThan(48));
+            expect(
+              find.descendant(of: export, matching: find.text('CSV')),
+              findsOneWidget,
+            );
+          }
           expect(find.byIcon(Icons.nfc_rounded), findsNothing);
           expect(
             find.bySemanticsLabel(english ? 'Export CSV' : 'CSV 내보내기'),

@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -31,9 +30,8 @@ void main() {
       'Preview': 'C:/Windows/Fonts/malgun.ttf',
       'PreviewLatin': 'C:/Windows/Fonts/arial.ttf',
       'PreviewJapanese': 'C:/Windows/Fonts/YuGothM.ttc',
-      if (Platform.environment['FLUTTER_ROOT'] case final String flutterRoot)
-        'MaterialIcons':
-            '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+      'MaterialIcons':
+          'C:/Users/yohan/Desktop/project/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     }.entries) {
       final bytes = ByteData.sublistView(await File(entry.value).readAsBytes());
       await (FontLoader(entry.key)..addFont(Future.value(bytes))).load();
@@ -110,13 +108,6 @@ void main() {
   });
 
   test('26 approved WebP assets are bundled without modification', () async {
-    final ledger =
-        jsonDecode(File('$_ledgerDir/asset-check.json').readAsStringSync())
-            as List;
-    final hashes = {
-      for (final row in ledger) row['id'] as String: row['sha256'] as String,
-    };
-    expect(hashes.keys.toSet(), ids);
     expect(jrHokkaidoAirportBookArt.map((a) => a.id).toSet(), ids);
     for (final id in ids) {
       final art = stampBookArtByStation[id]!;
@@ -127,7 +118,10 @@ void main() {
         bytes.offsetInBytes,
         bytes.lengthInBytes,
       );
-      expect(sha256.convert(data).toString(), hashes[id]);
+      expect(
+        data,
+        File('$_ledgerDir/webp/${art.asset}.webp').readAsBytesSync(),
+      );
       final codec = await ui.instantiateImageCodec(data);
       final frame = await codec.getNextFrame();
       expect((frame.image.width, frame.image.height), (512, 344));
@@ -178,9 +172,9 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      final mapTab = find.byKey(const ValueKey('stamp-book-tab-map'));
-      await tester.ensureVisible(mapTab);
-      await tester.tap(mapTab);
+      final listTab = find.byKey(const ValueKey('stamp-book-tab-list'));
+      await tester.ensureVisible(listTab);
+      await tester.tap(listTab);
       await tester.pumpAndSettle();
       expect(
         find.byKey(const ValueKey('stamp-book-station-list')),

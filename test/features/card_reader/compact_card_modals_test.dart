@@ -112,7 +112,7 @@ void main() {
               results.add(
                 await showScanFailure(
                   context,
-                  kind: CardScanFailureKind.tagLost,
+                  kind: CardScanFailureKind.invalidResponse,
                   availability: CardReaderAvailability.enabled,
                 ),
               );
@@ -125,7 +125,7 @@ void main() {
 
           await open();
           final icon = find.byKey(const ValueKey('scan-failure-icon'));
-          final title = find.text('카드와 통신을 완료하지 못했어요');
+          final title = find.text('카드를 인식하지 못했어요');
           expect(tester.getSize(icon), const Size(40, 40));
           expect(
             tester.getRect(icon).right,
@@ -139,7 +139,7 @@ void main() {
           final style = tester.widget<OutlinedButton>(help).style!;
           expect(
             style.side!.resolve({})!.color,
-            AppColors.accent(tester.element(help)),
+            AppColors.outline(tester.element(help)),
           );
           expect(tester.takeException(), isNull);
           await _preview(tester, 'scan_${dark ? 'dark' : 'light'}_$compact');

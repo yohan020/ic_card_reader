@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ic_card_reader/src/core/design/app_theme.dart';
 import 'package:ic_card_reader/src/core/localization/app_language.dart';
 import 'package:ic_card_reader/src/core/localization/app_strings.dart';
+import 'package:ic_card_reader/src/features/app_update/domain/app_update_service.dart';
 import 'package:ic_card_reader/src/features/card_reader/domain/card_scan_result.dart';
 import 'package:ic_card_reader/src/features/card_reader/domain/raw_history_block.dart';
 import 'package:ic_card_reader/src/features/settings/presentation/settings_page.dart';
@@ -65,9 +66,52 @@ void main() {
     expect(find.text('2.3.4 (57)'), findsOneWidget);
   });
 
+  testWidgets('shows the latest badge only after a positive update check', (
+    tester,
+  ) async {
+    for (final (status, checking, showBadge) in const [
+      (AppUpdateStatus.unknown(), false, false),
+      (AppUpdateStatus.latest(), true, false),
+      (AppUpdateStatus.latest(), false, true),
+      (AppUpdateStatus.available(AppUpdateInstallMode.flexible), false, false),
+      (AppUpdateStatus.unavailable(), false, false),
+    ]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SettingsPage(
+            themeMode: ThemeMode.system,
+            onThemeModeChanged: (_) {},
+            onClearSession: () {},
+            stationNameDisplayMode: StationNameDisplayMode.japanese,
+            onStationNameDisplayModeChanged: (_) {},
+            appUpdateStatus: status,
+            isCheckingForUpdate: checking,
+          ),
+        ),
+      );
+      final group = find.byKey(const ValueKey('settings-app-info'));
+      expect(
+        find.descendant(of: group, matching: find.text('앱 업데이트')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: group,
+          matching: find.byIcon(Icons.check_circle_outline_rounded),
+        ),
+        showBadge ? findsOneWidget : findsNothing,
+      );
+      expect(find.text('최신 버전'), showBadge ? findsOneWidget : findsNothing);
+      expect(
+        find.byType(CircularProgressIndicator),
+        checking ? findsOneWidget : findsNothing,
+      );
+    }
+  });
+
   for (final dark in [false, true]) {
     testWidgets(
-      'language choices share one card and fit long values dark=$dark',
+      'language rows stack long values under their labels dark=$dark',
       (tester) async {
         tester.view.physicalSize = const Size(320, 800);
         tester.view.devicePixelRatio = 1;
@@ -108,26 +152,32 @@ void main() {
         );
         expect(
           find.descendant(of: group, matching: find.byType(Card)),
-          findsOneWidget,
+          findsNothing,
         );
         expect(
           find.descendant(
             of: group,
-            matching: find.byIcon(Icons.language_rounded),
+            matching: find.byIcon(Icons.train_outlined),
           ),
-          findsNothing,
+          findsOneWidget,
         );
         expect(
           find.descendant(
             of: group,
             matching: find.byIcon(Icons.translate_rounded),
           ),
-          findsNothing,
+          findsOneWidget,
         );
         expect(find.text('English'), findsOneWidget);
         expect(
           tester.getTopLeft(find.text('English')).dx,
-          greaterThan(tester.getTopLeft(find.text('Station names')).dx),
+          tester.getTopLeft(find.text('Station names')).dx,
+        );
+        expect(
+          tester.getTopLeft(find.text('English')).dy,
+          greaterThanOrEqualTo(
+            tester.getBottomLeft(find.text('Station names')).dy,
+          ),
         );
         expect(tester.takeException(), isNull);
       },
@@ -195,14 +245,17 @@ void main() {
 
     expect(find.byKey(const ValueKey('clear-history-dialog')), findsOneWidget);
     expect(find.text('현재 이용내역을 지울까요?'), findsOneWidget);
-    expect(find.text('실물 카드 안의 데이터는 변경되지 않습니다.'), findsOneWidget);
+    expect(find.text('실물 카드의 데이터는 그대로예요.'), findsOneWidget);
 
     final confirm = find.byKey(const ValueKey('confirm-clear-history'));
     final cancel = find.byKey(const ValueKey('cancel-clear-history'));
-    expect(
-      tester.getTopLeft(confirm).dy,
-      lessThan(tester.getTopLeft(cancel).dy),
-    );
+    expect(tester.getCenter(cancel).dx, lessThan(tester.getCenter(confirm).dx));
+    expect(tester.getCenter(cancel).dy, tester.getCenter(confirm).dy);
+    await tester.tap(cancel);
+    await tester.pumpAndSettle();
+    expect(cleared, isFalse);
+    await tester.tap(find.text('현재 이용내역 지우기'));
+    await tester.pumpAndSettle();
 
     await tester.tap(confirm);
     await tester.pumpAndSettle();
@@ -253,7 +306,7 @@ void main() {
       expect(find.byType(BottomSheet), findsOneWidget);
       final bottomSheet = find.byType(BottomSheet);
       expect(
-        find.descendant(of: bottomSheet, matching: find.byType(Divider)),
+        find.descendant(of: bottomSheet, matching: find.byType(ListTile)),
         findsNWidgets(AppLanguage.values.length),
       );
       expect(

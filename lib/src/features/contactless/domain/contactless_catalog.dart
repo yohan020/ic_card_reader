@@ -1,7 +1,6 @@
 import 'contactless_alias.dart';
 import 'contactless_english_names.dart';
 import 'contactless_japanese_names.dart';
-import 'contactless_station_name.dart';
 import '../../station_resolver/domain/english_station_search.dart';
 
 class ContactlessLine {
@@ -120,27 +119,11 @@ class ContactlessLine {
     }
     if (names.any((s) => _normalize(s).contains(q))) return true;
     final englishQuery = englishStationSearchKey(query);
-    if (englishQuery.isNotEmpty &&
+    return englishQuery.isNotEmpty &&
         [
           nameFor(english: true),
           operatorNameFor(english: true),
-        ].any((name) => englishStationSearchKey(name).contains(englishQuery))) {
-      return true;
-    }
-    return records('stations').any((station) {
-      final name = station['name'];
-      final stationId = station['id'];
-      if (name is! String || stationId is! String) return false;
-      final korean = contactlessStationKoreanName(id, stationId, name);
-      if (_normalize(name).contains(q) ||
-          (korean != null && _normalize(korean).contains(q))) {
-        return true;
-      }
-      final english = contactlessStationEnglishName(id, stationId, name);
-      return english != null &&
-          englishQuery.isNotEmpty &&
-          englishStationSearchKey(english).contains(englishQuery);
-    });
+        ].any((name) => englishStationSearchKey(name).contains(englishQuery));
   }
 }
 

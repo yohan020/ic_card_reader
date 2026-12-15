@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../pass_comparison/presentation/pass_strings.dart';
 
 import '../../../core/design/app_theme.dart';
-import '../../../core/widgets/app_ui.dart';
+import 'settings_layout.dart';
 
 class PassDataSourcesPage extends StatelessWidget {
   const PassDataSourcesPage({super.key});
@@ -353,81 +353,44 @@ class PassDataSourcesPage extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(passText(context, '데이터 출처 및 운임 기준'))),
-    body: AppPage(
+  Widget build(BuildContext context) {
+    final hint = TextStyle(
+      fontSize: 13,
+      color: AppColors.mutedText(context),
+      height: 1.55,
+    );
+    return SettingsDocument(
+      title: passText(context, '데이터 출처 및 운임 기준'),
       children: [
-        Text(
-          passText(context, '역 위치 지도'),
-          style: Theme.of(
-            context,
-          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-        ),
-        SizedBox(height: 6),
+        DocumentHeading(passText(context, '역 위치 지도'), first: true),
         Text(
           passText(
             context,
             '이용내역 상세의 역 좌표는 Wikidata P625(CC0)에서 생성했습니다. 역 코드·역명·사업자·노선을 대조하며 미확인 위치는 표시하지 않습니다. 실제 이동 경로가 아닌 역 위치 참고용입니다. 지도 배경은 Google Maps가 제공하며 지도 안의 저작권 표기를 따릅니다.\nhttps://www.wikidata.org/wiki/Wikidata:Licensing',
           ),
-          style: TextStyle(color: AppColors.mutedText(context), height: 1.4),
+
+          style: hint,
         ),
-        SizedBox(height: 24),
-        Text(
-          passText(context, '교통패스별 데이터 출처'),
-          style: Theme.of(
-            context,
-          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-        ),
-        SizedBox(height: 6),
+        DocumentHeading(passText(context, '교통패스별 데이터 출처')),
         Text(
           passText(context, '비교할 패스를 선택하면 운임 계산 기준, 출처와 제한사항을 확인할 수 있습니다.'),
-          style: TextStyle(color: AppColors.mutedText(context), height: 1.4),
+          style: hint,
         ),
-        SizedBox(height: 18),
-        AppSurface(
-          padding: EdgeInsets.zero,
-          child: Column(
-            children: [
-              for (var index = 0; index < _entries.length; index++) ...[
-                _PassSourceTile(source: _entries[index]),
-                if (index != _entries.length - 1) Divider(height: 1),
-              ],
-            ],
+        const SizedBox(height: 8),
+        for (final source in _entries)
+          SettingsTile(
+            icon: source.icon,
+            title: passText(context, source.title),
+            subtitle: passText(context, source.subtitle),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => _PassSourceDetailPage(source: source),
+              ),
+            ),
           ),
-        ),
       ],
-    ),
-  );
-}
-
-class _PassSourceTile extends StatelessWidget {
-  const _PassSourceTile({required this.source});
-  final _PassDataSource source;
-
-  @override
-  Widget build(BuildContext context) => ListTile(
-    contentPadding: EdgeInsets.symmetric(horizontal: 17, vertical: 5),
-    leading: Container(
-      width: 40,
-      height: 40,
-      decoration: BoxDecoration(
-        color: AppColors.skySoft,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Icon(source.icon, color: AppColors.skyDark, size: 21),
-    ),
-    title: Text(
-      passText(context, source.title),
-      style: TextStyle(fontWeight: FontWeight.w800),
-    ),
-    subtitle: Text(passText(context, source.subtitle)),
-    trailing: Icon(Icons.chevron_right_rounded),
-    onTap: () => Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => _PassSourceDetailPage(source: source),
-      ),
-    ),
-  );
+    );
+  }
 }
 
 class _PassSourceDetailPage extends StatelessWidget {
@@ -435,84 +398,66 @@ class _PassSourceDetailPage extends StatelessWidget {
   final _PassDataSource source;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(passText(context, source.title))),
-    body: SelectionArea(
-      child: AppPage(
-        children: [
-          AppSurface(
-            child: Row(
-              children: [
-                Container(
-                  width: 42,
-                  height: 42,
-                  decoration: BoxDecoration(
-                    color: AppColors.softSurface(context),
-                    borderRadius: BorderRadius.circular(13),
-                  ),
-                  child: Icon(source.icon, color: AppColors.accent(context)),
-                ),
-                SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        passText(context, source.title),
-                        style: TextStyle(fontWeight: FontWeight.w900),
-                      ),
-                      SizedBox(height: 2),
-                      Text(
-                        passText(context, source.subtitle),
-                        style: TextStyle(color: AppColors.mutedText(context)),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(height: 20),
-          SectionLabel(passText(context, '운임 계산 기준')),
-          AppSurface(
-            child: Text(
-              passText(context, source.calculation),
-              style: TextStyle(height: 1.45),
-            ),
-          ),
-          SizedBox(height: 20),
-          SectionLabel(passText(context, '데이터 출처')),
-          AppSurface(
-            padding: EdgeInsets.zero,
-            child: Column(
-              children: [
-                for (var index = 0; index < source.sources.length; index++) ...[
-                  ListTile(
-                    contentPadding: EdgeInsets.symmetric(
-                      horizontal: 17,
-                      vertical: 5,
-                    ),
-                    leading: Icon(Icons.link_rounded),
-                    title: Text(
-                      passText(context, source.sources[index].label),
-                      style: TextStyle(fontWeight: FontWeight.w700),
-                    ),
-                    subtitle: SelectableText(source.sources[index].url),
-                  ),
-                  if (index != source.sources.length - 1) Divider(height: 1),
-                ],
-              ],
-            ),
-          ),
-          SizedBox(height: 20),
-          NoticeBanner(
-            title: passText(context, '확인할 점'),
-            text: passText(context, source.note),
-            tone: NoticeTone.info,
-          ),
-        ],
+  Widget build(BuildContext context) => SettingsDocument(
+    title: passText(context, source.title),
+    selectable: true,
+    children: [
+      SettingsTile(
+        icon: source.icon,
+        title: passText(context, source.title),
+        subtitle: passText(context, source.subtitle),
       ),
-    ),
+      DocumentHeading(passText(context, '운임 계산 기준')),
+      Text(
+        passText(context, source.calculation),
+        style: const TextStyle(fontSize: 14, height: 1.55),
+      ),
+      DocumentHeading(passText(context, '데이터 출처')),
+      for (final link in source.sources)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 7),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.link_rounded,
+                size: 20,
+                color: AppColors.accent(context),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      passText(context, link.label),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        height: 1.45,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    SelectableText(
+                      link.url,
+                      style: TextStyle(
+                        fontSize: 13,
+                        height: 1.45,
+                        color: AppColors.mutedText(context),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      DocumentHeading(passText(context, '확인할 점')),
+      Text(
+        passText(context, source.note),
+        style: const TextStyle(fontSize: 14, height: 1.55),
+      ),
+    ],
   );
 }
 

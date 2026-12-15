@@ -475,7 +475,7 @@ class YamanoteStampMap extends StatefulWidget {
 
 class _YamanoteStampMapState extends State<YamanoteStampMap> {
   Size? _lastCanvas;
-  double? _lastViewport;
+  Size? _lastViewport;
   @override
   Widget build(BuildContext context) {
     final colors = StampBookColors(context);
@@ -497,7 +497,10 @@ class _YamanoteStampMapState extends State<YamanoteStampMap> {
             264.0,
             (textScaler.scale(13) * 3 + 4) * 4 + kind._sectionRouteHeight + 42,
           )
-        : 520.0;
+        : (MediaQuery.sizeOf(context).height -
+                  MediaQuery.paddingOf(context).vertical -
+                  420)
+              .clamp(360.0, 520.0);
     final bilingual =
         mode == StationNameDisplayMode.both ||
         mode == StationNameDisplayMode.japaneseEnglish;
@@ -519,19 +522,26 @@ class _YamanoteStampMapState extends State<YamanoteStampMap> {
                         : 360.0,
                   ) *
                   math.max(1, scale / 1.3);
+              final viewport = Size(constraints.maxWidth, height);
+              // A short, single-language loop fits the compact panel without
+              // shrinking the station labels to accommodate blank margins.
+              final compactLoop =
+                  kind == StampBookDiagramKind.yamanote && width == 360;
               final size = sectionMap
-                  ? Size(constraints.maxWidth, height)
-                  : Size(width, math.max(520.0, width * 1.42));
+                  ? viewport
+                  : Size(
+                      width,
+                      compactLoop ? 440.0 : math.max(520.0, width * 1.42),
+                    );
               final fit = sectionMap
                   ? 1.0
                   : math.min(
                       constraints.maxWidth / size.width,
-                      520 / size.height,
+                      height / size.height,
                     );
-              if (size != _lastCanvas ||
-                  constraints.maxWidth != _lastViewport) {
+              if (size != _lastCanvas || viewport != _lastViewport) {
                 _lastCanvas = size;
-                _lastViewport = constraints.maxWidth;
+                _lastViewport = viewport;
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (mounted) {
                     controller.value = Matrix4.identity()

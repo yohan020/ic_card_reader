@@ -13,6 +13,7 @@ class NfcStatusView extends StatelessWidget {
     required this.onOpenSettings,
     required this.onRefresh,
     this.showActions = true,
+    this.onBlue = false,
     super.key,
   });
 
@@ -20,6 +21,7 @@ class NfcStatusView extends StatelessWidget {
   final VoidCallback onOpenSettings;
   final VoidCallback onRefresh;
   final bool showActions;
+  final bool onBlue;
 
   @override
   Widget build(BuildContext context) {
@@ -30,16 +32,26 @@ class NfcStatusView extends StatelessWidget {
       CardReaderAvailability.unsupported => strings(context).nfcUnsupported,
       CardReaderAvailability.unknown => strings(context).nfcUnknown,
     };
-    final color = switch (availability) {
-      CardReaderAvailability.enabled =>
-        AppColors.isDark(context) ? const Color(0xFF79D6B2) : AppColors.success,
-      CardReaderAvailability.disabled =>
-        AppColors.isDark(context) ? const Color(0xFFF3BF78) : AppColors.warning,
-      _ => Theme.of(context).colorScheme.onSurfaceVariant,
-    };
+    final color = onBlue
+        ? switch (availability) {
+            CardReaderAvailability.enabled => const Color(0xffbeffea),
+            CardReaderAvailability.disabled => const Color(0xffffe7a4),
+            _ => Colors.white,
+          }
+        : switch (availability) {
+            CardReaderAvailability.enabled =>
+              AppColors.isDark(context)
+                  ? const Color(0xFF79D6B2)
+                  : AppColors.success,
+            CardReaderAvailability.disabled =>
+              AppColors.isDark(context)
+                  ? const Color(0xFFF3BF78)
+                  : AppColors.warning,
+            _ => Theme.of(context).colorScheme.onSurfaceVariant,
+          };
     final icon = switch (availability) {
       null => Icons.hourglass_top_rounded,
-      CardReaderAvailability.enabled => Icons.nfc_rounded,
+      CardReaderAvailability.enabled => Icons.check_circle_outline_rounded,
       CardReaderAvailability.disabled => Icons.nfc_rounded,
       CardReaderAvailability.unsupported => Icons.mobile_off_rounded,
       CardReaderAvailability.unknown => Icons.help_outline_rounded,
@@ -51,7 +63,7 @@ class NfcStatusView extends StatelessWidget {
             key: const ValueKey('nfc-status-badge'),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
-              color: color.withValues(alpha: .10),
+              color: onBlue ? Colors.transparent : color.withValues(alpha: .10),
               borderRadius: BorderRadius.circular(999),
             ),
             child: Row(
@@ -76,11 +88,17 @@ class NfcStatusView extends StatelessWidget {
         ),
         if (showActions && availability == CardReaderAvailability.disabled)
           TextButton(
+            style: onBlue
+                ? TextButton.styleFrom(foregroundColor: Colors.white)
+                : null,
             onPressed: onOpenSettings,
             child: Text(strings(context).openNfcSettings),
           ),
         if (showActions && availability == CardReaderAvailability.unknown)
           TextButton(
+            style: onBlue
+                ? TextButton.styleFrom(foregroundColor: Colors.white)
+                : null,
             onPressed: onRefresh,
             child: Text(strings(context).checkAgain),
           ),
@@ -129,9 +147,19 @@ class ScanFailureView extends StatelessWidget {
         strings(context).cardConnectionLost,
         strings(context).cardConnectionLostHint,
       ),
-      CardScanFailureKind.invalidResponse => (
-        strings(context).couldNotReadCard,
-        strings(context).couldNotReadCardHint,
+      CardScanFailureKind.invalidResponse || CardScanFailureKind.unknown => (
+        localized(
+          context,
+          '카드를 인식하지 못했어요',
+          'Couldn’t read the card',
+          'カードを読み取れませんでした',
+        ),
+        localized(
+          context,
+          '카드 한 장만 휴대폰 뒷면에 대고\n스캔이 끝날 때까지 움직이지 마세요.',
+          'Remove the card, then hold just one card against the back of your phone until the scan finishes.',
+          'いったんカードを離してから、端末の背面に1枚だけ当て、読み取りが終わるまで動かさないでください。',
+        ),
       ),
       CardScanFailureKind.noHistory => (
         strings(context).noReadableHistory,
@@ -143,7 +171,7 @@ class ScanFailureView extends StatelessWidget {
     final buttonStyle = OutlinedButton.styleFrom(
       minimumSize: const Size(0, 48),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
         fontSize: 14,
         fontWeight: FontWeight.w600,
@@ -154,7 +182,7 @@ class ScanFailureView extends StatelessWidget {
       style: buttonStyle.copyWith(
         foregroundColor: WidgetStatePropertyAll(AppColors.accent(context)),
         side: WidgetStatePropertyAll(
-          BorderSide(color: AppColors.accent(context)),
+          BorderSide(color: AppColors.outline(context)),
         ),
       ),
       onPressed: onHelp,
@@ -176,7 +204,7 @@ class ScanFailureView extends StatelessWidget {
               height: 40,
               decoration: BoxDecoration(
                 color: AppColors.softSurface(context),
-                borderRadius: BorderRadius.circular(12),
+                shape: BoxShape.circle,
               ),
               child: Icon(
                 kind == CardScanFailureKind.noHistory
@@ -203,20 +231,26 @@ class ScanFailureView extends StatelessWidget {
               IconButton(
                 onPressed: onClose,
                 tooltip: strings(context).dismissNotice,
-                icon: const Icon(Icons.close_rounded),
+                icon: Icon(
+                  Icons.close_rounded,
+                  color: AppColors.mutedText(context),
+                  size: 22,
+                ),
               ),
           ],
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 8),
         Text(
-          description,
+          MediaQuery.textScalerOf(context).scale(15) > 18
+              ? description.replaceAll('\n', ' ')
+              : description,
           style: TextStyle(
-            fontSize: 14,
-            height: 1.5,
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
+            fontSize: 15,
+            height: 1.45,
+            color: AppColors.mutedText(context),
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 14),
         if (unsupported)
           helpButton
         else
@@ -260,13 +294,14 @@ Future<ScanFailureAction?> showScanFailure(
   required CardScanFailureKind kind,
   required CardReaderAvailability? availability,
 }) async {
+  if (kind == CardScanFailureKind.cancelled) return null;
   ModalRoute<dynamic>? sheetRoute;
   final action = await showModalBottomSheet<ScanFailureAction>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    showDragHandle: true,
-    backgroundColor: Theme.of(context).cardTheme.color,
+    showDragHandle: false,
+    backgroundColor: AppColors.toolRegionBackground(context),
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
@@ -277,15 +312,29 @@ Future<ScanFailureAction?> showScanFailure(
     builder: (context) {
       sheetRoute = ModalRoute.of(context);
       return _SheetBody(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-        child: ScanFailureView(
-          kind: kind,
-          availability: availability,
-          onRetry: () => Navigator.pop(context, ScanFailureAction.retry),
-          onHelp: () => Navigator.pop(context, ScanFailureAction.help),
-          onOpenSettings: () =>
-              Navigator.pop(context, ScanFailureAction.settings),
-          onClose: () => Navigator.pop(context),
+        padding: const EdgeInsets.fromLTRB(20, 10, 20, 14),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 32,
+              height: 4,
+              decoration: BoxDecoration(
+                color: AppColors.mutedText(context),
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(height: 10),
+            ScanFailureView(
+              kind: kind,
+              availability: availability,
+              onRetry: () => Navigator.pop(context, ScanFailureAction.retry),
+              onHelp: () => Navigator.pop(context, ScanFailureAction.help),
+              onOpenSettings: () =>
+                  Navigator.pop(context, ScanFailureAction.settings),
+              onClose: () => Navigator.pop(context),
+            ),
+          ],
         ),
       );
     },

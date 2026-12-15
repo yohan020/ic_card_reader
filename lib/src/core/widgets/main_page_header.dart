@@ -11,6 +11,8 @@ class MainPageHeader extends StatelessWidget {
     super.key,
     this.onScan,
     this.action,
+    this.foregroundColor,
+    this.bottomSpacing = 16,
   });
 
   static const pagePadding = EdgeInsets.fromLTRB(20, 12, 20, 28);
@@ -18,10 +20,12 @@ class MainPageHeader extends StatelessWidget {
   final String title;
   final VoidCallback? onScan;
   final Widget? action;
+  final Color? foregroundColor;
+  final double bottomSpacing;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 16),
+    padding: EdgeInsets.only(bottom: bottomSpacing),
     child: ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 48),
       child: Row(
@@ -32,7 +36,9 @@ class MainPageHeader extends StatelessWidget {
               child: Text(
                 title,
                 style: TextStyle(
-                  color: Theme.of(context).colorScheme.onSurface,
+                  color:
+                      foregroundColor ??
+                      Theme.of(context).colorScheme.onSurface,
                   fontSize: 21,
                   fontWeight: FontWeight.w700,
                   height: 1.4,
@@ -52,7 +58,7 @@ class MainPageHeader extends StatelessWidget {
                 onPressed: onScan,
                 tooltip: strings(context).scanCard,
                 style: IconButton.styleFrom(
-                  foregroundColor: AppColors.accent(context),
+                  foregroundColor: foregroundColor ?? AppColors.accent(context),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),

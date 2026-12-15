@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ic_card_reader/src/core/design/app_theme.dart';
 import 'package:ic_card_reader/src/core/localization/app_strings.dart';
 import 'package:ic_card_reader/src/features/settings/presentation/settings_page.dart';
+import 'package:ic_card_reader/src/features/settings/presentation/theme_landscape.dart';
 import 'package:ic_card_reader/src/features/station_resolver/domain/station_name_display.dart';
 
 void main() {
@@ -28,7 +29,7 @@ void main() {
       }
     });
   }
-  for (final language in ['ko', 'en']) {
+  for (final language in ['ko', 'en', 'ja']) {
     for (final dark in [false, true]) {
       for (final width in [320.0, 390.0]) {
         for (final scale in [1.0, 2.0]) {
@@ -102,7 +103,7 @@ void main() {
               );
               expect(
                 find.descendant(of: group, matching: find.byType(Card)),
-                findsOneWidget,
+                findsNothing,
               );
               expect(
                 find.descendant(
@@ -111,23 +112,33 @@ void main() {
                 ),
                 findsOneWidget,
               );
-              if (scale == 1 && language == 'ko') {
-                expect(
-                  tester
-                      .getSize(
-                        find.byKey(const ValueKey('theme-mode-selector')),
-                      )
-                      .height,
-                  50,
-                );
+              expect(find.byType(ThemeLandscape), findsNWidgets(3));
+              expect(
+                find.byKey(const ValueKey('settings-theme-check-system')),
+                findsOneWidget,
+              );
+              final first = tester.getRect(
+                find.byKey(const ValueKey('settings-theme-system')),
+              );
+              final last = tester.getRect(
+                find.byKey(const ValueKey('settings-theme-dark')),
+              );
+              if (scale == 1) {
+                expect(first.height, greaterThanOrEqualTo(80));
+                expect(first.top, last.top);
+                expect(first.right, lessThan(last.left));
+              } else {
+                expect(first.left, last.left);
+                expect(first.bottom, lessThan(last.top));
               }
-              final languageTitle = language == 'en' ? 'App language' : '앱 언어';
-              final stationTitle = language == 'en' ? 'Station names' : '역명 표기';
-              for (final label in [
-                language == 'en' ? 'Theme' : '테마',
-                languageTitle,
-                stationTitle,
-              ]) {
+              final context = tester.element(group);
+              final l10n = strings(context);
+              final languageTitle = l10n.appLanguage;
+              final stationTitle = l10n.stationNames;
+              final heading = tester.widget<Text>(find.text(l10n.theme));
+              expect(heading.style?.fontSize, 14);
+              expect(heading.style?.fontWeight, FontWeight.w700);
+              for (final label in [languageTitle, stationTitle]) {
                 final text = tester.widget<Text>(find.text(label));
                 expect(text.style?.fontSize, 15);
                 expect(text.style?.fontWeight, FontWeight.w700);
@@ -148,13 +159,10 @@ void main() {
                 final fill = find.byKey(
                   ValueKey('settings-theme-fill-${mode.name}'),
                 );
+                expect(tester.getRect(fill), tester.getRect(option));
                 expect(
-                  tester.getSize(fill).height,
-                  tester.getSize(option).height - 8,
-                );
-                expect(
-                  tester.getTopLeft(fill).dy - tester.getTopLeft(option).dy,
-                  4,
+                  tester.widget<Material>(fill).color,
+                  mode == ThemeMode.system ? Colors.white : Colors.transparent,
                 );
                 await tester.tap(option);
                 expect(theme, mode == ThemeMode.system ? isNull : mode);
@@ -168,9 +176,7 @@ void main() {
               );
               expect(theme, ThemeMode.dark);
               expect(tester.takeException(), isNull);
-              final info = find.text(
-                language == 'en' ? 'Data & licenses' : '데이터·라이선스 안내',
-              );
+              final info = find.text(DataLicensesPage.title(context));
               await tester.scrollUntilVisible(info, 160);
               await tester.ensureVisible(info);
               await tester.pumpAndSettle();

@@ -143,7 +143,7 @@ void main() {
         }
 
         await tapVisible(find.text('IC 카드 스캔'));
-        expect(find.text('${identity.label} 카드를 읽었습니다'), findsOneWidget);
+        expect(find.text('현재 ${identity.label} 잔액'), findsOneWidget);
         await tapVisible(find.text('이용내역 보기'));
         expect(
           find.byType(SuicaCardIcon),

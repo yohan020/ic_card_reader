@@ -24,6 +24,35 @@ import 'stamp_persistence_test.dart' show MemoryStampStore;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('restored stamps stay visible and new stamps appear first', (
+    tester,
+  ) async {
+    final store = MemoryStampStore()..ids = ['jr-east:tokyo'];
+    final session = StationStampSession(store: store);
+    addTearDown(session.dispose);
+    await session.restore();
+    await tester.pumpWidget(
+      app(
+        StampBookPage(session: session, candidates: const {}, hasScan: false),
+      ),
+    );
+    expect(find.text('모은 도장'), findsNothing);
+    expect(find.text('최근 모은 도장'), findsOneWidget);
+    session.collect(['jr-east:ueno', 'jr-east:tokyo']);
+    await tester.pumpAndSettle();
+    expect(find.text('최근 모은 도장'), findsOneWidget);
+    expect(session.recentlyCollected, ['jr-east:ueno', 'jr-east:tokyo']);
+    await tester.tap(find.byKey(const ValueKey('stamp-preview-jr-east:ueno')));
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsOneWidget);
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    session.clear();
+    session.collect(['jr-east:tokyo']);
+    await tester.pumpAndSettle();
+    expect(session.recentlyCollected, ['jr-east:tokyo']);
+  });
   const preview = bool.fromEnvironment('STAMP_PREVIEW');
   setUpAll(() async {
     if (preview) {
@@ -126,6 +155,9 @@ void main() {
       await session.pendingSave;
       expect(session.collected, {'jr-east:tokyo'});
       expect(store.ids, ['jr-east:tokyo']);
+      expect(find.text('새 도장 1개를 모았어요!'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('stamp-result-confirm')));
+      await tester.pumpAndSettle();
       expect(
         tester
             .widget<FilledButton>(
@@ -194,9 +226,7 @@ void main() {
         ),
       ),
     );
-    // Home has an intentionally repeating card animation.
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey('home-stamp-book')),
       200,
@@ -220,13 +250,11 @@ void main() {
           .data,
       '1',
     );
+    final recentHistory = tester.getRect(find.text('최근 이용내역'));
+    expect(recentHistory.bottom, lessThan(homeTicketRect.top));
     expect(
-      tester.getRect(find.text('최근 이용내역')).bottom,
-      lessThan(homeTicketRect.top),
-    );
-    expect(
-      tester.getRect(find.text('지원 카드')).top,
-      greaterThan(homeTicketRect.bottom),
+      homeTicketRect.bottom,
+      lessThan(tester.getRect(find.text('지원 카드')).top),
     );
     if (preview) {
       await tester.pump(const Duration(milliseconds: 100));
@@ -508,8 +536,10 @@ void main() {
           );
           await tester.ensureVisible(collection);
           await tester.pumpAndSettle();
-          await tester.tap(collection);
-          await tester.pumpAndSettle();
+          expect(
+            find.byKey(const ValueKey('stamp-book-yamanote')),
+            findsOneWidget,
+          );
           await tester.scrollUntilVisible(
             find.byKey(const ValueKey('stamp-book-yamanote')),
             150,
@@ -531,9 +561,9 @@ void main() {
             );
           }
           await tester.ensureVisible(
-            find.byKey(const ValueKey('stamp-book-tab-map')),
+            find.byKey(const ValueKey('stamp-book-tab-list')),
           );
-          await tester.tap(find.byKey(const ValueKey('stamp-book-tab-map')));
+          await tester.tap(find.byKey(const ValueKey('stamp-book-tab-list')));
           await tester.pumpAndSettle();
           await showStampBookDiagram(tester);
           expect(find.byType(YamanoteStampMap), findsOneWidget);
@@ -772,7 +802,7 @@ void main() {
             .data,
         '神田',
       );
-      await tester.tap(find.byKey(const ValueKey('stamp-book-tab-map')));
+      await tester.tap(find.byKey(const ValueKey('stamp-book-tab-list')));
       await tester.pumpAndSettle();
       await showStampBookDiagram(tester);
       final selector = find.byKey(const ValueKey('stamp-book-station-picker'));

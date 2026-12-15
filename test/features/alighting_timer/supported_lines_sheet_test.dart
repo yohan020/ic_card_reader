@@ -16,6 +16,13 @@ void main() {
   final binding = TestWidgetsFlutterBinding.ensureInitialized();
   const capture = bool.fromEnvironment('SUPPORTED_LINES_CAPTURE');
   final catalog = AlightingTimetableLoader.bundled().catalog;
+  test('every supported route has its own station dot color', () {
+    expect(alightingLineColors.keys, unorderedEquals(catalog.routes));
+    expect(
+      alightingLineColors.values.toSet(),
+      hasLength(catalog.routes.length),
+    );
+  });
   setUpAll(() async {
     if (capture && Platform.isWindows) {
       await (FontLoader('SupportedPreview')..addFont(
@@ -151,7 +158,7 @@ void main() {
         final supportButton = tester.widget<TextButton>(open);
         expect(supportButton.style!.textStyle!.resolve({})!.fontSize, 15);
         final buttonContext = tester.element(open);
-        final background = AppColors.toolHeaderBackground(buttonContext);
+        final background = AppColors.toolRegionBackground(buttonContext);
         final foreground = supportButton.style!.foregroundColor!.resolve({})!;
         expect(supportButton.style!.backgroundColor?.resolve({}), isNull);
         final l1 = foreground.computeLuminance(),
@@ -231,6 +238,20 @@ void main() {
         };
         await tester.enterText(query, origin);
         await tester.pumpAndSettle();
+        if (variant == 'landscape' || large) {
+          tester.view.viewInsets = FakeViewPadding(bottom: large ? 310 : 200);
+          addTearDown(tester.view.resetViewInsets);
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          expect(
+            tester
+                .getSize(find.byKey(const ValueKey('timer-station-sheet')))
+                .height,
+            greaterThan(40),
+          );
+          tester.view.resetViewInsets();
+          await tester.pumpAndSettle();
+        }
         await tester.tap(open);
         await tester.pumpAndSettle();
         expect(

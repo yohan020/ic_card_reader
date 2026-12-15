@@ -52,14 +52,14 @@ class ReportSuccessDialog extends StatelessWidget {
               Container(
                 width: 68,
                 height: 68,
-                decoration: const BoxDecoration(
-                  color: AppColors.skySoft,
+                decoration: BoxDecoration(
+                  color: AppColors.softSurface(context),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.check_rounded,
                   size: 38,
-                  color: AppColors.skyDark,
+                  color: AppColors.accent(context),
                 ),
               ),
               const SizedBox(height: 20),
@@ -85,7 +85,7 @@ class ReportSuccessDialog extends StatelessWidget {
                 width: double.infinity,
                 padding: EdgeInsets.symmetric(horizontal: 16, vertical: 13),
                 decoration: BoxDecoration(
-                  color: colorScheme.surfaceContainerLow,
+                  color: AppColors.panel(context),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: colorScheme.outlineVariant),
                 ),
@@ -116,18 +116,18 @@ class ReportSuccessDialog extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.lock_outline_rounded,
                     size: 15,
-                    color: AppColors.skyDark,
+                    color: AppColors.accent(context),
                   ),
                   const SizedBox(width: 6),
                   Flexible(
                     child: Text(
                       reportText(context, privacyNotice),
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: AppColors.skyDark,
+                      style: TextStyle(
+                        color: AppColors.accent(context),
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),

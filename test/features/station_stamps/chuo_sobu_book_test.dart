@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ic_card_reader/src/features/station_stamps/domain/station_stamp_session.dart';
+import '../../../tool/station_stamp_archive/catalog.dart' show stampLines;
 import 'package:ic_card_reader/src/features/station_stamps/domain/stamp_book_catalog.dart';
 import 'package:ic_card_reader/src/features/station_stamps/presentation/stamp_book_page.dart';
 import 'package:ic_card_reader/src/features/station_stamps/presentation/stamp_book_station_picker.dart';
@@ -27,9 +28,8 @@ void main() {
       'Preview': 'C:/Windows/Fonts/malgun.ttf',
       'PreviewLatin': 'C:/Windows/Fonts/arial.ttf',
       'PreviewJapanese': 'C:/Windows/Fonts/YuGothM.ttc',
-      if (Platform.environment['FLUTTER_ROOT'] case final String flutterRoot)
-        'MaterialIcons':
-            '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+      'MaterialIcons':
+          'C:/Users/yohan/Desktop/project/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     }.entries) {
       await (FontLoader(font.key)..addFont(
             Future.value(
@@ -50,6 +50,13 @@ void main() {
     'book reuses 39 ordered eligible identities, 3 shared seals, 66 unique stations',
     () {
       expect(chuoSobuBookLine.stations.length, 39);
+      expect(
+        chuoSobuBookLine.stations.map((s) => s.id),
+        stampLines
+            .firstWhere((l) => l.id == chuoSobuBookLine.id)
+            .stations
+            .map((s) => s.id),
+      );
       expect(chuoSobuBookLine.excludedStations, isEmpty);
       expect(chuoSobuBookLine.stations.first.japanese, '三鷹');
       expect(chuoSobuBookLine.stations.last.japanese, '千葉');
@@ -159,8 +166,10 @@ void main() {
       await session.restore();
       addTearDown(session.dispose);
       final mitaka = chuoSobuBookLine.stations.first.id;
-      const outside = 'stamp:0123456789abcdef';
-      expect(stampBookStationIds, isNot(contains(outside)));
+      final outside = stampLines
+          .expand((l) => l.stations)
+          .firstWhere((s) => !stampBookStationIds.contains(s.id))
+          .id;
       await tester.pumpWidget(
         app(
           StampBookPage(
@@ -230,11 +239,14 @@ void main() {
               ),
               findsOneWidget,
             );
-            expect(find.text('3 / 39'), findsOneWidget);
+            expect(
+              find.textContaining('3 / 39', findRichText: true),
+              findsOneWidget,
+            );
             if (preview && scale == 1) {
               await capture(tester, 'seals-$language-$dark');
             }
-            await tester.tap(find.byKey(const ValueKey('stamp-book-tab-map')));
+            await tester.tap(find.byKey(const ValueKey('stamp-book-tab-list')));
             await tester.pumpAndSettle();
             await showStampBookDiagram(tester);
             final map = tester.widget<YamanoteStampMap>(
@@ -302,7 +314,7 @@ void main() {
         app(StampBookLinePage(session: session, line: chuoSobuBookLine)),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('stamp-book-tab-map')));
+      await tester.tap(find.byKey(const ValueKey('stamp-book-tab-list')));
       await tester.pumpAndSettle();
       await showStampBookDiagram(tester);
       var map = tester.widget<YamanoteStampMap>(find.byType(YamanoteStampMap));

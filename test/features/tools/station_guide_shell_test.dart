@@ -24,6 +24,107 @@ void main() {
         as Map<String, dynamic>,
     lockers,
   );
+  for (final size in [
+    const Size(375, 750),
+    const Size(740, 360),
+    const Size(320, 660),
+    const Size(900, 1080),
+  ]) {
+    testWidgets('Region filter scrolls, expands and reveals selection $size', (
+      tester,
+    ) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              disableAnimations: size.width == 320,
+              textScaler: TextScaler.linear(size.width == 320 ? 2 : 1),
+            ),
+            child: child!,
+          ),
+          home: CoinLockerPage(load: () async => lockers),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final toggle = find.byKey(const ValueKey('guide-region-toggle'));
+      final last = find.text('가나가와').first;
+      if (size.width < 600) {
+        final x = tester.getCenter(last).dx;
+        await tester.drag(find.text('전체'), const Offset(-150, 0));
+        await tester.pumpAndSettle();
+        expect(tester.getCenter(last).dx, lessThan(x));
+      }
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(last);
+      await tester.pumpAndSettle();
+      await tester.tap(last);
+      await tester.pumpAndSettle();
+      expect(find.text('가나가와의 역·공항'), findsOneWidget);
+      expect(
+        tester.getTopRight(last).dx,
+        lessThan(tester.getTopLeft(toggle).dx),
+      );
+      expect(tester.getTopLeft(last).dx, greaterThan(0));
+      expect(tester.takeException(), isNull);
+    });
+  }
+  testWidgets('One map waits for sheet selection and supports retry', (
+    tester,
+  ) async {
+    final calls = <Uri>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: StationMapPage(
+          load: () async => maps,
+          openLink: (uri) async {
+            calls.add(uri);
+            return calls.length > 1;
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '神保町');
+    await tester.pumpAndSettle();
+    final station = find.byKey(const ValueKey('locker-toggle-jimbocho'));
+    expect(
+      find.descendant(of: station, matching: find.text('구내도 1')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: station,
+        matching: find.byIcon(Icons.chevron_right_rounded),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('도쿄메트로'), findsNothing);
+    await tester.tap(station);
+    await tester.pumpAndSettle();
+    expect(calls, isEmpty);
+    expect(find.byType(BottomSheet), findsOneWidget);
+    expect(find.text('운영사 공식 구내도'), findsOneWidget);
+    expect(tester.getSize(find.byType(BottomSheet)).height, lessThan(300));
+    await tester.tap(find.byTooltip('닫기'));
+    await tester.pumpAndSettle();
+    expect(calls, isEmpty);
+    await tester.tap(station);
+    await tester.pumpAndSettle();
+    final link = maps.links['jimbocho']!.single;
+    await tester.tap(find.byKey(ValueKey('station-map-link-${link.id}')));
+    await tester.pumpAndSettle();
+    expect(calls.single, link.uri);
+    await tester.tap(find.text('다시 열기'));
+    await tester.pumpAndSettle();
+    expect(calls, [link.uri, link.uri]);
+    expect(find.text('다시 열기'), findsNothing);
+  });
   if (preview) {
     setUpAll(() async {
       for (final font in {
@@ -108,7 +209,11 @@ void main() {
             expect(border.borderRadius, BorderRadius.circular(13));
             final appBar = tester.widget<AppBar>(find.byType(AppBar));
             expect(appBar.titleTextStyle, isNull);
-            expect(appBar.backgroundColor, isNull);
+            expect(
+              appBar.backgroundColor,
+              AppColors.toolRegionBackground(context),
+            );
+            expect(appBar.surfaceTintColor, Colors.transparent);
             await tester.enterText(
               find.byType(TextField),
               lang == 'ko' ? '시부야' : 'Shibuya',
@@ -125,7 +230,10 @@ void main() {
             expect(toggles, findsWidgets);
             await tester.tap(toggles.first);
             await tester.pumpAndSettle();
-            expect(find.byIcon(Icons.keyboard_arrow_up), findsOneWidget);
+            expect(
+              find.byKey(const ValueKey("station-guide-sheet")),
+              findsOneWidget,
+            );
             expect(tester.takeException(), isNull);
             if (preview) {
               await tester.runAsync(() async {

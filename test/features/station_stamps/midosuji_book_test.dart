@@ -26,9 +26,8 @@ void main() {
       'Preview': 'C:/Windows/Fonts/malgun.ttf',
       'PreviewLatin': 'C:/Windows/Fonts/arial.ttf',
       'PreviewJapanese': 'C:/Windows/Fonts/YuGothM.ttc',
-      if (Platform.environment['FLUTTER_ROOT'] case final String flutterRoot)
-        'MaterialIcons':
-            '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+      'MaterialIcons':
+          'C:/Users/yohan/Desktop/project/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     }.entries) {
       await (FontLoader(font.key)..addFont(
             Future.value(
@@ -168,9 +167,12 @@ void main() {
         if (preview) await _capture(tester, 'browse-$english');
         await tap(ValueKey('stamp-book-line-${midosujiBookLine.id}'));
         expect(find.text(english ? 'Osaka Metro' : '오사카 메트로'), findsOneWidget);
-        expect(find.text('1 / 20'), findsOneWidget);
+        expect(
+          find.textContaining('1 / 20', findRichText: true),
+          findsOneWidget,
+        );
         if (preview) await _capture(tester, 'seals-$english');
-        await tap(const ValueKey('stamp-book-tab-map'));
+        await tap(const ValueKey('stamp-book-tab-list'));
         await showStampBookDiagram(tester);
         final map = tester.widget<YamanoteStampMap>(
           find.byType(YamanoteStampMap),
@@ -183,7 +185,7 @@ void main() {
               : StationNameDisplayMode.korean,
         );
         if (preview) await _capture(tester, 'diagram-$english');
-        await tap(const ValueKey('stamp-book-toggle-station-list'));
+        await tap(const ValueKey('stamp-book-tab-list'));
         expect(
           find.byKey(
             ValueKey('stamp-book-list-${midosujiBookStations.last.id}'),
