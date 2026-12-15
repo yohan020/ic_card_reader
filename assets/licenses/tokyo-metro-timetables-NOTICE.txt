@@ -1,0 +1,25 @@
+Tokyo Metro eight additional alighting-alert timetables
+Provider: Tokyo Metro Co., Ltd. / Public Transportation Open Data Center (ODPT)
+https://ckan.odpt.org/dataset/train-tokyometro
+https://developer.odpt.org/terms/data_basic_license.html
+Retrieved: 2026-12-09T15:13:51.573Z (2026-12-10 00:13:51 JST)
+Feed version: 20261208; coverage: 2026-09-19 through 2027-12-31.
+Source GTFS SHA-256: e0b418a07be7723758580965f365a9eef9531d4af045331822e2d153f204aebe
+TokyoMetro.Ginza: 19 line stations, 1346 trains
+TokyoMetro.Marunouchi: 28 line stations, 1567 trains
+TokyoMetro.Hibiya: 22 line stations, 1023 trains
+TokyoMetro.Tozai: 23 line stations, 1007 trains
+TokyoMetro.Chiyoda: 20 line stations, 1189 trains
+TokyoMetro.Yurakucho: 24 line stations, 843 trains
+TokyoMetro.Namboku: 19 line stations, 744 trains
+TokyoMetro.Fukutoshin: 16 line stations, 993 trains
+
+Converted to app-specific journey models; AES-256-GCM protected, in-memory app use only.
+No source download/export or external API. Extraction, reuse, redistribution of source,
+copies or reconstructable derivatives, and reverse engineering/bypassing protections
+for those purposes are prohibited, without restricting non-waivable or separate licenses.
+Not an official railway app. Accuracy/completeness and exact arrival seconds are not
+guaranteed. No live delays/cancellations. Metro segments only; rapid pass points excluded.
+Unverified 2026-12-29 through 2027-01-04 is unavailable. Updates via app releases.
+Contact the app developer, not the operator/ODPT: iccardreader10@gmail.com
+See Settings > Timetable data terms.

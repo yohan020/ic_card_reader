@@ -1,0 +1,18 @@
+Nagoya Municipal Subway Higashiyama Line pocket departure timetable
+Source: City of Nagoya / Transportation Bureau, Station Affairs Division
+Revision: 2025-03-29
+https://data.bodik.jp/dataset/231002_7107070000_subway-timetable/resource/46beb3f0-6707-46ee-9d9d-2b3bb2567965
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Modified by Japan IC Card Reader: extracted departures; inferred same-train
+connections using order-preserving matching. These connections are not official
+train identifiers. Candidates containing adjacent departure gaps over 4 minutes
+are excluded. Terminal arrivals are not invented or bundled.
+
+Displayed destination time is that station's DEPARTURE time, not an arrival.
+Alerts offer 90 or 120 seconds (default) before that departure reference; an alert before
+actual arrival is not guaranteed. No live delay/cancellation/GPS adjustment.
+Temporary timetables are unsupported. Dates reflect the app's review horizon,
+not a guarantee of validity or an official data expiry date.
+No commercial API or restricted first/last-train website data is included.

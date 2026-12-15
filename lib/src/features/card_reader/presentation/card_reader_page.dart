@@ -1,7 +1,31 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kDebugMode, kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:intl/intl.dart' show NumberFormat;
+
+import 'widgets/card_brand_icon.dart';
+import 'widgets/reader_illustration.dart';
+
+import '../../../core/localization/app_language.dart';
+import '../../../core/localization/app_strings.dart';
+import 'card_brand_name.dart';
+import '../../contactless/presentation/contactless_page.dart';
+import '../../alighting_timer/presentation/mita_timer_page.dart';
+import '../../tools/presentation/tools_page.dart';
+import '../../coin_locker/presentation/coin_locker_page.dart';
+import '../../station_maps/presentation/station_map_page.dart';
+import '../../station_stamps/domain/stamp_book_catalog.dart';
+import '../../station_stamps/domain/station_stamp_session.dart';
+import '../../station_stamps/data/stamp_collection_store.dart';
+import '../../station_stamps/presentation/stamp_collection_delete_sheet.dart';
+import '../../station_stamps/presentation/stamp_book_page.dart';
+import '../../issue_report/domain/card_support_report.dart';
+import '../../issue_report/presentation/card_support_page.dart';
 
 import '../../../core/design/app_theme.dart';
 import '../../../core/widgets/app_ui.dart';
+import '../../../core/widgets/main_page_header.dart';
 import '../../app_update/data/play_app_update_service.dart';
 import '../../app_update/domain/app_update_service.dart';
 import '../../issue_report/domain/issue_report_repository.dart';
@@ -20,6 +44,10 @@ import '../data/nfc_manager_card_reader.dart';
 import '../domain/card_reader.dart';
 import '../domain/card_scan_result.dart';
 import '../domain/current_gate_travel.dart';
+import 'scan_guidance.dart';
+import 'card_comparison_page.dart';
+import 'card_diagnostics_page.dart';
+import '../domain/card_diagnostics.dart';
 
 class CardReaderPage extends StatefulWidget {
   const CardReaderPage({
@@ -28,12 +56,16 @@ class CardReaderPage extends StatefulWidget {
     required this.stationNameDisplayMode,
     required this.onStationNameDisplayModeChanged,
     super.key,
+    this.appLanguage = AppLanguage.system,
+    this.onAppLanguageChanged,
     this.reader,
     this.stationDatabase,
     this.issueReportRepository,
     this.appUpdateService,
   });
 
+  final AppLanguage appLanguage;
+  final ValueChanged<AppLanguage>? onAppLanguageChanged;
   final CardReader? reader;
   final AssetStationDatabase? stationDatabase;
   final IssueReportRepository? issueReportRepository;
@@ -47,7 +79,8 @@ class CardReaderPage extends StatefulWidget {
   State<CardReaderPage> createState() => _CardReaderPageState();
 }
 
-class _CardReaderPageState extends State<CardReaderPage> {
+class _CardReaderPageState extends State<CardReaderPage>
+    with WidgetsBindingObserver {
   late final CardReader _reader = widget.reader ?? NfcManagerCardReader();
   late final AppUpdateService _appUpdateService =
       widget.appUpdateService ?? PlayAppUpdateService();
@@ -58,8 +91,17 @@ class _CardReaderPageState extends State<CardReaderPage> {
   static const _historyParser = TransitHistoryParser();
 
   CardScanResult? _result;
+  final _stationStamps = StationStampSession(
+    store: PreferencesStampCollectionStore(),
+  );
   String? _message;
+  CardScanFailureKind? _scanFailure;
+  CardReaderAvailability? _nfcAvailability;
+  int _availabilityRequest = 0;
+  bool _scanInFlight = false;
+  bool _failureSheetOpen = false;
   int _selectedTab = 0;
+  final _visitedTabs = {0};
   _ReaderFlow _flow = _ReaderFlow.main;
   bool _cancelRequested = false;
   Map<int, ResolvedStationPair> _stationPairs = const {};
@@ -73,7 +115,94 @@ class _CardReaderPageState extends State<CardReaderPage> {
   @override
   void initState() {
     super.initState();
-    _checkForUpdate();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _stationStamps.loadPreviewCount(stampBookStationIds);
+      _checkForUpdate();
+    });
+    _refreshNfcStatus();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _stationStamps.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _refreshNfcStatus();
+      _scheduleFailureSheet();
+    }
+  }
+
+  void _scheduleFailureSheet() {
+    final failure = _scanFailure;
+    if (failure == null ||
+        failure == CardScanFailureKind.cancelled ||
+        (_selectedTab == 0 &&
+            (failure == CardScanFailureKind.nfcUnavailable ||
+                failure == CardScanFailureKind.noHistory))) {
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted ||
+          _failureSheetOpen ||
+          _scanInFlight ||
+          _flow != _ReaderFlow.main ||
+          _scanFailure != failure) {
+        return;
+      }
+      final lifecycle = WidgetsBinding.instance.lifecycleState;
+      if (lifecycle != null && lifecycle != AppLifecycleState.resumed) return;
+      _failureSheetOpen = true;
+      setState(() => _scanFailure = null);
+      final action = await showScanFailure(
+        context,
+        kind: failure,
+        availability: _nfcAvailability,
+      );
+      _failureSheetOpen = false;
+      if (!mounted) return;
+      if (action == ScanFailureAction.retry) {
+        await _startScan();
+      } else if (action == ScanFailureAction.help) {
+        await showScanHelp(context);
+      } else if (action == ScanFailureAction.settings) {
+        await _openNfcSettings();
+      }
+    });
+  }
+
+  Future<void> _refreshNfcStatus() async {
+    final request = ++_availabilityRequest;
+    CardReaderAvailability availability;
+    try {
+      availability = await _reader.checkAvailability();
+    } catch (_) {
+      availability = CardReaderAvailability.unknown;
+    }
+    if (!mounted || request != _availabilityRequest) return;
+    setState(() => _nfcAvailability = availability);
+  }
+
+  Future<void> _openNfcSettings() async {
+    bool opened;
+    try {
+      opened = await _reader.openNfcSettings();
+    } catch (_) {
+      opened = false;
+    }
+    if (!mounted) return;
+    if (!opened) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(strings(context).nfcSettingsError)),
+      );
+    }
+    await _refreshNfcStatus();
   }
 
   List<ParsedTransitHistory> get _histories =>
@@ -83,9 +212,12 @@ class _CardReaderPageState extends State<CardReaderPage> {
       _result == null ? null : _historyParser.currentBalance(_result!.blocks);
 
   Future<void> _startScan() async {
+    if (_scanInFlight) return;
+    _scanInFlight = true;
     setState(() {
       _cancelRequested = false;
       _message = null;
+      _scanFailure = null;
       _flow = _ReaderFlow.scanning;
     });
 
@@ -120,15 +252,23 @@ class _CardReaderPageState extends State<CardReaderPage> {
     } on CardScanException catch (error) {
       if (!mounted || _cancelRequested) return;
       setState(() {
-        _message = error.message;
+        _scanFailure = error.kind == CardScanFailureKind.cancelled
+            ? null
+            : error.kind;
         _flow = _ReaderFlow.main;
       });
     } catch (_) {
       if (!mounted || _cancelRequested) return;
       setState(() {
-        _message = '예상하지 못한 오류가 발생했습니다. 다시 시도해 주세요.';
+        _scanFailure = CardScanFailureKind.unknown;
         _flow = _ReaderFlow.main;
       });
+    } finally {
+      _scanInFlight = false;
+      if (mounted) {
+        _refreshNfcStatus();
+        _scheduleFailureSheet();
+      }
     }
   }
 
@@ -195,10 +335,29 @@ class _CardReaderPageState extends State<CardReaderPage> {
     );
   }
 
-  void _openHistory() => setState(() {
-    _flow = _ReaderFlow.main;
-    _selectedTab = 1;
-  });
+  void _selectTab(int index, {bool returnToMain = false}) {
+    setState(() {
+      if (returnToMain) _flow = _ReaderFlow.main;
+      _selectedTab = index;
+      _visitedTabs.add(index);
+    });
+  }
+
+  void _openHistory() => _selectTab(1, returnToMain: true);
+
+  void _openStampBook({bool previewTutorial = false}) {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => StampBookPage(
+          session: _stationStamps,
+          candidates: StationStampSession.candidates(_stationPairs.values),
+          hasScan: _result != null,
+          enableTutorial: true,
+          previewTutorial: previewTutorial,
+        ),
+      ),
+    );
+  }
 
   void _openPassComparison() {
     Navigator.of(
@@ -206,10 +365,27 @@ class _CardReaderPageState extends State<CardReaderPage> {
     ).push(MaterialPageRoute<void>(builder: (_) => const PassSelectionPage()));
   }
 
+  Future<void> _openCardComparison() async {
+    if (_scanInFlight) return;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => CardComparisonPage(
+          reader: _reader,
+          stationDatabase: _stationDatabase,
+          stationNameDisplayMode: widget.stationNameDisplayMode,
+          issueReportRepository: widget.issueReportRepository,
+          scanScreenBuilder: (onCancel) => _ScanScreen(onCancel: onCancel),
+        ),
+      ),
+    );
+    if (mounted) await _refreshNfcStatus();
+  }
+
   void _clearSession() {
     setState(() {
       _result = null;
       _message = null;
+      _scanFailure = null;
       _stationPairs = const {};
       _transactionLocations = const {};
       _currentGateTravel = null;
@@ -217,7 +393,7 @@ class _CardReaderPageState extends State<CardReaderPage> {
     });
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('현재 세션의 이용내역을 지웠습니다.')));
+    ).showSnackBar(SnackBar(content: Text(strings(context).sessionCleared)));
   }
 
   Future<void> _checkForUpdate() async {
@@ -239,10 +415,13 @@ class _CardReaderPageState extends State<CardReaderPage> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('업데이트를 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.')),
+        SnackBar(content: Text(strings(context).updateStartError)),
       );
     } finally {
-      if (mounted) setState(() => _isStartingUpdate = false);
+      if (mounted) {
+        setState(() => _isStartingUpdate = false);
+        await _checkForUpdate();
+      }
     }
   }
 
@@ -254,6 +433,7 @@ class _CardReaderPageState extends State<CardReaderPage> {
     if (_flow == _ReaderFlow.success) {
       return _ScanSuccessScreen(
         result: _result!,
+        balance: _currentBalance,
         histories: _histories,
         onOpenHistory: _openHistory,
         onScanAgain: _startScan,
@@ -261,7 +441,9 @@ class _CardReaderPageState extends State<CardReaderPage> {
       );
     }
 
-    final pages = [
+    // Stable slots keep each visited tab's state alive without building the
+    // other screens on startup (including their platform calls).
+    final pages = <Widget>[
       _HomePage(
         result: _result,
         histories: _histories,
@@ -271,81 +453,208 @@ class _CardReaderPageState extends State<CardReaderPage> {
         currentGateEntryStation: _currentGateEntryStation,
         stationNameDisplayMode: widget.stationNameDisplayMode,
         message: _message,
+        scanFailure: _scanFailure,
+        nfcAvailability: _nfcAvailability,
+        onOpenNfcSettings: _openNfcSettings,
+        onRefreshNfc: _refreshNfcStatus,
         appUpdateStatus: _appUpdateStatus,
-        animateCard: _selectedTab == 0,
+        currentBalance: _currentBalance,
         onScan: _startScan,
         onOpenHistory: _openHistory,
-        onOpenPassComparison: _openPassComparison,
+        onOpenCardComparison: _openCardComparison,
+        stationStamps: _stationStamps,
+        onOpenStampBook: _openStampBook,
         onStartUpdate: _startUpdate,
         isStartingUpdate: _isStartingUpdate,
       ),
-      HistoryListPage(
-        histories: _histories,
-        currentBalance: _currentBalance,
-        issueReportRepository: widget.issueReportRepository,
-        stationPairs: _stationPairs,
-        transactionLocations: _transactionLocations,
-        stationNameDisplayMode: widget.stationNameDisplayMode,
-        onScan: _startScan,
-      ),
-      SettingsPage(
-        result: _result,
-        themeMode: widget.themeMode,
-        onThemeModeChanged: widget.onThemeModeChanged,
-        stationNameDisplayMode: widget.stationNameDisplayMode,
-        onStationNameDisplayModeChanged: widget.onStationNameDisplayModeChanged,
-        onClearSession: _clearSession,
-        appUpdateStatus: _appUpdateStatus,
-        isCheckingForUpdate: _isCheckingForUpdate,
-      ),
-    ];
-
-    return Scaffold(
-      appBar: _selectedTab == 0
-          ? AppBar(
-              toolbarHeight: 68,
-              title: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('IC 카드 리더'),
-                  const SizedBox(height: 2),
-                  Text(
-                    _result == null
-                        ? '카드를 준비해 주세요'
-                        : '최근 스캔 · ${formatDateTime(_result!.scannedAt)}',
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
+      if (_visitedTabs.contains(1))
+        HistoryListPage(
+          histories: _histories,
+          brandIdentity: _result?.brandIdentity,
+          currentBalance: _currentBalance,
+          issueReportRepository: widget.issueReportRepository,
+          stationPairs: _stationPairs,
+          transactionLocations: _transactionLocations,
+          stationNameDisplayMode: widget.stationNameDisplayMode,
+          onScan: _startScan,
+        )
+      else
+        const SizedBox.shrink(),
+      if (_visitedTabs.contains(2))
+        ToolsPage(
+          onOpenPassComparison: _openPassComparison,
+          onOpenAlightingTimer:
+              !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+              ? () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) => MitaTimerPage(
+                      stationNameDisplayMode: widget.stationNameDisplayMode,
                     ),
                   ),
-                ],
+                )
+              : null,
+          onOpenStationMaps: () => Navigator.of(context).push<void>(
+            MaterialPageRoute(
+              builder: (_) => StationMapPage(
+                stationNameDisplayMode: widget.stationNameDisplayMode,
               ),
-            )
-          : null,
-      body: SafeArea(
-        child: IndexedStack(index: _selectedTab, children: pages),
+            ),
+          ),
+          onOpenCoinLocker: () => Navigator.of(context).push<void>(
+            MaterialPageRoute(
+              builder: (_) => CoinLockerPage(
+                stationNameDisplayMode: widget.stationNameDisplayMode,
+              ),
+            ),
+          ),
+          onOpenContactless: () => Navigator.of(context).push<void>(
+            MaterialPageRoute(
+              builder: (_) => ContactlessPage(
+                stationNameDisplayMode: widget.stationNameDisplayMode,
+              ),
+            ),
+          ),
+        )
+      else
+        const SizedBox.shrink(),
+      if (_visitedTabs.contains(3))
+        SettingsPage(
+          onClearStationStamps: () async {
+            if (await confirmClearStationStamps(context) == true && mounted) {
+              await _stationStamps.restore();
+              if (!mounted) return;
+              if (!_stationStamps.ready) {
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        localized(
+                          context,
+                          '수집 기록을 불러오지 못해 삭제하지 않았어요. 역 스탬프에서 다시 시도해 주세요.',
+                          'Could not load the collection. Nothing was deleted. Retry in Station stamps.',
+                          '収集記録を読み込めなかったため、削除しませんでした。駅スタンプ画面からもう一度お試しください。',
+                        ),
+                      ),
+                    ),
+                  );
+                }
+                return;
+              }
+              _stationStamps.clear();
+              await _stationStamps.pendingSave;
+              if (context.mounted && _stationStamps.saveFailed) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      localized(
+                        context,
+                        '삭제 내용을 저장하지 못했어요. 다시 삭제해 주세요.',
+                        'Could not save the deletion. Please try deleting again.',
+                        '削除結果を保存できませんでした。もう一度お試しください。',
+                      ),
+                    ),
+                  ),
+                );
+              }
+            }
+          },
+          result: _result,
+          themeMode: widget.themeMode,
+          onThemeModeChanged: widget.onThemeModeChanged,
+          stationNameDisplayMode: widget.stationNameDisplayMode,
+          onStationNameDisplayModeChanged:
+              widget.onStationNameDisplayModeChanged,
+          appLanguage: widget.appLanguage,
+          onAppLanguageChanged: widget.onAppLanguageChanged,
+          onClearSession: _clearSession,
+          appUpdateStatus: _appUpdateStatus,
+          isCheckingForUpdate: _isCheckingForUpdate,
+          onOpenCardSupport: () async {
+            if (_scanInFlight) return;
+            final repository = widget.issueReportRepository;
+            await Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (_) => CardSupportPage(
+                  reader: _reader,
+                  repository: repository is CardSupportRepository
+                      ? repository as CardSupportRepository
+                      : null,
+                ),
+              ),
+            );
+            if (mounted) await _refreshNfcStatus();
+          },
+          onPreviewStampBookTutorial: kDebugMode
+              ? () => _openStampBook(previewTutorial: true)
+              : null,
+          onOpenCardDiagnostics: cardDiagnosticsEnabled
+              ? () async {
+                  if (_scanInFlight) return;
+                  await Navigator.of(context).push<void>(
+                    MaterialPageRoute(
+                      builder: (_) => CardDiagnosticsPage(reader: _reader),
+                    ),
+                  );
+                  if (mounted) await _refreshNfcStatus();
+                }
+              : null,
+        )
+      else
+        const SizedBox.shrink(),
+    ];
+
+    final blueHeader =
+        _selectedTab == 0 || _selectedTab == 1 || _selectedTab == 3;
+    final canvas = Theme.of(context).colorScheme.surface;
+    return Scaffold(
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: blueHeader || AppColors.isDark(context)
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
+        child: ColoredBox(
+          color: blueHeader ? AppColors.hero(context) : canvas,
+          child: SafeArea(
+            bottom: false,
+            child: Material(
+              color: canvas,
+              child: IndexedStack(index: _selectedTab, children: pages),
+            ),
+          ),
+        ),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedTab,
-        onDestinationSelected: (index) => setState(() => _selectedTab = index),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home_rounded),
-            label: '홈',
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border(top: Divider.createBorderSide(context)),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.only(top: 1),
+          child: NavigationBar(
+            selectedIndex: _selectedTab,
+            onDestinationSelected: _selectTab,
+            destinations: [
+              NavigationDestination(
+                icon: Icon(Icons.home_outlined),
+                selectedIcon: Icon(Icons.home_rounded),
+                label: strings(context).home,
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.receipt_long_outlined),
+                selectedIcon: Icon(Icons.receipt_long_rounded),
+                label: strings(context).history,
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.grid_view_outlined),
+                selectedIcon: Icon(Icons.grid_view_rounded),
+                label: strings(context).tools,
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.settings_outlined),
+                selectedIcon: Icon(Icons.settings_rounded),
+                label: strings(context).settings,
+              ),
+            ],
           ),
-          NavigationDestination(
-            icon: Icon(Icons.receipt_long_outlined),
-            selectedIcon: Icon(Icons.receipt_long_rounded),
-            label: '이용내역',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            selectedIcon: Icon(Icons.settings_rounded),
-            label: '설정',
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -361,11 +670,17 @@ class _HomePage extends StatelessWidget {
     required this.currentGateEntryStation,
     required this.stationNameDisplayMode,
     required this.message,
+    required this.scanFailure,
+    required this.nfcAvailability,
+    required this.onOpenNfcSettings,
+    required this.onRefreshNfc,
     required this.appUpdateStatus,
-    required this.animateCard,
+    required this.currentBalance,
     required this.onScan,
     required this.onOpenHistory,
-    required this.onOpenPassComparison,
+    required this.onOpenCardComparison,
+    required this.stationStamps,
+    required this.onOpenStampBook,
     required this.onStartUpdate,
     required this.isStartingUpdate,
   });
@@ -378,11 +693,17 @@ class _HomePage extends StatelessWidget {
   final StationResolution? currentGateEntryStation;
   final StationNameDisplayMode stationNameDisplayMode;
   final String? message;
+  final CardScanFailureKind? scanFailure;
+  final CardReaderAvailability? nfcAvailability;
+  final VoidCallback onOpenNfcSettings;
+  final VoidCallback onRefreshNfc;
   final AppUpdateStatus appUpdateStatus;
-  final bool animateCard;
+  final int? currentBalance;
   final VoidCallback onScan;
   final VoidCallback onOpenHistory;
-  final VoidCallback onOpenPassComparison;
+  final VoidCallback onOpenCardComparison;
+  final StationStampSession stationStamps;
+  final VoidCallback onOpenStampBook;
   final Future<void> Function() onStartUpdate;
   final bool isStartingUpdate;
 
@@ -396,220 +717,432 @@ class _HomePage extends StatelessWidget {
     final latestTransactionLocation = latest == null
         ? null
         : transactionLocations[latest.rawBlock.index];
+    final l10n = strings(context);
+    final muted = AppColors.mutedText(context);
+    final large = MediaQuery.textScalerOf(context).scale(14) > 19;
+    final help = TextButton.icon(
+      onPressed: () => showScanHelp(context),
+      style: TextButton.styleFrom(
+        foregroundColor: Colors.white,
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+        minimumSize: const Size(48, 48),
+        textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      icon: const Icon(Icons.help_outline_rounded, size: 18),
+      label: Tooltip(
+        message: l10n.whereToTap,
+        child: Text(localized(context, '스캔 방법', 'How to scan', '読み取り方')),
+      ),
+    );
     return AppPage(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+      padding: EdgeInsets.zero,
       children: [
-        if (appUpdateStatus.hasUpdate) ...[
-          _HomeUpdateBanner(
-            onStartUpdate: onStartUpdate,
-            isStartingUpdate: isStartingUpdate,
-          ),
-          const SizedBox(height: 14),
-        ],
-        Center(child: IcCardArt(animated: animateCard, size: 300)),
-        Text(
-          'IC 카드를 스캔해 주세요',
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w900,
-            letterSpacing: -0.5,
-          ),
-        ),
-        const SizedBox(height: 7),
-        Text(
-          '카드를 기기 뒷면 NFC 위치에 대면\n최근 이용내역을 읽어옵니다.',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-            height: 1.5,
-          ),
-        ),
-        const SizedBox(height: 13),
-        const Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            StatusPill(
-              label: 'NFC 사용 가능',
-              icon: Icons.nfc_rounded,
-              color: AppColors.success,
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: AppColors.hero(context),
+            borderRadius: const BorderRadius.vertical(
+              bottom: Radius.circular(28),
             ),
-            SizedBox(width: 8),
-            StatusPill(label: '베타 · 실기기 검증 중'),
-          ],
-        ),
-        const SizedBox(height: 16),
-        FilledButton.icon(
-          onPressed: onScan,
-          icon: const Icon(Icons.nfc_rounded),
-          label: const Text('IC 카드 스캔'),
-        ),
-        if (message != null) ...[
-          const SizedBox(height: 13),
-          NoticeBanner(
-            title: '카드를 읽지 못했습니다',
-            text: message!,
-            tone: NoticeTone.danger,
           ),
-        ],
-        if (activeCurrentGateTravel != null) ...[
-          const SizedBox(height: 18),
-          _CurrentGateTravelCard(
-            travel: activeCurrentGateTravel,
-            station: currentGateEntryStation,
-            stationNameDisplayMode: stationNameDisplayMode,
-          ),
-        ],
-        const SizedBox(height: 26),
-        SectionLabel(
-          '최근 이용내역',
-          trailing: result == null
-              ? null
-              : TextButton(
-                  onPressed: onOpenHistory,
-                  child: const Text('전체 보기'),
-                ),
-        ),
-        if (result == null)
-          const AppSurface(
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 18),
-              child: Row(
-                children: [
-                  Icon(Icons.history_rounded, color: AppColors.skyDark),
-                  SizedBox(width: 12),
-                  Expanded(child: Text('아직 스캔한 카드가 없습니다.')),
-                ],
-              ),
-            ),
-          )
-        else if (latest == null)
-          const AppSurface(
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 18),
-              child: Text('읽은 카드에서 표시할 수 있는 이용내역을 찾지 못했습니다.'),
-            ),
-          )
-        else
-          AppSurface(
+          child: _HomeInset(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 48,
-                      height: 48,
-                      decoration: BoxDecoration(
-                        color: AppColors.skySoft,
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: const Icon(
-                        Icons.receipt_long_rounded,
-                        color: AppColors.skyDark,
-                      ),
-                    ),
-                    const SizedBox(width: 13),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            formatDate(latest.usageDate),
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w900,
-                            ),
+                const SizedBox(height: 12),
+                MainPageHeader(
+                  title: l10n.homeTitle,
+                  foregroundColor: Colors.white,
+                  bottomSpacing: 0,
+                  action: large
+                      ? null
+                      : ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxWidth: MediaQuery.sizeOf(context).width * .46,
                           ),
-                          const SizedBox(height: 3),
-                          Text(
-                            _homeHistorySummary(
-                              latest,
-                              latestStations,
-                              latestTransactionLocation,
-                              stationNameDisplayMode,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurfaceVariant,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      _homeAmountText(latest.amountCalculation),
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                  ],
+                          child: help,
+                        ),
                 ),
-                const SizedBox(height: 15),
-                const Divider(),
-                const SizedBox(height: 13),
-                Row(
-                  children: [
-                    Text(
-                      '이용 후 잔액',
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
+                if (large) Align(alignment: Alignment.centerLeft, child: help),
+                if (result == null) ...[
+                  const ReaderIllustration(),
+                  const SizedBox(height: 6),
+                  Text(
+                    l10n.scanPrompt,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      height: 1.32,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -.5,
                     ),
-                    const Spacer(),
-                    Text(
-                      yen(latest.balance),
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w900,
-                      ),
+                  ),
+                  const SizedBox(height: 7),
+                  Text(
+                    l10n.homeNfcHint,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      height: 1.5,
+                      color: Color(0xffedf4ff),
                     ),
-                  ],
+                  ),
+                ] else ...[
+                  const SizedBox(height: 22),
+                  _ScannedBalance(result: result!, balance: currentBalance),
+                ],
+                const SizedBox(height: 7),
+                NfcStatusView(
+                  availability: nfcAvailability,
+                  onOpenSettings: onOpenNfcSettings,
+                  onRefresh: onRefreshNfc,
+                  onBlue: true,
                 ),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  onPressed:
+                      nfcAvailability == CardReaderAvailability.unsupported
+                      ? null
+                      : onScan,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: AppColors.skyDark,
+                    disabledBackgroundColor: Colors.white24,
+                    disabledForegroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    minimumSize: const Size.fromHeight(54),
+                  ),
+                  icon: const Icon(Icons.crop_free_rounded, size: 22),
+                  label: Text(l10n.scanCard),
+                ),
+                const SizedBox(height: 20),
               ],
             ),
           ),
-        const SizedBox(height: 18),
-        _PassComparisonEntryCard(onTap: onOpenPassComparison),
-        const SizedBox(height: 16),
-        const AppSurface(
+        ),
+        _HomeInset(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('지원 카드', style: TextStyle(fontWeight: FontWeight.w900)),
-              SizedBox(height: 7),
-              Text(
-                'Suica · PASMO · ICOCA 등 일본 전국호환 교통계 IC 카드',
-                style: TextStyle(fontSize: 13, height: 1.4),
+              TextButton.icon(
+                onPressed: onOpenCardComparison,
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.accent(context),
+                  minimumSize: const Size.fromHeight(58),
+                  textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15,
+                  ),
+                ),
+                icon: const Icon(Icons.layers_outlined, size: 21),
+                label: Text(l10n.compareBalances, textAlign: TextAlign.center),
               ),
-              SizedBox(height: 7),
-              Text(
-                'PiTaPa 포스트페이 및 일부 거래는 지원되지 않을 수 있습니다.',
-                style: TextStyle(fontSize: 12, height: 1.4),
+              if (appUpdateStatus.hasUpdate) ...[
+                _HomeUpdateBanner(
+                  onStartUpdate: onStartUpdate,
+                  isStartingUpdate: isStartingUpdate,
+                ),
+                const SizedBox(height: 14),
+              ],
+              if (scanFailure == CardScanFailureKind.noHistory) ...[
+                const SizedBox(height: 8),
+                NoticeBanner(
+                  title: strings(context).noReadableHistory,
+                  text: strings(context).noReadableHistoryHint,
+                ),
+              ],
+              if (scanFailure == CardScanFailureKind.nfcUnavailable &&
+                  nfcAvailability == CardReaderAvailability.enabled) ...[
+                const SizedBox(height: 8),
+                NoticeBanner(text: strings(context).nfcStartRetry),
+              ],
+              if (message != null) ...[
+                const SizedBox(height: 13),
+                NoticeBanner(
+                  title: strings(context).notice,
+                  text: message!,
+                  tone: NoticeTone.danger,
+                ),
+              ],
+              if (activeCurrentGateTravel != null) ...[
+                const SizedBox(height: 18),
+                _CurrentGateTravelCard(
+                  travel: activeCurrentGateTravel,
+                  station: currentGateEntryStation,
+                  stationNameDisplayMode: stationNameDisplayMode,
+                ),
+              ],
+
+              if (scanFailure != null ||
+                  message != null ||
+                  activeCurrentGateTravel != null)
+                const SizedBox(height: 16),
+              SectionLabel(
+                l10n.recentHistory,
+                trailing: result == null
+                    ? null
+                    : TextButton(
+                        onPressed: onOpenHistory,
+                        child: Text(l10n.viewAll),
+                      ),
               ),
+              if (latest == null)
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: AppColors.panel(context),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 15,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.receipt_long_outlined,
+                          size: 19,
+                          color: muted,
+                        ),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            result == null
+                                ? l10n.noScannedCard
+                                : l10n.noHistoryFound,
+                            style: TextStyle(fontSize: 14, color: muted),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              else
+                _RecentTransaction(
+                  latest: latest,
+                  summary: _homeHistorySummary(
+                    l10n,
+                    latest,
+                    latestStations,
+                    latestTransactionLocation,
+                    stationNameDisplayMode,
+                  ),
+                ),
+              const SizedBox(height: 16),
+              StampBookHomeCard(session: stationStamps, onTap: onOpenStampBook),
+              const SizedBox(height: 18),
+              const Divider(),
+              const SizedBox(height: 14),
+              Text(
+                l10n.supportedCards,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 15,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                l10n.supportedCardsHint,
+                style: TextStyle(fontSize: 13, height: 1.5, color: muted),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                l10n.pitapaLimit,
+                style: TextStyle(fontSize: 13, height: 1.5, color: muted),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.shield_outlined, size: 15, color: muted),
+                  const SizedBox(width: 5),
+                  Flexible(
+                    child: Text(
+                      l10n.localCardData,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 13, color: muted),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24),
             ],
           ),
         ),
-        const SizedBox(height: 12),
-        const Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+      ],
+    );
+  }
+}
+
+class _HomeInset extends StatelessWidget {
+  const _HomeInset({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 720),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: child,
+      ),
+    ),
+  );
+}
+
+class _ScannedBalance extends StatelessWidget {
+  const _ScannedBalance({required this.result, required this.balance});
+  final CardScanResult result;
+  final int? balance;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = strings(context);
+    final brand = result.brandIdentity;
+    final title = brand == null
+        ? l10n.currentBalance
+        : l10n.currentBrandBalance(cardBrandName(brand, l10n));
+    return OverflowBar(
+      alignment: MainAxisAlignment.spaceBetween,
+      spacing: 12,
+      overflowSpacing: 12,
+      children: [
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
-              Icons.lock_outline_rounded,
-              size: 14,
-              color: AppColors.skyDark,
+            Text(
+              title,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-            SizedBox(width: 5),
-            Flexible(
-              child: Text(
-                '카드 데이터는 이 기기에서만 처리합니다',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 12, color: AppColors.skyDark),
+            const SizedBox(height: 4),
+            Text(
+              balance == null
+                  ? l10n.unknown
+                  : '¥${NumberFormat.decimalPattern('en_US').format(balance)}',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: balance == null ? 19 : 40,
+                height: 1.18,
+                fontWeight: FontWeight.w700,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ],
+        ),
+        if (brand != null)
+          ExcludeSemantics(
+            child: CardBrandIcon(identity: brand, prominent: true),
+          )
+        else
+          const Icon(
+            Icons.credit_card_rounded,
+            size: 52,
+            color: Colors.white70,
+          ),
+      ],
+    );
+  }
+}
+
+class _RecentTransaction extends StatelessWidget {
+  const _RecentTransaction({required this.latest, required this.summary});
+  final ParsedTransitHistory latest;
+  final String summary;
+  @override
+  Widget build(BuildContext context) {
+    final l10n = strings(context);
+    final muted = AppColors.mutedText(context);
+    final status = latest.amountCalculation.status;
+    final unconfirmed =
+        status == AmountCalculationStatus.unavailable ||
+        status == AmountCalculationStatus.suspicious;
+    final icon = switch (latest.transactionType) {
+      TransitTransactionType.rail => Icons.train_outlined,
+      TransitTransactionType.bus => Icons.directions_bus_outlined,
+      TransitTransactionType.purchase => Icons.shopping_bag_outlined,
+      TransitTransactionType.charge => Icons.add_circle_outline,
+      TransitTransactionType.unknown => Icons.help_outline_rounded,
+      _ => Icons.receipt_long_outlined,
+    };
+    final amount = Text(
+      _homeAmountText(latest.amountCalculation, l10n),
+      style: TextStyle(
+        color: unconfirmed
+            ? muted
+            : status == AmountCalculationStatus.balanceIncrease
+            ? AppColors.positive(context)
+            : null,
+        fontSize: unconfirmed ? 14 : 17,
+        fontWeight: FontWeight.w700,
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          latest.usageDate == null
+              ? l10n.unknown
+              : formatDate(latest.usageDate),
+          style: TextStyle(
+            color: muted,
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            CircleAvatar(
+              radius: 18,
+              backgroundColor: AppColors.softSurface(context),
+              child: Icon(icon, size: 20, color: AppColors.accent(context)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  OverflowBar(
+                    spacing: 8,
+                    overflowSpacing: 4,
+                    alignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        summary,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 16,
+                        ),
+                      ),
+                      amount,
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: 5,
+                    children: [
+                      Text(
+                        l10n.balanceAfterLabel,
+                        style: TextStyle(color: muted, fontSize: 13),
+                      ),
+                      Text(
+                        yen(latest.balance),
+                        style: TextStyle(color: muted, fontSize: 13),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ],
@@ -634,14 +1167,15 @@ class _CurrentGateTravelCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final resolvedStation = station?.station;
     final entryName = resolvedStation == null
-        ? '역 코드 ${_gateStationCode(travel)}'
+        ? strings(context).stationCode(_gateStationCode(travel))
         : displayStationName(
             japanese: resolvedStation.stationName,
             korean: resolvedStation.stationNameKorean,
+            english: resolvedStation.stationNameEnglish,
             mode: stationNameDisplayMode,
           );
     final detail = resolvedStation == null
-        ? '입장역을 확인했지만 역명을 찾지 못했습니다.'
+        ? strings(context).entryStationUnknown
         : '${resolvedStation.operatorName} · ${resolvedStation.lineName}';
 
     return AppSurface(
@@ -651,12 +1185,12 @@ class _CurrentGateTravelCard extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: AppColors.success.withValues(alpha: .13),
+              color: AppColors.positive(context).withValues(alpha: .13),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.directions_railway_rounded,
-              color: AppColors.success,
+              color: AppColors.positive(context),
             ),
           ),
           const SizedBox(width: 13),
@@ -664,13 +1198,13 @@ class _CurrentGateTravelCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  '현재 이동 중',
+                Text(
+                  strings(context).tripInProgress,
                   style: TextStyle(fontWeight: FontWeight.w900),
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  '$entryName에서 입장하여 이동 중입니다.',
+                  strings(context).enteredAt(entryName),
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.onSurface,
                     fontSize: 13,
@@ -682,7 +1216,7 @@ class _CurrentGateTravelCard extends StatelessWidget {
                   detail,
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    fontSize: 11,
+                    fontSize: 12,
                   ),
                 ),
               ],
@@ -697,92 +1231,6 @@ class _CurrentGateTravelCard extends StatelessWidget {
 String _gateStationCode(CurrentGateTravel travel) =>
     '${travel.entryLineCode.toRadixString(16).padLeft(2, '0').toUpperCase()}-'
     '${travel.entryStationCode.toRadixString(16).padLeft(2, '0').toUpperCase()}';
-
-class _PassComparisonEntryCard extends StatelessWidget {
-  const _PassComparisonEntryCard({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final titleColor = isDark ? Colors.white : AppColors.ink;
-    final descriptionColor = isDark ? const Color(0xFFC7D9E3) : AppColors.muted;
-    final accentColor = isDark ? const Color(0xFF65C9F4) : AppColors.skyDark;
-
-    return Semantics(
-      button: true,
-      label: '교통패스 비교 열기',
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(22),
-        clipBehavior: Clip.antiAlias,
-        child: Ink(
-          decoration: BoxDecoration(
-            border: Border.all(color: accentColor, width: 1.4),
-            borderRadius: BorderRadius.circular(22),
-            gradient: LinearGradient(
-              colors: isDark
-                  ? const [Color(0xFF162D39), Color(0xFF123E51)]
-                  : const [Color(0xFFF7FCFF), Color(0xFFE8F6FF)],
-            ),
-          ),
-          child: InkWell(
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.all(17),
-              child: Row(
-                children: [
-                  Container(
-                    width: 52,
-                    height: 52,
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? const Color(0xFF1C536D)
-                          : AppColors.skySoft,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Icon(
-                      Icons.local_activity_outlined,
-                      color: isDark ? Colors.white : AppColors.skyDark,
-                    ),
-                  ),
-                  const SizedBox(width: 13),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '교통패스 비교',
-                          style: TextStyle(
-                            color: titleColor,
-                            fontSize: 17,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '여정별 운임을 합산해 패스 구매가 이득인지 확인해 보세요.',
-                          style: TextStyle(
-                            color: descriptionColor,
-                            fontSize: 12,
-                            height: 1.35,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Icon(Icons.chevron_right_rounded, color: accentColor),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
 
 class _HomeUpdateBanner extends StatelessWidget {
   const _HomeUpdateBanner({
@@ -812,19 +1260,29 @@ class _HomeUpdateBanner extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
-        const Expanded(
+        Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('새 버전이 있어요', style: TextStyle(fontWeight: FontWeight.w800)),
+              Text(
+                strings(context).newVersion,
+                style: TextStyle(fontWeight: FontWeight.w800),
+              ),
               SizedBox(height: 2),
-              Text('최신 기능과 개선 사항을 적용해 보세요.', style: TextStyle(fontSize: 12)),
+              Text(
+                strings(context).newVersionHint,
+                style: TextStyle(fontSize: 12),
+              ),
             ],
           ),
         ),
         TextButton(
           onPressed: isStartingUpdate ? null : onStartUpdate,
-          child: Text(isStartingUpdate ? '여는 중' : '업데이트'),
+          child: Text(
+            isStartingUpdate
+                ? strings(context).opening
+                : strings(context).update,
+          ),
         ),
       ],
     ),
@@ -843,8 +1301,21 @@ class _ScanScreen extends StatefulWidget {
 class _ScanScreenState extends State<_ScanScreen>
     with SingleTickerProviderStateMixin {
   static const _scanDuration = Duration(seconds: 30);
+  static const _motionCycle = Duration(milliseconds: 2400);
 
   late final AnimationController _progressController;
+
+  // Reuse the scan timer so an illustration loop never restarts NFC or the
+  // countdown. Pause at the phone long enough to show where to hold the card.
+  double get _cardPosition {
+    final elapsed = _progressController.lastElapsedDuration ?? Duration.zero;
+    final phase =
+        (elapsed.inMicroseconds % _motionCycle.inMicroseconds) /
+        _motionCycle.inMicroseconds;
+    const approach = Interval(0, .30, curve: Curves.easeInOutCubic);
+    const withdraw = Interval(.72, .96, curve: Curves.easeInOutCubic);
+    return approach.transform(phase) - withdraw.transform(phase);
+  }
 
   @override
   void initState() {
@@ -868,31 +1339,41 @@ class _ScanScreenState extends State<_ScanScreen>
       leading: IconButton(
         onPressed: widget.onCancel,
         icon: const Icon(Icons.close_rounded),
-        tooltip: '스캔 취소',
+        tooltip: strings(context).cancelScan,
       ),
-      title: const Text('카드 스캔'),
+      title: Text(strings(context).scanTitle),
     ),
     body: SafeArea(
       child: ListView(
         padding: const EdgeInsets.fromLTRB(24, 10, 24, 28),
         children: [
-          const Center(child: IcCardArt(animated: true, size: 250)),
+          if (MediaQuery.disableAnimationsOf(context))
+            const ReaderIllustration(scanPosition: 1)
+          else
+            AnimatedBuilder(
+              animation: _progressController,
+              builder: (context, _) =>
+                  ReaderIllustration(scanPosition: _cardPosition),
+            ),
           const SizedBox(height: 10),
-          const StatusPill(
-            label: '카드 감지 대기 · 이용내역 읽기 준비',
-            icon: Icons.sync_rounded,
+          Center(
+            child: StatusPill(
+              key: ValueKey('scan-status-pill'),
+              label: strings(context).holdTransitCard,
+              icon: Icons.sync_rounded,
+            ),
           ),
           const SizedBox(height: 16),
           Text(
-            '카드를 움직이지 말고\n가까이 대 주세요',
+            strings(context).holdCardStill,
             textAlign: TextAlign.center,
             style: Theme.of(
               context,
-            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900),
+            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 9),
           Text(
-            '카드가 감지되면 여러 블록을 차례로 읽습니다.',
+            strings(context).scanWaitHint,
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -912,13 +1393,13 @@ class _ScanScreenState extends State<_ScanScreen>
                   LinearProgressIndicator(
                     value: progress,
                     borderRadius: const BorderRadius.all(Radius.circular(999)),
-                    semanticsLabel: '카드 스캔 진행률',
+                    semanticsLabel: strings(context).scanTimeElapsed,
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    '남은 시간 $remainingSeconds초',
+                    strings(context).scanTimeLeft(remainingSeconds),
                     style: TextStyle(
-                      color: Theme.of(context).colorScheme.outline,
+                      color: AppColors.mutedText(context),
                       fontSize: 12,
                     ),
                   ),
@@ -930,16 +1411,13 @@ class _ScanScreenState extends State<_ScanScreen>
           OutlinedButton.icon(
             onPressed: widget.onCancel,
             icon: const Icon(Icons.close_rounded),
-            label: const Text('스캔 취소'),
+            label: Text(strings(context).cancelScan),
           ),
           const SizedBox(height: 12),
           Text(
-            '오류가 발생해도 앱을 종료하지 않고 다시 시도할 수 있습니다.',
+            strings(context).retryWithoutClosing,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.outline,
-              fontSize: 11,
-            ),
+            style: TextStyle(color: AppColors.mutedText(context), fontSize: 12),
           ),
         ],
       ),
@@ -947,160 +1425,434 @@ class _ScanScreenState extends State<_ScanScreen>
   );
 }
 
-class _ScanSuccessScreen extends StatelessWidget {
+class _ScanSuccessScreen extends StatefulWidget {
   const _ScanSuccessScreen({
     required this.result,
+    required this.balance,
     required this.histories,
     required this.onOpenHistory,
     required this.onScanAgain,
     required this.onClose,
   });
-
   final CardScanResult result;
+  final int? balance;
   final List<ParsedTransitHistory> histories;
-  final VoidCallback onOpenHistory;
-  final VoidCallback onScanAgain;
-  final VoidCallback onClose;
+  final VoidCallback onOpenHistory, onScanAgain, onClose;
+  @override
+  State<_ScanSuccessScreen> createState() => _ScanSuccessScreenState();
+}
+
+class _ScanSuccessScreenState extends State<_ScanSuccessScreen> {
+  bool _expanded = false;
+  final _detailsKey = GlobalKey();
+
+  void _toggleDetails() {
+    setState(() => _expanded = !_expanded);
+    if (!_expanded) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = _detailsKey.currentContext;
+      if (!mounted || target == null) return;
+      Scrollable.ensureVisible(
+        target,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 200),
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    final unresolved = histories.where(_needsReview).length;
+    final l = strings(context);
+    final surface = AppColors.toolRegionBackground(context);
+    final muted = AppColors.mutedText(context);
+    final brand = widget.result.brandIdentity;
+    final balance = widget.balance;
+    final unresolved = widget.histories.where(_needsReview).length;
+    final date = widget.result.scannedAt.toLocal();
+    final time = formatDateTime(date).split(' ').last;
+    final stamp = DateUtils.isSameDay(date, DateTime.now())
+        ? localized(context, '오늘 $time 확인', 'Today at $time', '本日 $time 確認')
+        : l.checkedAt(formatDateTime(date));
+    final title = brand == null
+        ? l.currentBalance
+        : l.currentBrandBalance(cardBrandName(brand, l));
+    final compact = MediaQuery.sizeOf(context).height < 750;
     return Scaffold(
+      backgroundColor: surface,
       appBar: AppBar(
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
         leading: IconButton(
-          onPressed: onClose,
+          tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+          onPressed: widget.onClose,
           icon: const Icon(Icons.close_rounded),
         ),
-        title: const Text('스캔 완료'),
+        title: Text(l.scanComplete),
       ),
-      body: AppPage(
-        children: [
-          const SizedBox(height: 10),
-          Center(
-            child: Container(
-              width: 82,
-              height: 82,
-              decoration: BoxDecoration(
-                color: AppColors.success.withValues(alpha: .12),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.check_rounded,
-                color: AppColors.success,
-                size: 46,
-              ),
-            ),
-          ),
-          const SizedBox(height: 18),
-          Text(
-            '카드를 읽었습니다',
-            textAlign: TextAlign.center,
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 7),
-          Text(
-            formatDateTime(result.scannedAt),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 24),
-          AppSurface(
-            child: Row(
+      body: SafeArea(
+        top: false,
+        child: LayoutBuilder(
+          builder: (context, space) {
+            final actions = Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  child: _SuccessMetric(
-                    icon: Icons.view_module_outlined,
-                    value: '${result.blocks.length}',
-                    label: '읽은 블록',
-                  ),
+                FilledButton.icon(
+                  onPressed: widget.onOpenHistory,
+                  icon: const Icon(Icons.receipt_long_rounded, size: 20),
+                  label: Text(l.viewHistory, textAlign: TextAlign.center),
                 ),
-                const SizedBox(height: 62, child: VerticalDivider()),
-                Expanded(
-                  child: _SuccessMetric(
-                    icon: Icons.receipt_long_outlined,
-                    value: '${histories.length}',
-                    label: '해석한 내역',
-                  ),
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  onPressed: widget.onScanAgain,
+                  icon: const Icon(Icons.refresh_rounded, size: 20),
+                  label: Text(l.scanAgain, textAlign: TextAlign.center),
                 ),
-                const SizedBox(height: 62, child: VerticalDivider()),
-                Expanded(
-                  child: _SuccessMetric(
-                    icon: Icons.help_outline_rounded,
-                    value: '$unresolved',
-                    label: '확인 필요',
+              ],
+            );
+            final pin =
+                space.maxHeight >= MediaQuery.textScalerOf(context).scale(275);
+            final content = SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(height: compact ? 16 : 36),
+                  Center(
+                    child: _ScanSuccessArt(
+                      result: widget.result,
+                      surface: surface,
+                    ),
+                  ),
+                  SizedBox(height: compact ? 18 : 30),
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  if (balance != null)
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        '¥${NumberFormat.decimalPattern('en_US').format(balance)}',
+                        key: const ValueKey('scan-balance'),
+                        style: const TextStyle(
+                          fontSize: 46,
+                          fontWeight: FontWeight.w700,
+                          height: 1.15,
+                          fontFeatures: [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    )
+                  else
+                    Text(
+                      localized(
+                        context,
+                        '잔액을 확인할 수 없어요',
+                        'Balance unavailable',
+                        '残高を確認できません',
+                      ),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  const SizedBox(height: 8),
+                  Text(
+                    stamp,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 13, color: muted),
+                  ),
+                  if (unresolved > 0) ...[
+                    const SizedBox(height: 16),
+                    _reviewNotice(context, unresolved),
+                  ],
+                  SizedBox(height: compact || unresolved > 0 ? 16 : 30),
+                  _scanDetails(context, unresolved),
+                  const SizedBox(height: 18),
+                  if (!pin) ...[
+                    _privacy(context),
+                    const SizedBox(height: 12),
+                    actions,
+                  ],
+                ],
+              ),
+            );
+            if (!pin) return content;
+            return Column(
+              children: [
+                Expanded(child: content),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 6, 18, 12),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _privacy(context),
+                      const SizedBox(height: 14),
+                      actions,
+                    ],
                   ),
                 ),
               ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _reviewNotice(BuildContext context, int unresolved) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: AppColors.warning.withValues(alpha: .10),
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.all(14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.error_outline_rounded,
+            size: 19,
+            color: AppColors.isDark(context)
+                ? const Color(0xFFFFCC84)
+                : AppColors.warning,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              localized(
+                context,
+                '이용내역 $unresolved건은 일부 정보가 정확하지 않을 수 있어요.',
+                'Some details may be inaccurate in ${unresolved == 1 ? "1 transaction" : "$unresolved transactions"}.',
+                '利用履歴のうち$unresolved件は一部の情報が正しくない可能性があります。',
+              ),
+              style: const TextStyle(fontSize: 14, height: 1.45),
             ),
           ),
-          if (unresolved > 0) ...[
-            const SizedBox(height: 14),
-            const NoticeBanner(
-              title: '일부 정보는 아직 확인 중입니다',
-              text:
-                  '원본 기록은 정상적으로 읽었습니다. 역명과 거래 유형 데이터베이스가 연결되면 더 자세히 표시할 수 있습니다.',
-              tone: NoticeTone.warning,
+        ],
+      ),
+    ),
+  );
+
+  Widget _scanDetails(BuildContext context, int unresolved) {
+    final count = widget.histories.length;
+    final muted = AppColors.mutedText(context);
+    final l = strings(context);
+    return Material(
+      color: AppColors.panel(context),
+      borderRadius: BorderRadius.circular(16),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            button: true,
+            expanded: _expanded,
+            child: InkWell(
+              key: const ValueKey('scan-details'),
+              onTap: _toggleDetails,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 16,
+                ),
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.receipt_long_outlined,
+                          color: AppColors.accent(context),
+                          size: 19,
+                        ),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            localized(
+                              context,
+                              '이용내역 $count건',
+                              count == 1
+                                  ? '1 transaction'
+                                  : '$count transactions',
+                              '利用履歴 $count件',
+                            ),
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            localized(
+                              context,
+                              '스캔 상세 정보',
+                              'Scan details',
+                              '読み取り詳細',
+                            ),
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: muted,
+                            ),
+                          ),
+                        ),
+                        Icon(
+                          _expanded ? Icons.expand_less : Icons.expand_more,
+                          color: muted,
+                          size: 20,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
             ),
-          ],
-          const SizedBox(height: 14),
-          const NoticeBanner(
-            title: '읽은 이용내역은 이 기기 안에만 표시됩니다',
-            text: '카드 IDm 원문은 저장하거나 화면에 표시하지 않습니다.',
-            tone: NoticeTone.privacy,
           ),
-          const SizedBox(height: 26),
-          FilledButton.icon(
-            onPressed: onOpenHistory,
-            icon: const Icon(Icons.receipt_long_rounded),
-            label: const Text('이용내역 보기'),
-          ),
-          const SizedBox(height: 10),
-          OutlinedButton.icon(
-            onPressed: onScanAgain,
-            icon: const Icon(Icons.refresh_rounded),
-            label: const Text('다시 스캔'),
-          ),
+          if (_expanded)
+            Padding(
+              key: _detailsKey,
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Divider(height: 12),
+                  for (final metric in [
+                    (l.blocksRead, widget.result.blocks.length),
+                    (l.decodedRecords, count),
+                    (l.needsReview, unresolved),
+                  ])
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              metric.$1,
+                              style: TextStyle(fontSize: 13, color: muted),
+                            ),
+                          ),
+                          Text(
+                            '${metric.$2}',
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                        ],
+                      ),
+                    ),
+                  const SizedBox(height: 8),
+                  Text(
+                    l.idmNotStored,
+                    style: TextStyle(fontSize: 12, height: 1.5, color: muted),
+                  ),
+                ],
+              ),
+            ),
         ],
       ),
     );
   }
-}
 
-class _SuccessMetric extends StatelessWidget {
-  const _SuccessMetric({
-    required this.icon,
-    required this.value,
-    required this.label,
-  });
-
-  final IconData icon;
-  final String value;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) => Column(
+  Widget _privacy(BuildContext context) => Row(
+    mainAxisAlignment: MainAxisAlignment.center,
     children: [
-      Icon(icon, color: Theme.of(context).colorScheme.primary, size: 22),
-      const SizedBox(height: 6),
-      Text(
-        value,
-        style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900),
+      Icon(
+        Icons.shield_outlined,
+        color: AppColors.mutedText(context),
+        size: 16,
       ),
-      const SizedBox(height: 2),
-      Text(
-        label,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
-          fontSize: 11,
+      const SizedBox(width: 5),
+      Flexible(
+        child: Text(
+          localized(
+            context,
+            '이용내역은 이 기기에서만 확인할 수 있어요.',
+            'Your transactions stay on this device.',
+            '利用履歴はこの端末でのみ確認できます。',
+          ),
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 12, color: AppColors.mutedText(context)),
         ),
       ),
     ],
   );
+}
+
+class _ScanSuccessArt extends StatelessWidget {
+  const _ScanSuccessArt({required this.result, required this.surface});
+  final CardScanResult result;
+  final Color surface;
+  @override
+  Widget build(BuildContext context) {
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    return ExcludeSemantics(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: reduced ? 1.0 : 0.0, end: 1.0),
+        duration: reduced ? Duration.zero : const Duration(milliseconds: 440),
+        child: SizedBox(
+          width: 168,
+          child: FittedBox(
+            child: CardBrandIcon(
+              identity: result.brandIdentity,
+              prominent: true,
+            ),
+          ),
+        ),
+        builder: (context, t, face) {
+          final pop = Curves.easeOutCubic.transform((t / .75).clamp(0.0, 1.0));
+          final check = Curves.easeOutBack.transform(
+            ((t - .33) / .67).clamp(0.0, 1.0),
+          );
+          return Transform.scale(
+            scale: .92 + .08 * pop,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                face!,
+                Positioned(
+                  right: -11,
+                  bottom: -10,
+                  child: Transform.scale(
+                    scale: check,
+                    child: CircleAvatar(
+                      radius: 21,
+                      backgroundColor: surface,
+                      child: const CircleAvatar(
+                        radius: 17,
+                        backgroundColor: AppColors.success,
+                        child: Icon(
+                          Icons.check_rounded,
+                          color: Colors.white,
+                          size: 24,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
 }
 
 enum _ReaderFlow { main, scanning, success }
@@ -1120,39 +1872,43 @@ bool _needsReview(ParsedTransitHistory history) {
   };
 }
 
-String _homeAmountText(AmountCalculation calculation) =>
+String _homeAmountText(AmountCalculation calculation, AppLocalizations l10n) =>
     switch (calculation.status) {
-      AmountCalculationStatus.calculated => '-${yen(calculation.amount!)}',
+      AmountCalculationStatus.calculated =>
+        calculation.amount == 0 ? yen(0) : '-${yen(calculation.amount!)}',
       AmountCalculationStatus.balanceIncrease => '+${yen(calculation.amount!)}',
-      AmountCalculationStatus.unavailable => '계산 불가',
-      AmountCalculationStatus.suspicious => '확인 필요',
+      AmountCalculationStatus.unavailable => l10n.unavailableAmount,
+      AmountCalculationStatus.suspicious => l10n.needsReview,
     };
 
 String _homeHistorySummary(
+  AppLocalizations l10n,
   ParsedTransitHistory history,
   ResolvedStationPair? stations,
   StationResolution? transactionLocation,
   StationNameDisplayMode stationNameDisplayMode,
 ) => switch (history.transactionType) {
   TransitTransactionType.rail =>
-    '${_stationLabel(stations?.boarding, _stationCode(history, boarding: true), stationNameDisplayMode)}'
+    '${_stationLabel(stations?.boarding, _stationCode(history, boarding: true), stationNameDisplayMode, l10n)}'
         '  →  '
-        '${_stationLabel(stations?.alighting, _stationCode(history, boarding: false), stationNameDisplayMode)}',
-  TransitTransactionType.bus => history.busOperatorName ?? '버스 회사 미확인',
-  TransitTransactionType.purchase => purchaseSummary(history),
+        '${_stationLabel(stations?.alighting, _stationCode(history, boarding: false), stationNameDisplayMode, l10n)}',
+  TransitTransactionType.bus => history.busOperatorName ?? l10n.unknownBus,
+  TransitTransactionType.purchase => purchaseSummary(history, l10n),
   TransitTransactionType.charge => chargeSummary(
     history,
+    l10n: l10n,
     transactionLocation: transactionLocation,
     stationNameDisplayMode: stationNameDisplayMode,
   ),
   TransitTransactionType.gateWindowProcessing => gateWindowSummary(
     history,
+    l10n: l10n,
     transactionLocation: transactionLocation,
     stationNameDisplayMode: stationNameDisplayMode,
   ),
-  TransitTransactionType.refund => '환불',
-  TransitTransactionType.adjustment => '정산',
-  TransitTransactionType.unknown => '거래 유형 미확인',
+  TransitTransactionType.refund => l10n.refund,
+  TransitTransactionType.adjustment => l10n.adjustment,
+  TransitTransactionType.unknown => l10n.unknownTransaction,
 };
 
 String _stationCode(ParsedTransitHistory history, {required bool boarding}) =>
@@ -1164,13 +1920,15 @@ String _stationLabel(
   StationResolution? resolution,
   String fallbackCode,
   StationNameDisplayMode mode,
+  AppLocalizations l10n,
 ) {
   final station = resolution?.station;
   return station == null
-      ? fallbackCode
+      ? l10n.stationUnavailable
       : displayStationName(
           japanese: station.stationName,
           korean: station.stationNameKorean,
+          english: station.stationNameEnglish,
           mode: mode,
         );
 }

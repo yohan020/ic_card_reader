@@ -1,0 +1,581 @@
+{
+  "checked": "2026-11-26",
+  "id": "service:jr-hokkaido:airport",
+  "operator": "北海道旅客鉄道",
+  "region": "hokkaido",
+  "korean": "JR 에어포트",
+  "japanese": "エアポート",
+  "english": "JR Airport",
+  "appIntegrated": true,
+  "sourcePaths": {
+    "codes": "assets/data/stations/yoiko_station_codes.csv",
+    "coordinates": "assets/data/stations/station_coordinates_by_code.json",
+    "archive": "tool/station_stamp_archive/station_stamp_catalog.g.dart",
+    "activeBook": "lib/src/features/station_stamps/domain/stamp_book_collection_index.g.dart"
+  },
+  "coordinateSource": "Wikidata P625 (CC0), exact code and station identity checked",
+  "sources": {
+    "railGuide": "https://www.jrhokkaido.co.jp/train/tr020_01.html",
+    "airport": "https://www.jrhokkaido.co.jp/airport/",
+    "weekdays": "https://jrhokkaidonorikae.com/vtime/vtime.php?p=y&s=9651",
+    "outbound": "https://jrhokkaidonorikae.com/vtime/vtime.php?s=9650",
+    "physicalLines": "https://www.jrhokkaido.co.jp/corporate/company/com_02.html",
+    "routeHue": "https://www.jrhokkaido.co.jp/airport/",
+    "ic": "https://www.jrhokkaido.co.jp/global/english/travel/airport.html"
+  },
+  "excluded": [
+    "local-only stops: Naebo, Heiwa, Kami-Nopporo",
+    "temporary diversions and stopping changes",
+    "through sections outside the approved New Chitose Airport–Otaru corridor",
+    "subway station lookalikes and non-exact interchange codes"
+  ],
+  "stations": [
+    {
+      "id": "stamp:ab6fde530a52561b",
+      "number": "AP15",
+      "japanese": "新千歳空港",
+      "korean": "신치토세공항",
+      "english": "New Chitose Airport",
+      "cardCodes": [
+        "0/38/194"
+      ],
+      "coordinate": {
+        "lat": 42.78755556,
+        "lon": 141.68080556,
+        "qid": "Q872759"
+      },
+      "section": "Chitose airport branch",
+      "serviceNote": "regular-airport-stop",
+      "art": "jr-airport-new-chitose-airport",
+      "motifKo": "공항 전망 데크와 비행기",
+      "motifEn": "Observation deck and airplane",
+      "motifSource": "https://www.hokkaido-airports.com/en/new-chitose/service/other/deck/"
+    },
+    {
+      "id": "stamp:73b22c6fd390bfcb",
+      "number": "H14",
+      "japanese": "南千歳",
+      "korean": "미나미치토세",
+      "english": "Minami-Chitose",
+      "cardCodes": [
+        "0/37/208"
+      ],
+      "coordinate": {
+        "lat": 42.80813889,
+        "lon": 141.67527778,
+        "qid": "Q3601198"
+      },
+      "section": "Chitose Line",
+      "serviceNote": "regular-airport-stop",
+      "art": "jr-airport-minami-chitose",
+      "motifKo": "옛 공항역 연결 보행교",
+      "motifEn": "Former airport footbridge",
+      "motifSource": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/485/_6_5_.pdf"
+    },
+    {
+      "id": "stamp:f3b2206b3b07996f",
+      "number": "H13",
+      "japanese": "千歳",
+      "korean": "치토세",
+      "english": "Chitose",
+      "cardCodes": [
+        "0/37/207"
+      ],
+      "coordinate": {
+        "lat": 42.828449,
+        "lon": 141.65175,
+        "qid": "Q5102290"
+      },
+      "section": "Chitose Line",
+      "serviceNote": "regular-airport-stop",
+      "art": "jr-airport-chitose",
+      "motifKo": "치토세 수족관의 연어 관찰창",
+      "motifEn": "Salmon through the Chitose Aquarium window",
+      "motifSource": "https://www.welcome-to-chitose.jp/archives/learn/1857.html"
+    },
+    {
+      "id": "stamp:50575bcff35f047a",
+      "number": "H12",
+      "japanese": "長都",
+      "korean": "오사쓰",
+      "english": "Osatsu",
+      "cardCodes": [
+        "0/37/205"
+      ],
+      "coordinate": {
+        "lat": 42.8521,
+        "lon": 141.6231,
+        "qid": "Q3601213"
+      },
+      "section": "Chitose Line",
+      "serviceNote": "section-rapid",
+      "art": "jr-airport-osatsu",
+      "motifKo": "치토세 양조장의 맥아·양조 탱크",
+      "motifEn": "Malt and brewing tank at the Chitose brewery",
+      "motifSource": "https://www.kirin.co.jp/experience/factory/chitose/access/"
+    },
+    {
+      "id": "stamp:8bd3b4636758c8cb",
+      "number": "H11",
+      "japanese": "サッポロビール庭園",
+      "korean": "삿포로비루테이엔",
+      "english": "Sapporo Beer Teien",
+      "cardCodes": [
+        "0/37/204"
+      ],
+      "coordinate": {
+        "lat": 42.86748,
+        "lon": 141.604811,
+        "qid": "Q3601222"
+      },
+      "section": "Chitose Line",
+      "serviceNote": "section-rapid",
+      "art": "jr-airport-sapporo-beer-teien",
+      "motifKo": "홋카이도 공장 정원의 맥주잔과 홉",
+      "motifEn": "Beer mug and hop from the brewery garden",
+      "motifSource": "https://www.sapporobeer.jp/brewery/hokkaido/access/"
+    },
+    {
+      "id": "stamp:9372ee66b69a23b9",
+      "number": "H10",
+      "japanese": "恵庭",
+      "korean": "에니와",
+      "english": "Eniwa",
+      "cardCodes": [
+        "0/37/203"
+      ],
+      "coordinate": {
+        "lat": 42.882725,
+        "lon": 141.586819,
+        "qid": "Q59452"
+      },
+      "section": "Chitose Line",
+      "serviceNote": "regular-airport-stop",
+      "art": "jr-airport-eniwa",
+      "motifKo": "에니와 후루사토 공원의 자연 산책길",
+      "motifEn": "Furusato Park wooded path",
+      "motifSource": "https://www.city.eniwa.hokkaido.jp/soshikikarasagasu/kensetsubu/kanrika/kouennryokuchi/kouenitiran/22616.html"
+    },
+    {
+      "id": "stamp:61bea8066212d12f",
+      "number": "H09",
+      "japanese": "恵み野",
+      "korean": "메구미노",
+      "english": "Megumino",
+      "cardCodes": [
+        "0/37/202"
+      ],
+      "coordinate": {
+        "lat": 42.9026,
+        "lon": 141.5746,
+        "qid": "Q59340"
+      },
+      "section": "Chitose Line",
+      "serviceNote": "section-rapid",
+      "art": "jr-airport-megumino",
+      "motifKo": "메구미노 오픈 가든의 꽃 화분",
+      "motifEn": "Megumino open-garden planter",
+      "motifSource": "https://www.city.eniwa.hokkaido.jp/soshikikarasagasu/keizaibu/hananokyotenseibishitsu_hanatomidori_kankoka/hanatokanko/4/2680.html"
+    },
+    {
+      "id": "stamp:d08244a17a9e4ba7",
+      "number": "H08",
+      "japanese": "島松",
+      "korean": "시마마쓰",
+      "english": "Shimamatsu",
+      "cardCodes": [
+        "0/37/201"
+      ],
+      "coordinate": {
+        "lat": 42.9216,
+        "lon": 141.5727,
+        "qid": "Q59338"
+      },
+      "section": "Chitose Line",
+      "serviceNote": "section-rapid",
+      "art": "jr-airport-shimamatsu",
+      "motifKo": "시마마쓰 신사의 도리이와 나무",
+      "motifEn": "Shimamatsu Shrine gate and trees",
+      "motifSource": "https://hokkaidojinjacho.jp/%E5%B3%B6%E6%9D%BE%E7%A5%9E%E7%A4%BE/"
+    },
+    {
+      "id": "stamp:8d04a7844f0022aa",
+      "number": "H07",
+      "japanese": "北広島",
+      "korean": "기타히로시마",
+      "english": "Kita-Hiroshima",
+      "cardCodes": [
+        "0/37/199"
+      ],
+      "coordinate": {
+        "lat": 42.9793,
+        "lon": 141.5633,
+        "qid": "Q3969871"
+      },
+      "section": "Chitose Line",
+      "serviceNote": "regular-airport-stop",
+      "art": "jr-airport-kita-hiroshima",
+      "motifKo": "에스콘필드의 박공지붕과 야구공",
+      "motifEn": "ES CON Field roof and baseball",
+      "motifSource": "https://www.hkdballpark.com/access/train/"
+    },
+    {
+      "id": "stamp:a90ee8f8706900e0",
+      "number": "H05",
+      "japanese": "新札幌",
+      "korean": "신삿포로",
+      "english": "Shin-Sapporo",
+      "cardCodes": [
+        "0/37/195"
+      ],
+      "coordinate": {
+        "lat": 43.038789,
+        "lon": 141.472469,
+        "qid": "Q17217417"
+      },
+      "section": "Chitose Line",
+      "serviceNote": "regular-airport-stop",
+      "art": "jr-airport-shin-sapporo",
+      "motifKo": "산피아자 수족관의 펭귄",
+      "motifEn": "Sunpiazza Aquarium penguin",
+      "motifSource": "https://www.sunpiazza-aquarium.com/access/"
+    },
+    {
+      "id": "stamp:095c38880c929ca5",
+      "number": "H03",
+      "japanese": "白石",
+      "korean": "시로이시",
+      "english": "Shiroishi",
+      "cardCodes": [
+        "0/13/86"
+      ],
+      "coordinate": {
+        "lat": 43.05472222,
+        "lon": 141.41361111,
+        "qid": "Q1055580"
+      },
+      "section": "Hakodate Main Line",
+      "serviceNote": "some-rapid",
+      "art": "jr-airport-shiroishi",
+      "motifKo": "JR 시로이시역 남북 자유통로와 역 광장",
+      "motifEn": "JR Shiroishi's north–south concourse",
+      "motifSource": "https://www.city.sapporo.jp/kensetsu/stn/genzainojigyo/jrshiroishi/gaiyo.html"
+    },
+    {
+      "id": "stamp:af968b08f4486edb",
+      "number": "01",
+      "japanese": "札幌",
+      "korean": "삿포로",
+      "english": "Sapporo",
+      "cardCodes": [
+        "0/13/83"
+      ],
+      "coordinate": {
+        "lat": 43.06861111,
+        "lon": 141.35077778,
+        "qid": "Q801404"
+      },
+      "section": "Hakodate Main Line",
+      "serviceNote": "regular-airport-stop",
+      "art": "jr-airport-sapporo",
+      "motifKo": "삿포로역 직결 JR타워",
+      "motifEn": "Sapporo Station JR Tower",
+      "motifSource": "https://www.sapporo.travel/spot/facility/jr-tower-observation-deck-t38/"
+    },
+    {
+      "id": "stamp:74f41ea7ba07b570",
+      "number": "S02",
+      "japanese": "桑園",
+      "korean": "소엔",
+      "english": "Soen",
+      "cardCodes": [
+        "0/13/82",
+        "0/36/193"
+      ],
+      "coordinate": {
+        "lat": 43.0708,
+        "lon": 141.332,
+        "qid": "Q589441"
+      },
+      "section": "Hakodate Main Line",
+      "serviceNote": "regular-airport-stop",
+      "art": "jr-airport-soen",
+      "motifKo": "삿포로 경마장의 경주마",
+      "motifEn": "Racehorse at Sapporo Racecourse",
+      "motifSource": "https://www.jra.go.jp/facilities/race/sapporo/access/index.html"
+    },
+    {
+      "id": "stamp:ded20d74cb9d7201",
+      "number": "S03",
+      "japanese": "琴似",
+      "korean": "고토니",
+      "english": "Kotoni",
+      "cardCodes": [
+        "0/13/80"
+      ],
+      "coordinate": {
+        "lat": 43.08138889,
+        "lon": 141.3075,
+        "qid": "Q859789"
+      },
+      "section": "Hakodate Main Line",
+      "serviceNote": "regular-airport-stop",
+      "art": "jr-airport-kotoni",
+      "motifKo": "고토니 둔전병촌의 역사 목조 주택",
+      "motifEn": "Historic Kotoni Tondenhei wooden house",
+      "motifSource": "https://www.city.sapporo.jp/ncms/shimin/bunkazai/bunkazai/syousai/14k_ktondenheiato.html"
+    },
+    {
+      "id": "stamp:a09bce258af2069c",
+      "number": "S04",
+      "japanese": "発寒中央",
+      "korean": "핫사무추오",
+      "english": "Hassamu-Chuo",
+      "cardCodes": [
+        "0/13/79"
+      ],
+      "coordinate": {
+        "lat": 43.0889,
+        "lon": 141.2946,
+        "qid": "Q1044918"
+      },
+      "section": "Hakodate Main Line",
+      "serviceNote": "airport-through-as-local",
+      "art": "jr-airport-hassamu-chuo",
+      "motifKo": "하사무 신사의 꽃 데미즈",
+      "motifEn": "Flower hand-washing basin of Hassamu Shrine",
+      "motifSource": "https://kankou.chuo-bus.co.jp/machiaruki/hanameguri/"
+    },
+    {
+      "id": "stamp:c3cbebeadabc3ad3",
+      "number": "S05",
+      "japanese": "発寒",
+      "korean": "핫사무",
+      "english": "Hassamu",
+      "cardCodes": [
+        "0/13/78"
+      ],
+      "coordinate": {
+        "lat": 43.099794444,
+        "lon": 141.277266666,
+        "qid": "Q1044922"
+      },
+      "section": "Hakodate Main Line",
+      "serviceNote": "airport-through-as-local",
+      "art": "jr-airport-hassamu",
+      "motifKo": "역 앞 대형 쇼핑몰을 상징하는 장바구니",
+      "motifEn": "Shopping basket for the mall near Hassamu Station",
+      "motifSource": "https://sapporohassamu.aeonmallhokkaido.com/static-pages/access"
+    },
+    {
+      "id": "stamp:a4cf3737e6aab79f",
+      "number": "S06",
+      "japanese": "稲積公園",
+      "korean": "이나즈미코엔",
+      "english": "Inazumi-Koen",
+      "cardCodes": [
+        "0/13/77"
+      ],
+      "coordinate": {
+        "lat": 43.1121,
+        "lon": 141.2571,
+        "qid": "Q1045473"
+      },
+      "section": "Hakodate Main Line",
+      "serviceNote": "airport-through-as-local",
+      "art": "jr-airport-inazumi-koen",
+      "motifKo": "데이네 이나즈미 공원의 야구장",
+      "motifEn": "Baseball diamond at Teine Inazumi Park",
+      "motifSource": "https://www.sapporo-park.or.jp/inazumi/?page_id=18"
+    },
+    {
+      "id": "stamp:5cfe9f7cad07c8bc",
+      "number": "S07",
+      "japanese": "手稲",
+      "korean": "데이네",
+      "english": "Teine",
+      "cardCodes": [
+        "0/13/75"
+      ],
+      "coordinate": {
+        "lat": 43.120158333,
+        "lon": 141.243788888,
+        "qid": "Q1039025"
+      },
+      "section": "Hakodate Main Line",
+      "serviceNote": "regular-airport-stop",
+      "art": "jr-airport-teine",
+      "motifKo": "데이네산 스키장의 곤돌라",
+      "motifEn": "Gondola of the Teine ski slopes",
+      "motifSource": "https://sapporo-teine.com/snow/lang/en/"
+    },
+    {
+      "id": "stamp:09756487149fc950",
+      "number": "S08",
+      "japanese": "稲穂",
+      "korean": "이나호",
+      "english": "Inaho",
+      "cardCodes": [
+        "0/13/74"
+      ],
+      "coordinate": {
+        "lat": 43.128069444,
+        "lon": 141.222852777,
+        "qid": "Q1044946"
+      },
+      "section": "Hakodate Main Line",
+      "serviceNote": "some-rapid",
+      "art": "jr-airport-inaho",
+      "motifKo": "이나호역 옆 삿포로 차량기지",
+      "motifEn": "Sapporo rail depot beside Inaho",
+      "motifSource": "https://www.city.sapporo.jp/teine/shokai/teinekuguide/documents/tizu5.pdf"
+    },
+    {
+      "id": "stamp:107b53cd4922ccfa",
+      "number": "S09",
+      "japanese": "星置",
+      "korean": "호시오키",
+      "english": "Hoshioki",
+      "cardCodes": [
+        "0/13/73"
+      ],
+      "coordinate": {
+        "lat": 43.1325,
+        "lon": 141.2107,
+        "qid": "Q1045506"
+      },
+      "section": "Hakodate Main Line",
+      "serviceNote": "some-rapid",
+      "art": "jr-airport-hoshioki",
+      "motifKo": "호시오키 녹지의 미즈바쇼",
+      "motifEn": "Asian skunk cabbage in Hoshioki wetland",
+      "motifSource": "https://www.sapporo-park.or.jp/flowers/control-panel/wp-content/uploads/%E8%B3%87%E6%96%991%E6%98%9F%E7%BD%AE%E7%B7%91%E5%9C%B0.pdf"
+    },
+    {
+      "id": "stamp:3509370aed21db5d",
+      "number": "S10",
+      "japanese": "ほしみ",
+      "korean": "호시미",
+      "english": "Hoshimi",
+      "cardCodes": [
+        "0/13/72"
+      ],
+      "coordinate": {
+        "lat": 43.1339,
+        "lon": 141.1916,
+        "qid": "Q1044979"
+      },
+      "section": "Hakodate Main Line",
+      "serviceNote": "some-rapid",
+      "art": "jr-airport-hoshimi",
+      "motifKo": "호시미녹지의 파크골프",
+      "motifEn": "Park golf at Hoshimi Green Space",
+      "motifSource": "https://www.1chan.co.jp/pages/17/"
+    },
+    {
+      "id": "stamp:3faf23ca9e67eb80",
+      "number": "S11",
+      "japanese": "銭函",
+      "korean": "제니바코",
+      "english": "Zenibako",
+      "cardCodes": [
+        "0/13/70"
+      ],
+      "coordinate": {
+        "lat": 43.1437,
+        "lon": 141.16,
+        "qid": "Q1044908"
+      },
+      "section": "Hakodate Main Line",
+      "serviceNote": "some-rapid",
+      "art": "jr-airport-zenibako",
+      "motifKo": "제니바코 해수욕장의 해변과 파도",
+      "motifEn": "Zenibako beach and wave",
+      "motifSource": "https://otaru.gr.jp/project/otarujishin-202207umi"
+    },
+    {
+      "id": "stamp:ad8d36d0f7450354",
+      "number": "S12",
+      "japanese": "朝里",
+      "korean": "아사리",
+      "english": "Asari",
+      "cardCodes": [
+        "0/13/67"
+      ],
+      "coordinate": {
+        "lat": 43.176861111,
+        "lon": 141.064388888,
+        "qid": "Q1044939"
+      },
+      "section": "Hakodate Main Line",
+      "serviceNote": "some-rapid",
+      "art": "jr-airport-asari",
+      "motifKo": "아사리의 철길 옆 바다 풍경",
+      "motifEn": "Asari seaside railway",
+      "motifSource": "https://www.city.otaru.lg.jp/docs/2020120100013/file_contents/keR010625-2.pdf"
+    },
+    {
+      "id": "stamp:ae2497321e5d4d69",
+      "number": "S13",
+      "japanese": "小樽築港",
+      "korean": "오타루칫코",
+      "english": "Otaru-Chikko",
+      "cardCodes": [
+        "0/13/66"
+      ],
+      "coordinate": {
+        "lat": 43.180861111,
+        "lon": 141.027805555,
+        "qid": "Q1045805"
+      },
+      "section": "Hakodate Main Line",
+      "serviceNote": "regular-airport-stop",
+      "art": "jr-airport-otaru-chikko",
+      "motifKo": "오타루항 마리나의 돛단배",
+      "motifEn": "Otaru Port Marina sailboat",
+      "motifSource": "https://otaru.gr.jp/shop/otaru-port-marina"
+    },
+    {
+      "id": "stamp:abe384d075897c57",
+      "number": "S14",
+      "japanese": "南小樽",
+      "korean": "미나미오타루",
+      "english": "Minami-Otaru",
+      "cardCodes": [
+        "0/13/64"
+      ],
+      "coordinate": {
+        "lat": 43.18708333,
+        "lon": 141.00772222,
+        "qid": "Q949815"
+      },
+      "section": "Hakodate Main Line",
+      "serviceNote": "regular-airport-stop",
+      "art": "jr-airport-minami-otaru",
+      "motifKo": "오르골당 앞 증기시계",
+      "motifEn": "Steam clock at the Otaru Music Box Museum",
+      "motifSource": "https://otaru.gr.jp/project/walk-ototohikarinosekai"
+    },
+    {
+      "id": "stamp:1edb76c5a2774d63",
+      "number": "S15",
+      "japanese": "小樽",
+      "korean": "오타루",
+      "english": "Otaru",
+      "cardCodes": [
+        "0/13/63"
+      ],
+      "coordinate": {
+        "lat": 43.19777778,
+        "lon": 140.99388889,
+        "qid": "Q1152093"
+      },
+      "section": "Hakodate Main Line",
+      "serviceNote": "regular-airport-stop",
+      "art": "jr-airport-otaru",
+      "motifKo": "오타루역의 유리 램프",
+      "motifEn": "Otaru Station glass lamp",
+      "motifSource": "https://otaru.gr.jp/guidemap/roman_ja/trivia-otaru-station"
+    }
+  ]
+}

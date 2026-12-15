@@ -1,0 +1,19 @@
+{
+  "position": {
+    "x": 20,
+    "y": 702.796875,
+    "width": 350,
+    "height": 92
+  },
+  "sizes": {
+    "width": 348,
+    "height": 92,
+    "overflow": false
+  },
+  "errors": [],
+  "phone": [
+    390,
+    866
+  ],
+  "note": "Prototype approximation of existing home; no Flutter change. Collection counts synthetic."
+}

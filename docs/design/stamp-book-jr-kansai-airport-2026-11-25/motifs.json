@@ -1,0 +1,112 @@
+[
+  {
+    "slug": "kansai-airport",
+    "japanese": "関西空港",
+    "korean": "간사이공항",
+    "english": "Kansai-airport",
+    "primaryCode": "0/112/36",
+    "motifKo": "스카이뷰에서 보는 활주로와 여객기",
+    "motifEn": "Runway and airliner from Sky View",
+    "source": "https://www.kansai-airport.or.jp/service/information/view-deck"
+  },
+  {
+    "slug": "rinku-town",
+    "japanese": "りんくうタウン",
+    "korean": "린쿠타운",
+    "english": "Rinku-town",
+    "primaryCode": "0/112/34",
+    "motifKo": "해안가 85m 대관람차",
+    "motifEn": "Rinku Town observation wheel",
+    "source": "https://www.city.izumisano.lg.jp/izumisano/ikitai/rinkutown.html"
+  },
+  {
+    "slug": "hineno",
+    "japanese": "日根野",
+    "korean": "히네노",
+    "english": "Hineno",
+    "primaryCode": "0/99/35",
+    "motifKo": "히네 신사의 베개 축제 깃대",
+    "motifEn": "Hine Shrine pillow-festival banner",
+    "source": "https://hine-jinja.jp/privacy3.html"
+  },
+  {
+    "slug": "kumatori",
+    "japanese": "熊取",
+    "korean": "구마토리",
+    "english": "Kumatori",
+    "primaryCode": "0/99/33",
+    "motifKo": "옛 면직물 공장 렌가칸",
+    "motifEn": "Rengakan former brick cotton mill",
+    "source": "https://www.pref.osaka.lg.jp/o130170/kenshi_kikaku/sityoson-bareerfree/bf-s-192.html"
+  },
+  {
+    "slug": "higashi-kishiwada",
+    "japanese": "東岸和田",
+    "korean": "히가시키시와다",
+    "english": "Higashi-Kishiwada",
+    "primaryCode": "0/99/27",
+    "motifKo": "하부 신사 참배길의 돌계단과 도리이",
+    "motifEn": "Habu Shrine approach steps and torii",
+    "source": "https://www.city.kishiwada.lg.jp/site/kishiwada-side/habujinja.html"
+  },
+  {
+    "slug": "izumi-fuchu",
+    "japanese": "和泉府中",
+    "korean": "이즈미후추",
+    "english": "Izumi-Fuchu",
+    "primaryCode": "0/99/22",
+    "motifKo": "이즈미이노우에 신사의 샘을 상징하는 돌우물",
+    "motifEn": "Stone well inspired by Izumi Inoue Shrine",
+    "source": "https://www.osaka-jinjacho.jp/funai_jinja/dai10shibu/izumi-city/10025izumiinouejinja.html"
+  },
+  {
+    "slug": "otori",
+    "japanese": "鳳",
+    "korean": "오토리",
+    "english": "Otori",
+    "primaryCode": "0/99/17",
+    "motifKo": "오토리타이샤 전승의 흰 새",
+    "motifEn": "White bird of the Otori Taisha legend",
+    "source": "https://www.city.sakai.lg.jp/kanko/sakai/alacarte/jinja.html"
+  },
+  {
+    "slug": "mikunigaoka",
+    "japanese": "三国ケ丘",
+    "korean": "미쿠니가오카",
+    "english": "Mikunigaoka",
+    "primaryCode": "0/99/12",
+    "motifKo": "모즈 고분군의 열쇠구멍형 고분",
+    "motifEn": "Keyhole-shaped Mozu burial mound",
+    "source": "https://www.sakai-tcb.or.jp/feature/detail/1"
+  },
+  {
+    "slug": "sakaishi",
+    "japanese": "堺市",
+    "korean": "사카이시",
+    "english": "Sakaishi",
+    "primaryCode": "0/99/11",
+    "motifKo": "호치가이 신사의 구로가네모치 노거수",
+    "motifEn": "Old roundleaf holly at Hochigai Shrine",
+    "source": "https://www.sakai-tcb.or.jp/spot/detail/206"
+  },
+  {
+    "slug": "shin-osaka",
+    "japanese": "新大阪",
+    "korean": "신오사카",
+    "english": "Shin-Osaka",
+    "primaryCode": "0/1/230",
+    "motifKo": "신오사카 신칸센 승강장과 열차",
+    "motifEn": "Shinkansen at a Shin-Osaka platform",
+    "source": "https://eki.jr-odekake.net/premises?id=0610155"
+  },
+  {
+    "slug": "kyoto",
+    "japanese": "京都",
+    "korean": "교토",
+    "english": "Kyoto",
+    "primaryCode": "0/1/204",
+    "motifKo": "교토역 빌딩 대계단과 철골 아트리움",
+    "motifEn": "Kyoto Station Grand Staircase and atrium",
+    "source": "https://www.kyoto-station-building.co.jp/service/square/"
+  }
+]

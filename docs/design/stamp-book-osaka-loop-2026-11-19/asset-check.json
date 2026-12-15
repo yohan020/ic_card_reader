@@ -1,0 +1,177 @@
+{
+  "count": 19,
+  "totalBytes": 697192,
+  "assets": [
+    {
+      "id": "osaka",
+      "source": "01-osaka-loop-osaka.png",
+      "asset": "osaka-loop-osaka.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 45256,
+      "sha256": "81c03a1b77ba88e185c2b9dbfa61408f7a50511a6eacd10ce9e6acc51900008f"
+    },
+    {
+      "id": "fukushima",
+      "source": "02-osaka-loop-fukushima.png",
+      "asset": "osaka-loop-fukushima.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 42786,
+      "sha256": "8de9fd0b52fb64689b93304ffed179a40302a9e9073628a0aeee5c05aa199176"
+    },
+    {
+      "id": "noda",
+      "source": "03-osaka-loop-noda.png",
+      "asset": "osaka-loop-noda.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 50124,
+      "sha256": "fc3ff793b94ccd29c73fa765535ffcb88c4aa185ff3c410ee77297932ae36ea2"
+    },
+    {
+      "id": "nishikujo",
+      "source": "04-osaka-loop-nishikujo.png",
+      "asset": "osaka-loop-nishikujo.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 23884,
+      "sha256": "057090995f0b2245491b068e7e1b1db527492dcb229424c3c18b44c54ed055fe"
+    },
+    {
+      "id": "bentencho",
+      "source": "05-osaka-loop-bentencho.png",
+      "asset": "osaka-loop-bentencho.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 23684,
+      "sha256": "0a077c3aaa60beb9e7be8302b13f8ecdfe0b35cde692acb249882f5f7a9fe77b"
+    },
+    {
+      "id": "taisho",
+      "source": "06-osaka-loop-taisho.png",
+      "asset": "osaka-loop-taisho.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 42954,
+      "sha256": "19369db180d639f211bd6fe41ed6cafd2194bc84e49ad17ae4c76539dd2fe157"
+    },
+    {
+      "id": "ashiharabashi",
+      "source": "07-osaka-loop-ashiharabashi.png",
+      "asset": "osaka-loop-ashiharabashi.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 35076,
+      "sha256": "57f82f2258ccbc7138b838cdff77d7f5486745c1d76d1dc11151c7d960d6408a"
+    },
+    {
+      "id": "imamiya",
+      "source": "08-osaka-loop-imamiya.png",
+      "asset": "osaka-loop-imamiya.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 35770,
+      "sha256": "b58fe2d1e7609c8ddcc9f882d6fa4f3efb38458a05fb3f5c2f0bc94fe118c18d"
+    },
+    {
+      "id": "shin-imamiya",
+      "source": "09-osaka-loop-shin-imamiya.png",
+      "asset": "osaka-loop-shin-imamiya.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 36428,
+      "sha256": "ec350217ee964c1827495bf59bbb16e7494d7cfda1a99e0adf2a0e48790666f2"
+    },
+    {
+      "id": "tennoji",
+      "source": "10-osaka-loop-tennoji.png",
+      "asset": "osaka-loop-tennoji.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 23732,
+      "sha256": "9c7220ab80d524226a5eaaab5d7719d1b89371c7a88842fea7923d21de12a618"
+    },
+    {
+      "id": "teradacho",
+      "source": "11-osaka-loop-teradacho.png",
+      "asset": "osaka-loop-teradacho.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 33406,
+      "sha256": "8bfdb8b4d670c113cd5f8af856d4f9146ba149de1168aa6240e288557351760b"
+    },
+    {
+      "id": "momodani",
+      "source": "12-osaka-loop-momodani.png",
+      "asset": "osaka-loop-momodani.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 31474,
+      "sha256": "f47dcb16913f318d6cbd3f43fa215cfefea69f82b691fb3dcebc5f1c4d016e96"
+    },
+    {
+      "id": "tsuruhashi",
+      "source": "13-osaka-loop-tsuruhashi.png",
+      "asset": "osaka-loop-tsuruhashi.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 53706,
+      "sha256": "6ead93b4eaa217d3f6d03ee26bd33b412794f6ca9402f2d90564a2e5f887c69d"
+    },
+    {
+      "id": "tamatsukuri",
+      "source": "14-osaka-loop-tamatsukuri.png",
+      "asset": "osaka-loop-tamatsukuri.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 25470,
+      "sha256": "54637c8d03434f81da76316fdc866e7a31fdea7dbd7aed5348182f90228216f6"
+    },
+    {
+      "id": "morinomiya",
+      "source": "15-osaka-loop-morinomiya.png",
+      "asset": "osaka-loop-morinomiya.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 29592,
+      "sha256": "10998c36458f9db0cdb4462608185ceae1543d9576dbb8cba28c0d4c60f57697"
+    },
+    {
+      "id": "osakajokoen",
+      "source": "16-osaka-loop-osakajokoen.png",
+      "asset": "osaka-loop-osakajokoen.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 44610,
+      "sha256": "78c2c9a04737036a40905b25f8a726a480818f11fed62597764569ee77320acd"
+    },
+    {
+      "id": "kyobashi",
+      "source": "17-osaka-loop-kyobashi.png",
+      "asset": "osaka-loop-kyobashi.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 30078,
+      "sha256": "2d44395c2ab3f648763608b804fd35552829b49b7cb490f042c427d155965539"
+    },
+    {
+      "id": "sakuranomiya",
+      "source": "18-osaka-loop-sakuranomiya.png",
+      "asset": "osaka-loop-sakuranomiya.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 40456,
+      "sha256": "b7ed2779597d10dddff80cb027516922bb9e2b5e2ee0130a77f78c447b478c2e"
+    },
+    {
+      "id": "temma",
+      "source": "19-osaka-loop-temma.png",
+      "asset": "osaka-loop-temma.webp",
+      "width": 512,
+      "height": 344,
+      "bytes": 48706,
+      "sha256": "469afea44d806fc9eb2f477b634950de5bfd80e93b335ba3933705814da5228f"
+    }
+  ]
+}

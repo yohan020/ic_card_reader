@@ -1,0 +1,708 @@
+{
+  "checked": "2026-11-24",
+  "id": "service:meitetsu:tokoname-airport",
+  "titleKo": "메이테쓰 도코나메선·공항선",
+  "titleJa": "名鉄 常滑線・空港線",
+  "titleEn": "Meitetsu Tokoname & Airport Line",
+  "region": "Chubu",
+  "operator": "名古屋鉄道",
+  "closed": false,
+  "officialOrder": "https://www.meitetsu.co.jp/train/station_info/line07/",
+  "officialColorSource": "https://www.meitetsu.co.jp/location/images/route-map/map20240316.pdf",
+  "access": "https://www.meitetsu.co.jp/train/centrair/guidance/index.html",
+  "icSource": "https://www.meitetsu.co.jp/manaca/transportation/area/",
+  "stations": [
+    {
+      "number": "NH36",
+      "id": "stamp:08916e041f9702ae",
+      "japanese": "名鉄名古屋",
+      "korean": "메이테쓰나고야",
+      "english": "Meitetsu Nagoya",
+      "cardCodes": [
+        "1/165/120"
+      ],
+      "segment": "nagoya-main",
+      "coordinate": {
+        "code": "1/165/120",
+        "lat": 35.1695461,
+        "lon": 136.8838763,
+        "qid": "Q911757"
+      },
+      "art": {
+        "kind": "nagoya-main",
+        "asset": "../../../assets/images/stamp_book_simple/meitetsu-nagoya-main-nagoya.webp",
+        "sha256": "8b9fcc84b7c48b64bc77c05be90919a9fc3d365f5a6b4cea249206249219ef3f",
+        "motif": "행선지별 승차 위치가 표시된 지하 승강장"
+      }
+    },
+    {
+      "number": "NH35",
+      "id": "stamp:f0afdda54b9492ed",
+      "japanese": "山王",
+      "korean": "산노",
+      "english": "Sanno",
+      "cardCodes": [
+        "1/165/118"
+      ],
+      "segment": "nagoya-main",
+      "coordinate": {
+        "code": "1/165/118",
+        "lat": 35.1525,
+        "lon": 136.889,
+        "qid": "Q7418867"
+      },
+      "art": {
+        "kind": "nagoya-main",
+        "asset": "../../../assets/images/stamp_book_simple/meitetsu-nagoya-main-sanno.webp",
+        "sha256": "d9e6a5452dbb01f2d6c930fe8ca7713bda3862661e4ccb5bcd751ebc2b02e73a",
+        "motif": "나고야 구장의 야구 다이아몬드"
+      }
+    },
+    {
+      "number": "NH34",
+      "id": "stamp:a9a8e9dc4a6eab47",
+      "japanese": "金山",
+      "korean": "가나야마",
+      "english": "Kanayama",
+      "cardCodes": [
+        "1/165/116"
+      ],
+      "segment": "nagoya-main",
+      "coordinate": {
+        "code": "1/165/116",
+        "lat": 35.142786,
+        "lon": 136.901418,
+        "qid": "Q101251386"
+      },
+      "art": {
+        "kind": "nagoya-main",
+        "asset": "../../../assets/images/stamp_book_simple/meitetsu-nagoya-main-kanayama.webp",
+        "sha256": "4c730fe732ac98e7143b90f1929eeccc4ad3001a02f9be93b3229b51802c043b",
+        "motif": "아스나루 가나야마의 야외 무대"
+      }
+    },
+    {
+      "number": "NH33",
+      "id": "stamp:efeed098ffc7b89c",
+      "japanese": "神宮前",
+      "korean": "진구마에",
+      "english": "Jingu-mae",
+      "cardCodes": [
+        "1/165/114",
+        "1/172/8"
+      ],
+      "segment": "nagoya-main/tokoname-boundary",
+      "coordinate": {
+        "code": "1/165/114",
+        "lat": 35.1257924,
+        "lon": 136.9124794,
+        "qid": "Q6202481"
+      },
+      "art": {
+        "kind": "nagoya-main",
+        "asset": "../../../assets/images/stamp_book_simple/meitetsu-nagoya-main-jingumae.webp",
+        "sha256": "24fa678957c1f8d8812568a8cd3ed1c6e3bc502b09809daf674e0f9ac624f82a",
+        "motif": "아쓰타 신궁 지붕"
+      }
+    },
+    {
+      "number": "TA01",
+      "id": "stamp:a71def859de20cc0",
+      "japanese": "豊田本町",
+      "korean": "도요다혼마치",
+      "english": "Toyodahommachi",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/10"
+      ],
+      "coordinate": {
+        "code": "1/172/10",
+        "lat": 35.1137,
+        "lon": 136.911,
+        "qid": "Q7830646"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-toyodahommachi.png",
+        "asset": "webp/meitetsu-tokoname-toyodahommachi.webp",
+        "motif": "우치다바시",
+        "source": "https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/013/539/nantou-2020.pdf",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: the nearby Uchida-bashi river crossing, a low three-span urban bridge viewed from the water, simple straight parapet and two short water strokes. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA02",
+      "id": "stamp:16f75bee686c1e4c",
+      "japanese": "道徳",
+      "korean": "도토쿠",
+      "english": "Dotoku",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/12"
+      ],
+      "coordinate": {
+        "code": "1/172/12",
+        "lat": 35.1056,
+        "lon": 136.9094,
+        "qid": "Q5321266"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-dotoku.png",
+        "asset": "webp/meitetsu-tokoname-dotoku.webp",
+        "motif": "도토쿠 공원 고래상",
+        "source": "https://www.city.nagoya.jp/kankou/rekishi/1017268/1017271/1017338.html",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: the historic concrete whale at Dotoku Park, a small playful whale sculpture with an upright wedge tail, on its simple low circular base, no water spray. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA03",
+      "id": "stamp:59264656f378360d",
+      "japanese": "大江",
+      "korean": "오에",
+      "english": "Oe",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/14",
+        "1/173/8"
+      ],
+      "coordinate": {
+        "code": "1/172/14",
+        "lat": 35.0931,
+        "lon": 136.913,
+        "qid": "Q8081447"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-oe.png",
+        "asset": "webp/meitetsu-tokoname-oe.webp",
+        "motif": "지코선 환승 분기",
+        "source": "https://www.meitetsu.co.jp/train/station_info/line07/",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: a clean overhead view of one railway track branching into two tracks with clear paired rails and a few sleepers, representing the Chikko Line interchange at Oe. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA04",
+      "id": "stamp:03a5a67a2d40ec45",
+      "japanese": "大同町",
+      "korean": "다이도초",
+      "english": "Daidocho",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/16"
+      ],
+      "coordinate": {
+        "code": "1/172/16",
+        "lat": 35.08,
+        "lon": 136.9094,
+        "qid": "Q5209087"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-daidocho.png",
+        "asset": "webp/meitetsu-tokoname-daidocho.webp",
+        "motif": "다이도 특수강 공장",
+        "source": "https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/036/096/otayori_shoho.pdf",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: a compact steelworks silhouette: one low sawtooth industrial workshop with a tall squared chimney and a large steel coil in front, no smoke. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA05",
+      "id": "stamp:36442c5117f020d1",
+      "japanese": "柴田",
+      "korean": "시바타",
+      "english": "Shibata",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/18"
+      ],
+      "coordinate": {
+        "code": "1/172/18",
+        "lat": 35.073,
+        "lon": 136.9093,
+        "qid": "Q7496028"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-shibata.png",
+        "asset": "webp/meitetsu-tokoname-shibata.webp",
+        "motif": "시라스미 어린이 놀이마당",
+        "source": "https://www.city.nagoya.jp/kodomo/kosodate/1009023/1009046/1009058.html",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: a single acorn beneath an oak leaf and a short park bench, an original emblem for the nearby Shirasumi donguri play space, not a depiction of its actual equipment. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA06",
+      "id": "stamp:e58af06f388197aa",
+      "japanese": "名和",
+      "korean": "나와",
+      "english": "Nawa",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/20"
+      ],
+      "coordinate": {
+        "code": "1/172/20",
+        "lat": 35.0608,
+        "lon": 136.912,
+        "qid": "Q6982742"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-nawa.png",
+        "asset": "webp/meitetsu-tokoname-nawa.webp",
+        "motif": "나와 고분군의 석실",
+        "source": "https://www.city.tokai.aichi.jp/bunka/1002738/1009425/1002768/1005622.html",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: cross section of a low round burial mound with a distinctly stacked stone chamber and low narrow horizontal entry passage, no artifacts. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA07",
+      "id": "stamp:82b5c8c89b2977c0",
+      "japanese": "聚楽園",
+      "korean": "슈라쿠엔",
+      "english": "Shurakuen",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/22"
+      ],
+      "coordinate": {
+        "code": "1/172/22",
+        "lat": 35.043,
+        "lon": 136.9029,
+        "qid": "Q11611175"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-shurakuen.png",
+        "asset": "webp/meitetsu-tokoname-shurakuen.webp",
+        "motif": "슈라쿠엔 대불",
+        "source": "https://www.city.tokai.aichi.jp/shisei/1003593/1003640/1003656.html",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: the seated Shurakuen Great Buddha viewed frontally, open knees and calm simple outlines, on a low stone plinth, no halo and no structures. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA08",
+      "id": "stamp:e85760258097b980",
+      "japanese": "新日鉄前",
+      "korean": "신닛테쓰마에",
+      "english": "Shinnittetsu-mae",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/24"
+      ],
+      "coordinate": {
+        "code": "1/172/24",
+        "lat": 35.034722222,
+        "lon": 136.899166666,
+        "qid": "Q7497686"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-shinnittetsu-mae.png",
+        "asset": "webp/meitetsu-tokoname-shinnittetsu-mae.webp",
+        "motif": "나고야 제철소 용광로",
+        "source": "https://www.nipponsteel.com/works/nagoya/access/",
+        "prompt": "Use case: illustration-story. Make only a small railway travel-stamp pictogram, a vertical steel blast furnace representing Nippon Steel Nagoya Works. A blocky industrial furnace tower: one tall upright tapered rectangular furnace body, a clear staircase on one side, and two slim angular external pipes bent at 90 degrees. Industrial and geometric, elevation view, no coiled steel, no sawtooth factory roof, no chimney smoke. Uniform medium-bold flat terracotta #AB4E3C outlines, large areas of negative space, centered with padding, legible at 60px. No organic curves or animal-like shape, character, circle frame, letters, watermark, shading, fills or background. Transparent alpha."
+      }
+    },
+    {
+      "number": "TA09",
+      "id": "stamp:4add972dc46b5c1f",
+      "japanese": "太田川",
+      "korean": "오타가와",
+      "english": "Otagawa",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/26",
+        "1/174/8"
+      ],
+      "coordinate": {
+        "code": "1/172/26",
+        "lat": 35.02061986,
+        "lon": 136.89278804,
+        "qid": "Q8081740"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-otagawa.png",
+        "asset": "webp/meitetsu-tokoname-otagawa.webp",
+        "motif": "오타가와역 돈덴 광장",
+        "source": "https://www.city.tokai.aichi.jp/shisei/1003593/1003594/1003601/1009237.html",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: station plaza with two upright zelkova trees and a long rectangular wavy-roof plaza canopy in perspective, based on Otagawa's landscaped station plaza. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA10",
+      "id": "stamp:5fa3bc38522baa1b",
+      "japanese": "尾張横須賀",
+      "korean": "오와리요코스카",
+      "english": "Owari-Yokosuka",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/28"
+      ],
+      "coordinate": {
+        "code": "1/172/28",
+        "lat": 35.0103,
+        "lon": 136.8859,
+        "qid": "Q7114286"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-owari-yokosuka.png",
+        "asset": "webp/meitetsu-tokoname-owari-yokosuka.webp",
+        "motif": "오와리요코스카 축제 수레",
+        "source": "https://www.city.tokai.aichi.jp/bunka/1002738/1002840/1010541.html",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: a tall narrow Owari Yokosuka festival float with one tiered roof, two heavy wooden wheels and vertical decorative tassels, three-quarter side silhouette. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA11",
+      "id": "stamp:3845ba6360249e2f",
+      "japanese": "寺本",
+      "korean": "데라모토",
+      "english": "Teramoto",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/30"
+      ],
+      "coordinate": {
+        "code": "1/172/30",
+        "lat": 35.0004,
+        "lon": 136.875,
+        "qid": "Q7701565"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-teramoto.png",
+        "asset": "webp/meitetsu-tokoname-teramoto.webp",
+        "motif": "호카이지를 중심으로 한 사찰 거리",
+        "source": "https://chita-kanko.com/news/detail/185/",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: a single old Japanese Buddhist temple gateway with a stepped stone approach leading between two short boundary walls, representative of the Teramoto historic temple district, not an exact elevation. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA12",
+      "id": "stamp:f483fbc68fa1ee88",
+      "japanese": "朝倉",
+      "korean": "아사쿠라",
+      "english": "Asakura",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/32"
+      ],
+      "coordinate": {
+        "code": "1/172/32",
+        "lat": 34.9938,
+        "lon": 136.863,
+        "qid": "Q4803442"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-asakura.png",
+        "asset": "webp/meitetsu-tokoname-asakura.webp",
+        "motif": "아사쿠라 사다리 사자춤",
+        "source": "https://www.chita-kanko.com/spot/detail/58/",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: the Japanese shishi lion-dance head peeking over the top of a tall narrow ladder scaffold, a few clear rungs and no crowd, visually emphasize both lion and ladder. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA13",
+      "id": "stamp:e6d9533585e5c9c3",
+      "japanese": "古見",
+      "korean": "고미",
+      "english": "Komi",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/34"
+      ],
+      "coordinate": {
+        "code": "1/172/34",
+        "lat": 34.9879,
+        "lon": 136.857,
+        "qid": "Q6428319"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-komi.png",
+        "asset": "webp/meitetsu-tokoname-komi.webp",
+        "motif": "묘센지와 지타 순례길",
+        "source": "https://chita-kanko.com/upload/pamphlets/origin/6730605266776e52b715f.pdf",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: a pilgrim's traditional woven conical hat and tall walking staff tied with a tiny knot, with a simple stone path at the base, for the Chita pilgrimage founded near Komi. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA14",
+      "id": "stamp:f09a9e337bb1ef9b",
+      "japanese": "長浦",
+      "korean": "나가우라",
+      "english": "Nagaura",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/36"
+      ],
+      "coordinate": {
+        "code": "1/172/36",
+        "lat": 34.9783,
+        "lon": 136.848,
+        "qid": "Q6958699"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-nagaura.png",
+        "asset": "webp/meitetsu-tokoname-nagaura.webp",
+        "motif": "나가우라 신사",
+        "source": "https://www.city.chita.lg.jp/docs/2025033100082/file_contents/kouhou.pdf",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: a simple Shinto torii gate with a braided rope and two tall slender trees framing the approach, symbolic depiction of Nagaura Jinja, not a measured architectural rendering. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA15",
+      "id": "stamp:ef76d67b14fa09cf",
+      "japanese": "日長",
+      "korean": "히나가",
+      "english": "Hinaga",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/38"
+      ],
+      "coordinate": {
+        "code": "1/172/38",
+        "lat": 34.9618,
+        "lon": 136.8323,
+        "qid": "Q11510702"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-hinaga.png",
+        "asset": "webp/meitetsu-tokoname-hinaga.webp",
+        "motif": "히나가 신사 오만토 축제",
+        "source": "https://www.chita-kanko.com/feature/detail/4/",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: a clean cameo of a decorated ceremonial horse from the Hinaga festival, visible head and neck in side profile, one patterned ceremonial cloth and tassel, no person or words. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA16",
+      "id": "stamp:0a983906079a2787",
+      "japanese": "新舞子",
+      "korean": "신마이코",
+      "english": "Shin-Maiko",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/40"
+      ],
+      "coordinate": {
+        "code": "1/172/40",
+        "lat": 34.9495,
+        "lon": 136.8286,
+        "qid": "Q7497116"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-shin-maiko.png",
+        "asset": "webp/meitetsu-tokoname-shin-maiko.webp",
+        "motif": "신마이코 블루선비치 비치발리볼",
+        "source": "https://chita-kanko.com/areaguide/shinmaiko/",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: a recognizable beach volleyball net with a ball in the air, and just two low flat strokes indicating sand, no sun or crescent shore. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA17",
+      "id": "stamp:e49ac4fcb8218f2b",
+      "japanese": "大野町",
+      "korean": "오노마치",
+      "english": "Onomachi",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/42"
+      ],
+      "coordinate": {
+        "code": "1/172/42",
+        "lat": 34.9355,
+        "lon": 136.828,
+        "qid": "Q8081670"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-onomachi.png",
+        "asset": "webp/meitetsu-tokoname-onomachi.webp",
+        "motif": "오노성 터 전망대",
+        "source": "https://www.tokoname-kankou.net/spot/detail/226/",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: the castle-shaped observation tower at Ono Castle ruins, small stacked Japanese castle keep with layered hipped tiled roofs on one low grassy hill, no gate. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA18",
+      "id": "stamp:38f87640cd3a8f07",
+      "japanese": "西ノ口",
+      "korean": "니시노쿠치",
+      "english": "Nishinokuchi",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/44"
+      ],
+      "coordinate": {
+        "code": "1/172/44",
+        "lat": 34.9266,
+        "lon": 136.8265,
+        "qid": "Q7040667"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-nishinokuchi.png",
+        "asset": "webp/meitetsu-tokoname-nishinokuchi.webp",
+        "motif": "니시노쿠치 신메이샤",
+        "source": "https://www.tokoname-kankou.net/event/detail/320/",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: a very simple Japanese shrine facade with a thick rope and two paper streamers prominently under the roof, front view, no torii or stairs; local Shinmeisha on the Meitetsu walk. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA19",
+      "id": "stamp:abc37549c6d20c4d",
+      "japanese": "蒲池",
+      "korean": "가바이케",
+      "english": "Kabaike",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/46"
+      ],
+      "coordinate": {
+        "code": "1/172/46",
+        "lat": 34.9155,
+        "lon": 136.826,
+        "qid": "Q6343774"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-kabaike.png",
+        "asset": "webp/meitetsu-tokoname-kabaike.webp",
+        "motif": "가바이케 봄 축제 장식",
+        "source": "https://www.city.tokoname.aichi.jp/_res/projects/default_project/_page_/001/008/686/2506.pdf",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: close-up of a decorative festival curtain with crisp scalloped trim and a bold pair of knots and hanging tassels inspired by Kabaike spring festival; no complete cart, wheels or text. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA20",
+      "id": "stamp:856c8e113d9c7a5b",
+      "japanese": "榎戸",
+      "korean": "에노키도",
+      "english": "Enokido",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/48"
+      ],
+      "coordinate": {
+        "code": "1/172/48",
+        "lat": 34.905,
+        "lon": 136.828,
+        "qid": "Q5379373"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-enokido.png",
+        "asset": "webp/meitetsu-tokoname-enokido.webp",
+        "motif": "에노키도 방풍림",
+        "source": "https://www.city.tokoname.aichi.jp/kurashi/gakko/1002943/1003040/1004356/1008168/1008147.html",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: three coastal black pines leaning in the wind along a low sandy berm, signature windbreak grove of Enokido, grouped horizontally, no beach waves. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA21",
+      "id": "stamp:0e3680aa2a503634",
+      "japanese": "多屋",
+      "korean": "다야",
+      "english": "Taya",
+      "segment": "tokoname",
+      "cardCodes": [
+        "1/172/50"
+      ],
+      "coordinate": {
+        "code": "1/172/50",
+        "lat": 34.897,
+        "lon": 136.831,
+        "qid": "Q7689741"
+      },
+      "art": {
+        "kind": "new",
+        "original": "png/meitetsu-tokoname-taya.png",
+        "asset": "webp/meitetsu-tokoname-taya.webp",
+        "motif": "다야 해안에서 보이는 공항섬",
+        "source": "https://www.tokoname-kankou.net/about/branch/",
+        "prompt": "Use case: illustration-story. Create only the centered line pictogram for a Japanese railway rubber stamp. Subject: view from Taya coast across Ise Bay: low sun setting behind the narrow airport island silhouette and tiny control tower on the horizon, framed by two foreground breakwater rocks, no aircraft and no crescent beach. Existing stamp booklet style: clean flat monochrome terracotta #AB4E3C, confident medium-bold strokes, easy to read at 60 px, horizontal compact subject with generous empty margins. Genuinely transparent alpha background and transparent negative spaces, no white fill. No circular border, letters, numbers, logos, shadows, texture, gradient or mockup. App adds its own border and station name."
+      }
+    },
+    {
+      "number": "TA22",
+      "id": "stamp:f9297887c8345ce8",
+      "japanese": "常滑",
+      "korean": "도코나메",
+      "english": "Tokoname",
+      "segment": "tokoname/airport-boundary",
+      "cardCodes": [
+        "1/172/52"
+      ],
+      "coordinate": {
+        "code": "1/172/52",
+        "lat": 34.8913,
+        "lon": 136.835,
+        "qid": "Q7813672"
+      },
+      "art": {
+        "kind": "airport",
+        "asset": "webp/meitetsu-airport-tokoname.webp",
+        "sha256": "0e631ace6e1e4f3a972a4f135637354531a041ec3d2892df701f112b72b32f31",
+        "motif": "도칸자카의 도자기 토관 담장",
+        "source": "https://tokoname-kankou.net/spot/detail/1/"
+      }
+    },
+    {
+      "number": "TA23",
+      "id": "stamp:fe19399513427b51",
+      "japanese": "りんくう常滑",
+      "korean": "린쿠도코나메",
+      "english": "Rinku Tokoname",
+      "segment": "airport",
+      "cardCodes": [
+        "1/172/54"
+      ],
+      "coordinate": {
+        "code": "1/172/54",
+        "lat": 34.8795,
+        "lon": 136.8282,
+        "qid": "Q7335070"
+      },
+      "art": {
+        "kind": "airport",
+        "asset": "webp/meitetsu-airport-rinku-tokoname.webp",
+        "sha256": "b77dddeb0e831b82c73e47b05ba2ee2ca02f1de9e9ea267cc5c2d22962120195",
+        "motif": "린쿠 해변의 모래사장과 물결",
+        "source": "https://www.tokoname-kankou.net/spot/detail/17/"
+      }
+    },
+    {
+      "number": "TA24",
+      "id": "stamp:c1e01bdaf93323a8",
+      "japanese": "中部国際空港",
+      "korean": "주부국제공항",
+      "english": "Central Japan International Airport",
+      "segment": "airport",
+      "cardCodes": [
+        "1/172/56"
+      ],
+      "coordinate": {
+        "code": "1/172/56",
+        "lat": 34.8595,
+        "lon": 136.8165,
+        "qid": "Q5061298"
+      },
+      "art": {
+        "kind": "airport",
+        "asset": "webp/meitetsu-airport-central-japan-international-airport.webp",
+        "sha256": "a096d698f3de4dbed52f7ca75f6eec1d1c83648d6a9d5c42633e5f706bb76035",
+        "motif": "플라이트 오브 드림스의 787 시험 초호기",
+        "source": "https://www.centrair.jp/corporate/sustainability/community/field-trip/area.html"
+      }
+    }
+  ]
+}

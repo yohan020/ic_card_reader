@@ -1,0 +1,77 @@
+{
+  "count": 6,
+  "assets": [
+    {
+      "id": "toyohashi",
+      "number": "NH01",
+      "source": "png/nh01-toyohashi.png",
+      "asset": "webp/meitetsu-nagoya-main-toyohashi.webp",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 54336,
+      "sha256": "77e9da6829dc444ff97ac668fdfe79b8d40861e39213c32bef99edda69768ff5",
+      "sourceSha256": "ce7eac88a6eb996cdb0fc74337030911859d1b307a41c8b8ce1ac79fdd1459e7"
+    },
+    {
+      "id": "higashiokazaki",
+      "number": "NH13",
+      "source": "png/nh13-higashiokazaki.png",
+      "asset": "webp/meitetsu-nagoya-main-higashiokazaki.webp",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 60546,
+      "sha256": "9827b7672218d08d3a4c1cb3fc0998abef5b8444d6e3aa3a3b7f79c95cdf623c",
+      "sourceSha256": "75bd38ebaa218377300902c6a35b3f54dee34e66d48dd0de1abe9c5ecd89dcd1"
+    },
+    {
+      "id": "arimatsu",
+      "number": "NH25",
+      "source": "png/nh25-arimatsu.png",
+      "asset": "webp/meitetsu-nagoya-main-arimatsu.webp",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 88468,
+      "sha256": "dc73f7fc06e815d153a902d354f6560ba90dec60d3d74e6d611f7c3479b9b376",
+      "sourceSha256": "a38c890551c82b40c4ea2acdb1d5dcf669018ed266b3583a632f5696bdde725a"
+    },
+    {
+      "id": "jingumae",
+      "number": "NH33",
+      "source": "png/nh33-jingumae.png",
+      "asset": "webp/meitetsu-nagoya-main-jingumae.webp",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 50096,
+      "sha256": "24fa678957c1f8d8812568a8cd3ed1c6e3bc502b09809daf674e0f9ac624f82a",
+      "sourceSha256": "f2e83c0e48ad7dcea12d41ee359ebdc300988f7772184bd8abe90f6dbf60ac5e"
+    },
+    {
+      "id": "nagoya",
+      "number": "NH36",
+      "source": "png/nh36-nagoya.png",
+      "asset": "webp/meitetsu-nagoya-main-nagoya.webp",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 53960,
+      "sha256": "8b9fcc84b7c48b64bc77c05be90919a9fc3d365f5a6b4cea249206249219ef3f",
+      "sourceSha256": "5b264e63773644808a8b0fc48e1cf5eb310740ace2aaa442b7b7196fb2a92f3a"
+    },
+    {
+      "id": "gifu",
+      "number": "NH60",
+      "source": "png/nh60-gifu.png",
+      "asset": "webp/meitetsu-nagoya-main-gifu.webp",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 32156,
+      "sha256": "55d0a308d2c0933a59df6d4933d96675be788fe083269b4b4defc5835c164b6d",
+      "sourceSha256": "a59d2f9b57b2dc438fe029dc0204096c54755553087e8cebe522819e05c883ae"
+    }
+  ]
+}

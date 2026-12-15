@@ -1,0 +1,338 @@
+{
+  "checked": "2026-11-19",
+  "id": "N02-239d98587238",
+  "operator": "西日本旅客鉄道",
+  "closed": true,
+  "routeMap": "https://www.westjr.co.jp/global/en/timetable/pdf/ubn_en.pdf",
+  "orderSource": "https://www.jr-odekake.net/railroad/ticket/guide/assets/pdf/stipulation/2024/covenant2-03.pdf",
+  "icScope": "https://www.jr-odekake.net/icoca/area/map/all.html",
+  "scope": "Osaka Loop Line only, including shared JR stations; not through-service branches",
+  "coordinateSource": "Wikidata P625 (CC0)",
+  "rows": [
+    {
+      "id": "stamp:620406d19eb4d020",
+      "japanese": "大阪",
+      "korean": "오사카",
+      "english": "Osaka",
+      "cardCodes": [
+        "0/1/232",
+        "0/12/1"
+      ],
+      "coordinate": {
+        "lat": 34.7025,
+        "lon": 135.496111111,
+        "qid": "Q801694"
+      },
+      "art": "osaka-loop-osaka",
+      "motifKo": "역의 거대한 아치 지붕",
+      "motifEn": "Station roof arch"
+    },
+    {
+      "id": "stamp:090fbb95cbe21754",
+      "japanese": "福島",
+      "korean": "후쿠시마",
+      "english": "Fukushima",
+      "cardCodes": [
+        "0/91/2"
+      ],
+      "coordinate": {
+        "lat": 34.6971,
+        "lon": 135.487,
+        "qid": "Q855584"
+      },
+      "art": "osaka-loop-fukushima",
+      "motifKo": "골목의 작은 카페",
+      "motifEn": "Neighborhood café"
+    },
+    {
+      "id": "stamp:904132fed43bc9d5",
+      "japanese": "野田",
+      "korean": "노다",
+      "english": "Noda",
+      "cardCodes": [
+        "0/91/3"
+      ],
+      "coordinate": {
+        "lat": 34.688980555,
+        "lon": 135.474858333,
+        "qid": "Q1131361"
+      },
+      "art": "osaka-loop-noda",
+      "motifKo": "도매시장의 생선 상자",
+      "motifEn": "Market fish crate"
+    },
+    {
+      "id": "stamp:f48db3ded58d5f15",
+      "japanese": "西九条",
+      "korean": "니시쿠조",
+      "english": "Nishikujo",
+      "cardCodes": [
+        "0/91/4"
+      ],
+      "coordinate": {
+        "lat": 34.682663888,
+        "lon": 135.466788888,
+        "qid": "Q1130919"
+      },
+      "art": "osaka-loop-nishikujo-v2",
+      "motifKo": "갈라지는 철길",
+      "motifEn": "Railway turnout"
+    },
+    {
+      "id": "stamp:a2e649bb0ca9741e",
+      "japanese": "弁天町",
+      "korean": "벤텐초",
+      "english": "Bentencho",
+      "cardCodes": [
+        "0/91/6"
+      ],
+      "coordinate": {
+        "lat": 34.669083333,
+        "lon": 135.462666666,
+        "qid": "Q1131017"
+      },
+      "art": "osaka-loop-bentencho",
+      "motifKo": "오사카항을 연상시키는 닻",
+      "motifEn": "Harbor anchor"
+    },
+    {
+      "id": "stamp:4b3a30e92aac19f9",
+      "japanese": "大正",
+      "korean": "다이쇼",
+      "english": "Taisho",
+      "cardCodes": [
+        "0/91/7"
+      ],
+      "coordinate": {
+        "lat": 34.665515,
+        "lon": 135.479995,
+        "qid": "Q124615217"
+      },
+      "art": "osaka-loop-taisho",
+      "motifKo": "강을 오가는 작은 예인선",
+      "motifEn": "River tugboat"
+    },
+    {
+      "id": "stamp:bb8849529f9b362d",
+      "japanese": "芦原橋",
+      "korean": "아시하라바시",
+      "english": "Ashiharabashi",
+      "cardCodes": [
+        "0/91/8"
+      ],
+      "coordinate": {
+        "lat": 34.659205555,
+        "lon": 135.4889,
+        "qid": "Q1130913"
+      },
+      "art": "osaka-loop-ashiharabashi",
+      "motifKo": "동네의 북 제작 문화",
+      "motifEn": "Taiko drum"
+    },
+    {
+      "id": "stamp:d7e3379e50799034",
+      "japanese": "今宮",
+      "korean": "이마미야",
+      "english": "Imamiya",
+      "cardCodes": [
+        "0/91/10"
+      ],
+      "coordinate": {
+        "lat": 34.654177777,
+        "lon": 135.493041666,
+        "qid": "Q1131355"
+      },
+      "art": "osaka-loop-imamiya",
+      "motifKo": "에비스 축제 복조리",
+      "motifEn": "Lucky bamboo"
+    },
+    {
+      "id": "stamp:20827e8cbb8445e4",
+      "japanese": "新今宮",
+      "korean": "신이마미야",
+      "english": "Shin-Imamiya",
+      "cardCodes": [
+        "0/91/11"
+      ],
+      "coordinate": {
+        "lat": 34.6502,
+        "lon": 135.501,
+        "qid": "Q59349"
+      },
+      "art": "osaka-loop-shin-imamiya",
+      "motifKo": "신세카이의 쿠시카쓰",
+      "motifEn": "Kushikatsu skewers"
+    },
+    {
+      "id": "stamp:cb5a3a1f6c796f54",
+      "japanese": "天王寺",
+      "korean": "덴노지",
+      "english": "Tennoji",
+      "cardCodes": [
+        "0/12/12"
+      ],
+      "coordinate": {
+        "lat": 34.64675,
+        "lon": 135.51562,
+        "qid": "Q124329093"
+      },
+      "art": "osaka-loop-tennoji",
+      "motifKo": "시텐노지 오층탑",
+      "motifEn": "Shitennoji five-story pagoda"
+    },
+    {
+      "id": "stamp:33d920a2aa4d2f55",
+      "japanese": "寺田町",
+      "korean": "데라다초",
+      "english": "Teradacho",
+      "cardCodes": [
+        "0/12/11"
+      ],
+      "coordinate": {
+        "lat": 34.6479,
+        "lon": 135.523,
+        "qid": "Q1131188"
+      },
+      "art": "osaka-loop-teradacho",
+      "motifKo": "이름에서 착안한 논과 새싹",
+      "motifEn": "Rice paddy sprout"
+    },
+    {
+      "id": "stamp:533585527032da5e",
+      "japanese": "桃谷",
+      "korean": "모모다니",
+      "english": "Momodani",
+      "cardCodes": [
+        "0/12/9"
+      ],
+      "coordinate": {
+        "lat": 34.65855,
+        "lon": 135.52789167,
+        "qid": "Q1130995"
+      },
+      "art": "osaka-loop-momodani",
+      "motifKo": "이름에서 착안한 복숭아",
+      "motifEn": "Peach"
+    },
+    {
+      "id": "stamp:d8b456ce0e33a030",
+      "japanese": "鶴橋",
+      "korean": "쓰루하시",
+      "english": "Tsuruhashi",
+      "cardCodes": [
+        "0/12/8"
+      ],
+      "coordinate": {
+        "lat": 34.6653,
+        "lon": 135.53,
+        "qid": "Q1131704"
+      },
+      "art": "osaka-loop-tsuruhashi",
+      "motifKo": "골목의 야키니쿠 석쇠",
+      "motifEn": "Yakiniku grill"
+    },
+    {
+      "id": "stamp:c9099fd9a934625b",
+      "japanese": "玉造",
+      "korean": "다마쓰쿠리",
+      "english": "Tamatsukuri",
+      "cardCodes": [
+        "0/12/7"
+      ],
+      "coordinate": {
+        "lat": 34.673522222,
+        "lon": 135.532827777,
+        "qid": "Q1131039"
+      },
+      "art": "osaka-loop-tamatsukuri",
+      "motifKo": "구슬 장인에서 착안한 곡옥",
+      "motifEn": "Magatama bead"
+    },
+    {
+      "id": "stamp:99388768d74bbec1",
+      "japanese": "森ノ宮",
+      "korean": "모리노미야",
+      "english": "Morinomiya",
+      "cardCodes": [
+        "0/12/6"
+      ],
+      "coordinate": {
+        "lat": 34.6811,
+        "lon": 135.534,
+        "qid": "Q1131146"
+      },
+      "art": "osaka-loop-morinomiya",
+      "motifKo": "철도 차량 정비 풍경",
+      "motifEn": "Railway maintenance shed"
+    },
+    {
+      "id": "stamp:848af359f5e08a9c",
+      "japanese": "大阪城公園",
+      "korean": "오사카조코엔",
+      "english": "Osakajokoen",
+      "cardCodes": [
+        "0/12/5"
+      ],
+      "coordinate": {
+        "lat": 34.6886,
+        "lon": 135.534,
+        "qid": "Q1131304"
+      },
+      "art": "osaka-loop-osakajokoen",
+      "motifKo": "오사카성 천수각",
+      "motifEn": "Osaka Castle keep"
+    },
+    {
+      "id": "stamp:2ca187a05edd5f11",
+      "japanese": "京橋",
+      "korean": "교바시",
+      "english": "Kyobashi",
+      "cardCodes": [
+        "0/105/12",
+        "0/12/4"
+      ],
+      "coordinate": {
+        "lat": 34.69657,
+        "lon": 135.53404,
+        "qid": "Q124330677"
+      },
+      "art": "osaka-loop-kyobashi",
+      "motifKo": "지명에서 착안한 다리",
+      "motifEn": "Bridge over water"
+    },
+    {
+      "id": "stamp:2769b02cb5c88a1d",
+      "japanese": "桜ノ宮",
+      "korean": "사쿠라노미야",
+      "english": "Sakuranomiya",
+      "cardCodes": [
+        "0/12/3"
+      ],
+      "coordinate": {
+        "lat": 34.70491944,
+        "lon": 135.52032222,
+        "qid": "Q1131330"
+      },
+      "art": "osaka-loop-sakuranomiya",
+      "motifKo": "강변의 벚꽃",
+      "motifEn": "Riverside cherry blossom"
+    },
+    {
+      "id": "stamp:0d803db6d4208286",
+      "japanese": "天満",
+      "korean": "덴마",
+      "english": "Temma",
+      "cardCodes": [
+        "0/12/2"
+      ],
+      "coordinate": {
+        "lat": 34.704933333,
+        "lon": 135.512136111,
+        "qid": "Q468599"
+      },
+      "art": "osaka-loop-temma",
+      "motifKo": "덴마 기리코 유리",
+      "motifEn": "Cut-glass tumbler"
+    }
+  ]
+}

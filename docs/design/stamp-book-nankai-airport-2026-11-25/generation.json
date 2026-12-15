@@ -1,0 +1,89 @@
+{
+  "method": "Built-in ImageGen, one transparent PNG per station",
+  "prompts": [
+    {
+      "number": "NK01",
+      "slug": "nankai-airport-namba",
+      "ko": "라피트의 둥근 선두부와 타원 창",
+      "en": "Rapi:t rounded train nose and oval windows",
+      "prompt": "Use case: illustration-story. Asset type: original Japanese railway travel-stamp pictogram. Subject: A single Nankai Rapi:t airport train front in a three-quarter side view. Retro-futurist bulbous helmet-like streamlined nose, small dark-outlined front cab window, and two visibly oval porthole side windows. No lettering, branding, or tracks. Style: crisp, uniform medium-bold terracotta #AB4E3C line art. Single compact iconic composition, centered with wide safety margins and readable at 60 px. Truly transparent alpha canvas with transparent negative spaces, no white fill. No stamp border, text, numbers, logos, gradients, shading, shadows, texture, or decorative filler. The app adds its own ring and station name."
+    },
+    {
+      "number": "NK03",
+      "slug": "nankai-airport-shin-imamiya",
+      "ko": "신세카이의 쓰텐카쿠",
+      "en": "Tsutenkaku Tower in Shinsekai",
+      "prompt": "Use case: illustration-story. Asset type: original Japanese railway travel-stamp pictogram. Subject: A single tall recognizable silhouette of second-generation Tsutenkaku Tower in Osaka: wide square observation deck, narrow antenna crown, open steel tower body. Sparse lattice and simple pedestal. No street scene, signboards or lettering. Style: crisp, uniform medium-bold terracotta #AB4E3C line art. Single compact iconic composition, centered with wide safety margins and readable at 60 px. Truly transparent alpha canvas with transparent negative spaces, no white fill. No stamp border, text, numbers, logos, gradients, shading, shadows, texture, or decorative filler. The app adds its own ring and station name."
+    },
+    {
+      "number": "NK05",
+      "slug": "nankai-airport-tengachaya",
+      "ko": "덴가차야 터의 찻집과 찻잔",
+      "en": "Historic Tengachaya teahouse motif",
+      "prompt": "Use case: illustration-story. Asset type: original Japanese railway travel-stamp pictogram. Subject: An oversized shallow handleless Japanese ceramic tea bowl with two rising wisps of steam. A small simple sloping old teahouse canopy behind the bowl evokes the former Tengachaya. A symbolic still life, not an architectural reconstruction. Style: crisp, uniform medium-bold terracotta #AB4E3C line art. Single compact iconic composition, centered with wide safety margins and readable at 60 px. Truly transparent alpha canvas with transparent negative spaces, no white fill. No stamp border, text, numbers, logos, gradients, shading, shadows, texture, or decorative filler. The app adds its own ring and station name."
+    },
+    {
+      "number": "NK11",
+      "slug": "nankai-airport-sakai",
+      "ko": "옛 사카이 목조 등대",
+      "en": "Old Sakai Lighthouse",
+      "prompt": "Use case: illustration-story. Asset type: original Japanese railway travel-stamp pictogram. Subject: The old Sakai Lighthouse: slim six-sided wooden lighthouse tower, small lantern room and cupola, standing on a low rugged stone base at the water's edge. Keep one or two water lines. The lighthouse should be tall, slimmer at top, not a steel tower. Style: crisp, uniform medium-bold terracotta #AB4E3C line art. Single compact iconic composition, centered with wide safety margins and readable at 60 px. Truly transparent alpha canvas with transparent negative spaces, no white fill. No stamp border, text, numbers, logos, gradients, shading, shadows, texture, or decorative filler. The app adds its own ring and station name."
+    },
+    {
+      "number": "NK16",
+      "slug": "nankai-airport-hagoromo",
+      "ko": "하고로모 전설의 날개옷과 소나무",
+      "en": "Legendary feather robe and pine",
+      "prompt": "Use case: illustration-story. Asset type: original Japanese railway travel-stamp pictogram. Subject: A windswept Japanese coastal pine with a single flowing feather robe draped over its bending branch, as a visual symbol of the local Hagoromo tale. Distinguish the graceful ribbon of fabric from tree foliage. No figure or separate scenery. Style: crisp, uniform medium-bold terracotta #AB4E3C line art. Single compact iconic composition, centered with wide safety margins and readable at 60 px. Truly transparent alpha canvas with transparent negative spaces, no white fill. No stamp border, text, numbers, logos, gradients, shading, shadows, texture, or decorative filler. The app adds its own ring and station name."
+    },
+    {
+      "number": "NK20",
+      "slug": "nankai-airport-izumiotsu",
+      "ko": "모포를 짜는 목제 직기",
+      "en": "Wooden blanket loom",
+      "prompt": "Use case: illustration-story. Asset type: original Japanese railway travel-stamp pictogram. Subject: A simple handloom frame with a few taut straight vertical warp threads and a thick folded blanket coming out at the bottom. Clearly readable loom; no figures or extra industrial scenery. Style: crisp, uniform medium-bold terracotta #AB4E3C line art. Single compact iconic composition, centered with wide safety margins and readable at 60 px. Truly transparent alpha canvas with transparent negative spaces, no white fill. No stamp border, text, numbers, logos, gradients, shading, shadows, texture, or decorative filler. The app adds its own ring and station name."
+    },
+    {
+      "number": "NK22",
+      "slug": "nankai-airport-haruki",
+      "ko": "하루키 단지리 축제 수레",
+      "en": "Haruki danjiri festival float",
+      "prompt": "Use case: illustration-story. Asset type: original Japanese railway travel-stamp pictogram. Subject: One low Haruki danjiri wooden festival float, side view: gently curved broad roof, carved but simplified timber body, two distinct round wooden wheels and one towing rope. No crowd or signage. Clearly a wheeled vehicle, not a building. Style: crisp, uniform medium-bold terracotta #AB4E3C line art. Single compact iconic composition, centered with wide safety margins and readable at 60 px. Truly transparent alpha canvas with transparent negative spaces, no white fill. No stamp border, text, numbers, logos, gradients, shading, shadows, texture, or decorative filler. The app adds its own ring and station name."
+    },
+    {
+      "number": "NK24",
+      "slug": "nankai-airport-kishiwada",
+      "ko": "기시와다성 천수와 돌담",
+      "en": "Kishiwada Castle and stonework",
+      "prompt": "Use case: illustration-story. Asset type: original Japanese railway travel-stamp pictogram. Subject: The compact white-walled three-tier keep of Kishiwada Castle, represented in unfilled terracotta linework facing forward. Broad sloped stone rampart beneath; three clearly separate roofs. No vegetation or other structures. Style: crisp, uniform medium-bold terracotta #AB4E3C line art. Single compact iconic composition, centered with wide safety margins and readable at 60 px. Truly transparent alpha canvas with transparent negative spaces, no white fill. No stamp border, text, numbers, logos, gradients, shading, shadows, texture, or decorative filler. The app adds its own ring and station name."
+    },
+    {
+      "number": "NK26",
+      "slug": "nankai-airport-kaizuka",
+      "ko": "지나이초 골목의 격자 창",
+      "en": "Jinaicho lane and lattice windows",
+      "prompt": "Use case: illustration-story. Asset type: original Japanese railway travel-stamp pictogram. Subject: An oblique view into the historical Kaizuka Jinaicho lane: two low connected timber facades on one side of a receding street, bold rectangular lattice window, and two short ground lines. Show a street, not a single frontal building. Style: crisp, uniform medium-bold terracotta #AB4E3C line art. Single compact iconic composition, centered with wide safety margins and readable at 60 px. Truly transparent alpha canvas with transparent negative spaces, no white fill. No stamp border, text, numbers, logos, gradients, shading, shadows, texture, or decorative filler. The app adds its own ring and station name."
+    },
+    {
+      "number": "NK30",
+      "slug": "nankai-airport-izumisano",
+      "ko": "후루사토 마치야칸 정면",
+      "en": "Izumisano Furusato Machiyakan facade",
+      "prompt": "Use case: illustration-story. Asset type: original Japanese railway travel-stamp pictogram. Subject: A single frontal silhouette of the old Izumisano Furusato Machiyakan merchant house. Broad low tiled eaves, simple rectangular entrance with an unmarked fabric noren, and thick upright door posts. No street perspective, no neighboring buildings, no lettering. Style: crisp, uniform medium-bold terracotta #AB4E3C line art. Single compact iconic composition, centered with wide safety margins and readable at 60 px. Truly transparent alpha canvas with transparent negative spaces, no white fill. No stamp border, text, numbers, logos, gradients, shading, shadows, texture, or decorative filler. The app adds its own ring and station name."
+    },
+    {
+      "number": "NK31",
+      "slug": "nankai-airport-rinku-town",
+      "ko": "마블비치 조약돌과 물결",
+      "en": "Marble Beach pebbles and waves",
+      "prompt": "Use case: illustration-story. Asset type: original Japanese railway travel-stamp pictogram. Subject: A closeup of three rounded white marble beach pebbles represented by empty outlined shapes and two small gently curling incoming water strokes. Focus on the pebbles, not on a whole landscape. No sun, buildings, or boats. Style: crisp, uniform medium-bold terracotta #AB4E3C line art. Single compact iconic composition, centered with wide safety margins and readable at 60 px. Truly transparent alpha canvas with transparent negative spaces, no white fill. No stamp border, text, numbers, logos, gradients, shading, shadows, texture, or decorative filler. The app adds its own ring and station name."
+    },
+    {
+      "number": "NK32",
+      "slug": "nankai-airport-kansai-airport",
+      "ko": "간사이공항 연결교와 인공섬",
+      "en": "Kansai Airport bridge and artificial island",
+      "prompt": "Use case: illustration-story. Asset type: original Japanese railway travel-stamp pictogram. Subject: A slightly elevated view of the Kansai Airport Sky Gate Bridge crossing the sea to the artificial island. Draw recognizable repeating box-like truss spans and simple low piers, not towers or suspension cables; a small low island edge at the end and minimal water lines. No aircraft. Style: crisp, uniform medium-bold terracotta #AB4E3C line art. Single compact iconic composition, centered with wide safety margins and readable at 60 px. Truly transparent alpha canvas with transparent negative spaces, no white fill. No stamp border, text, numbers, logos, gradients, shading, shadows, texture, or decorative filler. The app adds its own ring and station name."
+    }
+  ]
+}

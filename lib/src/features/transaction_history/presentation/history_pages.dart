@@ -1,15 +1,28 @@
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:flutter/material.dart';
+
+import '../../../core/localization/app_strings.dart';
+import '../../card_reader/presentation/card_brand_name.dart';
 
 import '../../../core/design/app_theme.dart';
 import '../../../core/widgets/app_ui.dart';
+import '../../../core/widgets/main_page_header.dart';
+import '../../card_reader/domain/raw_history_block.dart';
+import '../../card_reader/domain/card_brand_identity.dart';
+import '../../card_reader/presentation/widgets/card_brand_icon.dart';
 import '../../issue_report/presentation/issue_report_page.dart';
 import '../../issue_report/domain/issue_report_repository.dart';
 import '../../station_resolver/domain/station_resolution.dart';
 import '../../station_resolver/domain/station_name_display.dart';
 import '../domain/amount_calculation.dart';
+import '../domain/history_total.dart';
 import '../domain/parsed_transit_history.dart';
 import '../domain/transit_transaction_type.dart';
+import '../data/history_csv_saver.dart';
+import 'history_csv.dart';
 import 'transaction_history_labels.dart';
+import 'widgets/history_export_sheet.dart';
+import 'widgets/history_station_map.dart';
 
 class HistoryListPage extends StatefulWidget {
   const HistoryListPage({
@@ -21,15 +34,19 @@ class HistoryListPage extends StatefulWidget {
     this.issueReportRepository,
     this.transactionLocations = const {},
     this.stationNameDisplayMode = StationNameDisplayMode.japanese,
+    this.brandIdentity,
+    this.csvSaver = const AndroidHistoryCsvSaver(),
   });
 
   final List<ParsedTransitHistory> histories;
   final int? currentBalance;
+  final CardBrandIdentity? brandIdentity;
   final Map<int, ResolvedStationPair> stationPairs;
   final VoidCallback onScan;
   final IssueReportRepository? issueReportRepository;
   final Map<int, StationResolution> transactionLocations;
   final StationNameDisplayMode stationNameDisplayMode;
+  final HistoryCsvSaver csvSaver;
 
   @override
   State<HistoryListPage> createState() => _HistoryListPageState();
@@ -37,158 +54,684 @@ class HistoryListPage extends StatefulWidget {
 
 class _HistoryListPageState extends State<HistoryListPage> {
   _HistoryFilter _filter = _HistoryFilter.all;
+  bool _totalExpanded = false;
+  bool _exporting = false;
+  bool _saving = false;
+
+  Future<void> _exportCsv() async {
+    if (_exporting || widget.histories.isEmpty) return;
+    // Capture this card/session/settings before any dialog or platform await.
+    final histories = List<ParsedTransitHistory>.of(widget.histories);
+    final filtered = histories.where(_filter.matches).toList();
+    final stationPairs = Map<int, ResolvedStationPair>.of(widget.stationPairs);
+    final locations = Map<int, StationResolution>.of(
+      widget.transactionLocations,
+    );
+    final mode = widget.stationNameDisplayMode;
+    final l10n = strings(context);
+    final saver = widget.csvSaver;
+    setState(() => _exporting = true);
+    try {
+      final scope = await showHistoryExportSheet(
+        context,
+        allCount: histories.length,
+        filteredCount: filtered.length,
+        filterLabel: _filter.label(l10n),
+      );
+      if (scope == null || !mounted) return;
+      setState(() => _saving = true);
+      final bytes = createHistoryCsv(
+        histories: scope == HistoryExportScope.all ? histories : filtered,
+        stationPairs: stationPairs,
+        transactionLocations: locations,
+        stationNameDisplayMode: mode,
+        l10n: l10n,
+      );
+      final now = DateTime.now();
+      final filename =
+          'ic-card-history-${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}-${now.millisecondsSinceEpoch}.csv';
+      final saved = await saver.save(filename: filename, bytes: bytes);
+      if (mounted && saved) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(strings(context).exportCsvSaved)),
+        );
+      }
+    } catch (_) {
+      // Do not log card records, CSV bytes, provider URIs or native exceptions.
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(strings(context).exportCsvFailed)),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _exporting = false;
+          _saving = false;
+        });
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final filtered = widget.histories.where(_filter.matches).toList();
+    final dateGroups = _groupByDate(filtered);
+
+    final label = strings(context).exportCsv;
+    final showCsvLabel = MediaQuery.textScalerOf(context).scale(14) <= 19;
     return AppPage(
+      padding: const EdgeInsets.only(bottom: 28),
       children: [
-        Row(
-          children: [
-            Expanded(
+        Material(
+          color: AppColors.hero(context),
+          child: _HistoryInset(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 12, bottom: 18),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    '이용내역',
-                    style: Theme.of(context).appBarTheme.titleTextStyle,
+                  MainPageHeader(
+                    bottomSpacing: 6,
+                    foregroundColor: Colors.white,
+                    title: strings(context).history,
+                    action: widget.histories.isEmpty
+                        ? null
+                        : Semantics(
+                            container: true,
+                            label: label,
+                            button: true,
+                            enabled: !_exporting,
+                            onTap: _exporting ? null : _exportCsv,
+                            excludeSemantics: true,
+                            child: IconButton(
+                              key: const ValueKey('history-export'),
+                              tooltip: label,
+                              onPressed: _exporting ? null : _exportCsv,
+                              style: IconButton.styleFrom(
+                                minimumSize: const Size(48, 48),
+                                foregroundColor: Colors.white,
+                                disabledForegroundColor: Colors.white70,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                ),
+                              ),
+                              icon: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (_saving)
+                                    const SizedBox.square(
+                                      dimension: 20,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  else
+                                    const Icon(
+                                      Icons.file_download_outlined,
+                                      size: 22,
+                                    ),
+                                  if (showCsvLabel) ...[
+                                    const SizedBox(width: 4),
+                                    const Text(
+                                      'CSV',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ),
                   ),
-                  const SizedBox(height: 3),
-                  Text(
-                    widget.histories.isEmpty
-                        ? '카드를 스캔하면 최근 이용내역이 표시됩니다.'
-                        : '최근 스캔 · ${widget.histories.length}개 기록',
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  _CurrentBalanceCard(
+                    balance: widget.currentBalance,
+                    brandIdentity: widget.brandIdentity,
+                    isInitializationBalance:
+                        widget.currentBalance != null &&
+                        widget.histories.isEmpty,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        _HistoryInset(
+          child: _HistoryFilters(
+            selected: _filter,
+            onSelected: (filter) => setState(() {
+              _filter = filter;
+              _totalExpanded = false;
+            }),
+          ),
+        ),
+        if (filtered.isNotEmpty)
+          _HistoryInset(
+            child: _HistoryTotalCard(
+              title: _filter.totalLabel(strings(context)),
+              total: HistoryTotal.calculate(filtered, kind: _filter.totalKind),
+              expanded: _totalExpanded,
+              onToggle: () => setState(() => _totalExpanded = !_totalExpanded),
+            ),
+          ),
+        if (widget.histories.isEmpty)
+          _HistoryInset(
+            child: _EmptyHistory(hasCardData: widget.currentBalance != null),
+          )
+        else if (filtered.isEmpty)
+          _HistoryInset(
+            child: Material(
+              color: AppColors.panel(context),
+              borderRadius: BorderRadius.circular(16),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: 28,
+                  horizontal: 16,
+                ),
+                child: Text(
+                  strings(context).noMatchingHistory,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ),
+          )
+        else
+          for (final group in dateGroups)
+            _HistoryInset(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 14, bottom: 4),
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        group.label,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.mutedText(context),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Material(
+                    type: MaterialType.transparency,
+                    key: ValueKey(
+                      'history-date-group-${group.records.first.rawBlock.index}',
+                    ),
+                    child: Column(
+                      children: [
+                        for (final (index, history)
+                            in group.records.indexed) ...[
+                          if (index > 0) const Divider(height: 1),
+                          _HistoryTile(
+                            key: ValueKey(
+                              'history-row-${history.rawBlock.index}',
+                            ),
+                            history: history,
+                            stations:
+                                widget.stationPairs[history.rawBlock.index],
+                            transactionLocation: widget
+                                .transactionLocations[history.rawBlock.index],
+                            stationNameDisplayMode:
+                                widget.stationNameDisplayMode,
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => HistoryDetailPage(
+                                  history: history,
+                                  stations: widget
+                                      .stationPairs[history.rawBlock.index],
+                                  transactionLocation:
+                                      widget.transactionLocations[history
+                                          .rawBlock
+                                          .index],
+                                  stationNameDisplayMode:
+                                      widget.stationNameDisplayMode,
+                                  issueReportRepository:
+                                      widget.issueReportRepository,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                 ],
               ),
             ),
-            IconButton.filled(
-              onPressed: widget.onScan,
-              tooltip: 'IC 카드 스캔',
-              icon: const Icon(Icons.nfc_rounded),
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        _CurrentBalanceCard(
-          balance: widget.currentBalance,
-          isInitializationBalance:
-              widget.currentBalance != null && widget.histories.isEmpty,
-        ),
-        const SizedBox(height: 16),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              for (final filter in _HistoryFilter.values) ...[
-                FilterChip(
-                  label: Text(filter.label),
-                  selected: _filter == filter,
-                  onSelected: (_) => setState(() => _filter = filter),
-                ),
-                const SizedBox(width: 8),
-              ],
-            ],
-          ),
-        ),
-        const SizedBox(height: 18),
-        if (widget.histories.isEmpty)
-          _EmptyHistory(hasCardData: widget.currentBalance != null)
-        else if (filtered.isEmpty)
-          const AppSurface(
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 28),
-              child: Center(child: Text('해당 조건의 이용내역이 없습니다.')),
-            ),
-          )
-        else
-          for (final history in filtered) ...[
-            _HistoryTile(
-              history: history,
-              stations: widget.stationPairs[history.rawBlock.index],
-              transactionLocation:
-                  widget.transactionLocations[history.rawBlock.index],
-              stationNameDisplayMode: widget.stationNameDisplayMode,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => HistoryDetailPage(
-                    history: history,
-                    stations: widget.stationPairs[history.rawBlock.index],
-                    transactionLocation:
-                        widget.transactionLocations[history.rawBlock.index],
-                    stationNameDisplayMode: widget.stationNameDisplayMode,
-                    issueReportRepository: widget.issueReportRepository,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-          ],
       ],
     );
   }
+}
+
+// Keep date rows, controls and the balance aligned without constraining the
+// full-width colour behind the toolbar on tablets.
+class _HistoryInset extends StatelessWidget {
+  const _HistoryInset({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 720),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: SizedBox(width: double.infinity, child: child),
+      ),
+    ),
+  );
+}
+
+class _HistoryFilters extends StatefulWidget {
+  const _HistoryFilters({required this.selected, required this.onSelected});
+  final _HistoryFilter selected;
+  final ValueChanged<_HistoryFilter> onSelected;
+
+  @override
+  State<_HistoryFilters> createState() => _HistoryFiltersState();
+}
+
+class _HistoryFiltersState extends State<_HistoryFilters>
+    with SingleTickerProviderStateMixin {
+  static final _noChipAnimation = ChipAnimationStyle(
+    selectAnimation: AnimationStyle.noAnimation,
+    avatarDrawerAnimation: AnimationStyle.noAnimation,
+  );
+
+  late final _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 240),
+    value: 1,
+  );
+  final _start = List.filled(_HistoryFilter.values.length, 0.0);
+  bool _reduceMotion = false;
+
+  double _share(_HistoryFilter filter, _HistoryFilter selected) {
+    final t = Curves.fastOutSlowIn.transform(_controller.value);
+    return _start[filter.index] * (1 - t) + (filter == selected ? t : 0);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = MediaQuery.disableAnimationsOf(context);
+    if (_reduceMotion) _controller.value = 1;
+  }
+
+  @override
+  void didUpdateWidget(_HistoryFilters oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selected == widget.selected || _reduceMotion) return;
+    // A new tap redistributes the same 20dp, even mid-transition.
+    for (final filter in _HistoryFilter.values) {
+      _start[filter.index] = _share(filter, oldWidget.selected);
+    }
+    _controller.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    child: LayoutBuilder(
+      builder: (context, constraints) {
+        const gap = 6.0;
+        final count = _HistoryFilter.values.length;
+        // Reserve room for one check across the row, not inside the label.
+        const checkSpace = 20.0;
+        final slot =
+            ((constraints.maxWidth - gap * (count - 1) - checkSpace) / count)
+                .clamp(48.0, 136.0);
+        final selectedInk = AppColors.isDark(context)
+            ? AppColors.ink
+            : Colors.white;
+        final idleInk = AppColors.mutedText(context);
+        final idleFill = AppColors.panel(context);
+        final accent = AppColors.accent(context);
+        Widget chip(_HistoryFilter filter) {
+          final share = _share(filter, widget.selected);
+          final highlighted = share >= .5;
+          final ink = highlighted ? selectedInk : idleInk;
+          return ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: FilterChip(
+              // Material's built-in check retracts faster than it expands.
+              showCheckmark: false,
+              chipAnimationStyle: _noChipAnimation,
+              label: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (share > 0)
+                    SizedBox(
+                      width: checkSpace * share,
+                      child: Opacity(
+                        // Fade through zero so two checks never read as selected.
+                        opacity: (share * 2 - 1).clamp(0.0, 1.0),
+                        child: Icon(
+                          Icons.check_rounded,
+                          size: 16 * share,
+                          color: ink,
+                        ),
+                      ),
+                    ),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(minWidth: slot - 12),
+                    child: Text(
+                      filter.label(strings(context)),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ],
+              ),
+              selected: widget.selected == filter,
+              side: BorderSide.none,
+              shape: const StadiumBorder(),
+              color: WidgetStatePropertyAll(
+                Color.lerp(idleFill, accent, share),
+              ),
+              materialTapTargetSize: MaterialTapTargetSize.padded,
+              labelStyle: TextStyle(
+                fontWeight: highlighted ? FontWeight.w700 : FontWeight.w600,
+                fontSize: 14,
+                color: ink,
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 9),
+              labelPadding: const EdgeInsets.symmetric(horizontal: 2),
+              onSelected: (_) => widget.onSelected(filter),
+            ),
+          );
+        }
+
+        // Keep the original horizontal filter strip for longer translations.
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (context, _) => Row(
+              children: [
+                for (final filter in _HistoryFilter.values) ...[
+                  if (filter.index != 0) const SizedBox(width: gap),
+                  chip(filter),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+  );
+}
+
+class _HistoryDateGroup {
+  _HistoryDateGroup(this.label, ParsedTransitHistory first) : records = [first];
+
+  final String label;
+  final List<ParsedTransitHistory> records;
+}
+
+/// Group adjacent calendar dates without sorting or changing card record order.
+/// Unknown dates retain their existing label, never borrowing a nearby date.
+List<_HistoryDateGroup> _groupByDate(List<ParsedTransitHistory> histories) {
+  final groups = <_HistoryDateGroup>[];
+  for (final history in histories) {
+    final label = formatDate(history.usageDate);
+    if (groups.isEmpty || groups.last.label != label) {
+      groups.add(_HistoryDateGroup(label, history));
+    } else {
+      groups.last.records.add(history);
+    }
+  }
+  return groups;
+}
+
+class _HistoryTotalCard extends StatelessWidget {
+  const _HistoryTotalCard({
+    required this.title,
+    required this.total,
+    required this.expanded,
+    required this.onToggle,
+  });
+
+  final String title;
+  final HistoryTotal total;
+  final bool expanded;
+  final VoidCallback onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final unidentified = total.kind == HistoryTotalKind.unidentified;
+    final isCharge = total.kind == HistoryTotalKind.charge;
+    final explanation = unidentified
+        ? strings(context).unknownTotalExplanation
+        : isCharge
+        ? strings(context).topUpTotalExplanation
+        : strings(context).spendingTotalExplanation;
+    return Material(
+      key: const ValueKey('history-filter-total'),
+      color: AppColors.panel(context),
+      borderRadius: BorderRadius.circular(14),
+      child: Semantics(
+        button: true,
+        expanded: expanded,
+        child: InkWell(
+          key: const ValueKey('history-filter-total-toggle'),
+          onTap: onToggle,
+          borderRadius: BorderRadius.circular(14),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: _HistoryTotalTransition(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        unidentified
+                            ? Icons.help_outline_rounded
+                            : Icons.calculate_outlined,
+                        size: 18,
+                        color: AppColors.accent(context),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          title,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      if (unidentified)
+                        Expanded(
+                          child: Text(
+                            strings(
+                              context,
+                            ).unknownRecordCount(total.recordCount),
+                            textAlign: TextAlign.end,
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        )
+                      else if (total.amount != null)
+                        Expanded(
+                          child: Text(
+                            yen(total.amount!),
+                            key: const ValueKey('history-filter-total-amount'),
+                            textAlign: TextAlign.end,
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                              color: isCharge
+                                  ? AppColors.positive(context)
+                                  : Theme.of(context).colorScheme.onSurface,
+                            ),
+                          ),
+                        ),
+                      const SizedBox(width: 8),
+                      Icon(
+                        expanded
+                            ? Icons.expand_less_rounded
+                            : Icons.expand_more_rounded,
+                        key: const ValueKey('history-filter-total-chevron'),
+                        size: 20,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ],
+                  ),
+                  if (!unidentified && total.amount == null) ...[
+                    const SizedBox(height: 7),
+                    Text(
+                      isCharge
+                          ? strings(context).noTopUpTotal
+                          : strings(context).noSpendingTotal,
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                  if (expanded) ...[
+                    const Divider(height: 24),
+                    if (!unidentified)
+                      Text(
+                        strings(
+                          context,
+                        ).totalCount(total.includedCount, total.excludedCount),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    const SizedBox(height: 8),
+                    Text(
+                      strings(context).recentTotalHint(explanation),
+                      key: const ValueKey('history-filter-total-details'),
+                      style: TextStyle(
+                        fontSize: 13,
+                        height: 1.45,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _HistoryTotalTransition extends StatelessWidget {
+  const _HistoryTotalTransition({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.disableAnimationsOf(context)
+      ? child
+      : AnimatedSize(
+          duration: const Duration(milliseconds: 200),
+          alignment: Alignment.topCenter,
+          curve: Curves.easeInOut,
+          child: child,
+        );
 }
 
 class _CurrentBalanceCard extends StatelessWidget {
   const _CurrentBalanceCard({
     required this.balance,
     required this.isInitializationBalance,
+    this.brandIdentity,
   });
 
   final int? balance;
   final bool isInitializationBalance;
+  final CardBrandIdentity? brandIdentity;
 
   @override
-  Widget build(BuildContext context) => AppSurface(
-    padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 14),
-    child: Row(
+  Widget build(BuildContext context) {
+    final l10n = strings(context);
+    final balanceLabel = brandIdentity?.label == null
+        ? l10n.currentBalance
+        : l10n.currentBrandBalance(cardBrandName(brandIdentity!, l10n));
+    final basis = balance == null
+        ? l10n.balanceAfterScan
+        : isInitializationBalance
+        ? l10n.initialBalanceBasis
+        : l10n.latestBalanceBasis;
+    final card = CardBrandIcon(identity: brandIdentity, prominent: true);
+
+    return OverflowBar(
+      key: const ValueKey('history-current-balance'),
+      alignment: MainAxisAlignment.spaceBetween,
+      spacing: 12,
+      overflowSpacing: 14,
       children: [
-        Container(
-          width: 42,
-          height: 42,
-          decoration: BoxDecoration(
-            color: AppColors.skySoft,
-            borderRadius: BorderRadius.circular(13),
-          ),
-          child: const Icon(
-            Icons.account_balance_wallet_outlined,
-            color: AppColors.skyDark,
-          ),
-        ),
-        const SizedBox(width: 13),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                '현재 카드 잔액',
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              balanceLabel,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
               ),
-              const SizedBox(height: 2),
-              Text(
-                balance == null
-                    ? '카드 스캔 후 표시'
-                    : isInitializationBalance
-                    ? '초기 잔액 기록 기준'
-                    : '가장 최근 기록 기준',
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  fontSize: 11,
-                ),
+            ),
+            const SizedBox(height: 3),
+            Text(
+              balance == null ? '—' : yen(balance!),
+              key: const ValueKey('history-current-balance-amount'),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 40,
+                fontWeight: FontWeight.w600,
+                height: 1.15,
+                fontFeatures: [FontFeature.tabularFigures()],
               ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              basis,
+              style: const TextStyle(
+                color: AppColors.skySoft,
+                fontSize: 12,
+                height: 1.3,
+              ),
+            ),
+          ],
         ),
-        Text(
-          balance == null ? '—' : yen(balance!),
-          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-        ),
+        if (brandIdentity == null)
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: card,
+          )
+        else
+          card,
       ],
-    ),
-  );
+    );
+  }
 }
 
 class _EmptyHistory extends StatelessWidget {
@@ -197,9 +740,11 @@ class _EmptyHistory extends StatelessWidget {
   final bool hasCardData;
 
   @override
-  Widget build(BuildContext context) => AppSurface(
+  Widget build(BuildContext context) => Material(
+    color: AppColors.panel(context),
+    borderRadius: BorderRadius.circular(16),
     child: Padding(
-      padding: const EdgeInsets.symmetric(vertical: 34),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 34),
       child: Column(
         children: [
           Icon(
@@ -209,12 +754,18 @@ class _EmptyHistory extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           Text(
-            hasCardData ? '이 카드에는 표시할 이용내역이 없습니다' : '아직 읽은 이용내역이 없습니다',
-            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+            hasCardData
+                ? strings(context).noDisplayableHistory
+                : strings(context).noHistoryYet,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 6),
           Text(
-            hasCardData ? '초기 잔액 기록만 확인되었습니다.' : '홈에서 IC 카드를 스캔해 주세요.',
+            hasCardData
+                ? strings(context).initialBalanceOnly
+                : strings(context).scanFromHome,
+            textAlign: TextAlign.center,
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
@@ -229,6 +780,7 @@ class _HistoryTile extends StatelessWidget {
   const _HistoryTile({
     required this.history,
     required this.onTap,
+    super.key,
     this.stations,
     this.transactionLocation,
     this.stationNameDisplayMode = StationNameDisplayMode.japanese,
@@ -242,100 +794,107 @@ class _HistoryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final amount = _amountText(history.amountCalculation);
-    final typeColors = _typeColors(
-      history.transactionType,
-      Theme.of(context).brightness,
+    final l10n = strings(context);
+    final type = history.transactionType;
+    final colors = _typeColors(type, Theme.of(context).brightness);
+    final typeName = transactionTypeLabel(history, l10n);
+    final summary = _routeSummary(
+      l10n,
+      history,
+      stations,
+      transactionLocation,
+      stationNameDisplayMode,
     );
-    return Card(
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 14),
-          child: Row(
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: typeColors.background,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Icon(
-                  _typeIcon(history.transactionType),
-                  color: typeColors.foreground,
-                ),
-              ),
-              const SizedBox(width: 13),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            transactionTypeLabel(history),
-                            style: const TextStyle(fontWeight: FontWeight.w800),
-                          ),
-                        ),
-                        Text(
-                          amount,
-                          style: TextStyle(
-                            color:
-                                history.transactionType ==
-                                    TransitTransactionType.charge
-                                ? AppColors.success
-                                : null,
-                            fontWeight: FontWeight.w900,
-                            fontSize: 16,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      _routeSummary(
-                        history,
-                        stations,
-                        transactionLocation,
-                        stationNameDisplayMode,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        fontSize: 13,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        Text(
-                          formatDate(history.usageDate),
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.outline,
-                            fontSize: 12,
-                          ),
-                        ),
-                        const Spacer(),
-                        Text(
-                          '잔액 ${yen(history.balance)}',
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.outline,
-                            fontSize: 12,
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        const Icon(Icons.chevron_right_rounded, size: 18),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
+    final status = history.amountCalculation.status;
+    final unavailable = status == AmountCalculationStatus.unavailable;
+    final muted = AppColors.mutedText(context);
+    final metaStyle = TextStyle(color: muted, fontSize: 13, height: 1.35);
+    final amount = Text(
+      _amountText(history.amountCalculation, l10n),
+      textAlign: TextAlign.end,
+      style: TextStyle(
+        fontWeight: unavailable ? FontWeight.w500 : FontWeight.w700,
+        fontSize: unavailable ? 14 : 17,
+        fontFeatures: const [FontFeature.tabularFigures()],
+        color: unavailable
+            ? muted
+            : type == TransitTransactionType.charge
+            ? AppColors.positive(context)
+            : Theme.of(context).colorScheme.onSurface,
+      ),
+    );
+    final description = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          summary,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            height: 1.35,
           ),
+        ),
+        const SizedBox(height: 3),
+        Wrap(
+          spacing: 10,
+          runSpacing: 2,
+          children: [
+            Text(l10n.balanceValue(yen(history.balance)), style: metaStyle),
+            if (typeName != summary) Text(typeName, style: metaStyle),
+          ],
+        ),
+      ],
+    );
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 11),
+        child: Row(
+          children: [
+            Container(
+              key: ValueKey('history-type-icon-${history.rawBlock.index}'),
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: colors.background,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(_typeIcon(type), size: 20, color: colors.foreground),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final stacked =
+                      constraints.maxWidth < 210 ||
+                      MediaQuery.textScalerOf(context).scale(15) > 19;
+                  if (stacked) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        description,
+                        const SizedBox(height: 5),
+                        Align(alignment: Alignment.centerRight, child: amount),
+                      ],
+                    );
+                  }
+                  return Row(
+                    children: [
+                      Expanded(flex: 2, child: description),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: amount,
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -359,322 +918,578 @@ class HistoryDetailPage extends StatelessWidget {
   final StationNameDisplayMode stationNameDisplayMode;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('이용내역 상세')),
-    body: SafeArea(
-      top: false,
-      child: AppPage(
-        children: [
-          Row(
-            children: [
-              StatusPill(
-                label: transactionTypeLabel(history),
-                icon: _typeIcon(history.transactionType),
-              ),
-              const Spacer(),
-              Text(
-                formatDate(history.usageDate),
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
+  Widget build(BuildContext context) {
+    final l = strings(context);
+    final type = history.transactionType;
+    final rail = type == TransitTransactionType.rail;
+    final charge = type == TransitTransactionType.charge;
+    final purchase = type == TransitTransactionType.purchase;
+    final combined = purchase && isCashCombinedPurchase(history);
+    final calculation = history.amountCalculation;
+    final unavailable =
+        calculation.status == AmountCalculationStatus.unavailable;
+    final muted = AppColors.mutedText(context);
+    final paper = AppColors.isDark(context)
+        ? AppColors.darkPanel
+        : Colors.white;
+    final formatter = NumberFormat.decimalPattern('en_US');
+    String money(int value) => '¥${formatter.format(value)}';
+    final date = history.usageDate;
+    final time = history.transactionDateTime;
+    final amount = Text(
+      _amountText(calculation, l, format: money),
+      textAlign: TextAlign.center,
+      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+        fontSize: calculation.isResolved ? 40 : 18,
+        height: 1.18,
+        fontWeight: calculation.isResolved ? FontWeight.w700 : FontWeight.w500,
+        color: !calculation.isResolved
+            ? muted
+            : charge
+            ? AppColors.positive(context)
+            : null,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      ),
+    );
+    final details = <Widget>[
+      if (type == TransitTransactionType.bus)
+        _ReceiptField(
+          Icons.directions_bus_outlined,
+          l.busOperator,
+          busOperatorLabel(history, l),
+        ),
+      if (combined)
+        _ReceiptField(
+          Icons.account_balance_wallet_outlined,
+          l.paymentMethod,
+          l.combinedCash,
+        ),
+      if (charge)
+        _ReceiptField(
+          Icons.confirmation_number_outlined,
+          l.topUpMethod,
+          chargeMethodLabel(history, l),
+        ),
+      if (charge || type == TransitTransactionType.gateWindowProcessing)
+        _ReceiptField(
+          Icons.location_on_outlined,
+          charge ? l.topUpLocation : l.processingLocation,
+          chargeLocationDetail(
+            history,
+            l10n: l,
+            transactionLocation: transactionLocation,
+            stationNameDisplayMode: stationNameDisplayMode,
           ),
-          const SizedBox(height: 20),
-          AppSurface(
-            child: Column(
-              children: [
-                if (history.transactionType == TransitTransactionType.rail) ...[
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      _RoutePoint(
-                        label: '승차',
-                        code: _boardingCode(history),
-                        resolution: stations?.boarding,
-                        routeOperatorName: stations?.routeOperatorName,
-                        routeLineName: stations?.routeLineName,
-                        stationNameDisplayMode: stationNameDisplayMode,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: Icon(
-                          Icons.arrow_forward_rounded,
-                          color: Theme.of(context).colorScheme.primary,
+        ),
+      if (type == TransitTransactionType.gateWindowProcessing)
+        _ReceiptField(Icons.info_outline, l.processingDetail, l.unknown),
+    ];
+    return Scaffold(
+      backgroundColor: paper,
+      appBar: AppBar(backgroundColor: paper, title: Text(l.historyDetail)),
+      body: SafeArea(
+        top: false,
+        child: CustomScrollView(
+          key: const ValueKey('receipt-scroll'),
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+              sliver: SliverList.list(
+                children: [
+                  Center(child: _DetailTypeBadge(history: history)),
+                  const SizedBox(height: 14),
+                  if (calculation.isResolved)
+                    Center(
+                      child: FittedBox(fit: BoxFit.scaleDown, child: amount),
+                    )
+                  else
+                    amount,
+                  const SizedBox(height: 10),
+                  DefaultTextStyle.merge(
+                    style: TextStyle(fontSize: 14, height: 1.4, color: muted),
+                    child: Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 10,
+                      children: [
+                        Text(
+                          date == null
+                              ? localized(
+                                  context,
+                                  '날짜 확인 불가',
+                                  'Date unavailable',
+                                  '日付不明',
+                                )
+                              : formatDate(date),
                         ),
-                      ),
-                      _RoutePoint(
-                        label: '하차',
-                        code: _alightingCode(history),
-                        resolution: stations?.alighting,
-                        routeOperatorName: stations?.routeOperatorName,
-                        routeLineName: stations?.routeLineName,
-                        stationNameDisplayMode: stationNameDisplayMode,
+                        if (purchase && time != null) ...[
+                          const Text('·'),
+                          Text(_formatTime(time)),
+                        ],
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 22),
+                  Container(
+                    key: const ValueKey('receipt-balance'),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 15,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).scaffoldBackgroundColor,
+                      borderRadius: BorderRadius.circular(13),
+                    ),
+                    child: Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        Text(
+                          charge
+                              ? localized(
+                                  context,
+                                  '충전 후 잔액',
+                                  'Balance after top-up',
+                                  'チャージ後残高',
+                                )
+                              : l.balanceAfterLabel,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: muted,
+                          ),
+                        ),
+                        SelectableText(
+                          money(history.balance),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 19,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (unavailable) ...[
+                    const SizedBox(height: 14),
+                    NoticeBanner(
+                      title: l.cantCalculateAmount,
+                      text: history.rawBlock.format == HistoryRecordFormat.ica
+                          ? l.icaZeroAmount
+                          : _amountUnavailableExplanation(calculation, l),
+                    ),
+                  ],
+                  if (rail) ...[
+                    const SizedBox(height: 20),
+                    _RouteSummaryPanel(
+                      stations: stations,
+                      mode: stationNameDisplayMode,
+                    ),
+                    if (!_bothStationsResolved(stations)) ...[
+                      const SizedBox(height: 14),
+                      NoticeBanner(
+                        title: _hasMultipleCandidates(stations)
+                            ? l.multipleStationCandidates
+                            : l.stationInfoNeedsReview,
+                        text: _hasMultipleCandidates(stations)
+                            ? l.multipleStationHint
+                            : l.stationInfoNeedsReviewHint,
+                        tone: NoticeTone.warning,
                       ),
                     ],
-                  ),
-                  const SizedBox(height: 20),
-                  const Divider(),
-                  const SizedBox(height: 16),
+                    const SizedBox(height: 18),
+                    const Divider(height: 1),
+                    const SizedBox(height: 16),
+                    HistoryStationMap(
+                      stations: stations,
+                      displayMode: stationNameDisplayMode,
+                    ),
+                    const SizedBox(height: 6),
+                    ExpansionTile(
+                      key: const PageStorageKey('receipt-station-codes'),
+                      tilePadding: EdgeInsets.zero,
+                      shape: const Border(),
+                      collapsedShape: const Border(),
+                      minTileHeight: 48,
+                      leading: const Icon(Icons.tag_rounded, size: 19),
+                      title: Text(
+                        localized(context, '역 코드', 'Station codes', '駅コード'),
+                        style: TextStyle(
+                          color: muted,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      children: [
+                        // SelectableText scroll offsets must not share the tile's boolean state.
+                        DetailLine(
+                          key: const PageStorageKey('receipt-boarding-code'),
+                          label: l.boardingStation,
+                          value: _boardingCode(history),
+                          monospace: true,
+                        ),
+                        DetailLine(
+                          key: const PageStorageKey('receipt-alighting-code'),
+                          label: l.alightingStation,
+                          value: _alightingCode(history),
+                          monospace: true,
+                        ),
+                      ],
+                    ),
+                    const Divider(height: 1),
+                  ],
+                  if (details.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    for (final field in details) ...[
+                      field,
+                      const Divider(height: 1),
+                    ],
+                  ],
+                  if (combined &&
+                      calculation.status == AmountCalculationStatus.calculated)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 14),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(Icons.info_outline, size: 17, color: muted),
+                          const SizedBox(width: 7),
+                          Expanded(
+                            child: Text(
+                              localized(
+                                context,
+                                'IC카드로 결제한 금액만 표시했어요.',
+                                'Only the amount paid with the IC card is shown.',
+                                'ICカードで支払った金額のみ表示しています。',
+                              ),
+                              style: TextStyle(
+                                fontSize: 13,
+                                height: 1.45,
+                                color: muted,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                 ],
-                Text(
-                  _amountText(history.amountCalculation),
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    color:
-                        history.transactionType == TransitTransactionType.charge
-                        ? AppColors.success
-                        : null,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '이용 후 잔액 ${yen(history.balance)}',
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
+              ),
             ),
-          ),
-          if (history.amountCalculation.status ==
-              AmountCalculationStatus.unavailable) ...[
-            const SizedBox(height: 14),
-            NoticeBanner(
-              title: '금액을 계산할 수 없습니다',
-              text: _amountUnavailableExplanation(history.amountCalculation),
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 8,
+                  ),
+                  child: TextButton.icon(
+                    key: const ValueKey('receipt-report'),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => IssueReportPage(
+                          history: history,
+                          stations: stations,
+                          transactionLocation: transactionLocation,
+                          repository: issueReportRepository,
+                        ),
+                      ),
+                    ),
+                    style: TextButton.styleFrom(
+                      foregroundColor: muted,
+                      minimumSize: const Size(48, 48),
+                    ),
+                    icon: const Icon(Icons.flag_outlined, size: 17),
+                    label: Text(
+                      l.reportTransaction,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ),
           ],
-          if (history.transactionType == TransitTransactionType.rail &&
-              !_bothStationsResolved(stations)) ...[
-            const SizedBox(height: 14),
-            NoticeBanner(
-              title: _hasMultipleCandidates(stations)
-                  ? '여러 역 후보가 있습니다'
-                  : '일부 역 정보 확인이 필요합니다',
-              text: _hasMultipleCandidates(stations)
-                  ? '같은 노선·역 코드를 사용하는 후보가 여러 개라 임의로 확정하지 않았습니다. 원본 코드는 아래에서 확인할 수 있습니다.'
-                  : '데이터베이스에서 찾지 못한 역은 코드로 표시합니다. 확인되지 않은 역명을 임의로 추측하지 않습니다.',
-              tone: NoticeTone.warning,
-            ),
-          ],
-          const SizedBox(height: 24),
-          const SectionLabel('상세 정보'),
-          AppSurface(
-            child: Column(
-              children: [
-                DetailLine(
-                  label: '거래 유형',
-                  value: transactionTypeLabel(history),
-                ),
-                const Divider(),
-                DetailLine(
-                  label: '단말 / 처리 코드',
-                  value:
-                      '${hexByte(history.terminalCode)} / ${hexByte(history.processCode)}',
-                  monospace: true,
-                ),
-                if (history.transactionType == TransitTransactionType.rail) ...[
-                  const Divider(),
-                  DetailLine(
-                    label: '승차역',
-                    value: _stationDetail(
-                      stations?.boarding,
-                      _boardingCode(history),
-                      routeLineName: stations?.routeLineName,
-                      stationNameDisplayMode: stationNameDisplayMode,
-                    ),
-                  ),
-                  const Divider(),
-                  DetailLine(
-                    label: '하차역',
-                    value: _stationDetail(
-                      stations?.alighting,
-                      _alightingCode(history),
-                      routeLineName: stations?.routeLineName,
-                      stationNameDisplayMode: stationNameDisplayMode,
-                    ),
-                  ),
-                ],
-                if (history.transactionType == TransitTransactionType.bus) ...[
-                  const Divider(),
-                  DetailLine(label: '버스 회사', value: busOperatorLabel(history)),
-                ],
-                if (history.transactionType ==
-                    TransitTransactionType.purchase) ...[
-                  if (isCashCombinedPurchase(history)) ...[
-                    const Divider(),
-                    const DetailLine(label: '결제 방식', value: '현금 병용'),
-                  ],
-                  if (history.transactionDateTime != null) ...[
-                    const Divider(),
-                    DetailLine(
-                      label: '거래 시각',
-                      value: _formatTime(history.transactionDateTime!),
-                    ),
-                  ],
-                ],
-                if (history.transactionType ==
-                    TransitTransactionType.charge) ...[
-                  const Divider(),
-                  DetailLine(label: '충전 방식', value: chargeMethodLabel(history)),
-                  const Divider(),
-                  DetailLine(
-                    label: '충전 장소',
-                    value: chargeLocationDetail(
-                      history,
-                      transactionLocation: transactionLocation,
-                      stationNameDisplayMode: stationNameDisplayMode,
-                    ),
-                  ),
-                ],
-                if (history.transactionType ==
-                    TransitTransactionType.gateWindowProcessing) ...[
-                  const Divider(),
-                  DetailLine(
-                    label: '처리 장소',
-                    value: chargeLocationDetail(
-                      history,
-                      transactionLocation: transactionLocation,
-                      stationNameDisplayMode: stationNameDisplayMode,
-                    ),
-                  ),
-                  const Divider(),
-                  const DetailLine(label: '세부 처리', value: '확인할 수 없음'),
-                ],
-                const Divider(),
-                DetailLine(label: '잔액', value: yen(history.balance)),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          ExpansionTile(
-            tilePadding: const EdgeInsets.symmetric(horizontal: 4),
-            title: const Text(
-              '기술 정보',
-              style: TextStyle(fontWeight: FontWeight.w800),
-            ),
-            subtitle: const Text('문제 확인에 필요한 원본 16바이트 데이터'),
+        ),
+      ),
+    );
+  }
+}
+
+class _ReceiptField extends StatelessWidget {
+  const _ReceiptField(this.icon, this.label, this.value);
+  final IconData icon;
+  final String label, value;
+
+  @override
+  Widget build(BuildContext context) {
+    final muted = AppColors.mutedText(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 4),
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 12,
+        runSpacing: 6,
+        children: [
+          Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              AppSurface(
-                child: Column(
-                  children: [
-                    DetailLine(
-                      label: '블록',
-                      value: '#${history.rawBlock.index + 1}',
-                    ),
-                    const Divider(),
-                    DetailLine(
-                      label: '원본 데이터',
-                      value: history.rawBlock.hexadecimal,
-                      monospace: true,
-                    ),
-                  ],
+              Icon(icon, size: 18, color: muted),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  label,
+                  style: TextStyle(color: muted, fontSize: 15),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 24),
-          OutlinedButton.icon(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => IssueReportPage(
-                  history: history,
-                  stations: stations,
-                  transactionLocation: transactionLocation,
-                  repository: issueReportRepository,
-                ),
-              ),
-            ),
-            icon: const Icon(Icons.flag_outlined),
-            label: const Text('이 내역의 오류 제보하기'),
+          SelectableText(
+            value,
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
           ),
         ],
       ),
-    ),
-  );
+    );
+  }
 }
 
-class _RoutePoint extends StatelessWidget {
-  const _RoutePoint({
-    required this.label,
-    required this.code,
-    this.resolution,
-    this.routeOperatorName,
-    this.routeLineName,
-    required this.stationNameDisplayMode,
-  });
-
-  final String label;
-  final String code;
-  final StationResolution? resolution;
-  final String? routeOperatorName;
-  final String? routeLineName;
-  final StationNameDisplayMode stationNameDisplayMode;
+class _DetailTypeBadge extends StatelessWidget {
+  const _DetailTypeBadge({required this.history});
+  final ParsedTransitHistory history;
 
   @override
-  Widget build(BuildContext context) => Expanded(
-    child: Column(
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-            fontSize: 12,
-          ),
-        ),
-        const SizedBox(height: 5),
-        Text(
-          resolution?.station == null
-              ? '역 정보 미등록'
-              : displayStationName(
-                  japanese: resolution!.station!.stationName,
-                  korean: resolution!.station!.stationNameKorean,
-                  mode: stationNameDisplayMode,
+  Widget build(BuildContext context) {
+    final type = history.transactionType;
+    final colors = _typeColors(type, Theme.of(context).brightness);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.background,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(_typeIcon(type), size: 18, color: colors.foreground),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                transactionTypeLabel(history, strings(context)),
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: colors.foreground,
                 ),
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+              ),
+            ),
+          ],
         ),
-        if (resolution?.station case final station?) ...[
-          const SizedBox(height: 2),
-          Text(
-            routeLineName == null
-                ? (station.operatorName.isEmpty
-                      ? station.lineName
-                      : '${station.operatorName} · ${station.lineName}')
-                : '${routeOperatorName ?? station.operatorName} · $routeLineName',
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-              fontSize: 11,
+      ),
+    );
+  }
+}
+
+class _RouteSummaryPanel extends StatelessWidget {
+  const _RouteSummaryPanel({required this.stations, required this.mode});
+  final ResolvedStationPair? stations;
+  final StationNameDisplayMode mode;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = AppColors.accent(context);
+    final muted = AppColors.mutedText(context);
+    final labelHeight = MediaQuery.textScalerOf(context).scale(13) * 1.3 + 8;
+    Widget point(StationRecord? station, String label, bool boarding) {
+      final japanese = station?.stationName;
+      final english = station?.stationNameEnglish?.trim();
+      final korean = station?.stationNameKorean;
+      final (name, secondary) = switch (mode) {
+        StationNameDisplayMode.both when korean != null && korean.isNotEmpty =>
+          (korean, japanese),
+        StationNameDisplayMode.japaneseEnglish
+            when japanese != null &&
+                english != null &&
+                english.isNotEmpty &&
+                english != japanese =>
+          (japanese, english),
+        _ => (
+          station == null
+              ? strings(context).stationNotRegistered
+              : displayStationName(
+                  japanese: station.stationName,
+                  korean: korean,
+                  english: english,
+                  mode: mode,
+                ),
+          null,
+        ),
+      };
+      final line = station == null
+          ? ''
+          : [
+              stations?.routeLineName == null
+                  ? station.operatorName
+                  : stations?.routeOperatorName ?? station.operatorName,
+              stations?.routeLineName ?? station.lineName,
+            ].where((s) => s.isNotEmpty).join(' · ');
+      return Stack(
+        children: [
+          Positioned(
+            left: 6,
+            width: 2,
+            top: boarding ? labelHeight / 2 : 0,
+            bottom: boarding ? 0 : null,
+            height: boarding ? null : labelHeight / 2,
+            child: ColoredBox(color: accent),
+          ),
+          Padding(
+            padding: EdgeInsets.only(bottom: boarding ? 18 : 0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  height: labelHeight,
+                  child: Center(
+                    child: Container(
+                      width: 14,
+                      height: 14,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: accent, width: 3),
+                        color: boarding
+                            ? Theme.of(context).scaffoldBackgroundColor
+                            : accent,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      final tag = Container(
+                        decoration: BoxDecoration(
+                          color: AppColors.softSurface(context),
+                          borderRadius: BorderRadius.circular(7),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 4,
+                          horizontal: 8,
+                        ),
+                        child: Text(
+                          label,
+                          style: TextStyle(
+                            fontSize: 13,
+                            height: 1.3,
+                            fontWeight: FontWeight.w600,
+                            color: accent,
+                          ),
+                        ),
+                      );
+                      final stationInfo = Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Wrap(
+                            spacing: 7,
+                            runSpacing: 2,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Text(
+                                name,
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                  height: 1.38,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              if (secondary != null)
+                                Text(
+                                  secondary,
+                                  style: TextStyle(fontSize: 14, color: muted),
+                                ),
+                            ],
+                          ),
+                          if (line.isNotEmpty) ...[
+                            const SizedBox(height: 3),
+                            Text(
+                              line,
+                              style: TextStyle(
+                                fontSize: 13,
+                                height: 1.35,
+                                color: muted,
+                              ),
+                            ),
+                          ],
+                        ],
+                      );
+                      if (MediaQuery.textScalerOf(context).scale(14) > 20 ||
+                          box.maxWidth < 220) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            tag,
+                            const SizedBox(height: 5),
+                            stationInfo,
+                          ],
+                        );
+                      }
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          tag,
+                          const SizedBox(width: 10),
+                          Expanded(child: stationInfo),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
           ),
         ],
-        const SizedBox(height: 4),
-        Text(
-          code,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.outline,
-            fontFamily: 'monospace',
-            fontSize: 11,
-          ),
-        ),
+      );
+    }
+
+    return Column(
+      children: [
+        point(stations?.boarding.station, strings(context).boarding, true),
+        point(stations?.alighting.station, strings(context).alighting, false),
       ],
-    ),
-  );
+    );
+  }
 }
 
 enum _HistoryFilter { all, transport, purchase, charge, unknown }
 
 extension on _HistoryFilter {
-  String get label => switch (this) {
-    _HistoryFilter.all => '전체',
-    _HistoryFilter.transport => '교통',
-    _HistoryFilter.purchase => '결제',
-    _HistoryFilter.charge => '충전',
-    _HistoryFilter.unknown => '미확인',
+  HistoryTotalKind get totalKind => switch (this) {
+    _HistoryFilter.charge => HistoryTotalKind.charge,
+    _HistoryFilter.unknown => HistoryTotalKind.unidentified,
+    _ => HistoryTotalKind.spending,
+  };
+
+  String totalLabel(AppLocalizations l10n) => switch (this) {
+    _HistoryFilter.all => l10n.spendingTotal,
+    _HistoryFilter.transport => l10n.spendingTotal,
+    _HistoryFilter.purchase => l10n.spendingTotal,
+    _HistoryFilter.charge => l10n.topUpTotal,
+    _HistoryFilter.unknown => l10n.unknownRecords,
+  };
+
+  String label(AppLocalizations l10n) => switch (this) {
+    _HistoryFilter.all => l10n.all,
+    _HistoryFilter.transport => l10n.transport,
+    _HistoryFilter.purchase => l10n.purchases,
+    _HistoryFilter.charge => l10n.topUp,
+    _HistoryFilter.unknown => l10n.unconfirmed,
   };
 
   bool matches(ParsedTransitHistory history) => switch (this) {
@@ -694,10 +1509,10 @@ extension on _HistoryFilter {
 }
 
 IconData _typeIcon(TransitTransactionType type) => switch (type) {
-  TransitTransactionType.rail => Icons.train_rounded,
+  TransitTransactionType.rail => Icons.train_outlined,
   TransitTransactionType.bus => Icons.directions_bus_rounded,
   TransitTransactionType.purchase => Icons.shopping_bag_outlined,
-  TransitTransactionType.charge => Icons.add_card_rounded,
+  TransitTransactionType.charge => Icons.add_circle_outline_rounded,
   TransitTransactionType.gateWindowProcessing => Icons.meeting_room_outlined,
   TransitTransactionType.refund => Icons.currency_yen_rounded,
   TransitTransactionType.adjustment => Icons.tune_rounded,
@@ -710,20 +1525,20 @@ IconData _typeIcon(TransitTransactionType type) => switch (type) {
 ) {
   final colors = switch (type) {
     TransitTransactionType.rail => (
-      background: const Color(0xFFDDF7F4),
-      foreground: const Color(0xFF07877F),
+      background: const Color(0xFFEAF1FF),
+      foreground: AppColors.skyDark,
     ),
     TransitTransactionType.bus => (
       background: const Color(0xFFE1F1FD),
-      foreground: const Color(0xFF2E8DD5),
+      foreground: const Color(0xFF12578D),
     ),
     TransitTransactionType.purchase => (
-      background: const Color(0xFFE3F5F2),
-      foreground: const Color(0xFF318B83),
+      background: const Color(0xFFFFF1DD),
+      foreground: const Color(0xFF97501A),
     ),
     TransitTransactionType.charge => (
-      background: const Color(0xFFDDF7E8),
-      foreground: const Color(0xFF219653),
+      background: const Color(0xFFDEF7EC),
+      foreground: const Color(0xFF08775D),
     ),
     TransitTransactionType.gateWindowProcessing => (
       background: const Color(0xFFE8EEF9),
@@ -731,40 +1546,43 @@ IconData _typeIcon(TransitTransactionType type) => switch (type) {
     ),
     TransitTransactionType.refund => (
       background: const Color(0xFFFCE8EC),
-      foreground: const Color(0xFFD16B7B),
+      foreground: const Color(0xFFA13A50),
     ),
     TransitTransactionType.adjustment => (
       background: const Color(0xFFEDE7FB),
       foreground: const Color(0xFF7656C4),
     ),
     TransitTransactionType.unknown => (
-      background: const Color(0xFFFFEBCF),
-      foreground: const Color(0xFFB66A0C),
+      background: const Color(0xFFF3F6FB),
+      foreground: const Color(0xFF536781),
     ),
   };
   if (brightness == Brightness.light) return colors;
   return (
     background: colors.foreground.withValues(alpha: .22),
-    foreground: Color.lerp(colors.foreground, Colors.white, .28)!,
+    foreground: Color.lerp(colors.foreground, Colors.white, .60)!,
   );
 }
 
-String _amountText(AmountCalculation calculation) =>
-    switch (calculation.status) {
-      AmountCalculationStatus.calculated => '-${yen(calculation.amount!)}',
-      AmountCalculationStatus.balanceIncrease => '+${yen(calculation.amount!)}',
-      AmountCalculationStatus.unavailable => '계산 불가',
-      AmountCalculationStatus.suspicious => '금액 확인 필요',
-    };
+String _amountText(
+  AmountCalculation calculation,
+  AppLocalizations l10n, {
+  String Function(int) format = yen,
+}) => switch (calculation.status) {
+  AmountCalculationStatus.calculated =>
+    calculation.amount == 0 ? format(0) : '-${format(calculation.amount!)}',
+  AmountCalculationStatus.balanceIncrease => '+${format(calculation.amount!)}',
+  AmountCalculationStatus.unavailable => l10n.unavailableAmount,
+  AmountCalculationStatus.suspicious => l10n.checkAmount,
+};
 
 String _amountUnavailableExplanation(
   AmountCalculation calculation,
+  AppLocalizations l10n,
 ) => switch (calculation.unavailableReason) {
-  AmountUnavailableReason.noOlderRecord =>
-    '이 기록은 카드에 남아 있는 가장 오래된 이용내역입니다. 그보다 오래된 잔액 기록이 없어 잔액 차이로 이용 금액을 계산할 수 없습니다.',
-  AmountUnavailableReason.balanceDidNotDecrease =>
-    '이전 기록과 비교했을 때 잔액이 줄지 않았습니다. 충전·환불 등일 수 있어 일반 이용 금액으로 표시하지 않습니다.',
-  null => '비교할 수 있는 잔액 정보가 부족해 이용 금액을 계산할 수 없습니다.',
+  AmountUnavailableReason.noOlderRecord => l10n.oldestRecord,
+  AmountUnavailableReason.balanceDidNotDecrease => l10n.noDecrease,
+  null => l10n.notEnoughBalances,
 };
 
 String _boardingCode(ParsedTransitHistory history) =>
@@ -772,30 +1590,33 @@ String _boardingCode(ParsedTransitHistory history) =>
 String _alightingCode(ParsedTransitHistory history) =>
     '${hexByte(history.regionCode)}-${hexByte(history.alightingLineCode)}-${hexByte(history.alightingStationCode)}';
 String _routeSummary(
+  AppLocalizations l10n,
   ParsedTransitHistory history,
   ResolvedStationPair? stations,
   StationResolution? transactionLocation,
   StationNameDisplayMode stationNameDisplayMode,
 ) => switch (history.transactionType) {
   TransitTransactionType.rail =>
-    '${_displayStation(stations?.boarding, _boardingCode(history), stationNameDisplayMode)}'
+    '${_displayStation(stations?.boarding, _boardingCode(history), stationNameDisplayMode, l10n)}'
         '  →  '
-        '${_displayStation(stations?.alighting, _alightingCode(history), stationNameDisplayMode)}',
-  TransitTransactionType.bus => history.busOperatorName ?? '버스 회사 미확인',
-  TransitTransactionType.purchase => purchaseSummary(history),
+        '${_displayStation(stations?.alighting, _alightingCode(history), stationNameDisplayMode, l10n)}',
+  TransitTransactionType.bus => history.busOperatorName ?? l10n.unknownBus,
+  TransitTransactionType.purchase => purchaseSummary(history, l10n),
   TransitTransactionType.charge => chargeSummary(
     history,
+    l10n: l10n,
     transactionLocation: transactionLocation,
     stationNameDisplayMode: stationNameDisplayMode,
   ),
   TransitTransactionType.gateWindowProcessing => gateWindowSummary(
     history,
+    l10n: l10n,
     transactionLocation: transactionLocation,
     stationNameDisplayMode: stationNameDisplayMode,
   ),
-  TransitTransactionType.refund => '환불',
-  TransitTransactionType.adjustment => '정산',
-  TransitTransactionType.unknown => '거래 유형을 확인할 수 없습니다',
+  TransitTransactionType.refund => l10n.refund,
+  TransitTransactionType.adjustment => l10n.adjustment,
+  TransitTransactionType.unknown => l10n.unknownTransactionSummary,
 };
 
 String _formatTime(DateTime value) =>
@@ -803,28 +1624,19 @@ String _formatTime(DateTime value) =>
     '${value.minute.toString().padLeft(2, '0')}:'
     '${value.second.toString().padLeft(2, '0')}';
 
-String _stationDetail(
-  StationResolution? resolution,
-  String fallbackCode, {
-  String? routeLineName,
-  required StationNameDisplayMode stationNameDisplayMode,
-}) {
-  final station = resolution?.station;
-  if (station == null) return '미등록 · $fallbackCode';
-  return '${displayStationName(japanese: station.stationName, korean: station.stationNameKorean, mode: stationNameDisplayMode)} · ${routeLineName ?? station.lineName}';
-}
-
 String _displayStation(
   StationResolution? resolution,
   String fallbackCode,
   StationNameDisplayMode mode,
+  AppLocalizations l10n,
 ) {
   final station = resolution?.station;
   return station == null
-      ? fallbackCode
+      ? l10n.stationUnavailable
       : displayStationName(
           japanese: station.stationName,
           korean: station.stationNameKorean,
+          english: station.stationNameEnglish,
           mode: mode,
         );
 }

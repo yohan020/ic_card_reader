@@ -1,0 +1,4907 @@
+{
+  "checkedOn": "2026-11-15",
+  "baselineOperators": 176,
+  "additionalReviewed": 114,
+  "statusCounts": {
+    "supported_reviewed_scope": 62,
+    "unsupported_explicit": 38,
+    "scope_unconfirmed": 24,
+    "future_only": 2,
+    "supported_full": 34,
+    "local_only": 5,
+    "supported_scope_unresolved": 1,
+    "ticket_purchase_only": 8,
+    "supported_partial": 2
+  },
+  "heldAssessmentCounts": {
+    "different_or_shared_operator_code": 91,
+    "no_published_exact_code": 181,
+    "line_without_verified_targets": 17,
+    "unverified_inferred_override": 17,
+    "conflicting_source_quarantined": 2
+  },
+  "operatorReviews": [
+    {
+      "operator": "IRいしかわ鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.ishikawa-railway.jp/ticket/icoca/index.html",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 19
+    },
+    {
+      "operator": "JR東海交通事業",
+      "status": "unsupported_explicit",
+      "url": "https://tkj-i.co.jp/johoku-line/faq/",
+      "note": "城北線TOICA/manaca/Suica不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "WILLER　TRAINS",
+      "status": "scope_unconfirmed",
+      "url": "https://trains.willer.co.jp/",
+      "note": "丹鉄公式/2026ダイヤ、府計画のIC導入検討を確認。導入済みとしない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "アイジーアールいわて銀河鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://igr.jp/?s=-oHR",
+      "note": "公式FAQ: Suica/PASMO等不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 12
+    },
+    {
+      "operator": "あいの風とやま鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://ainokaze.co.jp/tips/faq",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 21
+    },
+    {
+      "operator": "アルピコ交通",
+      "status": "future_only",
+      "url": "https://holdings.alpico.co.jp/topics/20260603_1",
+      "note": "上高地線全駅は2027春予定。現行乗車案内もIC不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 14
+    },
+    {
+      "operator": "いすみ鉄道",
+      "status": "scope_unconfirmed",
+      "url": "https://isumirail.co.jp/wp-content/uploads/2024/06/0620maruwakaMaaS.pdf",
+      "note": "iSumicaは交通ICでない。交通IC乗降導入の確証なし。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "えちごトキめき鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.echigo-tokimeki.co.jp/faq/",
+      "note": "FAQ8: 線内利用不可。共同使用駅の他社ICを自社利用としない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 4
+    },
+    {
+      "operator": "えちぜん鉄道",
+      "status": "supported_full",
+      "url": "https://www.echizen-tetudo.co.jp/fare/ic-card.html",
+      "note": "ICOCA乗降案内。田原町乗継を各社別タッチ。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "くま川鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://kumatetsu.hitoyoshikuma-guide.com/faq/",
+      "note": "2026全線再開特設公式FAQにIC不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "こうべ未来都市機構",
+      "status": "scope_unconfirmed",
+      "url": "https://koberope.jp/maya/price",
+      "note": "摩耶ケーブル窓口IC決済と乗降記録を分離。公開コードなし。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "しなの鉄道",
+      "status": "supported_full",
+      "url": "https://www.shinanorailway.co.jp/news/a8306f356033ccca0ca57dbff1fea9d7c87599db.pdf",
+      "note": "2026-03-14全線全駅開始。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 19
+    },
+    {
+      "operator": "とさでん交通",
+      "status": "local_only",
+      "url": "https://www.tosaden.co.jp/download/?fid=11351&id=2399&t=LD",
+      "note": "電車/バスは独自ICですか、全国カード不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [
+        "伊野線",
+        "駅前線",
+        "後免線",
+        "桟橋線"
+      ],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "のと鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://nototetsu.jp/faq/faq002/",
+      "note": "乗車時現金のみ、IC不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 6
+    },
+    {
+      "operator": "ハピラインふくい",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.hapi-line.co.jp/news/archives/26",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 20
+    },
+    {
+      "operator": "ひたちなか海浜鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.hitachinaka-rail.co.jp/contact",
+      "note": "FAQ本文: IC利用不可。勝田ICはJR乗換精算専用と明記。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "ゆりかもめ",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 16
+    },
+    {
+      "operator": "ラクテンチ",
+      "status": "scope_unconfirmed",
+      "url": "https://ja.ysrl.org/atc/station-code.html",
+      "note": "鋼索対象。公開357ページ/既存コードに該当駅なし。検索でも公式の直接IC乗降範囲を確定できず。未対応とは断定しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "わたらせ渓谷鐵道",
+      "status": "unsupported_explicit",
+      "url": "https://watetsu.com/rail-info/rail-info.php",
+      "note": "Suica/PASMO不可。桐生・相老の他社出場処理を乗車対応と混同しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 16
+    },
+    {
+      "operator": "阿佐海岸鉄道",
+      "status": "scope_unconfirmed",
+      "url": "https://asatetu.com/utilization/",
+      "note": "DMV乗降/予約案内。普通交通ICで駅コードを記録する乗降の根拠未取得。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "阿武隈急行",
+      "status": "scope_unconfirmed",
+      "url": "https://www.abukyu.co.jp/",
+      "note": "現行公式と運賃/乗車案内を検索。全国IC乗降の公式根拠未取得。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 24
+    },
+    {
+      "operator": "愛知環状鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://railway.jr-central.co.jp/ticket-rule/carriage/_pdf/10.pdf",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 23
+    },
+    {
+      "operator": "愛知高速交通",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.meitetsu.co.jp/manaca/transportation/area/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 10
+    },
+    {
+      "operator": "鞍馬寺",
+      "status": "scope_unconfirmed",
+      "url": "https://ja.ysrl.org/atc/station-code.html",
+      "note": "鋼索対象。公開357ページ/既存コードに該当駅なし。検索でも公式の直接IC乗降範囲を確定できず。未対応とは断定しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "伊賀鉄道",
+      "status": "supported_full",
+      "url": "https://www.westjr.co.jp/press/article/items/240206_00_igatetsudo_ICOCA.pdf",
+      "note": "2024-03-09伊賀線全線。コード未記載は保留。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "伊勢鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://isetetu.co.jp/guide/",
+      "note": "IC利用エリア外。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 10
+    },
+    {
+      "operator": "伊豆急行",
+      "status": "supported_full",
+      "url": "https://www.izukyu.co.jp/faq/",
+      "note": "伊豆急行線Suicaエリア。りんかい公式範囲も全線。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 16
+    },
+    {
+      "operator": "伊豆箱根鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 25
+    },
+    {
+      "operator": "伊予鉄道",
+      "status": "supported_full",
+      "url": "https://www.iyotetsu.co.jp/railbus/ticket/",
+      "note": "2025-03-18全線。既存overrideはverified_fixtureの4件のみ、推定17件は対象外。",
+      "availableAppLines": 3,
+      "stampExcludedTramRoutes": [
+        "花園線",
+        "城南線",
+        "城北線",
+        "大手町線",
+        "本町線",
+        "連絡線"
+      ],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "井原鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.ibara-railway.co.jp/info/",
+      "note": "ICOCA/Suica乗車不可、現金精算。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 15
+    },
+    {
+      "operator": "一畑電車",
+      "status": "scope_unconfirmed",
+      "url": "https://www.pref.shimane.lg.jp/chiikiseisaku/gikaisiryou/index.data/070625-26bousaichiikikensetsuiinkai2.pdf",
+      "note": "券売機キャッシュレスと鉄道IC改札を分離。県の2025支援資料も対応促進であり、現行直接IC乗降の確証なし。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "一般財団法人青函トンネル記念館",
+      "status": "scope_unconfirmed",
+      "url": "https://ja.ysrl.org/atc/station-code.html",
+      "note": "鋼索対象。公開357ページ/既存コードに該当駅なし。検索でも公式の直接IC乗降範囲を確定できず。未対応とは断定しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "一般社団法人札幌市交通事業振興公社",
+      "status": "supported_scope_unresolved",
+      "url": "https://www.jreast.co.jp/suica/area/pdf/icrule_carrier.pdf",
+      "note": "現行公式は一般財団法人札幌市交通事業振興公社。Suica鉄道事業者一覧に掲載、駅コードなし。N02法人種別表記差を記録。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [
+        "1条線",
+        "山鼻西線",
+        "山鼻線",
+        "都心線"
+      ],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "宇都宮ライトレール",
+      "status": "supported_full",
+      "url": "https://www.miyarail.co.jp/userguide-notes",
+      "note": "全停留場で車載IC。鉄道駅コード未記載、バス形式を駅へ推定しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [
+        "宇都宮芳賀ライトレール線"
+      ],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "叡山電鉄",
+      "status": "supported_full",
+      "url": "https://eizandensha.co.jp/guide/tickets/ic_card.html",
+      "note": "全国交通IC対応。取扱規則第7条: 当社線。",
+      "availableAppLines": 2,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 17
+    },
+    {
+      "operator": "遠州鉄道",
+      "status": "local_only",
+      "url": "https://train.entetsu.co.jp/pay",
+      "note": "NicePassとEMVのみ、Suica等不可と明示。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "横浜シーサイドライン",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 16
+    },
+    {
+      "operator": "横浜高速鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 6
+    },
+    {
+      "operator": "横浜市",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 3,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 44
+    },
+    {
+      "operator": "岡山電気軌道",
+      "status": "supported_full",
+      "url": "https://okayama-kido.co.jp/tram/how-to-use/",
+      "note": "全国相互利用ICの路面電車乗降。コード未記載。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [
+        "清輝橋線",
+        "東山本線"
+      ],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "沖縄都市モノレール",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.yui-rail.co.jp/common/uploads/656e84ca9c8c145822f3427adab4d2e8-1.pdf",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 21
+    },
+    {
+      "operator": "会津鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://aizutetsudo.jp/train/",
+      "note": "会津線/野岩線内交通IC不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 3
+    },
+    {
+      "operator": "岳南電車",
+      "status": "unsupported_explicit",
+      "url": "https://www.gakutetsu.jp/faq/",
+      "note": "IC乗車不可。吉原券売機の電子マネー購入と区別。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 7
+    },
+    {
+      "operator": "甘木鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.amatetsu.jp/question/",
+      "note": "公式FAQ本文: ICカード（交通系カード）はご利用いただけません。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "関東鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 2,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 28
+    },
+    {
+      "operator": "紀州鉄道",
+      "status": "scope_unconfirmed",
+      "url": "https://www.mintetsu.or.jp/corporates/ic_card.html",
+      "note": "協会リンク集に名前があること自体はIC導入証拠でない。公式IC乗降の現行根拠未取得。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 5
+    },
+    {
+      "operator": "京王電鉄",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 6,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 77
+    },
+    {
+      "operator": "京阪電気鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.keihan.co.jp/traffic/ticket/icoca.html",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 5,
+      "stampExcludedTramRoutes": [
+        "京津線",
+        "石山坂本線"
+      ],
+      "publicCodeRows": 89
+    },
+    {
+      "operator": "京成電鉄",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 8,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 98
+    },
+    {
+      "operator": "京都市",
+      "status": "supported_reviewed_scope",
+      "url": "https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/ticket/ic_card.html",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 2,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 32
+    },
+    {
+      "operator": "京浜急行電鉄",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 5,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 77
+    },
+    {
+      "operator": "京福電気鉄道",
+      "status": "supported_full",
+      "url": "https://www.keifuku.co.jp/cms/wp-content/uploads/3d26329f02e94769fa4fd3b92a903587.pdf",
+      "note": "嵐電の両線全国IC。叡山ケーブルは別、推定しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [
+        "北野線",
+        "嵐山本線"
+      ],
+      "publicCodeRows": 22
+    },
+    {
+      "operator": "錦川鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://nishikigawa.com/information/how-to-use-seiryusenfare/",
+      "note": "錦川/岩徳線とも交通IC不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 13
+    },
+    {
+      "operator": "近畿日本鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.kintetsu.co.jp/gyoumu/ic/k_area.html",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 21,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 309
+    },
+    {
+      "operator": "近江鉄道",
+      "status": "supported_full",
+      "url": "https://www.ohmitetudo.co.jp/railway/icoca-2025/",
+      "note": "2026-03-01鉄道線全線。新規コードを旧JR共用コードから推定しない。",
+      "availableAppLines": 2,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 7
+    },
+    {
+      "operator": "九州旅客鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.jrkyushu.co.jp/sugoca/area/pdf/area_202606.pdf?20260601=",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 16,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 562
+    },
+    {
+      "operator": "熊本市",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.nimoca.jp/area",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [
+        "幹線",
+        "健軍線",
+        "上熊本線",
+        "水前寺線",
+        "田崎線"
+      ],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "熊本電気鉄道",
+      "status": "local_only",
+      "url": "https://www.kumamotodentetsu.co.jp/news/202409302278.html",
+      "note": "2024全国ICサービス終了、くまモンIC/現金、後日EMV。全国IC対応としない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "御岳登山鉄道",
+      "status": "supported_full",
+      "url": "https://www.mitaketozan.co.jp/timetable.html",
+      "note": "改札でIC1人1枚の直接利用。公開コード未取得、鋼索線を一般鉄道から推定追加しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "広島高速交通",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.astramline.co.jp/ride-guidance/tabid147.html",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 22
+    },
+    {
+      "operator": "広島電鉄",
+      "status": "supported_full",
+      "url": "https://www.hiroden.co.jp/ticket-pass/10card/10card.html",
+      "note": "2026-07-01以降の全国IC利用。ICで券購入/後払いの記録を鉄道駅コードと推定しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [
+        "宇品線",
+        "横川線",
+        "皆実線",
+        "宮島線",
+        "江波線",
+        "白島線",
+        "本線"
+      ],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "弘南鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://konantetsudo.jp/guide-first/",
+      "note": "初回乗車案内でICカード乗車券不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "江ノ島電鉄",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 15
+    },
+    {
+      "operator": "高松琴平電気鉄道",
+      "status": "supported_full",
+      "url": "https://www.kotoden.co.jp/publichtm/iruca/10cards/index.html",
+      "note": "琴平線・長尾線・志度線すべて。",
+      "availableAppLines": 3,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 53
+    },
+    {
+      "operator": "高尾登山電鉄",
+      "status": "supported_full",
+      "url": "https://www.keio.co.jp/news/update/recommend/recommend2026/pdf/20260901_takaotozan.pdf",
+      "note": "2026-11-01ケーブル/リフト直接IC乗車開始。駅コード未確認で対象を推定しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "黒部峡谷鉄道",
+      "status": "scope_unconfirmed",
+      "url": "https://www.kurotetu.co.jp/qa/",
+      "note": "予約/購入FAQ確認。全国IC直接乗降と公開コードの根拠未取得。運休状態で代用判定しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "嵯峨野観光鉄道",
+      "status": "ticket_purchase_only",
+      "url": "https://www.sagano-kanko.co.jp/faq/",
+      "note": "窓口交通IC決済。指定券の購入でありIC乗降履歴の証明でない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "阪急電鉄",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.hankyu-hanshin.co.jp/release/2026/03/3dd1edcae15874f69e6224607748f357def9f830.pdf",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 10,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 92
+    },
+    {
+      "operator": "阪堺電気軌道",
+      "status": "supported_full",
+      "url": "https://www.hankai.co.jp/guide/howto/",
+      "note": "全線均一運賃/交通IC。鉄道扱いで解決された記録のみ対象、バス形式は推定しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [
+        "阪堺線",
+        "上町線"
+      ],
+      "publicCodeRows": 40
+    },
+    {
+      "operator": "阪神電気鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.hanshin.co.jp/ticket/yakkan/pdf/hanshin-ic.pdf",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 4,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 49
+    },
+    {
+      "operator": "埼玉高速鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 8
+    },
+    {
+      "operator": "埼玉新都市交通",
+      "status": "supported_full",
+      "url": "https://new-shuttle.jp/ticket/howto_use/",
+      "note": "全駅改札でのSuica利用。りんかい公式範囲も全線。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 13
+    },
+    {
+      "operator": "札幌市",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.sapica.jp/view/docs/SAPICA_Users_Guide_202210.pdf",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 3,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 49
+    },
+    {
+      "operator": "皿倉登山鉄道",
+      "status": "scope_unconfirmed",
+      "url": "https://ja.ysrl.org/atc/station-code.html",
+      "note": "鋼索対象。公開357ページ/既存コードに該当駅なし。検索でも公式の直接IC乗降範囲を確定できず。未対応とは断定しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "三岐鉄道",
+      "status": "supported_partial",
+      "url": "https://sangirail.co.jp/hokuseisenic/",
+      "note": "北勢線のみ。公式告知は三岐線対象外を明示。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 14
+    },
+    {
+      "operator": "三陸鉄道",
+      "status": "scope_unconfirmed",
+      "url": "https://www.sanrikutetsudou.com/",
+      "note": "定期券申込のIC決済不可だけでは全線乗降の明示根拠にしない。全国IC導入範囲の根拠未確認。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 10
+    },
+    {
+      "operator": "山形鉄道",
+      "status": "scope_unconfirmed",
+      "url": "https://www.pref.yamagata.jp/documents/47862/20260311shiryou4-1.pdf",
+      "note": "2026県計画等を確認。フラワー長井線での交通IC乗降導入の確証未取得。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 7
+    },
+    {
+      "operator": "山万",
+      "status": "unsupported_explicit",
+      "url": "https://town.yukarigaoka.jp/yukariline/fare/",
+      "note": "運賃案内: ユーカリが丘線はPASMO/Suica等不可と明記。バス案内と区別。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 7
+    },
+    {
+      "operator": "山陽電気鉄道",
+      "status": "supported_full",
+      "url": "https://www.sanyo-railway.co.jp/railway/untin/pdf/sanyo_agreement006_202304.pdf",
+      "note": "ICOCA当社線全線各駅。現行ICOCA案内/ポイント案内と照合。",
+      "availableAppLines": 2,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 50
+    },
+    {
+      "operator": "四国ケーブル",
+      "status": "scope_unconfirmed",
+      "url": "https://ja.ysrl.org/atc/station-code.html",
+      "note": "鋼索対象。公開357ページ/既存コードに該当駅なし。検索でも公式の直接IC乗降範囲を確定できず。未対応とは断定しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "四国旅客鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.jr-shikoku.co.jp/icoca/icoca03-area.html",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 4,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 261
+    },
+    {
+      "operator": "四日市あすなろう鉄道",
+      "status": "supported_full",
+      "url": "https://yar.co.jp/imgdata/202303141539031.pdf",
+      "note": "内部線・八王子線IC案内。",
+      "availableAppLines": 2,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 9
+    },
+    {
+      "operator": "鹿児島市",
+      "status": "local_only",
+      "url": "https://www.kotsu-city-kagoshima.jp/電車・バスのご利用方法/",
+      "note": "市電/市バス全国Suica/SUGOCA等不可、ラピカ等。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [
+        "第一期線",
+        "第二期線",
+        "谷山線",
+        "唐湊線"
+      ],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "鹿島臨海鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.rintetsu.co.jp/wp-content/uploads/2024/07/319954ff3af7525549168fb7f08ae5a3-1.pdf",
+      "note": "大洗鹿島線Suica/PASMO不可。現行公式乗換案内でもJR分精算と区別。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 15
+    },
+    {
+      "operator": "芝山鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.sibatetu.co.jp/user_guide.html",
+      "note": "芝山千代田でPASMO/Suica等不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 2
+    },
+    {
+      "operator": "若桜鉄道",
+      "status": "scope_unconfirmed",
+      "url": "https://wakasa-railway.com/",
+      "note": "公式サイトを対象にIC導入情報検索、現行確証未取得。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 9
+    },
+    {
+      "operator": "首都圏新都市鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 20
+    },
+    {
+      "operator": "秋田内陸縦貫鉄道",
+      "status": "scope_unconfirmed",
+      "url": "https://www.akita-nairiku.com/",
+      "note": "公式/限定列車支払案内は確認、普通列車の全国IC乗降導入根拠は取得できず。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "十国峠",
+      "status": "scope_unconfirmed",
+      "url": "https://ja.ysrl.org/atc/station-code.html",
+      "note": "鋼索対象。公開357ページ/既存コードに該当駅なし。検索でも公式の直接IC乗降範囲を確定できず。未対応とは断定しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "小田急電鉄",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 3,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 72
+    },
+    {
+      "operator": "小田急箱根",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "小湊鐵道",
+      "status": "unsupported_explicit",
+      "url": "https://www.kominato.co.jp/guide/faq/",
+      "note": "全線Suica/PASMO不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "松浦鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.nimoca.jp/area",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "湘南モノレール",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 8
+    },
+    {
+      "operator": "上信電鉄",
+      "status": "unsupported_explicit",
+      "url": "https://www.joshin-dentetsu.co.jp/railway/guide/",
+      "note": "Suica/PASMO不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "上田電鉄",
+      "status": "ticket_purchase_only",
+      "url": "https://www.uedadentetsu.com/assets/uploads/2024/11/97b7f5a2b660656a1a249efce913f9de.pdf",
+      "note": "交通ICは券売機の購入決済。乗降はTicketQR、IC履歴根拠としない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "上毛電気鉄道",
+      "status": "supported_full",
+      "url": "https://jomorailway.com/images/info/20251212info.pdf",
+      "note": "2026-01-15各駅で全国IC開始。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "信楽高原鐵道",
+      "status": "unsupported_explicit",
+      "url": "https://koka-skr.co.jp/timetable.html",
+      "note": "ICOCA等不可。JR用簡易改札と区別。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 6
+    },
+    {
+      "operator": "真岡鐵道",
+      "status": "unsupported_explicit",
+      "url": "https://www.moka-railway.co.jp/fare/",
+      "note": "普通/SLともSuica/PASMO交通IC不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 17
+    },
+    {
+      "operator": "神戸市",
+      "status": "supported_reviewed_scope",
+      "url": "https://kotsu.city.kobe.lg.jp/price/teikiken-card-shurui/iccard/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 5,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 28
+    },
+    {
+      "operator": "神戸新交通",
+      "status": "supported_full",
+      "url": "https://www.knt-liner.co.jp/xn05/wp-content/uploads/2024/02/8cd62fea3d1d76d27911ed97017fbb2a-2.pdf",
+      "note": "ICOCA取扱駅: 全駅。",
+      "availableAppLines": 2,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 20
+    },
+    {
+      "operator": "神戸電鉄",
+      "status": "supported_full",
+      "url": "https://www.shintetsu.co.jp/railway/info/02_ic.pdf",
+      "note": "第7条 当社線全線。FAQ全国相互利用も確認。",
+      "availableAppLines": 5,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 48
+    },
+    {
+      "operator": "神戸六甲鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.rokkocable.com/information/",
+      "note": "公式営業案内: ICOCA等利用不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "水間鉄道",
+      "status": "supported_full",
+      "url": "https://www.suitetsu.com/event/mizumatetsudo_pitapa.pdf",
+      "note": "電車の駅改札/全10カード利用方法。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 10
+    },
+    {
+      "operator": "水島臨海鉄道",
+      "status": "ticket_purchase_only",
+      "url": "https://www.mizurin.co.jp/info_detail/index/392.html",
+      "note": "2026キャッシュレス端末/モバイル券導入。窓口券購入の電子マネーを駅コード乗降としない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "西日本鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.nimoca.jp/area",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 4,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 80
+    },
+    {
+      "operator": "西日本旅客鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.jr-odekake.net/icoca/pdf/covenant_iccard.pdf",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 38,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 1212
+    },
+    {
+      "operator": "西武鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 12,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 100
+    },
+    {
+      "operator": "青い森鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://aoimorirailway.com/guide/q_a",
+      "note": "公式FAQ: 交通IC乗車不可、導入未定。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 9
+    },
+    {
+      "operator": "静岡鉄道",
+      "status": "supported_full",
+      "url": "https://train.shizutetsu.co.jp/ticket",
+      "note": "静鉄電車IC/全国交通IC案内。入江岡のチャージ不可は乗車不可と混同しない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 16
+    },
+    {
+      "operator": "仙台空港鉄道",
+      "status": "supported_full",
+      "url": "https://www.senat.co.jp/question",
+      "note": "公式FAQ11種類。りんかい公式範囲も仙台空港線全線。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 4
+    },
+    {
+      "operator": "仙台市",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.kotsu.city.sendai.jp/images/guide2026.pdf",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 2,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 30
+    },
+    {
+      "operator": "千葉都市モノレール",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 2,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 20
+    },
+    {
+      "operator": "相模鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 3,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 29
+    },
+    {
+      "operator": "多摩都市モノレール",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 20
+    },
+    {
+      "operator": "大井川鐵道",
+      "status": "scope_unconfirmed",
+      "url": "https://daitetsu.jp/faq/trainguide-category07",
+      "note": "窓口キャッシュレスと乗降ICを分離。IC乗降導入の確証未取得。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 3
+    },
+    {
+      "operator": "大阪モノレール",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.osaka-monorail.co.jp/contact/faq/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 2,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 22
+    },
+    {
+      "operator": "大阪市高速電気軌道",
+      "status": "supported_reviewed_scope",
+      "url": "https://om-faq-zd.osakametro.co.jp/hc/ja/articles/32385370360217",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 9,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 136
+    },
+    {
+      "operator": "大山観光電鉄",
+      "status": "unsupported_explicit",
+      "url": "https://www.ooyama-cable.co.jp/ticketless/index.html",
+      "note": "EMot/EMVとは別に交通ICタッチ乗車非対応と明記。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "樽見鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://tarumi-railway.com/index.php/faq/",
+      "note": "交通IC不可、現金のみ。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 11
+    },
+    {
+      "operator": "丹後海陸交通",
+      "status": "scope_unconfirmed",
+      "url": "https://www.tankai.jp/trip/faq/",
+      "note": "ケーブル/観光施設のIC電子マネー決済は確認、直接IC乗降の駅履歴は未確認。バス不可をケーブルへ流用しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "智頭急行",
+      "status": "ticket_purchase_only",
+      "url": "https://www.chizukyu.co.jp/chizukyu/faq/v584/",
+      "note": "全国ICで窓口購入は可能、智頭線乗車は不可と明示。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 8
+    },
+    {
+      "operator": "筑波観光鉄道",
+      "status": "ticket_purchase_only",
+      "url": "https://www.keisei.co.jp/information/files/info/20190927_173532359332.pdf",
+      "note": "公式グループ発表はケーブル/ロープウェー乗車券購入時の決済。コードなし。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "筑豊電気鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.nimoca.jp/area",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "秩父鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 37
+    },
+    {
+      "operator": "銚子電気鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.choshikanko.com/info/0228/",
+      "note": "市観光協会/JR東連携の公式案内に交通IC不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 2
+    },
+    {
+      "operator": "長崎電気軌道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.nimoca.jp/area",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [
+        "蛍茶屋支線",
+        "桜町支線",
+        "赤迫支線",
+        "大浦支線",
+        "本線"
+      ],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "長野電鉄",
+      "status": "future_only",
+      "url": "https://www.jreast.co.jp/press/2025/20260212_ho04.pdf",
+      "note": "全国IC導入2027春予定。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "長良川鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.nagatetsu.co.jp/q_a/",
+      "note": "TOICA/manaca等非対応。EMVと別。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "津軽鉄道",
+      "status": "scope_unconfirmed",
+      "url": "https://www.mintetsu.or.jp/association/mintetsu/80_p01_32.pdf",
+      "note": "事業者協会資料は交通IC不可。資料時点と現在の連続性まで未確認、現在の導入を推定しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "天竜浜名湖鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.tenhama.co.jp/about/geton/",
+      "note": "交通IC利用不可、現金のみ。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 19
+    },
+    {
+      "operator": "土佐くろしお鉄道",
+      "status": "scope_unconfirmed",
+      "url": "https://www.tosakuro.com/fare-pass",
+      "note": "現行公式きっぷ/スマえき案内を確認。全国IC乗降導入の確証なし。未確認を断定にしない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 10
+    },
+    {
+      "operator": "島原鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.shimatetsu.co.jp/support/faq/detail?id=518",
+      "note": "ICカード乗車不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 3
+    },
+    {
+      "operator": "東海旅客鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://railway.jr-central.co.jp/ticket-rule/carriage/_pdf/10.pdf",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 9,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 432
+    },
+    {
+      "operator": "東急電鉄",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 8,
+      "stampExcludedTramRoutes": [
+        "世田谷線"
+      ],
+      "publicCodeRows": 112
+    },
+    {
+      "operator": "東京モノレール",
+      "status": "supported_full",
+      "url": "https://www.twr.co.jp/route/tabid/129/Default.aspx",
+      "note": "公式りんかいSuica利用範囲: 東京モノレール全線。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 11
+    },
+    {
+      "operator": "東京地下鉄",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 10,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 180
+    },
+    {
+      "operator": "東京都",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 5,
+      "stampExcludedTramRoutes": [
+        "荒川線"
+      ],
+      "publicCodeRows": 121
+    },
+    {
+      "operator": "東京臨海高速鉄道",
+      "status": "supported_full",
+      "url": "https://www.twr.co.jp/route/tabid/129/Default.aspx",
+      "note": "Suica利用範囲: りんかい線全線。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 8
+    },
+    {
+      "operator": "東日本旅客鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.jreast.co.jp/kippu/yakkan/pdf/ic_card.pdf",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 48,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 1731
+    },
+    {
+      "operator": "東武鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 12,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 216
+    },
+    {
+      "operator": "東葉高速鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 9
+    },
+    {
+      "operator": "道南いさりび鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.shr-isaribi.jp/faq/",
+      "note": "当社線交通IC利用不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 12
+    },
+    {
+      "operator": "南阿蘇鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.mt-torokko.com/faq/",
+      "note": "Suica/SUGOCA不可。EMV車内決済とは別。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 7
+    },
+    {
+      "operator": "南海電気鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.nankai.co.jp/lib/traffic/guide/pdf/kisoku/02_20260401.pdf",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 8,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 107
+    },
+    {
+      "operator": "能勢電鉄",
+      "status": "supported_full",
+      "url": "https://noseden.hankyu.co.jp/ticket/iccard.html",
+      "note": "当社のPiTaPa/ICOCA等利用案内。ケーブルは推定しない。",
+      "availableAppLines": 2,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 17
+    },
+    {
+      "operator": "函館市",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.nimoca.jp/area",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [
+        "大森線",
+        "湯の川線",
+        "宝来・谷地頭線",
+        "本線"
+      ],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "比叡山鉄道",
+      "status": "ticket_purchase_only",
+      "url": "https://sakamoto-cable.jp/service/",
+      "note": "坂本駅窓口キャッシュレス。ICOCA企画券も直接鉄道駅履歴になる根拠未取得、コードなし。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "肥薩おれんじ鉄道",
+      "status": "ticket_purchase_only",
+      "url": "https://www.hs-orange.com/common/UploadFileOutput.ashx?c_id=3&flid=3189&id=982&sub_id=2",
+      "note": "2025窓口の交通IC決済のみ。無人駅/券売機/車内不可。乗降履歴収集根拠にしない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 4
+    },
+    {
+      "operator": "富山地方鉄道",
+      "status": "supported_partial",
+      "url": "https://www.chitetsu.co.jp/?page_id=656",
+      "note": "全国ICは市内電車/富山港線。鉄道線のecomycaのみの範囲へ拡張しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [
+        "安野屋線",
+        "呉羽線",
+        "支線",
+        "富山駅南北接続線",
+        "富山港線",
+        "富山都心線"
+      ],
+      "publicCodeRows": 15
+    },
+    {
+      "operator": "富士山麓電気鉄道",
+      "status": "supported_full",
+      "url": "https://www.fujikyu-railway.jp/column/suica.php",
+      "note": "富士急行線全駅の改札機入出場。",
+      "availableAppLines": 2,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 18
+    },
+    {
+      "operator": "舞浜リゾートライン",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 4
+    },
+    {
+      "operator": "福井鉄道",
+      "status": "supported_full",
+      "url": "https://fukutetsu.jp/cms/uploads/icoca.pdf",
+      "note": "全国IC鉄道線。コード未記載は推定不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [
+        "福武線"
+      ],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "福岡市",
+      "status": "supported_reviewed_scope",
+      "url": "https://subway.city.fukuoka.lg.jp/hayakaken/point/hitoeki.php",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 3,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 38
+    },
+    {
+      "operator": "福島交通",
+      "status": "scope_unconfirmed",
+      "url": "https://www.fukushima-koutu.co.jp/data/upload/20240702182125eu201g.pdf",
+      "note": "飯坂線NORUCA/AIZU NORUCAを確認。全国IC乗降の確証未取得。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "平成筑豊鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.heichiku.net/railway/",
+      "note": "2025-10-18営業案内SUGOCA/nimoca等不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 11
+    },
+    {
+      "operator": "豊橋鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.meitetsu.co.jp/manaca/transportation/area/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [
+        "東田本線"
+      ],
+      "publicCodeRows": 16
+    },
+    {
+      "operator": "北越急行",
+      "status": "unsupported_explicit",
+      "url": "https://hokuhoku.co.jp/riyo.html",
+      "note": "ほくほく線IC乗車券不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 12
+    },
+    {
+      "operator": "北海道旅客鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.jrhokkaido.co.jp/Kitaca/02area.html",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 9,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 397
+    },
+    {
+      "operator": "北九州高速鉄道",
+      "status": "supported_full",
+      "url": "https://kitakyushu-monorail.co.jp/qa/",
+      "note": "mono SUGOCA全駅。2026-06JR九州公式地図全13駅と照合。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 13
+    },
+    {
+      "operator": "北条鉄道",
+      "status": "supported_full",
+      "url": "https://kasaipublictrans.jp/news/info/post2206/",
+      "note": "2026-04-01全国IC。公開コード1駅のみでも確認済み対象として区別。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 1
+    },
+    {
+      "operator": "北総鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.pasmo.co.jp/area/train/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 15
+    },
+    {
+      "operator": "北大阪急行電鉄",
+      "status": "supported_full",
+      "url": "https://www.kita-kyu.co.jp/train/ticket/",
+      "note": "全線のIC乗継/IC乗車券案内。EMV全駅の記述とは分離。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 6
+    },
+    {
+      "operator": "北陸鉄道",
+      "status": "local_only",
+      "url": "https://www.hokutetsu.co.jp/faq/",
+      "note": "ICaのみ、全国ICは周遊バス以外利用不可。鉄道は不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "万葉線",
+      "status": "supported_full",
+      "url": "https://www.manyosen.co.jp/timetable/iccard01/",
+      "note": "2024-09-28全国IC開始。公開駅コード未確認。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [
+        "高岡軌道線",
+        "新湊港線"
+      ],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "名古屋ガイドウェイバス",
+      "status": "supported_full",
+      "url": "https://www.manaca.jp/info/pdf/manaca_area.pdf?ccv20240226=",
+      "note": "公式manaca地図に高架区間あり。公開鉄道駅コード未確認、バス履歴から駅を推定しない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "名古屋市",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.meitetsu.co.jp/manaca/transportation/area/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 7,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 95
+    },
+    {
+      "operator": "名古屋鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.meitetsu.co.jp/manaca/transportation/area/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 20,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 305
+    },
+    {
+      "operator": "名古屋臨海高速鉄道",
+      "status": "supported_reviewed_scope",
+      "url": "https://www.meitetsu.co.jp/manaca/transportation/area/",
+      "note": "既存公式IC範囲の限定ポリシーを維持。全駅/全カード保証ではない。",
+      "availableAppLines": 1,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 11
+    },
+    {
+      "operator": "明知鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.aketetsu.co.jp/qa/",
+      "note": "TOICA/manaca等不可。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 3
+    },
+    {
+      "operator": "野岩鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.yagan.co.jp/faq/",
+      "note": "PASMO/Suicaエリア外。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 2
+    },
+    {
+      "operator": "由利高原鉄道",
+      "status": "unsupported_explicit",
+      "url": "https://www.city.yurihonjo.lg.jp/_res/projects/default_project/_page_/001/012/108/shiryo3.16-2.pdf",
+      "note": "2026-03-16協議会資料p22-23: 市内Suica等環境未整備、由利高原鉄道が実施主体。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "養老鉄道",
+      "status": "ticket_purchase_only",
+      "url": "https://www.yororailway.co.jp/news/1014/",
+      "note": "多機能券売機のIC購入をIC乗車としない。現行乗車券案内も別。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "立山黒部貫光",
+      "status": "scope_unconfirmed",
+      "url": "https://www.alpen-route.com/access_new/fare/ticket.html",
+      "note": "専用乗車券の購入/引換案内を確認。全国IC直接乗降の駅コード根拠なし。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "流鉄",
+      "status": "unsupported_explicit",
+      "url": "https://www.city.nagareyama.chiba.jp/life/1002088/1051609/1052141/1052302/index.html",
+      "note": "沿線自治体がSuica/PASMO不可と明記。2026国交省認可回答も未導入。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 0
+    },
+    {
+      "operator": "和歌山電鐵",
+      "status": "unsupported_explicit",
+      "url": "https://wakayama-dentetsu.co.jp/boarding-and-alighting/",
+      "note": "貴志川線IC不可。2026申請の将来導入計画を現行としない。",
+      "availableAppLines": 0,
+      "stampExcludedTramRoutes": [],
+      "publicCodeRows": 3
+    }
+  ],
+  "heldReviews": [
+    {
+      "line": "N02-eaf38e5fa96e",
+      "station": "砂田橋",
+      "reason": "no_unambiguous_station_code",
+      "operator": "名古屋ガイドウェイバス",
+      "route": "ガイドウェイバス志段味線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-eaf38e5fa96e",
+      "station": "川宮",
+      "reason": "no_unambiguous_station_code",
+      "operator": "名古屋ガイドウェイバス",
+      "route": "ガイドウェイバス志段味線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-eaf38e5fa96e",
+      "station": "川村",
+      "reason": "no_unambiguous_station_code",
+      "operator": "名古屋ガイドウェイバス",
+      "route": "ガイドウェイバス志段味線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-eaf38e5fa96e",
+      "station": "小幡緑地",
+      "reason": "no_unambiguous_station_code",
+      "operator": "名古屋ガイドウェイバス",
+      "route": "ガイドウェイバス志段味線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-eaf38e5fa96e",
+      "station": "白沢渓谷",
+      "reason": "no_unambiguous_station_code",
+      "operator": "名古屋ガイドウェイバス",
+      "route": "ガイドウェイバス志段味線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-eaf38e5fa96e",
+      "station": "金屋",
+      "reason": "no_unambiguous_station_code",
+      "operator": "名古屋ガイドウェイバス",
+      "route": "ガイドウェイバス志段味線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-eaf38e5fa96e",
+      "station": "守山",
+      "reason": "no_unambiguous_station_code",
+      "operator": "名古屋ガイドウェイバス",
+      "route": "ガイドウェイバス志段味線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-eaf38e5fa96e",
+      "station": "ナゴヤドーム前矢田",
+      "reason": "no_unambiguous_station_code",
+      "operator": "名古屋ガイドウェイバス",
+      "route": "ガイドウェイバス志段味線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-eaf38e5fa96e",
+      "station": "大曽根",
+      "reason": "no_unambiguous_station_code",
+      "operator": "名古屋ガイドウェイバス",
+      "route": "ガイドウェイバス志段味線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-eaf38e5fa96e",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "名古屋ガイドウェイバス",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-efcf67f1efe7",
+      "station": "長",
+      "reason": "no_unambiguous_station_code",
+      "operator": "北条鉄道",
+      "route": "北条線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-efcf67f1efe7",
+      "station": "法華口",
+      "reason": "no_unambiguous_station_code",
+      "operator": "北条鉄道",
+      "route": "北条線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-efcf67f1efe7",
+      "station": "播磨下里",
+      "reason": "no_unambiguous_station_code",
+      "operator": "北条鉄道",
+      "route": "北条線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-efcf67f1efe7",
+      "station": "播磨横田",
+      "reason": "no_unambiguous_station_code",
+      "operator": "北条鉄道",
+      "route": "北条線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-efcf67f1efe7",
+      "station": "田原",
+      "reason": "no_unambiguous_station_code",
+      "operator": "北条鉄道",
+      "route": "北条線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-efcf67f1efe7",
+      "station": "北条町",
+      "reason": "no_unambiguous_station_code",
+      "operator": "北条鉄道",
+      "route": "北条線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-efcf67f1efe7",
+      "station": "粟生",
+      "reason": "no_unambiguous_station_code",
+      "operator": "北条鉄道",
+      "route": "北条線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9898ad8a2835",
+      "station": "伊賀神戸",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊賀鉄道",
+      "route": "伊賀線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9898ad8a2835",
+      "station": "比土",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊賀鉄道",
+      "route": "伊賀線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9898ad8a2835",
+      "station": "上林",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊賀鉄道",
+      "route": "伊賀線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9898ad8a2835",
+      "station": "丸山",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊賀鉄道",
+      "route": "伊賀線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9898ad8a2835",
+      "station": "依那古",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊賀鉄道",
+      "route": "伊賀線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9898ad8a2835",
+      "station": "市部",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊賀鉄道",
+      "route": "伊賀線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9898ad8a2835",
+      "station": "猪田道",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊賀鉄道",
+      "route": "伊賀線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9898ad8a2835",
+      "station": "桑町",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊賀鉄道",
+      "route": "伊賀線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9898ad8a2835",
+      "station": "茅町",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊賀鉄道",
+      "route": "伊賀線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9898ad8a2835",
+      "station": "広小路",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊賀鉄道",
+      "route": "伊賀線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9898ad8a2835",
+      "station": "上野市",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊賀鉄道",
+      "route": "伊賀線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9898ad8a2835",
+      "station": "西大手",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊賀鉄道",
+      "route": "伊賀線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9898ad8a2835",
+      "station": "新居",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊賀鉄道",
+      "route": "伊賀線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9898ad8a2835",
+      "station": "伊賀上野",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊賀鉄道",
+      "route": "伊賀線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9898ad8a2835",
+      "station": "四十九",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊賀鉄道",
+      "route": "伊賀線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9898ad8a2835",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "伊賀鉄道",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "新川",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "丸山下",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "樋越",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "赤城",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "北原",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "中央前橋",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "新里",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "江木",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "富士山下",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "粕川",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "赤坂",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "片貝",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "城東",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "三俣",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "大胡",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "心臓血管センター",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "東新川",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "西桐生",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "上泉",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "膳",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "新屋",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "天王宿",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "station": "桐生球場前",
+      "reason": "no_unambiguous_station_code",
+      "operator": "上毛電気鉄道",
+      "route": "上毛線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-bcf970210f2f",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "上毛電気鉄道",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-450b79021638",
+      "station": "いよ立花",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "横河原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-450b79021638",
+      "station": "久米",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "横河原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-450b79021638",
+      "station": "福音寺",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "横河原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-450b79021638",
+      "station": "横河原",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "横河原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-450b79021638",
+      "station": "牛渕",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "横河原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-450b79021638",
+      "station": "愛大医学部南口",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "横河原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-450b79021638",
+      "station": "牛渕団地前",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "横河原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-450b79021638",
+      "station": "平井",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "横河原線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-450b79021638",
+      "station": "田窪",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "横河原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-450b79021638",
+      "station": "鷹ノ子",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "横河原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-450b79021638",
+      "station": "石手川公園",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "横河原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-450b79021638",
+      "station": "北久米",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "横河原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-450b79021638",
+      "station": "見奈良",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "横河原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-450b79021638",
+      "station": "梅本",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "横河原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-1e14b23819f0",
+      "station": "余戸",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "郡中線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-1e14b23819f0",
+      "station": "土橋",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "郡中線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-1e14b23819f0",
+      "station": "岡田",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "郡中線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-1e14b23819f0",
+      "station": "鎌田",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "郡中線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-1e14b23819f0",
+      "station": "古泉",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "郡中線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-1e14b23819f0",
+      "station": "土居田",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "郡中線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-1e14b23819f0",
+      "station": "松前",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "郡中線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-1e14b23819f0",
+      "station": "地蔵町",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "郡中線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-1e14b23819f0",
+      "station": "郡中",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "郡中線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-1e14b23819f0",
+      "station": "新川",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "郡中線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-c49fda2d22bf",
+      "station": "大手町",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "高浜線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-c49fda2d22bf",
+      "station": "西衣山",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "高浜線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-c49fda2d22bf",
+      "station": "衣山",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "高浜線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-c49fda2d22bf",
+      "station": "三津",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "高浜線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-c49fda2d22bf",
+      "station": "山西",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "高浜線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-c49fda2d22bf",
+      "station": "高浜",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "高浜線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-c49fda2d22bf",
+      "station": "港山",
+      "reason": "no_unambiguous_station_code",
+      "operator": "伊予鉄道",
+      "route": "高浜線",
+      "assessment": "unverified_inferred_override",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "西長田ゆりの里",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "鷲塚針原",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "西別院",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "中角",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "新田塚",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "番田",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "福井口",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "三国",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "太郎丸エンゼルランド",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "福大前西福井",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "大関",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "三国神社",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "水居",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "あわら湯のまち",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "西春江ハートピア",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "田原町",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "下兵庫こうふく",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "三国港",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "本荘",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "八ツ島",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "日華化学前",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "station": "まつもと町屋",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "三国芦原線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-be72bbbaa663",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "えちぜん鉄道",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "志比堺",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "越前竹原",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "保田",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "山王",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "勝山",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "越前野中",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "松岡",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "発坂",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "光明寺",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "永平寺口",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "小舟渡",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "轟",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "下志比",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "比島",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "福井口",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "越前新保",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "越前開発",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "福井",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "越前島橋",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "観音町",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "東藤島",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "新福井",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "station": "追分口",
+      "reason": "no_unambiguous_station_code",
+      "operator": "えちぜん鉄道",
+      "route": "勝山永平寺線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-248a698a0cb9",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "えちぜん鉄道",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-0d86c133e05d",
+      "station": "多賀大社前",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "多賀線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-0d86c133e05d",
+      "station": "高宮",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "多賀線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-0d86c133e05d",
+      "station": "スクリーン",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "多賀線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-0d86c133e05d",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "近江鉄道",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-91320c9e25c0",
+      "station": "新八日市",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "八日市線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-91320c9e25c0",
+      "station": "武佐",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "八日市線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-91320c9e25c0",
+      "station": "市辺",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "八日市線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "尼子",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "長谷野",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "水口松尾",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "桜川",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "河辺の森",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "朝日野",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "豊郷",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "高宮",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "朝日大塚",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "彦根口",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "京セラ前",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "鳥居本",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "日野",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "愛知川",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "五箇荘",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "大学前",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "水口",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "水口石橋",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "貴生川",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "水口城南",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-fbbfa192bdca",
+      "station": "ひこね芹川",
+      "reason": "no_unambiguous_station_code",
+      "operator": "近江鉄道",
+      "route": "本線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-3cb6991afd5e",
+      "station": "長野",
+      "reason": "no_unambiguous_station_code",
+      "operator": "しなの鉄道",
+      "route": "北しなの線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-3cb6991afd5e",
+      "station": "黒姫",
+      "reason": "no_unambiguous_station_code",
+      "operator": "しなの鉄道",
+      "route": "北しなの線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-3cb6991afd5e",
+      "station": "古間",
+      "reason": "no_unambiguous_station_code",
+      "operator": "しなの鉄道",
+      "route": "北しなの線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-3cb6991afd5e",
+      "station": "三才",
+      "reason": "no_unambiguous_station_code",
+      "operator": "しなの鉄道",
+      "route": "北しなの線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-3cb6991afd5e",
+      "station": "北長野",
+      "reason": "no_unambiguous_station_code",
+      "operator": "しなの鉄道",
+      "route": "北しなの線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-3cb6991afd5e",
+      "station": "牟礼",
+      "reason": "no_unambiguous_station_code",
+      "operator": "しなの鉄道",
+      "route": "北しなの線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-3cb6991afd5e",
+      "station": "豊野",
+      "reason": "no_unambiguous_station_code",
+      "operator": "しなの鉄道",
+      "route": "北しなの線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-3cb6991afd5e",
+      "station": "妙高高原",
+      "reason": "no_unambiguous_station_code",
+      "operator": "しなの鉄道",
+      "route": "北しなの線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-3cb6991afd5e",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "しなの鉄道",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-0e306423cea4",
+      "station": "新開地",
+      "reason": "no_unambiguous_station_code",
+      "operator": "神戸電鉄",
+      "route": "神戸高速線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-62d30fb8a5fa",
+      "station": "千葉ニュータウン中央",
+      "reason": "no_unambiguous_station_code",
+      "operator": "京成電鉄",
+      "route": "成田空港線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-62d30fb8a5fa",
+      "station": "東松戸",
+      "reason": "no_unambiguous_station_code",
+      "operator": "京成電鉄",
+      "route": "成田空港線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-e6db73614b06",
+      "station": "新開地",
+      "reason": "no_unambiguous_station_code",
+      "operator": "阪急電鉄",
+      "route": "神戸高速線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-e6db73614b06",
+      "station": "花隈",
+      "reason": "no_unambiguous_station_code",
+      "operator": "阪急電鉄",
+      "route": "神戸高速線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-e6db73614b06",
+      "station": "高速神戸",
+      "reason": "no_unambiguous_station_code",
+      "operator": "阪急電鉄",
+      "route": "神戸高速線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-13162670ad70",
+      "station": "高速神戸",
+      "reason": "no_unambiguous_station_code",
+      "operator": "阪神電気鉄道",
+      "route": "神戸高速線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-13162670ad70",
+      "station": "西元町",
+      "reason": "no_unambiguous_station_code",
+      "operator": "阪神電気鉄道",
+      "route": "神戸高速線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-13162670ad70",
+      "station": "大開",
+      "reason": "no_unambiguous_station_code",
+      "operator": "阪神電気鉄道",
+      "route": "神戸高速線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-13162670ad70",
+      "station": "新開地",
+      "reason": "no_unambiguous_station_code",
+      "operator": "阪神電気鉄道",
+      "route": "神戸高速線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-13162670ad70",
+      "station": "高速長田",
+      "reason": "no_unambiguous_station_code",
+      "operator": "阪神電気鉄道",
+      "route": "神戸高速線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-13162670ad70",
+      "station": "西代",
+      "reason": "no_unambiguous_station_code",
+      "operator": "阪神電気鉄道",
+      "route": "神戸高速線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "筑豊香月",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "希望が丘高校前",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "黒崎駅前",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "筑豊中間",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "東中間",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "今池",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "三ヶ森",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "森下",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "永犬丸",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "熊西",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "西黒崎",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "西山",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "萩原",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "穴生",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "通谷",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "楠橋",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "感田",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "新木屋瀬",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "筑豊直方",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "木屋瀬",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "station": "遠賀野",
+      "reason": "no_unambiguous_station_code",
+      "operator": "筑豊電気鉄道",
+      "route": "筑豊電気鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-dd0059229598",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "筑豊電気鉄道",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "北佐世保",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "小浦",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "神田",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "真申",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "泉福寺",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "鷹島口",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "山谷",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "今福",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "久原",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "江迎鹿町",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "左石",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "西有田",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "相浦",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "伊万里",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "中里",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "福島口",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "野中",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "川東",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "三代橋",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "本山",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "松浦",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "上相浦",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "調川",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "佐々",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "金武",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "大木",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "楠久",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "西木場",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "浦ノ崎",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "里",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "東山代",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "皆瀬",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "高岩",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "前浜",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "波瀬",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "いのつき",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "すえたちばな",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "中佐世保",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "清峰高校前",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "棚方",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "大学",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "吉井",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "黒川",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "佐世保中央",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "中田平",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "蔵宿",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "東田平",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "潜竜ヶ滝",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "西田平",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "山の田",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "たびら平戸口",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "御厨",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "鳴石",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "佐世保",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "松浦発電所前",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "夫婦石",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "station": "有田",
+      "reason": "no_unambiguous_station_code",
+      "operator": "松浦鉄道",
+      "route": "西九州線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f7900dc6f33a",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "松浦鉄道",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-3b931e361bda",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "四国旅客鉄道",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-947183f2b2d2",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "四国旅客鉄道",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-525941e32e9e",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "四国旅客鉄道",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-54c8790ad5a8",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "四国旅客鉄道",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-52afd2566958",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "四国旅客鉄道",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-88fc1bb7d931",
+      "station": "市振",
+      "reason": "no_unambiguous_station_code",
+      "operator": "あいの風とやま鉄道",
+      "route": "あいの風とやま鉄道線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-88fc1bb7d931",
+      "station": "倶利伽羅",
+      "reason": "no_unambiguous_station_code",
+      "operator": "あいの風とやま鉄道",
+      "route": "あいの風とやま鉄道線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-cc8564bc2e78",
+      "station": "下関",
+      "reason": "no_unambiguous_station_code",
+      "operator": "九州旅客鉄道",
+      "route": "山陽線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-786d5a03be32",
+      "station": "玉名",
+      "reason": "no_unambiguous_station_code",
+      "operator": "九州旅客鉄道",
+      "route": "鹿児島線",
+      "assessment": "conflicting_source_quarantined",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-786d5a03be32",
+      "station": "大牟田",
+      "reason": "no_unambiguous_station_code",
+      "operator": "九州旅客鉄道",
+      "route": "鹿児島線",
+      "assessment": "conflicting_source_quarantined",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f275b6f89bba",
+      "station": "国府津",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東海旅客鉄道",
+      "route": "御殿場線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-62dbb7a3a387",
+      "station": "甲府",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東海旅客鉄道",
+      "route": "身延線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-b97f69b40313",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "北海道旅客鉄道",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-f7c2cab23013",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "北海道旅客鉄道",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-4cfec3982846",
+      "reason": "no_eligible_resolvable_station",
+      "operator": "北海道旅客鉄道",
+      "assessment": "line_without_verified_targets"
+    },
+    {
+      "line": "N02-c301b4fe0414",
+      "station": "亀山",
+      "reason": "no_unambiguous_station_code",
+      "operator": "西日本旅客鉄道",
+      "route": "関西線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-9b946b3fd395",
+      "station": "新宮",
+      "reason": "no_unambiguous_station_code",
+      "operator": "西日本旅客鉄道",
+      "route": "紀勢線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-61e0ae353c4e",
+      "station": "下関",
+      "reason": "no_unambiguous_station_code",
+      "operator": "西日本旅客鉄道",
+      "route": "山陽線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-7d3c2bfb0bf9",
+      "station": "米原",
+      "reason": "no_unambiguous_station_code",
+      "operator": "西日本旅客鉄道",
+      "route": "東海道線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-61455f235800",
+      "station": "米原",
+      "reason": "no_unambiguous_station_code",
+      "operator": "西日本旅客鉄道",
+      "route": "北陸線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-b22872cc676a",
+      "station": "児島",
+      "reason": "no_unambiguous_station_code",
+      "operator": "西日本旅客鉄道",
+      "route": "本四備讃線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f083b6f16910",
+      "station": "熱海",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "伊東線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-f316c77519f5",
+      "station": "塩尻",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "篠ノ井線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-0edaef46f04c",
+      "station": "小淵沢",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "小海線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "塩尻",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "富士見",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "すずらんの里",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "小淵沢",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "青柳",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "岡谷",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "みどり湖",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "韮崎",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "日野春",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "信濃境",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "塩崎",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "新府",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "長坂",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "上諏訪",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "穴山",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "竜王",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "下諏訪",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-ec44e8d9995a",
+      "station": "茅野",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "中央線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-0bf1e28791c8",
+      "station": "熱海",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "東海道線",
+      "assessment": "different_or_shared_operator_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    },
+    {
+      "line": "N02-97148e258780",
+      "station": "文挟",
+      "reason": "no_unambiguous_station_code",
+      "operator": "東日本旅客鉄道",
+      "route": "日光線",
+      "assessment": "no_published_exact_code",
+      "note": "IC不可の意味ではない。357公開ページとのコード比較/運営社・駅同一性の照合後も推測しない。"
+    }
+  ],
+  "excludedTramLines": [
+    {
+      "id": "N02-3a6711b34066",
+      "operator": "とさでん交通",
+      "route": "伊野線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-dfdc9611a992",
+      "operator": "とさでん交通",
+      "route": "駅前線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-a7c213cd128a",
+      "operator": "とさでん交通",
+      "route": "後免線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-91b06b74bf2a",
+      "operator": "とさでん交通",
+      "route": "桟橋線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-9e0886795ca5",
+      "operator": "伊予鉄道",
+      "route": "花園線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-dc1bd7ecde57",
+      "operator": "伊予鉄道",
+      "route": "城南線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-ef8473b4a32c",
+      "operator": "伊予鉄道",
+      "route": "城北線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-26bddc14179f",
+      "operator": "伊予鉄道",
+      "route": "大手町線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-2a699f4e092f",
+      "operator": "伊予鉄道",
+      "route": "本町線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-8af6bf6eea12",
+      "operator": "伊予鉄道",
+      "route": "連絡線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-588d18f3c4c5",
+      "operator": "一般社団法人札幌市交通事業振興公社",
+      "route": "1条線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-89287ffa7b37",
+      "operator": "一般社団法人札幌市交通事業振興公社",
+      "route": "山鼻西線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-45919a06d92f",
+      "operator": "一般社団法人札幌市交通事業振興公社",
+      "route": "山鼻線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-cdbc376a26a9",
+      "operator": "一般社団法人札幌市交通事業振興公社",
+      "route": "都心線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-be477b5ffe0e",
+      "operator": "宇都宮ライトレール",
+      "route": "宇都宮芳賀ライトレール線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-14345f10755d",
+      "operator": "岡山電気軌道",
+      "route": "清輝橋線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-a0381c942bf5",
+      "operator": "岡山電気軌道",
+      "route": "東山本線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-a2ee14b63682",
+      "operator": "京阪電気鉄道",
+      "route": "京津線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-bae17e4b8615",
+      "operator": "京阪電気鉄道",
+      "route": "石山坂本線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-536cc53dbf41",
+      "operator": "京福電気鉄道",
+      "route": "北野線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-bef61734dc3e",
+      "operator": "京福電気鉄道",
+      "route": "嵐山本線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-0a31d6a4d375",
+      "operator": "熊本市",
+      "route": "幹線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-39f6d91b3090",
+      "operator": "熊本市",
+      "route": "健軍線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-b7cc9b8f3686",
+      "operator": "熊本市",
+      "route": "上熊本線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-8a49a664c886",
+      "operator": "熊本市",
+      "route": "水前寺線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-f60b24f28e54",
+      "operator": "熊本市",
+      "route": "田崎線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-6517bf4a2b7c",
+      "operator": "広島電鉄",
+      "route": "宇品線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-ec87ecec922a",
+      "operator": "広島電鉄",
+      "route": "横川線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-388b08a7c980",
+      "operator": "広島電鉄",
+      "route": "皆実線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-27c471c90ed4",
+      "operator": "広島電鉄",
+      "route": "宮島線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-ff1ace9cc66e",
+      "operator": "広島電鉄",
+      "route": "江波線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-83e58773768f",
+      "operator": "広島電鉄",
+      "route": "白島線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-3a7ef2ec4a60",
+      "operator": "広島電鉄",
+      "route": "本線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-a8197327c126",
+      "operator": "阪堺電気軌道",
+      "route": "阪堺線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-2dd7052cee5b",
+      "operator": "阪堺電気軌道",
+      "route": "上町線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-d0552b13918d",
+      "operator": "鹿児島市",
+      "route": "第一期線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-caab917a2dd5",
+      "operator": "鹿児島市",
+      "route": "第二期線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-87e1b783daae",
+      "operator": "鹿児島市",
+      "route": "谷山線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-9f4d6b4f1db8",
+      "operator": "鹿児島市",
+      "route": "唐湊線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-191bf3def44b",
+      "operator": "長崎電気軌道",
+      "route": "蛍茶屋支線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-dc4ad43b1477",
+      "operator": "長崎電気軌道",
+      "route": "桜町支線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-4f8e610cc336",
+      "operator": "長崎電気軌道",
+      "route": "赤迫支線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-3b0ab2bfde00",
+      "operator": "長崎電気軌道",
+      "route": "大浦支線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-83f15051f2b0",
+      "operator": "長崎電気軌道",
+      "route": "本線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-50a63a5f5307",
+      "operator": "東急電鉄",
+      "route": "世田谷線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-4a42dd6af96b",
+      "operator": "東京都",
+      "route": "荒川線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-76ed1aa14606",
+      "operator": "函館市",
+      "route": "大森線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-1e542945f01b",
+      "operator": "函館市",
+      "route": "湯の川線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-f2ad4b83b175",
+      "operator": "函館市",
+      "route": "宝来・谷地頭線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-7cfd9c8be8ed",
+      "operator": "函館市",
+      "route": "本線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-5a531446f798",
+      "operator": "富山地方鉄道",
+      "route": "安野屋線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-defe29cbdbf2",
+      "operator": "富山地方鉄道",
+      "route": "呉羽線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-a349025b3cea",
+      "operator": "富山地方鉄道",
+      "route": "支線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-ff55f180df42",
+      "operator": "富山地方鉄道",
+      "route": "富山駅南北接続線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-041706a3bd09",
+      "operator": "富山地方鉄道",
+      "route": "富山港線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-d12d8b5622a2",
+      "operator": "富山地方鉄道",
+      "route": "富山都心線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-2f6b13b46e75",
+      "operator": "福井鉄道",
+      "route": "福武線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-615877a4eba5",
+      "operator": "豊橋鉄道",
+      "route": "東田本線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-ef2fa4fc2dfd",
+      "operator": "万葉線",
+      "route": "高岡軌道線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    },
+    {
+      "id": "N02-19d2ab28eea4",
+      "operator": "万葉線",
+      "route": "新湊港線",
+      "reason": "user_scope_excludes_streetcars",
+      "source": "https://www.jtpa.or.jp/contents2/lrt/020.html"
+    }
+  ],
+  "stationAliases": [
+    [
+      "東京モノレール",
+      "浜松町",
+      "モノレール浜松町",
+      "https://www.tokyo-monorail.co.jp/company/pdf/brochure.pdf"
+    ],
+    [
+      "東京モノレール",
+      "羽田空港国際線ビル",
+      "羽田空港第3ターミナル",
+      "https://www.cab.mlit.go.jp/tcab/pdf/20191216_hanedameisyou.pdf"
+    ],
+    [
+      "東京モノレール",
+      "羽田空港第1ビル",
+      "羽田空港第1ターミナル",
+      "https://www.cab.mlit.go.jp/tcab/pdf/20191216_hanedameisyou.pdf"
+    ],
+    [
+      "東京モノレール",
+      "羽田空港第2ビル",
+      "羽田空港第2ターミナル",
+      "https://www.cab.mlit.go.jp/tcab/pdf/20191216_hanedameisyou.pdf"
+    ],
+    [
+      "大阪モノレール",
+      "柴原",
+      "柴原阪大前",
+      "https://www.osaka-monorail.co.jp/know/history/"
+    ],
+    [
+      "東武鉄道",
+      "江曾島",
+      "江曽島",
+      "https://www.tobu.co.jp/railway/guide/station/info/4109/"
+    ],
+    [
+      "西日本旅客鉄道",
+      "下祗園",
+      "下祇園",
+      "https://eki.jr-odekake.net/top?id=0801703"
+    ],
+    [
+      "西日本鉄道",
+      "西鉄福岡",
+      "西鉄福岡（天神）",
+      "https://www.nishitetsu.jp/train/rosen/?line=tenjin"
+    ]
+  ],
+  "identityMerges": [
+    [
+      "東日本旅客鉄道",
+      "武蔵小杉",
+      "https://www.jreast.co.jp/estation/stations/1527.html"
+    ],
+    [
+      "東京地下鉄",
+      "池袋",
+      "https://www.tokyometro.jp/station/ikebukuro/index.html"
+    ]
+  ],
+  "quarantinedCodes": [
+    "0/6/77",
+    "0/6/87",
+    "0/33/161",
+    "0/128/244"
+  ],
+  "limitations": [
+    "176 operators is N02 2025 baseline, not every newly opened operator/station in real time.",
+    "scope_unconfirmed does not mean unsupported.",
+    "No fabricated codes or new name-only awards.",
+    "No claim of all actual cards tested."
+  ]
+}

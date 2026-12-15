@@ -1,0 +1,134 @@
+[
+  {
+    "number": "KS01",
+    "source": "png/keisei-airport-keisei-ueno.png",
+    "asset": "webp/keisei-airport-keisei-ueno.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 41638,
+    "sha256": "8dc12174bf859af27bf97a95a0ea03c348a120e39241aacdfdcb319a300d8942",
+    "sourceSha256": "21f74fa4687444f13d821b0c47966a345b1ef49d8076072b3b599fe5ae87de89"
+  },
+  {
+    "number": "KS02",
+    "source": "png/keisei-airport-nippori.png",
+    "asset": "webp/keisei-airport-nippori.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 27292,
+    "sha256": "0850ac6668bd560ebdf3cd6e9238c55896ec6456ed2183507c9252a9b06342fc",
+    "sourceSha256": "b0bea12a4ea718b374bdf0fa00fbb7d09079ab9239211086e0a1968feed54406"
+  },
+  {
+    "number": "KS45",
+    "source": "png/keisei-airport-oshiage.png",
+    "asset": "webp/keisei-airport-oshiage.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 27732,
+    "sha256": "d07d4f093ad0e41ff972a7459b7454600ea6df0ed1df9b1b3691d42bd84a5abb",
+    "sourceSha256": "0eff5e785b6e66ca606703cdfc1e7703e706ce932af380e4affd6435903998fd"
+  },
+  {
+    "number": "KS09",
+    "source": "png/keisei-airport-aoto.png",
+    "asset": "webp/keisei-airport-aoto.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 39838,
+    "sha256": "9b582bae45a8cd72945ad209ef1a2b203a24837be5ba9cd60e556647e8fbb040",
+    "sourceSha256": "874edbc68a2af799326e7416898b3e5caa7962404c4c805e7388b674b1c5761a"
+  },
+  {
+    "number": "KS10",
+    "source": "png/keisei-airport-takasago.png",
+    "asset": "webp/keisei-airport-takasago.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 22220,
+    "sha256": "8ef3c2c55271cfe0a65719dd6504ae4653867c1806d3a59cfbb9a2a6c5c67bb0",
+    "sourceSha256": "b46d608e33815a79b071a5e68bd6accc07627b05b357893082f9821d9389513e"
+  },
+  {
+    "number": "HS05",
+    "source": "png/keisei-airport-higashi-matsudo.png",
+    "asset": "webp/keisei-airport-higashi-matsudo.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 68298,
+    "sha256": "e663a376d2a8eb1cb7e8cb0a20eb41132dac421e8b2fdf56c938c4e0821c592b",
+    "sourceSha256": "fcc90dac335dc2648860745e65e52c01d4cd2032e9fbb2d589075ccb215f0f9e"
+  },
+  {
+    "number": "HS08",
+    "source": "png/keisei-airport-shin-kamagaya.png",
+    "asset": "webp/keisei-airport-shin-kamagaya.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 44562,
+    "sha256": "311aa9e013f705b67f8c8688b007e3b651d7d64a901908ba5dc9de12491911c1",
+    "sourceSha256": "8da3466fdd18d8d7f2851689a03b142b80f7f9fb6c71b1fa16c07cbd74ae432a"
+  },
+  {
+    "number": "HS12",
+    "source": "png/keisei-airport-chiba-newtown-chuo.png",
+    "asset": "webp/keisei-airport-chiba-newtown-chuo.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 25628,
+    "sha256": "26b3bbe1057b052b27423723846a7431697091de3bb8079fdd745eea3b7dce31",
+    "sourceSha256": "f06ec56ffcf1afb05e2cefc103ea17ea43614d85c9b76895d6d0428f1b4f8215"
+  },
+  {
+    "number": "HS14",
+    "source": "png/keisei-airport-imba-nihon-idai.png",
+    "asset": "webp/keisei-airport-imba-nihon-idai.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 42860,
+    "sha256": "f89ee0ed50928d32f3df86a6d1e84e1ba620ebfe40e8272ff6061e2972459df9",
+    "sourceSha256": "0bd8e38f6cf851d8d1be245611c41fe8f28db17a083c696c254c12a5f399532c"
+  },
+  {
+    "number": "KS43",
+    "source": "png/keisei-airport-narita-yukawa.png",
+    "asset": "webp/keisei-airport-narita-yukawa.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 31112,
+    "sha256": "2244bca9f80b984f73a3f0f2a59908b19c186d4fd8946bfb8f0311eda44523b3",
+    "sourceSha256": "c4bc1e352bcd399197cef9221f31a5f9ca6cb3291a4d3b451e804d1861ed1c84"
+  },
+  {
+    "number": "KS41",
+    "source": "png/keisei-airport-airport-terminal-2-3.png",
+    "asset": "webp/keisei-airport-airport-terminal-2-3.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 40334,
+    "sha256": "f54beafa17740537bbb4ac1bc49bfcf911821e4b99496645096c04f06527c1e9",
+    "sourceSha256": "88d4a39ff68a15dfe0117d2d5c901dc1389d9b292023177cb90bbf16ab008eac"
+  },
+  {
+    "number": "KS42",
+    "source": "png/keisei-airport-narita-airport.png",
+    "asset": "webp/keisei-airport-narita-airport.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 27300,
+    "sha256": "30b1c8a4989732673833664b9b30137169abe0ff02c8e1f4c289a4d722ac0bc5",
+    "sourceSha256": "3a05cd28c5d574a826dd109b9c31aac4f0305e87a35b4a7d9641ebdbc71cbc19"
+  }
+]

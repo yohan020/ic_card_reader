@@ -1,0 +1,24 @@
+[
+  {
+    "number": "JO36",
+    "source": "png/narita-airport-terminal-2-3.png",
+    "asset": "webp/narita-airport-terminal-2-3.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 40680,
+    "sha256": "5695ed618e392bea78eb9dea066b9ca79dc3fa0946a504399e7ddf1fd08896c9",
+    "sourceSha256": "675ff0c388bd1546cf01a0f956946ece284eeb3b5ab10a31d0ab56750b8706db"
+  },
+  {
+    "number": "JO37",
+    "source": "png/narita-airport-terminal-1.png",
+    "asset": "webp/narita-airport-terminal-1.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 42486,
+    "sha256": "140d74790ff5c5fbb74f50aa9fc0eb62459a12a97ca8d2a82723ee4def442ac7",
+    "sourceSha256": "8c497d7dbec1db8940d803d65f90473078c1ea5f42575a2947ba808ed019b648"
+  }
+]

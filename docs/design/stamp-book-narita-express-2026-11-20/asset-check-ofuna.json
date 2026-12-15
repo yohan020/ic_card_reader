@@ -1,0 +1,46 @@
+[
+  {
+    "number": "JO15",
+    "source": "png/narita-express-musashi-kosugi.png",
+    "asset": "webp/narita-express-musashi-kosugi.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 56592,
+    "sha256": "9eedda2c6d3d396b5063a2bfb29c003b4085ef9bb9a0edb6da8bc116a801cadb",
+    "sourceSha256": "aa7db46643057319b54fdfb4f2b87da47a0e0bb64aabe7bdd5f04e9c865da330"
+  },
+  {
+    "number": "JO13",
+    "source": "png/narita-express-yokohama.png",
+    "asset": "webp/narita-express-yokohama.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 29114,
+    "sha256": "5f1f9c3f12418bfeb54c175e4ed840caa549d65475ff75e316053cbd143ead35",
+    "sourceSha256": "d3ec028a61b70aa702d0bb4538109131d50ff149347c3dc9c033a7e1921af2e0"
+  },
+  {
+    "number": "JO10",
+    "source": "png/narita-express-totsuka.png",
+    "asset": "webp/narita-express-totsuka.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 52220,
+    "sha256": "4fde6e2633c193a03ffca8454bc142d1aca0b1e8434634f083c86c82d943af1c",
+    "sourceSha256": "6af7047661ce42537bf2c34068effa1eac6a62c95e5443a2fb03efdd3df386f0"
+  },
+  {
+    "number": "JO09",
+    "source": "png/narita-express-ofuna.png",
+    "asset": "webp/narita-express-ofuna.webp",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 39838,
+    "sha256": "218e043a5229b051f3c40d6a89dfcec1520c7feddf571fee1e68764c49898870",
+    "sourceSha256": "8c0b6e0e3e4277eaecc262eea8bbad063f1e031f0a6a083342bdbd8f0a36c35f"
+  }
+]

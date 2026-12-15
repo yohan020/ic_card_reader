@@ -1,0 +1,160 @@
+{
+  "palettes": [
+    {
+      "id": "R1",
+      "name": "코랄 · 차콜",
+      "note": "Wanderlog 참고 — 중립 UI에 행동색만 강조",
+      "bg": "#F7F7F4",
+      "ink": "#29343D",
+      "accent": "#BA513F",
+      "soft": "#E8E9E7",
+      "paper": "#FFFFFF",
+      "muted": "#697278",
+      "extra": "#617F91",
+      "route": "#7D8C96",
+      "stamp": [
+        "#A65340",
+        "#806170",
+        "#526984",
+        "#8B6D38",
+        "#4D7057",
+        "#55767B"
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "그래파이트 · 앰버",
+      "note": "Flighty 참고 — 정보는 무채색, 포인트는 소량",
+      "bg": "#EFF1F3",
+      "ink": "#263340",
+      "accent": "#293744",
+      "soft": "#DFE4E8",
+      "paper": "#FFFFFF",
+      "muted": "#626F7A",
+      "extra": "#8F6C22",
+      "route": "#788895",
+      "stamp": [
+        "#735A40",
+        "#5B6178",
+        "#3D617C",
+        "#87703C",
+        "#526D58",
+        "#5A7478"
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "오션블루 · 로즈",
+      "note": "Polarsteps 참고 — 여행 경로와 수집품에 강조색",
+      "bg": "#F0F3F3",
+      "ink": "#143C4F",
+      "accent": "#175269",
+      "soft": "#DDE7E9",
+      "paper": "#FFFFFF",
+      "muted": "#556C76",
+      "extra": "#AA5F70",
+      "route": "#6B929E",
+      "stamp": [
+        "#995A4C",
+        "#866375",
+        "#3D6C80",
+        "#89703D",
+        "#406D61",
+        "#5E7287"
+      ]
+    }
+  ],
+  "colorChecks": [
+    {
+      "id": "R1",
+      "button": 4.8425382086365385,
+      "body": 11.837310151478118,
+      "secondary": 4.572663502092525,
+      "stamp": [
+        5.339796816685238,
+        5.438037917760446,
+        5.656434018928048,
+        4.836086677033364,
+        5.569038723224168,
+        4.925363847065379
+      ]
+    },
+    {
+      "id": "R2",
+      "button": 12.17935152541365,
+      "body": 11.37836346610659,
+      "secondary": 4.5522454620249535,
+      "stamp": [
+        6.430934321241658,
+        6.12974004713741,
+        6.563843841330537,
+        4.7585636233211535,
+        5.695472122499947,
+        4.99512201813367
+      ]
+    },
+    {
+      "id": "R3",
+      "button": 8.580768676975037,
+      "body": 10.519620889158379,
+      "secondary": 4.961791084009217,
+      "stamp": [
+        5.35538431961419,
+        5.178442424907425,
+        5.745322426420627,
+        4.720452975952263,
+        5.8690909243843885,
+        4.961353273695615
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "limit": "Named text pairs tested only; not an exhaustive accessibility audit."
+}

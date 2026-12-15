@@ -1,0 +1,20 @@
+{
+  "stations": [
+    {
+      "number": "JO36",
+      "id": "narita-airport-terminal-2-3",
+      "japanese": "空港第2ビル",
+      "english": "Airport Terminal 2·3",
+      "original": "exec-ceeacfbc-e479-42ae-9f2e-0d3e133009c1.png",
+      "prompt": "Use case: illustration-story. Asset type: center motif for a Japanese railway travel stamp, Narita Airport Terminal 2·3. Subject inspired by the real marked pedestrian route and enclosed connecting corridor from the railway station to the Terminal 3 terminal: a short covered glass pedestrian footbridge in slight perspective, one low support column at either end, with just two clear parallel wayfinding lane lines leading into its entrance along the bottom. Keep the bridge compact, a simple low rectangular canopy with three wide window bays, and make it instantly recognizable at 45 pixels; do not show an airplane. Abstract tribute, not an engineering drawing. Style: simplified Japanese souvenir stamp, thick uniform rounded single-color line art in #AB4E3C muted brick red; all interiors transparent, no solid background. Center with generous clear 15% margins, ratio roughly 3:2 for the motif. Actual transparent alpha. No rings, frames around the art, lettering, numbering, logos, texture, gradients, shadows, paper, off-white or watermark. Output exactly one standalone motif."
+    },
+    {
+      "number": "JO37",
+      "id": "narita-airport-terminal-1",
+      "japanese": "成田空港",
+      "english": "Narita Airport Terminal 1",
+      "original": "exec-7c61bd4e-7667-4d9f-ae2d-1acb8d664a9a.png",
+      "prompt": "Use case: illustration-story. Asset type: center motif for a Japanese railway travel stamp, Narita Airport Terminal 1. Subject inspired by the real Terminal 1 5F open-air viewing deck and view along runway: a clear side silhouette of one passenger airliner lifting gently upward above two short parallel runway strokes, with a tiny simple open observation railing at the near edge only if readable. Keep this one compact recognizable composition without scenic background. Style: simplified Japanese souvenir stamp illustration, clean thick uniform rounded line art in one muted brick red #AB4E3C, few bold shapes, readable at 45 pixels. Center with generous clear 15% side margins, ratio roughly 3:2 for the motif. Actual transparent alpha background, including clear space between lines. No ring, border, lettering, numbering, airline branding, JR marks, stars, texture, shading, paper, gray, shadows, or watermark. Output exactly one standalone motif."
+    }
+  ]
+}

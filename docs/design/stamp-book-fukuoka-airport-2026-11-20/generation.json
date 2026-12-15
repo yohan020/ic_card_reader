@@ -1,0 +1,163 @@
+{
+  "mode": "Built-in image generation, one image per station",
+  "line": "Fukuoka City Subway Airport Line",
+  "orderSource": "https://subway.city.fukuoka.lg.jp/schedule/",
+  "stations": [
+    {
+      "number": "K01",
+      "id": "meinohama",
+      "japanese": "姪浜",
+      "korean": "메이노하마",
+      "english": "Meinohama",
+      "motifKo": "옛 가라쓰 가도 상가",
+      "motifEn": "Old Karatsu Road townhouse",
+      "source": "https://bunkazai.city.fukuoka.lg.jp/courses/detail/20",
+      "prompt": "Use case: stylized-concept. Asset: one center motif for an unofficial Japanese railway travel stamp in a mobile app. Station context: 姪浜, Fukuoka Subway Airport Line. Subject: a low old Japanese post-town merchant row house seen straight on, a wide wooden lattice facade and shallow tiled eaves, one narrow side entrance, no signage. Clean bold uniform rounded line art, single solid terracotta ink #AB4E3C, simple distinct silhouette, legible at 30 dp, centered with 15% surrounding safety space. Genuine transparent alpha including negative spaces. ONLY the motif: no seal border, text, numbers, logos, station marks, watermark, extra objects, grain, shadow, gradient, or 3D.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-d369eeb8-b8e0-4065-bade-40e78198caa0.png"
+    },
+    {
+      "number": "K02",
+      "id": "muromi",
+      "japanese": "室見",
+      "korean": "무로미",
+      "english": "Muromi",
+      "motifKo": "무로미강 시라오와 전통 어살",
+      "motifEn": "Muromi River fish weir",
+      "source": "https://www.city.fukuoka.lg.jp/nishiku/c-shinko/charm/marugoto/nisikunotakara_kuizu.html",
+      "prompt": "Use case: stylized-concept. Asset: one center motif for an unofficial Japanese railway travel stamp in a mobile app. Station context: 室見, Fukuoka Subway Airport Line. Subject: a single slim icefish leaping over a compact V-shaped bamboo river weir, only two water ripples, clear profile. Clean bold uniform rounded line art, single solid terracotta ink #AB4E3C, simple distinct silhouette, legible at 30 dp, centered with 15% surrounding safety space. Genuine transparent alpha including negative spaces. ONLY the motif: no seal border, text, numbers, logos, station marks, watermark, extra objects, grain, shadow, gradient, or 3D.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-fc8d1dbe-04b6-4783-b180-d6366fcfd694.png"
+    },
+    {
+      "number": "K03",
+      "id": "fujisaki",
+      "japanese": "藤崎",
+      "korean": "후지사키",
+      "english": "Fujisaki",
+      "motifKo": "사루타히코 신사의 원숭이 가면에서 착안",
+      "motifEn": "Folk monkey mask",
+      "source": "https://www.city.fukuoka.lg.jp/sawaraku/sawaraku-tamatebako/kankou/saru.html",
+      "prompt": "Use case: stylized-concept. Asset: one center motif for an unofficial Japanese railway travel stamp in a mobile app. Station context: 藤崎, Fukuoka Subway Airport Line. Subject: a simple friendly Japanese folk monkey mask with rounded cheeks and two small eye holes, seen head on; original folk craft design, not any exact object or logo. Clean bold uniform rounded line art, single solid terracotta ink #AB4E3C, simple distinct silhouette, legible at 30 dp, centered with 15% surrounding safety space. Genuine transparent alpha including negative spaces. ONLY the motif: no seal border, text, numbers, logos, station marks, watermark, extra objects, grain, shadow, gradient, or 3D.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-a2158535-4439-45ae-abf1-3e88913a8626.png"
+    },
+    {
+      "number": "K04",
+      "id": "nishijin",
+      "japanese": "西新",
+      "korean": "니시진",
+      "english": "Nishijin",
+      "motifKo": "상점가 손수레",
+      "motifEn": "Market handcart",
+      "source": "https://gofukuoka.jp/zh-tw/articles/detail/bb5cdd79-98f4-4657-9435-b568de409fbd",
+      "prompt": "Use case: stylized-concept. Asset: one center motif for an unofficial Japanese railway travel stamp in a mobile app. Station context: 西新, Fukuoka Subway Airport Line. Subject: a compact side-profile two-wheeled market handcart carrying just three large leafy vegetables, no canopy, no shop backdrop. Clean bold uniform rounded line art, single solid terracotta ink #AB4E3C, simple distinct silhouette, legible at 30 dp, centered with 15% surrounding safety space. Genuine transparent alpha including negative spaces. ONLY the motif: no seal border, text, numbers, logos, station marks, watermark, extra objects, grain, shadow, gradient, or 3D.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-4f5b255e-2b66-46f0-8a13-16874d363d0a.png"
+    },
+    {
+      "number": "K05",
+      "id": "tojinmachi",
+      "japanese": "唐人町",
+      "korean": "도진마치",
+      "english": "Tojinmachi",
+      "motifKo": "돔 경기장과 야구공",
+      "motifEn": "Baseball dome",
+      "source": "https://gofukuoka.jp/articles/detail/b5e8cde0-3e6c-437d-bd5c-b2c62b80b96b",
+      "prompt": "Use case: stylized-concept. Asset: one center motif for an unofficial Japanese railway travel stamp in a mobile app. Station context: 唐人町, Fukuoka Subway Airport Line. Subject: a single very low wide domed baseball stadium with a thick curved roof seam and a small baseball in front, no brand or real venue lettering. Clean bold uniform rounded line art, single solid terracotta ink #AB4E3C, simple distinct silhouette, legible at 30 dp, centered with 15% surrounding safety space. Genuine transparent alpha including negative spaces. ONLY the motif: no seal border, text, numbers, logos, station marks, watermark, extra objects, grain, shadow, gradient, or 3D.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-79e3ec8b-88c4-4c20-b56d-83eec4231100.png"
+    },
+    {
+      "number": "K06",
+      "id": "ohori-koen",
+      "japanese": "大濠公園",
+      "korean": "오호리공원",
+      "english": "Ohori Koen",
+      "motifKo": "연못 위 우키미도",
+      "motifEn": "Ohori pond pavilion",
+      "source": "https://gofukuoka.jp/files/download/ArticleBlocks/f093a85e-a726-4e0a-a51b-6b15c81ff571/value01/value02",
+      "prompt": "Use case: stylized-concept. Asset: one center motif for an unofficial Japanese railway travel stamp in a mobile app. Station context: 大濠公園, Fukuoka Subway Airport Line. Subject: an airy small open-sided hexagonal Japanese waterside pavilion on a few wooden piers, one broad roof and two water strokes; no bridges or trees. Clean bold uniform rounded line art, single solid terracotta ink #AB4E3C, simple distinct silhouette, legible at 30 dp, centered with 15% surrounding safety space. Genuine transparent alpha including negative spaces. ONLY the motif: no seal border, text, numbers, logos, station marks, watermark, extra objects, grain, shadow, gradient, or 3D.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-bd2efa06-5678-4f91-9843-6c64dfa801b0.png"
+    },
+    {
+      "number": "K07",
+      "id": "akasaka",
+      "japanese": "赤坂",
+      "korean": "아카사카",
+      "english": "Akasaka",
+      "motifKo": "후쿠오카성 돌담에서 착안",
+      "motifEn": "Fukuoka Castle stone wall",
+      "source": "https://www.city.fukuoka.lg.jp/jutaku-toshi/toshikeikan/ordinance_keikan/documents/kihon_6.pdf",
+      "prompt": "Use case: stylized-concept. Asset: one center motif for an unofficial Japanese railway travel stamp in a mobile app. Station context: 赤坂, Fukuoka Subway Airport Line. Subject: a low sloping historic Japanese castle stone rampart segment, only six large irregular interlocking stones and a stepped silhouette; no building or turret. Clean bold uniform rounded line art, single solid terracotta ink #AB4E3C, simple distinct silhouette, legible at 30 dp, centered with 15% surrounding safety space. Genuine transparent alpha including negative spaces. ONLY the motif: no seal border, text, numbers, logos, station marks, watermark, extra objects, grain, shadow, gradient, or 3D.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-f7697193-3577-4ce0-8912-7354d733151a.png"
+    },
+    {
+      "number": "K08",
+      "id": "tenjin",
+      "japanese": "天神",
+      "korean": "텐진",
+      "english": "Tenjin",
+      "motifKo": "번화가 쇼핑백",
+      "motifEn": "Tenjin shopping bags",
+      "source": "https://gofukuoka.jp/ko/route/detail/b52dd2dd-a009-4291-ae76-7bff8f61144a",
+      "prompt": "Use case: stylized-concept. Asset: one center motif for an unofficial Japanese railway travel stamp in a mobile app. Station context: 天神, Fukuoka Subway Airport Line. Subject: two overlapping plain paper shopping bags, one tall and one short, broad rounded handles and simple folds, no pattern, labels or logos. Clean bold uniform rounded line art, single solid terracotta ink #AB4E3C, simple distinct silhouette, legible at 30 dp, centered with 15% surrounding safety space. Genuine transparent alpha including negative spaces. ONLY the motif: no seal border, text, numbers, logos, station marks, watermark, extra objects, grain, shadow, gradient, or 3D.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-b8093801-a921-44e2-921b-53f9421c59d0.png"
+    },
+    {
+      "number": "K09",
+      "id": "nakasu-kawabata",
+      "japanese": "中洲川端",
+      "korean": "나카스카와바타",
+      "english": "Nakasu-Kawabata",
+      "motifKo": "나카스의 야타이",
+      "motifEn": "Nakasu yatai",
+      "source": "https://gofukuoka.jp/yatai/img/yataimap_eng.pdf",
+      "prompt": "Use case: stylized-concept. Asset: one center motif for an unofficial Japanese railway travel stamp in a mobile app. Station context: 中洲川端, Fukuoka Subway Airport Line. Subject: a compact Japanese street food yatai in a slight side view: rectangular fabric awning, counter and two stools, one tiny unlettered hanging lantern, original unbranded cart. Clean bold uniform rounded line art, single solid terracotta ink #AB4E3C, simple distinct silhouette, legible at 30 dp, centered with 15% surrounding safety space. Genuine transparent alpha including negative spaces. ONLY the motif: no seal border, text, numbers, logos, station marks, watermark, extra objects, grain, shadow, gradient, or 3D.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-f063b232-79ac-4bae-a688-332b19e63e63.png"
+    },
+    {
+      "number": "K10",
+      "id": "gion",
+      "japanese": "祇園",
+      "korean": "기온",
+      "english": "Gion",
+      "motifKo": "하카타 기온 야마카사에서 착안한 가마",
+      "motifEn": "Yamakasa festival float",
+      "source": "https://www.gofukuoka.jp/articles/detail/713f1a18-2d08-47f2-817e-80c3365923d6",
+      "prompt": "Use case: stylized-concept. Asset: one center motif for an unofficial Japanese railway travel stamp in a mobile app. Station context: 祇園, Fukuoka Subway Airport Line. Subject: a stylized compact Hakata Yamakasa festival float: one angular decorated platform on two carrying poles, fan-like ornament rising above it, only a few broad abstract panels, no people or inscriptions. Clean bold uniform rounded line art, single solid terracotta ink #AB4E3C, simple distinct silhouette, legible at 30 dp, centered with 15% surrounding safety space. Genuine transparent alpha including negative spaces. ONLY the motif: no seal border, text, numbers, logos, station marks, watermark, extra objects, grain, shadow, gradient, or 3D.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-f65def87-9ca5-4c45-a7a4-4620e37cf7c5.png"
+    },
+    {
+      "number": "K11",
+      "id": "hakata",
+      "japanese": "博多",
+      "korean": "하카타",
+      "english": "Hakata",
+      "motifKo": "하카타오리 직물과 북",
+      "motifEn": "Hakata weaving shuttle",
+      "source": "https://www.gofukuoka.jp/en/spots/detail/27178",
+      "prompt": "Use case: stylized-concept. Asset: one center motif for an unofficial Japanese railway travel stamp in a mobile app. Station context: 博多, Fukuoka Subway Airport Line. Subject: one traditional wooden weaving shuttle lying diagonally across a single flat square fabric swatch, with three simple geometric stripes and short loose thread; no text, no reproduced transit emblem. Clean bold uniform rounded line art, single solid terracotta ink #AB4E3C, simple distinct silhouette, legible at 30 dp, centered with 15% surrounding safety space. Genuine transparent alpha including negative spaces. ONLY the motif: no seal border, text, numbers, logos, station marks, watermark, extra objects, grain, shadow, gradient, or 3D.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-a024fac2-53c0-43a1-8628-3a5d09417a10.png"
+    },
+    {
+      "number": "K12",
+      "id": "higashi-hie",
+      "japanese": "東比恵",
+      "korean": "히가시히에",
+      "english": "Higashi-Hie",
+      "motifKo": "히에 유적에서 착안한 토기",
+      "motifEn": "Hie archaeological clay pot",
+      "source": "https://subway.city.fukuoka.lg.jp/eki/stations/higashihie.php?lan=ja",
+      "prompt": "Use case: stylized-concept. Asset: one center motif for an unofficial Japanese railway travel stamp in a mobile app. Station context: 東比恵, Fukuoka Subway Airport Line. Subject: one archaeological earthenware pot with a flared lip, rounded body and two hand-incised horizontal bands, simple traditional vase silhouette; no monogram or imitation of a station emblem. Clean bold uniform rounded line art, single solid terracotta ink #AB4E3C, simple distinct silhouette, legible at 30 dp, centered with 15% surrounding safety space. Genuine transparent alpha including negative spaces. ONLY the motif: no seal border, text, numbers, logos, station marks, watermark, extra objects, grain, shadow, gradient, or 3D.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-de99d171-ac65-49cf-acc5-e7e7d619b72b.png"
+    },
+    {
+      "number": "K13",
+      "id": "fukuoka-airport",
+      "japanese": "福岡空港",
+      "korean": "후쿠오카공항",
+      "english": "Fukuoka Airport",
+      "motifKo": "이륙하는 여객기와 활주로",
+      "motifEn": "Passenger airplane and runway",
+      "source": "https://www.fukuoka-airport.jp/ko/access/subway.html",
+      "prompt": "Use case: stylized-concept. Asset: one center motif for an unofficial Japanese railway travel stamp in a mobile app. Station context: 福岡空港, Fukuoka Subway Airport Line. Subject: a generic passenger jet as a clear side-profile climbing diagonally over one short runway stripe, use bold outline and no carrier livery, unbranded aircraft. Clean bold uniform rounded line art, single solid terracotta ink #AB4E3C, simple distinct silhouette, legible at 30 dp, centered with 15% surrounding safety space. Genuine transparent alpha including negative spaces. ONLY the motif: no seal border, text, numbers, logos, station marks, watermark, extra objects, grain, shadow, gradient, or 3D.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-d31abb30-9147-4502-8bca-f25bc122cc8a.png"
+    }
+  ]
+}

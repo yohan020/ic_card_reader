@@ -1,0 +1,433 @@
+{
+  "checked": "2026-11-18",
+  "id": "N02-7693ee9aa33e",
+  "operator": "大阪市高速電気軌道",
+  "closed": false,
+  "routeMap": "https://subway.osakametro.co.jp/guide/page/osakametro_routemap_d/routemap_2025.pdf",
+  "icScope": "https://subway.osakametro.co.jp/guide/page/pitapa_icoca_goriyou.php",
+  "coordinateSource": "Wikidata P625 (CC0)",
+  "coordinateHolds": [],
+  "scope": "Osaka Metro M11–M30 only; Kita-Osaka Kyuko through-service excluded",
+  "rows": [
+    {
+      "stationNumber": "M11",
+      "id": "stamp:c431678b762280a8",
+      "japanese": "江坂",
+      "english": "Esaka",
+      "korean": "에사카",
+      "cardCode": [
+        2,
+        129,
+        21
+      ],
+      "recordedName": "江坂",
+      "coordinate": {
+        "lat": 34.7588,
+        "lon": 135.4967,
+        "qid": "Q691770"
+      },
+      "art": "esaka-terrace",
+      "motifKo": "도시 테라스",
+      "motifEn": "Urban terrace"
+    },
+    {
+      "stationNumber": "M12",
+      "id": "stamp:b198d660fd4663ad",
+      "japanese": "東三国",
+      "english": "Higashimikuni",
+      "korean": "히가시미쿠니",
+      "cardCode": [
+        2,
+        129,
+        22
+      ],
+      "recordedName": "東三国",
+      "coordinate": {
+        "lat": 34.7408,
+        "lon": 135.4987,
+        "qid": "Q1136561"
+      },
+      "art": "higashimikuni-bicycle",
+      "motifKo": "동네 자전거",
+      "motifEn": "Neighborhood bicycle"
+    },
+    {
+      "stationNumber": "M13",
+      "id": "stamp:2b6fc66da85d0cf4",
+      "japanese": "新大阪",
+      "english": "Shin-Osaka",
+      "korean": "신오사카",
+      "cardCode": [
+        2,
+        129,
+        23
+      ],
+      "recordedName": "新大阪",
+      "coordinate": {
+        "lat": 34.73286,
+        "lon": 135.49854,
+        "qid": "Q113164878"
+      },
+      "art": "shin-osaka-express",
+      "motifKo": "고속열차 앞모습",
+      "motifEn": "High-speed train front"
+    },
+    {
+      "stationNumber": "M14",
+      "id": "stamp:0eb360f58f7fcd8e",
+      "japanese": "西中島南方",
+      "english": "Nishinakajima-Minamigata",
+      "korean": "니시나카지마미나미가타",
+      "cardCode": [
+        2,
+        129,
+        24
+      ],
+      "recordedName": "西中島南方",
+      "coordinate": {
+        "lat": 34.7265,
+        "lon": 135.4984,
+        "qid": "Q1136738"
+      },
+      "art": "nishinakajima-river",
+      "motifKo": "강변 산책길",
+      "motifEn": "Riverside path"
+    },
+    {
+      "stationNumber": "M15",
+      "id": "stamp:a6d4f7cf505b1922",
+      "japanese": "中津",
+      "english": "Nakatsu",
+      "korean": "나카쓰",
+      "cardCode": [
+        2,
+        129,
+        27
+      ],
+      "recordedName": "中津",
+      "coordinate": {
+        "lat": 34.71102778,
+        "lon": 135.49691111,
+        "qid": "Q2520333"
+      },
+      "art": "metro-nakatsu-alley",
+      "motifKo": "골목의 작은 등",
+      "motifEn": "Alley lantern"
+    },
+    {
+      "stationNumber": "M16",
+      "id": "stamp:8c9ffbd437a57a9e",
+      "japanese": "梅田",
+      "english": "Umeda",
+      "korean": "우메다",
+      "cardCode": [
+        2,
+        129,
+        28
+      ],
+      "recordedName": "梅田",
+      "coordinate": {
+        "lat": 34.70283333,
+        "lon": 135.49772222,
+        "qid": "Q20023054"
+      },
+      "art": "umeda-towers",
+      "motifKo": "쌍둥이 전망 타워",
+      "motifEn": "Twin observation towers"
+    },
+    {
+      "stationNumber": "M17",
+      "id": "stamp:a556355891359111",
+      "japanese": "淀屋橋",
+      "english": "Yodoyabashi",
+      "korean": "요도야바시",
+      "cardCode": [
+        2,
+        129,
+        31
+      ],
+      "recordedName": "淀屋橋",
+      "coordinate": {
+        "lat": 34.6923,
+        "lon": 135.501,
+        "qid": "Q1131721"
+      },
+      "art": "yodoyabashi-bridge",
+      "motifKo": "아치 다리",
+      "motifEn": "Arch bridge"
+    },
+    {
+      "stationNumber": "M18",
+      "id": "stamp:169f9a8f73aac025",
+      "japanese": "本町",
+      "english": "Hommachi",
+      "korean": "혼마치",
+      "cardCode": [
+        2,
+        129,
+        33
+      ],
+      "recordedName": "本町",
+      "coordinate": {
+        "lat": 34.681936111,
+        "lon": 135.498983333,
+        "qid": "Q1134631"
+      },
+      "art": "hommachi-textile",
+      "motifKo": "천 두루마리",
+      "motifEn": "Textile roll"
+    },
+    {
+      "stationNumber": "M19",
+      "id": "stamp:289b02ab5d308941",
+      "japanese": "心斎橋",
+      "english": "Shinsaibashi",
+      "korean": "신사이바시",
+      "cardCode": [
+        2,
+        129,
+        35
+      ],
+      "recordedName": "心斎橋",
+      "coordinate": {
+        "lat": 34.675022222,
+        "lon": 135.500308333,
+        "qid": "Q1074440"
+      },
+      "art": "shinsaibashi-arcade",
+      "motifKo": "아치형 상점가",
+      "motifEn": "Covered shopping arcade"
+    },
+    {
+      "stationNumber": "M20",
+      "id": "stamp:dc46852b434b75f1",
+      "japanese": "なんば",
+      "english": "Namba",
+      "korean": "난바",
+      "cardCode": [
+        2,
+        129,
+        36
+      ],
+      "recordedName": "難波",
+      "coordinate": {
+        "lat": 34.666317,
+        "lon": 135.500314,
+        "qid": "Q20080133"
+      },
+      "art": "metro-namba-boat",
+      "motifKo": "운하의 유람선",
+      "motifEn": "Canal boat"
+    },
+    {
+      "stationNumber": "M21",
+      "id": "stamp:e566256269a57ffa",
+      "japanese": "大国町",
+      "english": "Daikokucho",
+      "korean": "다이코쿠초",
+      "cardCode": [
+        2,
+        129,
+        37
+      ],
+      "recordedName": "大国町",
+      "coordinate": {
+        "lat": 34.656072222,
+        "lon": 135.497802777,
+        "qid": "Q1052129"
+      },
+      "art": "daikokucho-rice",
+      "motifKo": "쌀과 작은 망치",
+      "motifEn": "Rice and a small mallet"
+    },
+    {
+      "stationNumber": "M22",
+      "id": "stamp:0ea21bc7491415ab",
+      "japanese": "動物園前",
+      "english": "Dobutsuen-mae",
+      "korean": "도부쓰엔마에",
+      "cardCode": [
+        2,
+        129,
+        40
+      ],
+      "recordedName": "動物園前",
+      "coordinate": {
+        "lat": 34.648816666,
+        "lon": 135.504411111,
+        "qid": "Q1038365"
+      },
+      "art": "dobutsuen-giraffe",
+      "motifKo": "기린",
+      "motifEn": "Giraffe"
+    },
+    {
+      "stationNumber": "M23",
+      "id": "stamp:f711570d2ea544fe",
+      "japanese": "天王寺",
+      "english": "Tennoji",
+      "korean": "덴노지",
+      "cardCode": [
+        2,
+        129,
+        42
+      ],
+      "recordedName": "天王寺",
+      "coordinate": {
+        "lat": 34.647361,
+        "lon": 135.513889,
+        "qid": "Q1132328"
+      },
+      "art": "osaka-loop-tennoji",
+      "motifKo": "시텐노지 오층탑",
+      "motifEn": "Shitennoji five-story pagoda"
+    },
+    {
+      "stationNumber": "M24",
+      "id": "stamp:c83c808ee78b1d1f",
+      "japanese": "昭和町",
+      "english": "Showacho",
+      "korean": "쇼와초",
+      "cardCode": [
+        2,
+        129,
+        44
+      ],
+      "recordedName": "昭和町",
+      "coordinate": {
+        "lat": 34.633559,
+        "lon": 135.516964,
+        "qid": "Q2084551"
+      },
+      "art": "showacho-retro-shop",
+      "motifKo": "복고풍 가게",
+      "motifEn": "Retro storefront"
+    },
+    {
+      "stationNumber": "M25",
+      "id": "stamp:7a440ec9fd4eba72",
+      "japanese": "西田辺",
+      "english": "Nishitanabe",
+      "korean": "니시타나베",
+      "cardCode": [
+        2,
+        129,
+        45
+      ],
+      "recordedName": "西田辺",
+      "coordinate": {
+        "lat": 34.621627,
+        "lon": 135.515153,
+        "qid": "Q2084578"
+      },
+      "art": "nishitanabe-kettle",
+      "motifKo": "동네 카페 주전자",
+      "motifEn": "Neighborhood café kettle"
+    },
+    {
+      "stationNumber": "M26",
+      "id": "stamp:becfa12176893cd2",
+      "japanese": "長居",
+      "english": "Nagai",
+      "korean": "나가이",
+      "cardCode": [
+        2,
+        129,
+        46
+      ],
+      "recordedName": "長居",
+      "coordinate": {
+        "lat": 34.60902,
+        "lon": 135.5137,
+        "qid": "Q125503934"
+      },
+      "art": "nagai-track",
+      "motifKo": "경기장 트랙",
+      "motifEn": "Stadium track"
+    },
+    {
+      "stationNumber": "M27",
+      "id": "stamp:f802522dec348510",
+      "japanese": "あびこ",
+      "english": "Abiko",
+      "korean": "아비코",
+      "cardCode": [
+        2,
+        129,
+        47
+      ],
+      "recordedName": "我孫子",
+      "coordinate": {
+        "lat": 34.598963888,
+        "lon": 135.512783333,
+        "qid": "Q2084534"
+      },
+      "art": "abiko-temple-bell",
+      "motifKo": "절의 종",
+      "motifEn": "Temple bell"
+    },
+    {
+      "stationNumber": "M28",
+      "id": "stamp:fb8f834651ae3cfb",
+      "japanese": "北花田",
+      "english": "Kitahanada",
+      "korean": "기타하나다",
+      "cardCode": [
+        2,
+        129,
+        48
+      ],
+      "recordedName": "北花田",
+      "coordinate": {
+        "lat": 34.5816,
+        "lon": 135.5166,
+        "qid": "Q2084907"
+      },
+      "art": "kitahanada-flower",
+      "motifKo": "꽃밭의 꽃",
+      "motifEn": "Flower from a garden"
+    },
+    {
+      "stationNumber": "M29",
+      "id": "stamp:6c00e7cd9a6228b0",
+      "japanese": "新金岡",
+      "english": "Shinkanaoka",
+      "korean": "신카나오카",
+      "cardCode": [
+        2,
+        129,
+        49
+      ],
+      "recordedName": "新金岡",
+      "coordinate": {
+        "lat": 34.5672,
+        "lon": 135.5148,
+        "qid": "Q2083894"
+      },
+      "art": "shinkanaoka-park",
+      "motifKo": "공원의 나무와 벤치",
+      "motifEn": "Park tree and bench"
+    },
+    {
+      "stationNumber": "M30",
+      "id": "stamp:4976e012ccb529d0",
+      "japanese": "なかもず",
+      "english": "Nakamozu",
+      "korean": "나카모즈",
+      "cardCode": [
+        2,
+        129,
+        50
+      ],
+      "recordedName": "中百舌鳥",
+      "coordinate": {
+        "lat": 34.5558,
+        "lon": 135.505,
+        "qid": "Q1863087"
+      },
+      "art": "metro-nakamozu-shrike",
+      "motifKo": "나뭇가지의 때까치",
+      "motifEn": "Shrike on a branch"
+    }
+  ]
+}

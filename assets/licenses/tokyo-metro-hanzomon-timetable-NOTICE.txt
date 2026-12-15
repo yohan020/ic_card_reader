@@ -1,0 +1,24 @@
+Tokyo Metro Hanzomon Line timetable
+Provider: Tokyo Metro Co., Ltd. / Public Transportation Open Data Center (ODPT)
+https://www.odpt.org/
+https://www.tokyometro.jp/
+License: Public Transportation Open Data Basic License and applicable specific conditions.
+https://developer.odpt.org/terms/data_basic_license.html
+Retrieved: 2026-12-09T15:13:51.573Z (2026-12-10 00:13:51 JST)
+Feed version: 20261208; coverage: 2026-09-19 through 2027-12-31.
+Source GTFS SHA-256: e0b418a07be7723758580965f365a9eef9531d4af045331822e2d153f204aebe
+
+Converted into an application-specific journey-search model, encrypted for in-app
+use only. No source-data download/export or external API is provided. Do not
+extract, reuse or redistribute the source, copies or reconstructable derivatives,
+or reverse engineer/bypass protection for these purposes. Rights that cannot
+lawfully be restricted and separate open-source/open-data licenses are unaffected.
+See Settings > Timetable data terms for the app's localized data terms.
+
+This app is not an official railway product. Times are published GTFS minutes;
+Providers do not guarantee accuracy/completeness. Contact the app developer, not
+the operator or ODPT, for questions about this app or its data use.
+arrival_time equals departure_time in this feed and does not specify actual dwell
+seconds. No live delay/cancellation data. Unverified 2026-12-29 through 2027-01-04
+is unavailable. Timetable revisions are delivered through app updates.
+Developer contact: iccardreader10@gmail.com

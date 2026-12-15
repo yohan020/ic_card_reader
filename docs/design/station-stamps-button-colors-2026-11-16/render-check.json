@@ -1,0 +1,55 @@
+{
+  "choices": [
+    {
+      "id": "B1",
+      "name": "올리브 그린",
+      "color": "#626A4C",
+      "note": "종이색과 자연스럽게 이어지는 차분한 색"
+    },
+    {
+      "id": "B2",
+      "name": "딥 틸",
+      "color": "#426C69",
+      "note": "남색보다 부드럽고 산뜻한 청록색"
+    },
+    {
+      "id": "B3",
+      "name": "웜 브릭",
+      "color": "#965747",
+      "note": "주홍 도장과 같은 계열의 따뜻한 색"
+    }
+  ],
+  "proof": [
+    {
+      "id": "B1",
+      "color": "#626A4C",
+      "contrast": 5.602025800883601,
+      "buttonHeight": 48,
+      "stamp": "rgb(171, 78, 60)",
+      "paper": "rgb(244, 240, 230)",
+      "phoneWidth": 360,
+      "phoneHeight": 800
+    },
+    {
+      "id": "B2",
+      "color": "#426C69",
+      "contrast": 5.765751785215101,
+      "buttonHeight": 48,
+      "stamp": "rgb(171, 78, 60)",
+      "paper": "rgb(244, 240, 230)",
+      "phoneWidth": 360,
+      "phoneHeight": 800
+    },
+    {
+      "id": "B3",
+      "color": "#965747",
+      "contrast": 5.503813324628976,
+      "buttonHeight": 48,
+      "stamp": "rgb(171, 78, 60)",
+      "paper": "rgb(244, 240, 230)",
+      "phoneWidth": 360,
+      "phoneHeight": 800
+    }
+  ],
+  "errors": []
+}

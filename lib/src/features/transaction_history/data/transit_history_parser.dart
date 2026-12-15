@@ -2,11 +2,12 @@ import '../../card_reader/domain/raw_history_block.dart';
 import '../domain/amount_calculation.dart';
 import '../domain/parsed_transit_history.dart';
 import '../domain/transit_transaction_type.dart';
+import 'ica_history_parser.dart';
 
 class TransitHistoryParser {
   const TransitHistoryParser();
 
-  static const version = 'phase2-parser-v6.1';
+  static const version = 'phase2-parser-v6.2';
 
   static const _conventionalRailGateTerminals = <int>{
     0x16, // General ticket gate.
@@ -16,6 +17,9 @@ class TransitHistoryParser {
   };
 
   int? currentBalance(List<RawHistoryBlock> blocks) {
+    if (blocks.isNotEmpty && blocks.first.format == HistoryRecordFormat.ica) {
+      return const IcaHistoryParser().currentBalance(blocks);
+    }
     for (final block in blocks) {
       if (_isEmptyBlock(block)) return null;
       return block.bytes[10] | (block.bytes[11] << 8);
@@ -24,6 +28,9 @@ class TransitHistoryParser {
   }
 
   List<ParsedTransitHistory> parse(List<RawHistoryBlock> blocks) {
+    if (blocks.isNotEmpty && blocks.first.format == HistoryRecordFormat.ica) {
+      return const IcaHistoryParser().parse(blocks);
+    }
     final parsed = blocks
         .takeWhile((block) => !_isEmptyBlock(block))
         .map(_parseBlock)
@@ -38,7 +45,8 @@ class TransitHistoryParser {
   }
 
   bool _isEmptyBlock(RawHistoryBlock block) =>
-      block.bytes[0] == 0 && block.bytes[1] == 0;
+      block.format != HistoryRecordFormat.transit ||
+      (block.bytes[0] == 0 && block.bytes[1] == 0);
 
   bool _isInitializationRecord(RawHistoryBlock block) {
     final terminal = block.bytes[0];
@@ -54,7 +62,26 @@ class TransitHistoryParser {
     final current = parsed[index];
     final older = index + 1 < parsed.length ? parsed[index + 1] : null;
     final transactionType = _classifyTransaction(current);
-    final amountCalculation = older == null
+    // Physical AE/07 connecting-gate report: user confirmed no balance change.
+    // Do not generalize to all connecting gates or all same-station journeys.
+    final confirmedFreeGate =
+        current.terminalCode == 0x1D &&
+        current.processCode == 0x01 &&
+        current.regionCode == 0 &&
+        current.rawBlock.bytes[2] == 0 &&
+        current.rawBlock.bytes[3] == 0x02 &&
+        current.boardingLineCode == 0xAE &&
+        current.boardingStationCode == 0x07 &&
+        current.alightingLineCode == 0xAE &&
+        current.alightingStationCode == 0x07 &&
+        (older == null ||
+            (older.balance == current.balance &&
+                older.usageDate != null &&
+                current.usageDate != null &&
+                !older.usageDate!.isAfter(current.usageDate!)));
+    final amountCalculation = confirmedFreeGate
+        ? const AmountCalculation.calculated(0)
+        : older == null
         ? const AmountCalculation.unavailable(
             reason: AmountUnavailableReason.noOlderRecord,
           )
@@ -140,6 +167,15 @@ class TransitHistoryParser {
     required int byte6,
     required int byte7,
   }) {
+    // Physical report, corroborated by the user's other reader app (2026-12-08).
+    // This identifies the reported operator, not a route or boarding stop.
+    if (regionCode == 0 &&
+        terminal == 0x05 &&
+        process == 0x0D &&
+        byte6 == 0x0C &&
+        byte7 == 0x2D) {
+      return '船橋新京成バス';
+    }
     if (regionCode == 0x03 &&
         terminal == 0x05 &&
         process == 0x0F &&

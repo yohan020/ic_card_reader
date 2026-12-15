@@ -32,3 +32,5 @@ test/fixtures/felica/android_history_20_v1.json
 # Resumable Wikidata query cache. The reviewed generated CSV is the only
 # distributable localization asset.
 tool/.cache/
+# Local timetable protection material (never ODPT API credentials).
+android/app/src/main/kotlin/app/iccardreader/ic_card_reader/TimetableKey.kt

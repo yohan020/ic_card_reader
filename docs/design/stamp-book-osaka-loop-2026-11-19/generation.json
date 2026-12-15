@@ -1,0 +1,198 @@
+{
+  "mode": "Built-in image generation, one request per station",
+  "revision": "v2",
+  "route": "https://www.jr-odekake.net/railroad/ticket/guide/assets/pdf/stipulation/2024/covenant2-03.pdf",
+  "stations": [
+    {
+      "id": "osaka",
+      "japanese": "大阪",
+      "korean": "오사카",
+      "motif": "역의 거대한 아치 지붕",
+      "source": "https://www.westjr.co.jp/company/info/issue/bsignal/11_vol_136/area/index.html",
+      "filename": "01-osaka-loop-osaka",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 大阪 station, JR Osaka Loop Line. Subject: a giant arched railway concourse roof, viewed front-on, two piers and three broad ribs, no buildings. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-dafed79c-a2ca-430c-af07-3217cf668876.png"
+    },
+    {
+      "id": "fukushima",
+      "japanese": "福島",
+      "korean": "후쿠시마",
+      "motif": "골목의 작은 카페",
+      "source": null,
+      "filename": "02-osaka-loop-fukushima",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 福島 station, JR Osaka Loop Line. Subject: one simple tiny storefront with a striped awning and one coffee cup centered in its window, no lettering. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-029c07f4-5e38-489e-9d8a-99fdda017203.png"
+    },
+    {
+      "id": "noda",
+      "japanese": "野田",
+      "korean": "노다",
+      "motif": "도매시장의 생선 상자",
+      "source": "https://www.westjr.co.jp/company/info/issue/bsignal/11_vol_136/area/index.html",
+      "filename": "03-osaka-loop-noda",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 野田 station, JR Osaka Loop Line. Subject: one fish lying diagonally in a shallow wooden market crate, three simple slats only. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-ec0bd663-4412-4859-90d0-f16ddad9379f.png"
+    },
+    {
+      "id": "nishikujo",
+      "japanese": "西九条",
+      "korean": "니시쿠조",
+      "motif": "갈라지는 철길",
+      "source": "https://www.westjr.co.jp/company/info/issue/bsignal/11_vol_136/area/index.html",
+      "filename": "04-osaka-loop-nishikujo-v2",
+      "asset": "osaka-loop-nishikujo-v2",
+      "prompt": "Use case: stylized-concept. Draw an immediately recognizable railway turnout as a simple original travel-stamp illustration, NOT a Y icon. Composition: compact almost-square overhead pictogram. A short railway track enters from bottom center, made of TWO distinct parallel steel rails on four substantial regularly spaced crosswise wooden sleepers. At center it splits into TWO complete tracks. Main route continues straight toward the top center; branch curves diagonally toward the upper right. The two destinations are separated by a generous, clearly visible wedge of TRANSPARENT space. At the top ends, you can count exactly FOUR rails, two per exit, and each outgoing track has two or three of its own prominent short rectangular wooden sleepers spanning both rails, crosswise to that route, not tying the two routes together. The ends extend only a little past the last sleeper. No arrows, no trains, no ballast, no border, no text. Same bold clean reddish-brown terracotta monochrome #AB4E3C as a Japanese station stamp icon, simplify detail at the crossover, preserve a generous transparent margin. Genuine transparency.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-756a1fec-cd04-490d-b5a2-0c485095afca.png"
+    },
+    {
+      "id": "bentencho",
+      "japanese": "弁天町",
+      "korean": "벤텐초",
+      "motif": "오사카항을 연상시키는 닻",
+      "source": "https://osaka-info.jp/experience/ja/osaka/spot/282",
+      "filename": "05-osaka-loop-bentencho",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 弁天町 station, JR Osaka Loop Line. Subject: one nautical anchor, simple and solid outlines, with one short broad wave underneath, distinct sturdy silhouette. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-415addf3-ffed-417a-b8e1-906829462953.png"
+    },
+    {
+      "id": "taisho",
+      "japanese": "大正",
+      "korean": "다이쇼",
+      "motif": "강을 오가는 작은 예인선",
+      "source": "https://osaka-info.jp/spot/rakugo-naniwa-cruise/",
+      "filename": "06-osaka-loop-taisho",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 大正 station, JR Osaka Loop Line. Subject: one compact harbor tugboat in side profile, a low cabin, broad stout hull, two minimal ripples, no smoke or lettering. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-c0ff344e-4073-43c9-9f16-9fd44b0ff5ff.png"
+    },
+    {
+      "id": "ashiharabashi",
+      "japanese": "芦原橋",
+      "korean": "아시하라바시",
+      "motif": "동네의 북 제작 문화",
+      "source": "https://www.jinken-osaka.jp/pdf/souzou/09/all.pdf",
+      "filename": "07-osaka-loop-ashiharabashi",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 芦原橋 station, JR Osaka Loop Line. Subject: one Japanese barrel taiko drum tilted slightly in three-quarter view, with two short drumsticks crossed above, broad simple arcs. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-6cecb99b-073e-48e3-ac8e-84277720f1f0.png"
+    },
+    {
+      "id": "imamiya",
+      "japanese": "今宮",
+      "korean": "이마미야",
+      "motif": "에비스 축제 복조리",
+      "source": "https://osaka-info.jp/event/imamiyaebisu-tokaebisu/",
+      "filename": "08-osaka-loop-imamiya",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 今宮 station, JR Osaka Loop Line. Subject: one broad bamboo good-luck branch with a few long leaves and two tiny blank ornaments, distinct sparse silhouette, no text. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-3b87e942-b562-494c-be8a-53ae40014faf.png"
+    },
+    {
+      "id": "shin-imamiya",
+      "japanese": "新今宮",
+      "korean": "신이마미야",
+      "motif": "신세카이의 쿠시카쓰",
+      "source": "https://www.westjr.co.jp/company/info/issue/bsignal/11_vol_136/area/index.html",
+      "filename": "09-osaka-loop-shin-imamiya",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 新今宮 station, JR Osaka Loop Line. Subject: two upright chunky skewers of battered food placed diagonally on one small shallow serving tray, no bowls or writing. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-821312fe-f92f-4615-87cc-32a6e206d59f.png"
+    },
+    {
+      "id": "tennoji",
+      "japanese": "天王寺",
+      "korean": "덴노지",
+      "motif": "시텐노지 오층탑",
+      "source": "https://www.westjr.co.jp/company/info/issue/bsignal/11_vol_136/area/index.html",
+      "filename": "10-osaka-loop-tennoji",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 天王寺 station, JR Osaka Loop Line. Subject: one traditional Japanese five-tier pagoda with exactly five clearly spaced roofs and a little finial, thin architecture details omitted. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-57ee7a73-1958-445d-9bfe-246b3eaf12cf.png"
+    },
+    {
+      "id": "teradacho",
+      "japanese": "寺田町",
+      "korean": "데라다초",
+      "motif": "이름에서 착안한 논과 새싹",
+      "source": null,
+      "filename": "11-osaka-loop-teradacho",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 寺田町 station, JR Osaka Loop Line. Subject: one wide low rice paddy terrace viewed obliquely with three simple curved furrows and a single big sprout, symbolic, no scenery. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-7831007b-69c7-45c3-a80d-98cdf23cd321.png"
+    },
+    {
+      "id": "momodani",
+      "japanese": "桃谷",
+      "korean": "모모다니",
+      "motif": "이름에서 착안한 복숭아",
+      "source": null,
+      "filename": "12-osaka-loop-momodani",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 桃谷 station, JR Osaka Loop Line. Subject: one large peach fruit and two leaves, just the round cleft silhouette and one gently curved segment line. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-647c8746-b0a5-45e8-9240-a42a6ee918cc.png"
+    },
+    {
+      "id": "tsuruhashi",
+      "japanese": "鶴橋",
+      "korean": "쓰루하시",
+      "motif": "골목의 야키니쿠 석쇠",
+      "source": "https://www.westjr.co.jp/company/info/issue/bsignal/11_vol_136/area/index.html",
+      "filename": "13-osaka-loop-tsuruhashi",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 鶴橋 station, JR Osaka Loop Line. Subject: one low square tabletop barbecue grate in three-quarter view with exactly two chunky cuts of meat on top, three grate stripes, no flames. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-1af21fb4-e3fa-416f-bc90-ac246e796517.png"
+    },
+    {
+      "id": "tamatsukuri",
+      "japanese": "玉造",
+      "korean": "다마쓰쿠리",
+      "motif": "구슬 장인에서 착안한 곡옥",
+      "source": "https://www.city.osaka.lg.jp/kensetsu/page/0000009691.html",
+      "filename": "14-osaka-loop-tamatsukuri",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 玉造 station, JR Osaka Loop Line. Subject: one broad comma-shaped magatama bead with a round hole and a short pair of cord ends, no other objects. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-a0d19cac-3833-44a7-a1b5-a4abe93c0168.png"
+    },
+    {
+      "id": "morinomiya",
+      "japanese": "森ノ宮",
+      "korean": "모리노미야",
+      "motif": "철도 차량 정비 풍경",
+      "source": "https://www.westjr.co.jp/west_moves/move_05/",
+      "filename": "15-osaka-loop-morinomiya",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 森ノ宮 station, JR Osaka Loop Line. Subject: one unbranded commuter railway car seen from front, framed by a simple rectangular maintenance shed doorway, one broad windshield and two lights. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-7048b451-ae7f-416a-8e47-bc181dc06b67.png"
+    },
+    {
+      "id": "osakajokoen",
+      "japanese": "大阪城公園",
+      "korean": "오사카조코엔",
+      "motif": "오사카성 천수각",
+      "source": "https://osaka-info.jp/special/dc/event/?theme%5B%5D=water",
+      "filename": "16-osaka-loop-osakajokoen",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 大阪城公園 station, JR Osaka Loop Line. Subject: one low broad Japanese castle keep in the recognizable Osaka Castle silhouette, symmetrical gable roofs and trapezoidal stone base, simplified unlike a tall pagoda. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-1134cf5a-efef-4499-aee6-a7d0272dc7e4.png"
+    },
+    {
+      "id": "kyobashi",
+      "japanese": "京橋",
+      "korean": "교바시",
+      "motif": "지명에서 착안한 다리",
+      "source": "https://www.westjr.co.jp/company/info/issue/bsignal/11_vol_136/area/index.html",
+      "filename": "17-osaka-loop-kyobashi",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 京橋 station, JR Osaka Loop Line. Subject: one low straight bridge deck on three piers passing over two wavy water strokes, seen in a clean side profile, no arch. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-d5f69555-383a-43e4-ba28-2f4af655c045.png"
+    },
+    {
+      "id": "sakuranomiya",
+      "japanese": "桜ノ宮",
+      "korean": "사쿠라노미야",
+      "motif": "강변의 벚꽃",
+      "source": "https://osaka-info.jp/experience/ja/osaka/spot/458",
+      "filename": "18-osaka-loop-sakuranomiya",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 桜ノ宮 station, JR Osaka Loop Line. Subject: one simple cherry blossom twig held diagonally with two large five-petaled blossom outlines and one tiny bud, minimal detail. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-deb038a7-2c4c-475e-96e9-4b708117c99c.png"
+    },
+    {
+      "id": "temma",
+      "japanese": "天満",
+      "korean": "덴마",
+      "motif": "덴마 기리코 유리",
+      "source": "https://www.westjr.co.jp/company/info/issue/bsignal/11_vol_136/area/index.html",
+      "filename": "19-osaka-loop-temma",
+      "prompt": "Use case: stylized-concept. Asset type: single center motif for a circular Japanese railway travel stamp for 天満 station, JR Osaka Loop Line. Subject: one traditional faceted Japanese cut-glass tumbler in a simple upright silhouette with a few large angular facets, clean wide ink outlines. Simple cohesive pictogram, clean bold uniform rounded contour strokes in one solid muted terracotta ink color #AB4E3C, legible at 30 dp. Just one centered composition with 15% transparent safety space, roughly 3:2 landscape framing, genuinely transparent background, negative spaces transparent. No enclosing ring, seal border, tray except where specified, labels, letters, numbers, logos, mascots, stamp texture, shading, gradients, backdrop or shadows.",
+      "original": "C:\\Users\\yohan\\.codex\\generated_images\\019fda0a-d263-7ac3-b887-2e6891ec8670\\exec-ca7c8606-d252-45d5-a7e6-cf9bed07bc3c.png"
+    }
+  ]
+}

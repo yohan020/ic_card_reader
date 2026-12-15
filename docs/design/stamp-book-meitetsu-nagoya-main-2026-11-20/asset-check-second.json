@@ -1,0 +1,125 @@
+{
+  "count": 10,
+  "assets": [
+    {
+      "id": "ko",
+      "number": "NH04",
+      "source": "png/nh04-ko.png",
+      "asset": "webp/meitetsu-nagoya-main-ko.webp",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 62628,
+      "sha256": "c24a21ce82b8f4a8ced8cbc1165f3773a9404038390c7d2c98e9b043c6988552",
+      "sourceSha256": "5484197e026961c715ebca1ed9bf74ddbe20ad26a3bacad074843e31ab34dcec"
+    },
+    {
+      "id": "goyu",
+      "number": "NH05",
+      "source": "png/nh05-goyu.png",
+      "asset": "webp/meitetsu-nagoya-main-goyu.webp",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 80308,
+      "sha256": "54843f3109ffe47cdeae4cdbddc1accccc99337982a6f13442b3d2cf9da4ceb0",
+      "sourceSha256": "50f8b3cb1128c14ee0e4de38ccd304ef824c276da87fb8bec1eae56e0fbbb3b2"
+    },
+    {
+      "id": "meiden-akasaka",
+      "number": "NH06",
+      "source": "png/nh06-meiden-akasaka.png",
+      "asset": "webp/meitetsu-nagoya-main-meiden-akasaka.webp",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 66826,
+      "sha256": "ac2112a2964d745a182793e9be898dccaaf98386e4433ce4b255e07635668933",
+      "sourceSha256": "01ed2ea5de28d2fc168988c24aa4980e3e1150f5bd4605182d72361f115ce52d"
+    },
+    {
+      "id": "fujikawa",
+      "number": "NH10",
+      "source": "png/nh10-fujikawa.png",
+      "asset": "webp/meitetsu-nagoya-main-fujikawa.webp",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 57886,
+      "sha256": "9f33dd6147e1194589a709e63df919cd544214f5ba97c9e46120fb9b39a83ef7",
+      "sourceSha256": "33341c8a72ad60a5a7c85e959c016cbd67762528c12f53d58df7f06156d16974"
+    },
+    {
+      "id": "chukyo-keibajo-mae",
+      "number": "NH24",
+      "source": "png/nh24-chukyo-keibajo-mae.png",
+      "asset": "webp/meitetsu-nagoya-main-chukyo-keibajo-mae.webp",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 63258,
+      "sha256": "57d7b32925f67a7323297f66975ac306fd51d07fa09180eb34fa5ee5b7543df4",
+      "sourceSha256": "ed8c3c94cfb6dd5600a56b1a2f5609b637b779a4cb2c644086460397fc4797cc"
+    },
+    {
+      "id": "sako",
+      "number": "NH37",
+      "source": "png/nh37-sako.png",
+      "asset": "webp/meitetsu-nagoya-main-sako.webp",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 66792,
+      "sha256": "d337b1524743072cc1fa93819a51af9d558c94b9124b6ea5953fcf457e566dad",
+      "sourceSha256": "85d69912d62b333807219727a1b89c841c13afe15838ba26776d8410dad11443"
+    },
+    {
+      "id": "nishibiwajima",
+      "number": "NH39",
+      "source": "png/nh39-nishibiwajima.png",
+      "asset": "webp/meitetsu-nagoya-main-nishibiwajima.webp",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 103940,
+      "sha256": "c060b868520bc8d42bae5250357fc4b61e4a40ec9889b8ac5514ee98fbbbe7b8",
+      "sourceSha256": "74bb9988a3c69879be46ca4c6f1b80dad547a8e00ae400af730f2d6ea40ad7ef"
+    },
+    {
+      "id": "shin-kiyosu",
+      "number": "NH44",
+      "source": "png/nh44-shin-kiyosu.png",
+      "asset": "webp/meitetsu-nagoya-main-shin-kiyosu.webp",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 68896,
+      "sha256": "3dd7be71434a63dc250d23e4bf4ae63c2b54d473989114fddef16b4ab51abda3",
+      "sourceSha256": "79aa74f5eb1aff790d3fe4fd50fd7448cb47bb5a77b9b3dafbaa7d48277f588d"
+    },
+    {
+      "id": "konomiya",
+      "number": "NH47",
+      "source": "png/nh47-konomiya.png",
+      "asset": "webp/meitetsu-nagoya-main-konomiya.webp",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 44386,
+      "sha256": "b8540449737f5c297424d48ba770aa07e720d89125f4eedc5c73100061e89571",
+      "sourceSha256": "3cfd0950f1839e548e0032ca335445bc1f8a381d61c2c8859533124260de60de"
+    },
+    {
+      "id": "meitetsu-ichinomiya",
+      "number": "NH50",
+      "source": "png/nh50-meitetsu-ichinomiya.png",
+      "asset": "webp/meitetsu-nagoya-main-meitetsu-ichinomiya.webp",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 60930,
+      "sha256": "ac5ebcd077ccf44e7e4958ab2f94c5791e2199b86b846d3b3891035e8376aba2",
+      "sourceSha256": "f8e0f37e4381f760890ebbf4d4c4a0d3eabb1223cf36a5fafddf02a36bbd36fa"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "assets": [
+    {
+      "id": "esaka-terrace",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 33242,
+      "sha256": "42561e2d014af3825260ac0af7506a129bfa4f139ec1ef2ac1ee466c0280e296"
+    },
+    {
+      "id": "higashimikuni-bicycle",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 53832,
+      "sha256": "380c2e35ebe25da900fb6b55bdec03ced8aa586c9e906bfe566d5aef4d1c36be"
+    },
+    {
+      "id": "shin-osaka-express",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 35046,
+      "sha256": "1c7659634d510bf3294e798fc79600504ec5c5f498899273903c0b39e7745506"
+    },
+    {
+      "id": "nishinakajima-river",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 30328,
+      "sha256": "e5ec96bf646867291d5c7a7b3b5b3f17b90273aeff30a1a31e4ef49a4cd0cc44"
+    },
+    {
+      "id": "metro-nakatsu-alley",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 35528,
+      "sha256": "d8c1d682449132a24bfc857f8f35eef7fc8b614d67e34a231dcca50cfed5e40b"
+    },
+    {
+      "id": "umeda-towers",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 48340,
+      "sha256": "56661ccba7d050eaf5cc4aeef7778514b954eb9f9873ef0c60f5d4e97f223e30"
+    },
+    {
+      "id": "yodoyabashi-bridge",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 43202,
+      "sha256": "7a4c556a2ae80b6fed287bc16af1368d8182effdf111f4e129762da6364b6acd"
+    },
+    {
+      "id": "hommachi-textile",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 41624,
+      "sha256": "27bb3bb5bbe06d40991f07e4553abb2d1565c419904d755502efdfa84d7f78df"
+    },
+    {
+      "id": "shinsaibashi-arcade",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 51360,
+      "sha256": "ecfd8c75d15ba03ff39d8e245b3771727ae347ccd51aaa721651d3c9aec3ce83"
+    },
+    {
+      "id": "metro-namba-boat",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 36500,
+      "sha256": "e59e655c0447795d802a248a5bb268d7b4fd315afccef4207cfd3d11ad7c43cd"
+    },
+    {
+      "id": "daikokucho-rice",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 42368,
+      "sha256": "0105959c87d21b1195b8c49694c3144e9a307ade6a8072e7165e014f5791f93b"
+    },
+    {
+      "id": "dobutsuen-giraffe",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 28746,
+      "sha256": "1e5b60f0cbdb620460ce44f5a2623939a404ab67989f87f6ed6f9689af990b3c"
+    },
+    {
+      "id": "osaka-loop-tennoji",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 23732,
+      "sha256": "9c7220ab80d524226a5eaaab5d7719d1b89371c7a88842fea7923d21de12a618"
+    },
+    {
+      "id": "showacho-retro-shop",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 28214,
+      "sha256": "5788cfaf15dc6f56493e71ecb9218a2b362322b3801d3ac0702d77eaf91079fd"
+    },
+    {
+      "id": "nishitanabe-kettle",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 27778,
+      "sha256": "4abef18796943312ebba25179fb0e3ee5f911b61a0b23690df8269bb4c5e7285"
+    },
+    {
+      "id": "nagai-track",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 42220,
+      "sha256": "5f9b239cf8d46103bf71159407af33642adb52dd3ec941571a0921b4ae37853a"
+    },
+    {
+      "id": "abiko-temple-bell",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 31460,
+      "sha256": "82163977d05ff355b3cbced4e0be37ee0a90c42bdc35f7856d08415379d5a0a1"
+    },
+    {
+      "id": "kitahanada-flower",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 32208,
+      "sha256": "341f3c0499f142569f57d45aabe0bd4daf334f19393cee0cac3c3cc8e1f65f3b"
+    },
+    {
+      "id": "shinkanaoka-park",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 25434,
+      "sha256": "0d9e308369298411c63112718aee752cc0f051a79fa4a282ed3a8ce81ccd0eb1"
+    },
+    {
+      "id": "metro-nakamozu-shrike",
+      "width": 512,
+      "height": 344,
+      "hasAlpha": true,
+      "bytes": 31502,
+      "sha256": "71a02a848a30c8d11423afe2906137010b2ec30e8d38c269a1a9261f8d878df8"
+    }
+  ]
+}

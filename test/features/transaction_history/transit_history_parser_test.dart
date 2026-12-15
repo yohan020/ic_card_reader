@@ -11,6 +11,61 @@ import 'package:ic_card_reader/src/features/transaction_history/domain/transit_t
 void main() {
   const parser = TransitHistoryParser();
 
+  test(
+    'confirmed airport connecting gate is free, even without older entry',
+    () {
+      const raw = '1D0100023581AE07AE07570C00008200';
+      for (final entries in [
+        [_block(0, raw)],
+        [_block(0, raw), _block(1, '160100023581AE07AE07570C00008100')],
+      ]) {
+        final entry = parser.parse(entries).first;
+        expect(
+          entry.amountCalculation.status,
+          AmountCalculationStatus.calculated,
+        );
+        expect(entry.amountCalculation.amount, 0);
+      }
+    },
+  );
+
+  test(
+    'airport free gate rule respects conflicting balances and nearby codes',
+    () {
+      final paid = parser.parse([
+        _block(0, '1D0100023581AE07AE07570C00008200'),
+        _block(1, '160100023581AE07AE07BB0C00008100'),
+      ]).first;
+      expect(paid.amountCalculation.amount, 100);
+      for (final raw in [
+        '160100023581AE07AE07570C00008200',
+        '1D0100023581AE08AE08570C00008200',
+        '1D0100033581AE07AE07570C00008200',
+        '1D0100023581AE07AE07570C00008240',
+      ]) {
+        expect(
+          parser.parse([_block(0, raw)]).single.amountCalculation.status,
+          AmountCalculationStatus.unavailable,
+        );
+      }
+    },
+  );
+
+  test('reported Narita bus operator is scoped to region and bus process', () {
+    final bus = parser.parse([
+      _block(0, '050D000F34210C2D0000E80300000100'),
+    ]).single;
+    expect(bus.transactionType, TransitTransactionType.bus);
+    expect(bus.busOperatorName, '船橋新京成バス');
+    for (final raw in [
+      '050D000F34210C2D0000E80300000140',
+      '050D000F34210C2E0000E80300000100',
+      '050F000F34210C2D0000E80300000100',
+    ]) {
+      expect(parser.parse([_block(0, raw)]).single.busOperatorName, isNull);
+    }
+  });
+
   test('extracts confirmed fields and classifies verified rail codes', () {
     final records = parser.parse([
       _block(0, '1601000234E4A578AC38E20300012950'),
@@ -382,7 +437,7 @@ void main() {
         _block(0, '21020000350DAC3800007B1700005E40'),
       ]).single;
 
-      expect(TransitHistoryParser.version, 'phase2-parser-v6.1');
+      expect(TransitHistoryParser.version, 'phase2-parser-v6.2');
       expect(record.transactionType, TransitTransactionType.charge);
       expect(record.usageDate, DateTime(2026, 8, 13));
       expect(record.regionCode, 1);
@@ -468,7 +523,7 @@ void main() {
         _block(0, '1601000234FCC501C517FF04000051F0'),
       ]).single;
 
-      expect(TransitHistoryParser.version, 'phase2-parser-v6.1');
+      expect(TransitHistoryParser.version, 'phase2-parser-v6.2');
       expect(record.transactionType, TransitTransactionType.rail);
       expect(record.usageDate, DateTime(2026, 7, 28));
       expect(record.regionCode, 3);

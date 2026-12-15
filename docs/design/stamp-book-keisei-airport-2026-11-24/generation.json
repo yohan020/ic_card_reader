@@ -1,0 +1,100 @@
+{
+  "stations": [
+    {
+      "number": "KS01",
+      "id": "keisei-airport-keisei-ueno",
+      "japanese": "京成上野",
+      "english": "Keisei-Ueno",
+      "prompt": "Use case: illustration-story. Central artwork for one tiny collectible Japanese railway travel rubber stamp. One open lotus flower and two flat lily pads above two short pond ripples, inspired by the real Shinobazu Pond in adjacent Ueno Park. Flat pure brick red #AB4E3C line art only. Strong smooth equally weighted contours, very few marks, simple silhouette readable at 45px, wide centered composition with 15% clean margins. Actual transparent alpha inside and outside lines. No fills, glow, text, lettering, circular frame, exterior badge border, logos, shadows, textures, gradients, or white backing. One motif only.",
+      "original": "exec-4edf2f86-2eb4-4a02-a61f-61ab04a08637.png"
+    },
+    {
+      "number": "KS02",
+      "id": "keisei-airport-nippori",
+      "japanese": "日暮里",
+      "english": "Nippori",
+      "prompt": "Use case: illustration-story. Central artwork for one tiny collectible Japanese railway travel rubber stamp. The real Yuyake Dandan steps from Nippori to Yanaka Ginza: front view of a short broad descending stair with five treads and flanking railings, one small half-sun behind the stair landing; no shops needed. Flat pure brick red #AB4E3C line art only. Strong smooth equally weighted contours, very few marks, simple silhouette readable at 45px, wide centered composition with 15% clean margins. Actual transparent alpha inside and outside lines. No fills, glow, text, lettering, circular frame, exterior badge border, logos, shadows, textures, gradients, or white backing. One motif only.",
+      "original": "exec-ee9c7148-c555-4d1c-80f4-c602d870e8a3.png"
+    },
+    {
+      "number": "KS45",
+      "id": "keisei-airport-oshiage",
+      "japanese": "押上",
+      "english": "Oshiage",
+      "prompt": "Use case: illustration-story. Central artwork for one tiny collectible Japanese railway travel rubber stamp. Recognizable tapered Tokyo Skytree silhouette, cylindrical observation pod and antenna, rising above a small straight Keisei Bridge railing, as the actual view near Oshiage Station; no logo. Flat pure brick red #AB4E3C line art only. Strong smooth equally weighted contours, very few marks, simple silhouette readable at 45px, wide centered composition with 15% clean margins. Actual transparent alpha inside and outside lines. No fills, glow, text, lettering, circular frame, exterior badge border, logos, shadows, textures, gradients, or white backing. One motif only.",
+      "original": "exec-a3d17a63-2e64-4c44-b309-11dc4b278d51.png"
+    },
+    {
+      "number": "KS09",
+      "id": "keisei-airport-aoto",
+      "japanese": "青砥",
+      "english": "Aoto",
+      "prompt": "Use case: illustration-story. Central artwork for one tiny collectible Japanese railway travel rubber stamp. Single Shinto torii: two stone posts and two horizontal crossbars, with one small cloth-free emblem-like cluster of five simple leaves low beside one post, evoking the entrance to local Gohōzan Kumano Shrine. Do not render a roofed temple gate or ornament. Flat pure brick red #AB4E3C line art only. Strong smooth equally weighted contours, very few marks, simple silhouette readable at 45px, wide centered composition with 15% clean margins. Actual transparent alpha inside and outside lines. No fills, glow, text, lettering, circular frame, exterior badge border, logos, shadows, textures, gradients, or white backing. One motif only.",
+      "original": "exec-845ba8b6-9559-4270-b38e-be0e684a8a6c.png"
+    },
+    {
+      "number": "KS10",
+      "id": "keisei-airport-takasago",
+      "japanese": "京成高砂",
+      "english": "Keisei-Takasago",
+      "prompt": "Use case: illustration-story. Central artwork for one tiny collectible Japanese railway travel rubber stamp. A railroad turnout seen from directly overhead: one clearly drawn pair of parallel rails entering from the bottom and physically splitting into two separate two-rail tracks (one continues straight upward, the other bends smoothly right). Short horizontal sleepers beneath each track, no train, no arrows. This motif represents the actual Keisei-Takasago railway junction. Flat pure brick red #AB4E3C line art only. Strong smooth equally weighted contours, very few marks, simple silhouette readable at 45px, wide centered composition with 15% clean margins. Actual transparent alpha inside and outside lines. No fills, glow, text, lettering, circular frame, exterior badge border, logos, shadows, textures, gradients, or white backing. One motif only.",
+      "original": "exec-460bb38b-c8a4-4f46-90c1-b6cf59dbc012.png"
+    },
+    {
+      "number": "HS05",
+      "id": "keisei-airport-higashi-matsudo",
+      "japanese": "東松戸",
+      "english": "Higashi-Matsudo",
+      "prompt": "Use case: illustration-story. Central artwork for one tiny collectible Japanese railway travel rubber stamp. A low oval garden flower bed with three upright spring blossoms of different heights (a tulip, a daisy, and leaf buds) rising from it. Based on the cultivated flower gardens of Higashi-Matsudo Yuinohana Park. No waves or pond. Flat pure brick red #AB4E3C line art only. Strong smooth equally weighted contours, very few marks, simple silhouette readable at 45px, wide centered composition with 15% clean margins. Actual transparent alpha inside and outside lines. No fills, glow, text, lettering, circular frame, exterior badge border, logos, shadows, textures, gradients, or white backing. One motif only.",
+      "original": "exec-1e8d09f6-9453-439b-84f3-963d6e7aba48.png"
+    },
+    {
+      "number": "HS08",
+      "id": "keisei-airport-shin-kamagaya",
+      "japanese": "新鎌ヶ谷",
+      "english": "Shin-Kamagaya",
+      "prompt": "Use case: illustration-story. Central artwork for one tiny collectible Japanese railway travel rubber stamp. Side view of a historic static Japanese steam locomotive in Kamagaya City Commemorative Park: chimney, round boiler over three visible wheels and short cab, one low plinth stroke, no smoke, no plane, no plaque. Flat pure brick red #AB4E3C line art only. Strong smooth equally weighted contours, very few marks, simple silhouette readable at 45px, wide centered composition with 15% clean margins. Actual transparent alpha inside and outside lines. No fills, glow, text, lettering, circular frame, exterior badge border, logos, shadows, textures, gradients, or white backing. One motif only.",
+      "original": "exec-a335ef02-34c9-4a2d-9d47-673d93a2c085.png"
+    },
+    {
+      "number": "HS12",
+      "id": "keisei-airport-chiba-newtown-chuo",
+      "japanese": "千葉ニュータウン中央",
+      "english": "Chiba Newtown Chuo",
+      "prompt": "Use case: illustration-story. Central artwork for one tiny collectible Japanese railway travel rubber stamp. Wide low greenhouse-like glass culture center of Hokuso Hananooka Park: broad faceted glass roof, simple window grid with four bays, and one low sweeping grass line. No garden flowers, no trees. Flat pure brick red #AB4E3C line art only. Strong smooth equally weighted contours, very few marks, simple silhouette readable at 45px, wide centered composition with 15% clean margins. Actual transparent alpha inside and outside lines. No fills, glow, text, lettering, circular frame, exterior badge border, logos, shadows, textures, gradients, or white backing. One motif only.",
+      "original": "exec-e1968cdb-c6bf-4aec-8c7e-b1418b2390ce.png"
+    },
+    {
+      "number": "HS14",
+      "id": "keisei-airport-imba-nihon-idai",
+      "japanese": "印旛日本医大",
+      "english": "Imba-Nihon-idai",
+      "prompt": "Use case: illustration-story. Central artwork for one tiny collectible Japanese railway travel rubber stamp. A small low forest-themed railway station lodge, with one prominent tall peaked roof and a short side wing, flanked by two simple evergreen tree outlines. Inspired by the real Imba-Nihon-idai station's forest-station design, not an exact floor plan. No letters. Flat pure brick red #AB4E3C line art only. Strong smooth equally weighted contours, very few marks, simple silhouette readable at 45px, wide centered composition with 15% clean margins. Actual transparent alpha inside and outside lines. No fills, glow, text, lettering, circular frame, exterior badge border, logos, shadows, textures, gradients, or white backing. One motif only.",
+      "original": "exec-a1913dff-0e53-4e92-a4f0-815843b0f5d4.png"
+    },
+    {
+      "number": "KS43",
+      "id": "keisei-airport-narita-yukawa",
+      "japanese": "成田湯川",
+      "english": "Narita Yukawa",
+      "prompt": "Use case: illustration-story. Central artwork for one tiny collectible Japanese railway travel rubber stamp. A landscape stained-glass composition with three clean geometric cloud shapes broken into a few offset mosaic polygons and a short flat sill. Inspired by the real concourse artwork’s cloud-and-sky subject, not a reproduction or its exact patterns. Flat pure brick red #AB4E3C line art only. Strong smooth equally weighted contours, very few marks, simple silhouette readable at 45px, wide centered composition with 15% clean margins. Actual transparent alpha inside and outside lines. No fills, glow, text, lettering, circular frame, exterior badge border, logos, shadows, textures, gradients, or white backing. One motif only.",
+      "original": "exec-eaac6496-e27e-4601-b16e-7587cefbd1d0.png"
+    },
+    {
+      "number": "KS41",
+      "id": "keisei-airport-airport-terminal-2-3",
+      "japanese": "空港第2ビル",
+      "english": "Airport Terminal 2·3",
+      "prompt": "Use case: illustration-story. Central artwork for one tiny collectible Japanese railway travel rubber stamp. A parked airliner nose viewed from the side with landing wheels on a short apron line, with one articulated passenger jet bridge clearly connecting the aircraft forward door, based on the Terminal 2 observation deck view. Airplane level, not taking off. Jet bridge should be the dominant visual. Flat pure brick red #AB4E3C line art only. Strong smooth equally weighted contours, very few marks, simple silhouette readable at 45px, wide centered composition with 15% clean margins. Actual transparent alpha inside and outside lines. No fills, glow, text, lettering, circular frame, exterior badge border, logos, shadows, textures, gradients, or white backing. One motif only.",
+      "original": "exec-ace58c8f-a243-4c25-802e-00954097e070.png"
+    },
+    {
+      "number": "KS42",
+      "id": "keisei-airport-narita-airport",
+      "japanese": "成田空港",
+      "english": "Narita Airport Terminal 1",
+      "prompt": "Use case: illustration-story. Central artwork for one tiny collectible Japanese railway travel rubber stamp. An abstract architectural emblem of Narita Airport Terminal 1's center building and its two North/South wings: a front-on central modern glass hall with two long low symmetric terminal wings stepped outward, unmistakably airport terminal architecture. No aircraft, no runway, no official labels. Flat pure brick red #AB4E3C line art only. Strong smooth equally weighted contours, very few marks, simple silhouette readable at 45px, wide centered composition with 15% clean margins. Actual transparent alpha inside and outside lines. No fills, glow, text, lettering, circular frame, exterior badge border, logos, shadows, textures, gradients, or white backing. One motif only.",
+      "original": "exec-646ff459-042f-4a66-a57d-81c42c6833b7.png"
+    }
+  ]
+}

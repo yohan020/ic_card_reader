@@ -1,0 +1,253 @@
+{
+  "reviewedAt": "2026-11-24",
+  "lines": {
+    "skyliner": [
+      "KS01",
+      "KS02",
+      "KS09",
+      "HS08",
+      "KS41",
+      "KS42"
+    ],
+    "skylinerSelectedTrains": [
+      "KS09",
+      "HS08"
+    ],
+    "accessExpress": [
+      "KS45",
+      "KS09",
+      "KS10",
+      "HS05",
+      "HS08",
+      "HS12",
+      "HS14",
+      "KS43",
+      "KS41",
+      "KS42"
+    ],
+    "accessExpressUenoBranch": [
+      "KS01",
+      "KS02",
+      "KS09"
+    ]
+  },
+  "stations": [
+    {
+      "number": "KS01",
+      "japanese": "京成上野",
+      "korean": "게이세이우에노",
+      "english": "Keisei-Ueno",
+      "archiveId": "stamp:9df8e4d3178dee8e",
+      "candidateCardCodes": [
+        "0/175/1"
+      ],
+      "coordinate": [
+        35.711222222,
+        139.773555555
+      ],
+      "asset": "keisei-airport-keisei-ueno",
+      "motifKorean": "시노바즈 연못의 연꽃",
+      "motifEnglish": "Shinobazu Pond lotus",
+      "motifSource": "https://www.keisei.co.jp/keisei/tetudou/ticket/shitamachi/course/family.html"
+    },
+    {
+      "number": "KS02",
+      "japanese": "日暮里",
+      "korean": "닛포리",
+      "english": "Nippori",
+      "archiveId": "stamp:838208005bdc908b",
+      "candidateCardCodes": [
+        "0/175/3"
+      ],
+      "coordinate": [
+        35.727588888,
+        139.770780555
+      ],
+      "asset": "keisei-airport-nippori",
+      "motifKorean": "야나카긴자 석양 계단",
+      "motifEnglish": "Yuyake Dandan steps",
+      "motifSource": "https://www.keisei.co.jp/keisei/tetudou/ticket/shitamachi/course/imatomukashi.html"
+    },
+    {
+      "number": "KS45",
+      "japanese": "押上",
+      "korean": "오시아게",
+      "english": "Oshiage",
+      "archiveId": "stamp:1628fabdea7aa586",
+      "candidateCardCodes": [
+        "0/176/6"
+      ],
+      "coordinate": [
+        35.71075,
+        139.812888888
+      ],
+      "asset": "keisei-airport-oshiage",
+      "motifKorean": "게이세이바시와 스카이트리",
+      "motifEnglish": "Keisei Bridge and Tokyo Skytree",
+      "motifSource": "https://www.keisei.co.jp/keisei/tetudou/accessj/oshiage.php"
+    },
+    {
+      "number": "KS09",
+      "japanese": "青砥",
+      "korean": "아오토",
+      "english": "Aoto",
+      "archiveId": "stamp:e3dc4b5e66a122fe",
+      "candidateCardCodes": [
+        "0/175/10",
+        "0/176/1"
+      ],
+      "coordinate": [
+        35.7457,
+        139.8561
+      ],
+      "asset": "keisei-airport-aoto",
+      "motifKorean": "고호잔 구마노 신사의 도리이",
+      "motifEnglish": "Gohōzan Kumano Shrine torii",
+      "motifSource": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/aoto.php"
+    },
+    {
+      "number": "KS10",
+      "japanese": "京成高砂",
+      "korean": "게이세이타카사고",
+      "english": "Keisei-Takasago",
+      "archiveId": "stamp:ce0edb25ad5112bf",
+      "candidateCardCodes": [
+        "0/175/11"
+      ],
+      "coordinate": [
+        35.750972222,
+        139.867583333
+      ],
+      "asset": "keisei-airport-takasago",
+      "motifKorean": "공항 방면과 본선의 분기",
+      "motifEnglish": "Takasago rail junction",
+      "motifSource": "https://new-www.keisei.co.jp/keisei/tetudou/accessj/keisei-takasago.php"
+    },
+    {
+      "number": "HS05",
+      "japanese": "東松戸",
+      "korean": "히가시마쓰도",
+      "english": "Higashi-Matsudo",
+      "archiveId": "stamp:63162cd07c679644",
+      "candidateCardCodes": [
+        "0/185/7"
+      ],
+      "coordinate": [
+        35.770616,
+        139.94381111
+      ],
+      "asset": "keisei-airport-higashi-matsudo",
+      "motifKorean": "유이노하나 공원의 꽃 화단",
+      "motifEnglish": "Yuinohana Park flower bed",
+      "motifSource": "https://www.city.matsudo.chiba.jp/miryoku/kankoumiryokubunka/rekisi-bunka/kankou/matsudo_pamphlet.files/R7_map_e1.pdf"
+    },
+    {
+      "number": "HS08",
+      "japanese": "新鎌ヶ谷",
+      "korean": "신카마가야",
+      "english": "Shin-Kamagaya",
+      "archiveId": "stamp:d7549087d1d15628",
+      "candidateCardCodes": [
+        "0/185/16"
+      ],
+      "coordinate": [
+        35.77944444,
+        139.99833333
+      ],
+      "asset": "keisei-airport-shin-kamagaya",
+      "motifKorean": "시제기념공원의 증기기관차",
+      "motifEnglish": "City Commemorative Park steam locomotive",
+      "motifSource": "https://www.city.kamagaya.chiba.jp/sisetsu/park/shiseikinen.html"
+    },
+    {
+      "number": "HS12",
+      "japanese": "千葉ニュータウン中央",
+      "korean": "지바뉴타운추오",
+      "english": "Chiba Newtown Chuo",
+      "archiveId": "stamp:43a21e953eab509a",
+      "candidateCardCodes": [
+        "0/185/25"
+      ],
+      "coordinate": [
+        35.8003,
+        140.1163
+      ],
+      "asset": "keisei-airport-chiba-newtown-chuo",
+      "motifKorean": "호쿠소 하나노오카 공원의 유리 문화관",
+      "motifEnglish": "Hokuso Hananooka Park glass center",
+      "motifSource": "https://www.pref.chiba.lg.jp/kouen/toshikouen/guidemap/hokusou/index.html"
+    },
+    {
+      "number": "HS14",
+      "japanese": "印旛日本医大",
+      "korean": "인바니혼이다이",
+      "english": "Imba-Nihon-idai",
+      "archiveId": "stamp:1d70cf2e8880bb29",
+      "candidateCardCodes": [
+        "0/174/1"
+      ],
+      "coordinate": [
+        35.787583333,
+        140.2032
+      ],
+      "asset": "keisei-airport-imba-nihon-idai",
+      "motifKorean": "숲속 역사를 본뜬 지붕과 나무",
+      "motifEnglish": "Forest-inspired station building",
+      "motifSource": "https://www.hokuso-railway.co.jp/digitalbook/50th/pageindices/index100.html"
+    },
+    {
+      "number": "KS43",
+      "japanese": "成田湯川",
+      "korean": "나리타유카와",
+      "english": "Narita Yukawa",
+      "archiveId": "stamp:ff015999577b8cc0",
+      "candidateCardCodes": [
+        "0/174/3"
+      ],
+      "coordinate": [
+        35.79944444,
+        140.29111111
+      ],
+      "asset": "keisei-airport-narita-yukawa",
+      "motifKorean": "역사의 구름 스테인드글라스",
+      "motifEnglish": "Clouds in the station’s stained glass",
+      "motifSource": "https://www.keisei.co.jp/keisei/tetudou/accessj/narita-yukawa.php"
+    },
+    {
+      "number": "KS41",
+      "japanese": "空港第2ビル",
+      "korean": "나리타공항 2·3터미널",
+      "english": "Airport Terminal 2·3",
+      "archiveId": "stamp:b687677a7418a7ad",
+      "candidateCardCodes": [
+        "0/174/7"
+      ],
+      "coordinate": [
+        35.772967,
+        140.387639
+      ],
+      "asset": "keisei-airport-airport-terminal-2-3",
+      "motifKorean": "2터미널 전망대의 주기장과 탑승교",
+      "motifEnglish": "Terminal 2 apron and jetway",
+      "motifSource": "https://www.narita-airport.jp/en/fun/view/"
+    },
+    {
+      "number": "KS42",
+      "japanese": "成田空港",
+      "korean": "나리타공항 1터미널",
+      "english": "Narita Airport Terminal 1",
+      "archiveId": "stamp:61cccb95c82e64fe",
+      "candidateCardCodes": [
+        "0/174/9"
+      ],
+      "coordinate": [
+        35.765786,
+        140.386347
+      ],
+      "asset": "keisei-airport-narita-airport",
+      "motifKorean": "1터미널 북쪽·남쪽 윙",
+      "motifEnglish": "Terminal 1’s north and south wings",
+      "motifSource": "https://www.narita-airport.jp/en/service/information/guidance/"
+    }
+  ]
+}

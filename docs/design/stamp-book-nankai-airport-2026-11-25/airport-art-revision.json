@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-25",
+  "method": "Built-in ImageGen, referenced transparent PNG edit",
+  "replacesAsset": "webp/nankai-airport-kansai-airport.webp",
+  "selected": {
+    "number": "NK32",
+    "id": "stamp:3786c1db75674ff9",
+    "source": "png/nankai-airport-kansai-airport-v3.png",
+    "asset": "webp/nankai-airport-kansai-airport-v3.webp",
+    "preview": "kansai-airport-stamp-v3.png",
+    "width": 512,
+    "height": 344,
+    "hasAlpha": true,
+    "bytes": 31970,
+    "sha256": "55baa75a919b8e636d65d90d57620e88a22649a5dc6c007e4df14064198b3741",
+    "sourceSha256": "81d632ec2c84e1642a4a161bc9c48192bb93b47f9515db64997c1fba0240f5c0"
+  },
+  "prompts": [
+    "Use case: precise-object-edit. Image 1 is the edit target: a wide, monochrome terracotta illustration of a truss bridge crossing to Kansai Airport's artificial island, with the island at the right. Keep the exact existing left-to-right angle, truss bridge, perspective, piers, low artificial island silhouette, and water strokes. Change only one thing: add on the existing RIGHT-hand island one unmistakable SMALL airport air-traffic control tower rising above the low buildings, with a narrow straight shaft and a broad glazed octagonal cab above, rendered with 2 or 3 thick window mullions. Tower should be roughly the height of the nearby shore-end bridge truss but visibly taller than the low building behind it; keep it compact, clear and not a lighthouse. It belongs on the island, not on the bridge. Keep all original simple #AB4E3C terracotta linework and genuine transparent alpha for the background and all negative spaces. No labels, numbers, border, aircraft, added buildings, gradients or white underpaint. Artwork only.",
+    "Use case: precise-object-edit. Image 1 is the edit target. Keep the EXACT existing truss bridge, pier shapes, sea lines and right-hand island, framing and terracotta linework, genuinely transparent background. Change ONLY the existing small airport control tower on the right-hand island: make it 1.7 times taller and give the recognizable glazed polygonal control cab a clearly wider flat top (1.5 times wider than now) with just two bold window divisions. Keep its feet on the very same spot on the island. The tower silhouette should be obvious in an icon 72 pixels wide, not a lighthouse; it should remain secondary to the bridge. Leave all other marks as they are, no new objects, no letters or borders."
+  ]
+}

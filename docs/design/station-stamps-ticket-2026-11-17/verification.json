@@ -1,0 +1,23 @@
+{
+  "errors": [],
+  "boxes": [
+    {
+      "width": 333,
+      "height": 154,
+      "overflow": false
+    },
+    {
+      "width": 333,
+      "height": 154,
+      "overflow": false
+    },
+    {
+      "width": 333,
+      "height": 154,
+      "overflow": false
+    }
+  ],
+  "smallPhoneOverflow": false,
+  "clicks": 3,
+  "appChanged": false
+}

@@ -1,0 +1,4434 @@
+{
+  "schema": 1,
+  "source": "Wikidata P625 (CC0)",
+  "records": [
+    {
+      "code": [
+        0,
+        1,
+        1
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東海道線",
+      "name": "東京",
+      "qid": "Q124211552",
+      "lat": 35.681236,
+      "lon": 139.767125,
+      "replacesQid": "Q283196",
+      "distanceKm": 0.048,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東海道本線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本東京駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124211552"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        1,
+        2
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東海道線",
+      "name": "有楽町",
+      "qid": "Q124605617",
+      "lat": 35.67504,
+      "lon": 139.76326,
+      "replacesQid": "Q801655",
+      "distanceKm": 0.039,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東海道本線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本有楽町駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124605617"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        1,
+        7
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東海道線",
+      "name": "品川",
+      "qid": "Q124653770",
+      "lat": 35.628135,
+      "lon": 139.738535,
+      "replacesQid": "Q801442",
+      "distanceKm": 0.078,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "JR東海道本線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本品川駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124653770"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        1,
+        18
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東海道線",
+      "name": "横浜",
+      "qid": "Q124316414",
+      "lat": 35.4654075,
+      "lon": 139.6222525,
+      "replacesQid": "Q801658",
+      "distanceKm": 0.067,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "JR東海道本線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本横浜駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124316414"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        1,
+        22
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東海道線",
+      "name": "戸塚",
+      "qid": "Q124731207",
+      "lat": 35.400098571,
+      "lon": 139.534412857,
+      "replacesQid": "Q801522",
+      "distanceKm": 0.055,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "JR東海道本線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本戸塚駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124731207"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        1,
+        144
+      ],
+      "operator": "東海旅客鉄道",
+      "line": "東海道線",
+      "name": "名古屋",
+      "qid": "Q110799384",
+      "lat": 35.17075,
+      "lon": 136.8809575,
+      "replacesQid": "Q49381",
+      "distanceKm": 0.059,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東海道本線",
+        "matchedOperator": "東海旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東海名古屋駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q110799384"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        1,
+        202
+      ],
+      "operator": "西日本旅客鉄道",
+      "line": "東海道線",
+      "name": "山科",
+      "qid": "Q131581557",
+      "lat": 34.9925,
+      "lon": 135.816666666,
+      "replacesQid": "Q1073287",
+      "distanceKm": 0.059,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "JR東海道本線",
+        "matchedOperator": "西日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "山科駅 (JR西日本)",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q131581557"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        1,
+        204
+      ],
+      "operator": "西日本旅客鉄道",
+      "line": "東海道線",
+      "name": "京都",
+      "qid": "Q124363005",
+      "lat": 34.985663333,
+      "lon": 135.75858,
+      "replacesQid": "Q801046",
+      "distanceKm": 0.012,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "JR東海道本線",
+        "matchedOperator": "西日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR西日本京都駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124363005"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        2,
+        1
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北線",
+      "name": "東京",
+      "qid": "Q124211552",
+      "lat": 35.681236,
+      "lon": 139.767125,
+      "replacesQid": "Q283196",
+      "distanceKm": 0.048,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東北本線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本東京駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124211552"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        2,
+        2
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北線",
+      "name": "神田",
+      "qid": "Q124504885",
+      "lat": 35.69177,
+      "lon": 139.770875,
+      "replacesQid": "Q800989",
+      "distanceKm": 0.035,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東北本線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本神田駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124504885"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        2,
+        3
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北線",
+      "name": "秋葉原",
+      "qid": "Q124504879",
+      "lat": 35.698535,
+      "lon": 139.773045,
+      "replacesQid": "Q800374",
+      "distanceKm": 0.022,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東北本線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本秋葉原駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124504879"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        2,
+        6
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北線",
+      "name": "上野",
+      "qid": "Q124340272",
+      "lat": 35.71322,
+      "lon": 139.775855,
+      "replacesQid": "Q801551",
+      "distanceKm": 0.082,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東北新幹線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本上野駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124340272"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        2,
+        8
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北線",
+      "name": "日暮里",
+      "qid": "Q124799406",
+      "lat": 35.727986666,
+      "lon": 139.77119,
+      "replacesQid": "Q801262",
+      "distanceKm": 0.058,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東北本線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本日暮里駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124799406"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        2,
+        9
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北線",
+      "name": "西日暮里",
+      "qid": "Q124806799",
+      "lat": 35.732175,
+      "lon": 139.766715,
+      "replacesQid": "Q636845",
+      "distanceKm": 0.029,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東北本線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本西日暮里駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124806799"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        2,
+        115
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北線",
+      "name": "仙台",
+      "qid": "Q124373408",
+      "lat": 38.260088333,
+      "lon": 140.882545,
+      "replacesQid": "Q801429",
+      "distanceKm": 0.057,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東北新幹線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本仙台駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124373408"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        3,
+        1
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "中央線",
+      "name": "東京",
+      "qid": "Q124211552",
+      "lat": 35.681236,
+      "lon": 139.767125,
+      "replacesQid": "Q283196",
+      "distanceKm": 0.048,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "中央本線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本東京駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124211552"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        3,
+        2
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "中央線",
+      "name": "神田",
+      "qid": "Q124504885",
+      "lat": 35.69177,
+      "lon": 139.770875,
+      "replacesQid": "Q800989",
+      "distanceKm": 0.035,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "JR中央線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本神田駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124504885"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        3,
+        3
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "中央線",
+      "name": "御茶ノ水",
+      "qid": "Q124491572",
+      "lat": 35.699605,
+      "lon": 139.76503,
+      "replacesQid": "Q801289",
+      "distanceKm": 0.104,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "中央本線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本御茶ノ水駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124491572"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        3,
+        7
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "中央線",
+      "name": "市ケ谷",
+      "qid": "Q123975151",
+      "lat": 35.691,
+      "lon": 139.735583333,
+      "replacesQid": "Q800947",
+      "distanceKm": 0,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "JR中央線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本市ケ谷駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q123975151"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        3,
+        13
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "中央線",
+      "name": "新宿",
+      "qid": "Q124265682",
+      "lat": 35.690833333,
+      "lon": 139.700277777,
+      "replacesQid": "Q801447",
+      "distanceKm": 0,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "JR中央線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本新宿駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124265682"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        3,
+        21
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "中央線",
+      "name": "荻窪",
+      "qid": "Q124737171",
+      "lat": 35.70443,
+      "lon": 139.620245,
+      "replacesQid": "Q801294",
+      "distanceKm": 0.032,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "中央本線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本荻窪駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124737171"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        3,
+        147
+      ],
+      "operator": "東海旅客鉄道",
+      "line": "中央線",
+      "name": "鶴舞",
+      "qid": "Q111149703",
+      "lat": 35.156995,
+      "lon": 136.918175,
+      "replacesQid": "Q855581",
+      "distanceKm": 0.126,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "JR中央線",
+        "matchedOperator": "東海旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東海鶴舞駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q111149703"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        5,
+        2
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "常磐線",
+      "name": "日暮里",
+      "qid": "Q124799406",
+      "lat": 35.727986666,
+      "lon": 139.77119,
+      "replacesQid": "Q801262",
+      "distanceKm": 0.058,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "常磐ホームトレイン",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本日暮里駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124799406"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        6,
+        39
+      ],
+      "operator": "九州旅客鉄道",
+      "line": "鹿児島線",
+      "name": "博多",
+      "qid": "Q124368197",
+      "lat": 33.589995,
+      "lon": 130.42056,
+      "replacesQid": "Q800875",
+      "distanceKm": 0.024,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "鹿児島ルート",
+        "matchedOperator": "九州旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR博多駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124368197"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        12,
+        12
+      ],
+      "operator": "西日本旅客鉄道",
+      "line": "大阪環状線",
+      "name": "天王寺",
+      "qid": "Q124329093",
+      "lat": 34.64675,
+      "lon": 135.51562,
+      "replacesQid": "Q1132328",
+      "distanceKm": 0.172,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "大阪環状線",
+        "matchedOperator": "西日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR西日本天王寺駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124329093"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        13,
+        19
+      ],
+      "operator": "北海道旅客鉄道",
+      "line": "函館線",
+      "name": "姫川",
+      "qid": "Q864594",
+      "lat": 42.08138889,
+      "lon": 140.59166667,
+      "replacesQid": "Q5765272",
+      "distanceKm": 609.44,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "函館本線",
+        "matchedOperator": "北海道旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "姫川信号場",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q864594"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        14,
+        59
+      ],
+      "operator": "北海道旅客鉄道",
+      "line": "根室線",
+      "name": "新富士",
+      "qid": "Q900383",
+      "lat": 43.0018,
+      "lon": 144.35,
+      "replacesQid": "Q1136475",
+      "distanceKm": 1001.774,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "根室本線",
+        "matchedOperator": "北海道旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "新富士駅 (北海道)",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q900383"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        22,
+        1
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "総武線",
+      "name": "御茶ノ水",
+      "qid": "Q124491572",
+      "lat": 35.699605,
+      "lon": 139.76503,
+      "replacesQid": "Q801289",
+      "distanceKm": 0.104,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "総武本線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本御茶ノ水駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124491572"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        22,
+        2
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "総武線",
+      "name": "秋葉原",
+      "qid": "Q124504879",
+      "lat": 35.698535,
+      "lon": 139.773045,
+      "replacesQid": "Q800374",
+      "distanceKm": 0.022,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "総武本線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本秋葉原駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124504879"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        22,
+        26
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "総武線",
+      "name": "千葉",
+      "qid": "Q124472085",
+      "lat": 35.613556,
+      "lon": 140.11349,
+      "replacesQid": "Q800625",
+      "distanceKm": 0.055,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "総武本線",
+        "matchedOperator": "東日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本千葉駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124472085"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        29,
+        14
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "根岸線",
+      "name": "関内",
+      "qid": "Q124718368",
+      "lat": 35.44422,
+      "lon": 139.6359875,
+      "replacesQid": "Q800982",
+      "distanceKm": 0.148,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "京浜東北・根岸線",
+        "matchedOperator": "東日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本関内駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124718368"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        29,
+        15
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "根岸線",
+      "name": "桜木町",
+      "qid": "Q124657295",
+      "lat": 35.4511,
+      "lon": 139.63088,
+      "replacesQid": "Q801396",
+      "distanceKm": 0.036,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "京浜東北・根岸線",
+        "matchedOperator": "東日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本桜木町駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124657295"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        29,
+        22
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "横浜線",
+      "name": "新横浜",
+      "qid": "Q124422898",
+      "lat": 35.506765,
+      "lon": 139.617425,
+      "replacesQid": "Q801437",
+      "distanceKm": 0.082,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "横浜・根岸線",
+        "matchedOperator": "東日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本新横浜駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124422898"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        29,
+        30
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "横浜線",
+      "name": "町田",
+      "qid": "Q15243379",
+      "lat": 35.54200556,
+      "lon": 139.44546944,
+      "replacesQid": "Q801146",
+      "distanceKm": 0.01,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "横浜・根岸線",
+        "matchedOperator": "東日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本町田駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q15243379"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        37,
+        1
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "山手線",
+      "name": "品川",
+      "qid": "Q124653770",
+      "lat": 35.628135,
+      "lon": 139.738535,
+      "replacesQid": "Q801442",
+      "distanceKm": 0.078,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "JR山手線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本品川駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124653770"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        37,
+        3
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "山手線",
+      "name": "五反田",
+      "qid": "Q126416742",
+      "lat": 35.62606,
+      "lon": 139.723696,
+      "replacesQid": "Q736018",
+      "distanceKm": 0.042,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "山手線",
+        "matchedOperator": "東日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本五反田駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q126416742"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        37,
+        4
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "山手線",
+      "name": "目黒",
+      "qid": "Q124645700",
+      "lat": 35.633405714,
+      "lon": 139.715727142,
+      "replacesQid": "Q678461",
+      "distanceKm": 0.069,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "山手線",
+        "matchedOperator": "東日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本目黒駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124645700"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        37,
+        6
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "山手線",
+      "name": "恵比寿",
+      "qid": "Q124643078",
+      "lat": 35.64668,
+      "lon": 139.710125,
+      "replacesQid": "Q800715",
+      "distanceKm": 0.002,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "山手貨物線",
+        "matchedOperator": "東日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本恵比寿駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124643078"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        37,
+        7
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "山手線",
+      "name": "渋谷",
+      "qid": "Q124291063",
+      "lat": 35.657954,
+      "lon": 139.701742,
+      "replacesQid": "Q428811",
+      "distanceKm": 0.073,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "山手線",
+        "matchedOperator": "東日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本渋谷駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124291063"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        37,
+        10
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "山手線",
+      "name": "新宿",
+      "qid": "Q124265682",
+      "lat": 35.690833333,
+      "lon": 139.700277777,
+      "replacesQid": "Q801447",
+      "distanceKm": 0,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "JR山手線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本新宿駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124265682"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        37,
+        13
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "山手線",
+      "name": "高田馬場",
+      "qid": "Q126285522",
+      "lat": 35.7133125,
+      "lon": 139.703965,
+      "replacesQid": "Q801506",
+      "distanceKm": 0.06,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "JR山手線",
+        "matchedOperator": "東日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本高田馬場駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q126285522"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        37,
+        15
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "山手線",
+      "name": "池袋",
+      "qid": "Q124260233",
+      "lat": 35.7302,
+      "lon": 139.71116,
+      "replacesQid": "Q173919",
+      "distanceKm": 0.022,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "山手線",
+        "matchedOperator": "東日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本池袋駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124260233"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        37,
+        18
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "山手線",
+      "name": "巣鴨",
+      "qid": "Q126097290",
+      "lat": 35.73372,
+      "lon": 139.74035,
+      "replacesQid": "Q801500",
+      "distanceKm": 0.088,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "山手線",
+        "matchedOperator": "東日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本巣鴨駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q126097290"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        40,
+        71
+      ],
+      "operator": "錦川鉄道",
+      "line": "錦川清流線",
+      "name": "北河内",
+      "qid": "Q6417532",
+      "lat": 34.175784,
+      "lon": 132.064711,
+      "replacesQid": "Q6417705",
+      "distanceKm": 232.845,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "錦川清流線",
+        "matchedOperator": "錦川鉄道株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "北河内駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q6417532"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        64,
+        56
+      ],
+      "operator": "天竜浜名湖鉄道",
+      "line": "天竜浜名湖線",
+      "name": "大森",
+      "qid": "Q8081629",
+      "lat": 34.7378,
+      "lon": 137.51,
+      "replacesQid": "Q80420",
+      "distanceKm": 222.696,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "天竜浜名湖線",
+        "matchedOperator": "天竜浜名湖鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "大森駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q8081629"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        66,
+        130
+      ],
+      "operator": "東海交通事業",
+      "line": "城北線",
+      "name": "味美",
+      "qid": "Q4699834",
+      "lat": 35.22943333,
+      "lon": 136.93239722,
+      "replacesQid": "Q4699833",
+      "distanceKm": 0.773,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "JR東海交通事業城北線",
+        "matchedOperator": "東海交通事業",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "味美駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q4699834"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        66,
+        131
+      ],
+      "operator": "東海交通事業",
+      "line": "城北線",
+      "name": "比良",
+      "qid": "Q5768822",
+      "lat": 35.2287,
+      "lon": 136.9028,
+      "replacesQid": "Q5365241",
+      "distanceKm": 87.057,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "城北線",
+        "matchedOperator": "東海交通事業",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "比良駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q5768822"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        70,
+        1
+      ],
+      "operator": "東海旅客鉄道",
+      "line": "東海道新幹線",
+      "name": "東京",
+      "qid": "Q124037631",
+      "lat": 35.6809626,
+      "lon": 139.7679859,
+      "replacesQid": "Q283196",
+      "distanceKm": 0.095,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東海道新幹線",
+        "matchedOperator": "東海旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東海東京駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124037631"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        70,
+        3
+      ],
+      "operator": "東海旅客鉄道",
+      "line": "東海道新幹線",
+      "name": "品川",
+      "qid": "Q124653775",
+      "lat": 35.62956375,
+      "lon": 139.74006875,
+      "replacesQid": "Q801442",
+      "distanceKm": 0.134,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東海道新幹線",
+        "matchedOperator": "東海旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東海品川駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124653775"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        70,
+        5
+      ],
+      "operator": "東海旅客鉄道",
+      "line": "東海道新幹線",
+      "name": "新横浜",
+      "qid": "Q124423126",
+      "lat": 35.5069825,
+      "lon": 139.617195,
+      "replacesQid": "Q801437",
+      "distanceKm": 0.064,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東海道新幹線",
+        "matchedOperator": "東海旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東海新横浜駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124423126"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        70,
+        31
+      ],
+      "operator": "東海旅客鉄道",
+      "line": "東海道新幹線",
+      "name": "名古屋",
+      "qid": "Q110799384",
+      "lat": 35.17075,
+      "lon": 136.8809575,
+      "replacesQid": "Q49381",
+      "distanceKm": 0.059,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東海道線",
+        "matchedOperator": "東海旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東海名古屋駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q110799384"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        70,
+        41
+      ],
+      "operator": "東海旅客鉄道",
+      "line": "東海道新幹線",
+      "name": "京都",
+      "qid": "Q124363031",
+      "lat": 34.984613333,
+      "lon": 135.758343333,
+      "replacesQid": "Q801046",
+      "distanceKm": 0.108,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東海道新幹線",
+        "matchedOperator": "東海旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東海京都駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124363031"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        70,
+        45
+      ],
+      "operator": "東海旅客鉄道",
+      "line": "東海道新幹線",
+      "name": "新大阪",
+      "qid": "Q133234398",
+      "lat": 34.733333333,
+      "lon": 135.5,
+      "replacesQid": "Q801438",
+      "distanceKm": 0.031,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東海道新幹線",
+        "matchedOperator": "東海旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "新幹線新大阪駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q133234398"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        70,
+        51
+      ],
+      "operator": "西日本旅客鉄道",
+      "line": "山陽新幹線",
+      "name": "新神戸",
+      "qid": "Q126952647",
+      "lat": 34.70732,
+      "lon": 135.197035,
+      "replacesQid": "Q801435",
+      "distanceKm": 0.132,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "山陽新幹線",
+        "matchedOperator": "西日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR西日本新神戸駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q126952647"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        70,
+        100
+      ],
+      "operator": "西日本旅客鉄道",
+      "line": "山陽新幹線",
+      "name": "博多",
+      "qid": "Q124368197",
+      "lat": 33.589995,
+      "lon": 130.42056,
+      "replacesQid": "Q800875",
+      "distanceKm": 0.024,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "山陽新幹線",
+        "matchedOperator": "西日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR博多駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124368197"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        71,
+        1
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北新幹線",
+      "name": "東京",
+      "qid": "Q124211552",
+      "lat": 35.681236,
+      "lon": 139.767125,
+      "replacesQid": "Q283196",
+      "distanceKm": 0.048,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東北線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本東京駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124211552"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        71,
+        3
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北新幹線",
+      "name": "上野",
+      "qid": "Q124340272",
+      "lat": 35.71322,
+      "lon": 139.775855,
+      "replacesQid": "Q801551",
+      "distanceKm": 0.082,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東北新幹線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本上野駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124340272"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        71,
+        21
+      ],
+      "operator": "東日本旅客鉄道",
+      "line": "東北新幹線",
+      "name": "仙台",
+      "qid": "Q124373408",
+      "lat": 38.260088333,
+      "lon": 140.882545,
+      "replacesQid": "Q801429",
+      "distanceKm": 0.057,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東北新幹線",
+        "matchedOperator": "東日本旅客鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR東日本仙台駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124373408"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        91,
+        7
+      ],
+      "operator": "西日本旅客鉄道",
+      "line": "大阪環状線",
+      "name": "大正",
+      "qid": "Q124615217",
+      "lat": 34.665515,
+      "lon": 135.479995,
+      "replacesQid": "Q1131158",
+      "distanceKm": 0.069,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "大阪環状線",
+        "matchedOperator": "西日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR西日本大正駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124615217"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        96,
+        1
+      ],
+      "operator": "西日本旅客鉄道",
+      "line": "奈良線",
+      "name": "京都",
+      "qid": "Q124363005",
+      "lat": 34.985663333,
+      "lon": 135.75858,
+      "replacesQid": "Q801046",
+      "distanceKm": 0.012,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "JR奈良線",
+        "matchedOperator": "西日本旅客鉃道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "JR西日本京都駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124363005"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        108,
+        3
+      ],
+      "operator": "信楽高原鐵道",
+      "line": "信楽線",
+      "name": "雲井",
+      "qid": "Q11659999",
+      "lat": 34.9113,
+      "lon": 136.084,
+      "replacesQid": "Q59871",
+      "distanceKm": 890.961,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "信楽線",
+        "matchedOperator": "description:信楽高原鐵道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "雲井駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q11659999"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        113,
+        10
+      ],
+      "operator": "伊勢鉄道",
+      "line": "伊勢線",
+      "name": "徳田",
+      "qid": "Q4559482",
+      "lat": 34.8259,
+      "lon": 136.544,
+      "replacesQid": "Q7813710",
+      "distanceKm": 245.06,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "伊勢線",
+        "matchedOperator": "description:伊勢鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "徳田駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q4559482"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        118,
+        21
+      ],
+      "operator": "明知鉄道",
+      "line": "明知線",
+      "name": "明智",
+      "qid": "Q4700567",
+      "lat": 35.30611111,
+      "lon": 137.3875,
+      "replacesQid": "Q4700569",
+      "distanceKm": 30.694,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "明知線",
+        "matchedOperator": "明知鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "明智駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q4700567"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        128,
+        45
+      ],
+      "operator": "連絡駅",
+      "line": "大阪メ、南海",
+      "name": "天下茶屋",
+      "qid": "Q124608605",
+      "lat": 34.637125,
+      "lon": 135.49666,
+      "replacesQid": "Q2084603",
+      "distanceKm": 0.011,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "南海線",
+        "matchedOperator": null,
+        "pointRule": "unique_P625",
+        "wikidataLabel": "南海電気鉄道天下茶屋駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124608605"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        129,
+        5
+      ],
+      "operator": "秩父鉄道",
+      "line": "秩父本線",
+      "name": "石原",
+      "qid": "Q6080414",
+      "lat": 36.14805556,
+      "lon": 139.36861111,
+      "replacesQid": "Q871655",
+      "distanceKm": 389.556,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "秩父本線",
+        "matchedOperator": "秩父鉄道株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "石原駅 (埼玉県)",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q6080414"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        129,
+        13
+      ],
+      "operator": "秩父鉄道",
+      "line": "秩父本線",
+      "name": "永田",
+      "qid": "Q6958664",
+      "lat": 36.135,
+      "lon": 139.25916667,
+      "replacesQid": "Q564453",
+      "distanceKm": 118.015,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "秩父線",
+        "matchedOperator": "秩父鉄道株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "永田駅 (埼玉県)",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q6958664"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        146,
+        1
+      ],
+      "operator": "相模鉄道",
+      "line": "本線",
+      "name": "横浜",
+      "qid": "Q124316509",
+      "lat": 35.46428,
+      "lon": 139.6203,
+      "replacesQid": "Q801658",
+      "distanceKm": 0.283,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": null,
+        "matchedOperator": "相模鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "相模鉄道横浜駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124316509"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        147,
+        9
+      ],
+      "operator": "相模鉄道",
+      "line": "いずみ野線",
+      "name": "湘南台",
+      "qid": "Q126091414",
+      "lat": 35.396388888,
+      "lon": 139.466666666,
+      "replacesQid": "Q1036357",
+      "distanceKm": 0.024,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "いずみ野線",
+        "matchedOperator": "相模鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "相鉄湘南台駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q126091414"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        147,
+        133
+      ],
+      "operator": "相模鉄道",
+      "line": "相鉄新横浜線",
+      "name": "新横浜",
+      "qid": "Q124423268",
+      "lat": 35.508671,
+      "lon": 139.616911,
+      "replacesQid": "Q801437",
+      "distanceKm": 0.141,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "相鉄新横浜線",
+        "matchedOperator": "相模鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "相模鉄道・東急電鉄新横浜駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124423268"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        153,
+        26
+      ],
+      "operator": "横浜市交通局",
+      "line": "3号線",
+      "name": "横浜",
+      "qid": "Q111158226",
+      "lat": 35.465833333,
+      "lon": 139.622777777,
+      "replacesQid": "Q801658",
+      "distanceKm": 0,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": null,
+        "matchedOperator": "横浜市交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "横浜市営地下鉄横浜駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q111158226"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        153,
+        48
+      ],
+      "operator": "横浜市交通局",
+      "line": "3号線",
+      "name": "中川",
+      "qid": "Q573443",
+      "lat": 35.56297222,
+      "lon": 139.56984722,
+      "replacesQid": "Q6960148",
+      "distanceKm": 286.952,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": null,
+        "matchedOperator": "横浜市交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "中川駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q573443"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        169,
+        1
+      ],
+      "operator": "東武鉄道",
+      "line": "東上本線",
+      "name": "池袋",
+      "qid": "Q124260538",
+      "lat": 35.73046,
+      "lon": 139.71069,
+      "replacesQid": "Q173919",
+      "distanceKm": 0.066,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東武東上本線",
+        "matchedOperator": "東武鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東武鉄道池袋駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124260538"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        170,
+        3
+      ],
+      "operator": "東武鉄道",
+      "line": "越生線",
+      "name": "一本松",
+      "qid": "Q11352783",
+      "lat": 35.94027778,
+      "lon": 139.37027778,
+      "replacesQid": "Q406338",
+      "distanceKm": 819.339,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "越生鉄道",
+        "matchedOperator": "東武鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "一本松駅 (埼玉県)",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q11352783"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        184,
+        16
+      ],
+      "operator": "東葉高速鉄道",
+      "line": "東葉高速線",
+      "name": "村上",
+      "qid": "Q283118",
+      "lat": 35.72361111,
+      "lon": 140.11861111,
+      "replacesQid": "Q6937257",
+      "distanceKm": 283.64,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東葉高速線",
+        "matchedOperator": "東葉高速鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "村上駅 (千葉県)",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q283118"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        186,
+        1
+      ],
+      "operator": "西武鉄道",
+      "line": "池袋線",
+      "name": "池袋",
+      "qid": "Q124260554",
+      "lat": 35.7281,
+      "lon": 139.71102,
+      "replacesQid": "Q173919",
+      "distanceKm": 0.244,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "西武池袋線",
+        "matchedOperator": "西武鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "西武鉄道池袋駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124260554"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        186,
+        7
+      ],
+      "operator": "西武鉄道",
+      "line": "池袋線",
+      "name": "練馬",
+      "qid": "Q906953",
+      "lat": 35.737863,
+      "lon": 139.654086,
+      "replacesQid": "Q134373840",
+      "distanceKm": 0,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "西武池袋線・秩父線",
+        "matchedOperator": "西武鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "西武練馬駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q906953"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        189,
+        3
+      ],
+      "operator": "西武鉄道",
+      "line": "新宿線",
+      "name": "高田馬場",
+      "qid": "Q126285527",
+      "lat": 35.712483333,
+      "lon": 139.704,
+      "replacesQid": "Q801506",
+      "distanceKm": 0.034,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "新宿線",
+        "matchedOperator": "西武鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "西武鉄道高田馬場駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q126285527"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        193,
+        7
+      ],
+      "operator": "西武鉄道",
+      "line": "西武有楽町線、豊島線",
+      "name": "練馬",
+      "qid": "Q906953",
+      "lat": 35.737863,
+      "lon": 139.654086,
+      "replacesQid": "Q134373840",
+      "distanceKm": 0,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "豊島線",
+        "matchedOperator": "西武鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "西武練馬駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q906953"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        196,
+        5
+      ],
+      "operator": "首都圏新都市鉄道",
+      "line": "常磐新線",
+      "name": "秋葉原",
+      "qid": "Q124506134",
+      "lat": 35.69897,
+      "lon": 139.774283333,
+      "replacesQid": "Q800374",
+      "distanceKm": 0.132,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "常磐新線",
+        "matchedOperator": "首都圏新都市鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "つくばエクスプレス秋葉原駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124506134"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        196,
+        48
+      ],
+      "operator": "首都圏新都市鉄道",
+      "line": "常磐新線",
+      "name": "万博記念公園",
+      "qid": "Q4853524",
+      "lat": 36.058446,
+      "lon": 140.059389,
+      "replacesQid": "Q1002726",
+      "distanceKm": 433.263,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "常磐新線",
+        "matchedOperator": "首都圏新都市鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "万博記念公園駅 (茨城県)",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q4853524"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        197,
+        1
+      ],
+      "operator": "京王電鉄",
+      "line": "京王線",
+      "name": "新宿",
+      "qid": "Q11503937",
+      "lat": 35.688333333,
+      "lon": 139.698333333,
+      "replacesQid": "Q801447",
+      "distanceKm": 0.329,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "京王新線",
+        "matchedOperator": "京王電鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "新線新宿駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q11503937"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        203,
+        1
+      ],
+      "operator": "京王電鉄",
+      "line": "井の頭線",
+      "name": "渋谷",
+      "qid": "Q124291578",
+      "lat": 35.658611111,
+      "lon": 139.699444444,
+      "replacesQid": "Q428811",
+      "distanceKm": 0.171,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "井の頭線",
+        "matchedOperator": "京王電鉄",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "京王電鉄渋谷駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124291578"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        206,
+        5
+      ],
+      "operator": "東急電鉄",
+      "line": "東横線",
+      "name": "横浜",
+      "qid": "Q124316456",
+      "lat": 35.466435,
+      "lon": 139.62235,
+      "replacesQid": "Q801658",
+      "distanceKm": 0.077,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東急東横線",
+        "matchedOperator": "東急電鉄",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東急電鉄・横浜高速鉄道横浜駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124316456"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        206,
+        38
+      ],
+      "operator": "東急電鉄",
+      "line": "東横線",
+      "name": "渋谷",
+      "qid": "Q124291116",
+      "lat": 35.659055,
+      "lon": 139.703529,
+      "replacesQid": "Q428811",
+      "distanceKm": 0.208,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東横特急",
+        "matchedOperator": "東急電鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東急電鉄・東京メトロ渋谷駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124291116"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        208,
+        46
+      ],
+      "operator": "東急電鉄",
+      "line": "田園都市線",
+      "name": "あざみ野",
+      "qid": "Q124655604",
+      "lat": 35.56878,
+      "lon": 139.553546666,
+      "replacesQid": "Q852232",
+      "distanceKm": 0.012,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東急田園都市線",
+        "matchedOperator": "東急電鉄",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東急電鉄あざみ野駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124655604"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        209,
+        2
+      ],
+      "operator": "東急電鉄",
+      "line": "池上線",
+      "name": "五反田",
+      "qid": "Q126416751",
+      "lat": 35.62507,
+      "lon": 139.724066666,
+      "replacesQid": "Q736018",
+      "distanceKm": 0.156,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東急池上線",
+        "matchedOperator": "東急電鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東急電鉄五反田駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q126416751"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        209,
+        137
+      ],
+      "operator": "東急電鉄",
+      "line": "東急新横浜線",
+      "name": "新横浜",
+      "qid": "Q124423268",
+      "lat": 35.508671,
+      "lon": 139.616911,
+      "replacesQid": "Q801437",
+      "distanceKm": 0.141,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東急新横浜線",
+        "matchedOperator": "東急電鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "相模鉄道・東急電鉄新横浜駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124423268"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        210,
+        2
+      ],
+      "operator": "東急電鉄",
+      "line": "田園都市線",
+      "name": "渋谷",
+      "qid": "Q124291116",
+      "lat": 35.659055,
+      "lon": 139.703529,
+      "replacesQid": "Q428811",
+      "distanceKm": 0.208,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東急田園都市線",
+        "matchedOperator": "東急電鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東急電鉄・東京メトロ渋谷駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124291116"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        212,
+        1
+      ],
+      "operator": "横浜高速鉄道",
+      "line": "みなとみらい21線",
+      "name": "横浜",
+      "qid": "Q124316456",
+      "lat": 35.466435,
+      "lon": 139.62235,
+      "replacesQid": "Q801658",
+      "distanceKm": 0.077,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "みなとみらい21線",
+        "matchedOperator": "横浜高速鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東急電鉄・横浜高速鉄道横浜駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124316456"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        213,
+        2
+      ],
+      "operator": "京浜急行電鉄",
+      "line": "本線",
+      "name": "品川",
+      "qid": "Q124653801",
+      "lat": 35.627714,
+      "lon": 139.738094,
+      "replacesQid": "Q801442",
+      "distanceKm": 0.139,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": null,
+        "matchedOperator": "京浜急行電鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "品川駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124653801"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        213,
+        27
+      ],
+      "operator": "京浜急行電鉄",
+      "line": "本線",
+      "name": "横浜",
+      "qid": "Q111467817",
+      "lat": 35.46625,
+      "lon": 139.623125,
+      "replacesQid": "Q801658",
+      "distanceKm": 0.056,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": null,
+        "matchedOperator": "京浜急行電鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "京浜急行電鉄横浜駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q111467817"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        213,
+        34
+      ],
+      "operator": "京浜急行電鉄",
+      "line": "本線",
+      "name": "上大岡",
+      "qid": "Q124728967",
+      "lat": 35.409345,
+      "lon": 139.59661,
+      "replacesQid": "Q865627",
+      "distanceKm": 0.015,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": null,
+        "matchedOperator": "京浜急行電鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "京浜急行電鉄上大岡駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124728967"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        220,
+        5
+      ],
+      "operator": "アルピコ交通",
+      "line": "上高地線",
+      "name": "渚",
+      "qid": "Q11561852",
+      "lat": 36.22713056,
+      "lon": 137.9562583,
+      "replacesQid": "Q5358380",
+      "distanceKm": 65.065,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "上高地線",
+        "matchedOperator": "アルピコ交通",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "渚駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q11561852"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        220,
+        21
+      ],
+      "operator": "アルピコ交通",
+      "line": "上高地線",
+      "name": "下島",
+      "qid": "Q11360851",
+      "lat": 36.20634722,
+      "lon": 137.8719778,
+      "replacesQid": "Q990450",
+      "distanceKm": 44.198,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "松本電気鉄道上高地線",
+        "matchedOperator": "アルピコ交通",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "下島駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q11360851"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        224,
+        1
+      ],
+      "operator": "小田急電鉄",
+      "line": "小田原線",
+      "name": "新宿",
+      "qid": "Q124285582",
+      "lat": 35.690833333,
+      "lon": 139.699583333,
+      "replacesQid": "Q801447",
+      "distanceKm": 0.063,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "小田原線",
+        "matchedOperator": "小田急電鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "小田急電鉄新宿駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124285582"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        224,
+        30
+      ],
+      "operator": "小田急電鉄",
+      "line": "小田原線",
+      "name": "町田",
+      "qid": "Q124657525",
+      "lat": 35.544166666,
+      "lon": 139.445277777,
+      "replacesQid": "Q801146",
+      "distanceKm": 0.248,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "小田原線",
+        "matchedOperator": "小田急電鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "小田急電鉄町田駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124657525"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        225,
+        12
+      ],
+      "operator": "小田急電鉄",
+      "line": "江ノ島線",
+      "name": "湘南台",
+      "qid": "Q126091505",
+      "lat": 35.396388888,
+      "lon": 139.466666666,
+      "replacesQid": "Q1036357",
+      "distanceKm": 0.024,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "小田急江ノ島線",
+        "matchedOperator": "小田急電鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "小田急湘南台駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q126091505"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        227,
+        47
+      ],
+      "operator": "東京地下鉄",
+      "line": "銀座線",
+      "name": "上野",
+      "qid": "Q124340391",
+      "lat": 35.7117625,
+      "lon": 139.7753575,
+      "replacesQid": "Q801551",
+      "distanceKm": 0.223,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "営団地下鉄銀座線",
+        "matchedOperator": "東京地下鉄",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東京メトロ上野駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124340391"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        227,
+        50
+      ],
+      "operator": "東京地下鉄",
+      "line": "銀座線",
+      "name": "神田",
+      "qid": "Q111597974",
+      "lat": 35.69371,
+      "lon": 139.77089,
+      "replacesQid": "Q800989",
+      "distanceKm": 0.223,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "営団地下鉄銀座線",
+        "matchedOperator": "東京地下鉄",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東京メトロ神田駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q111597974"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        227,
+        62
+      ],
+      "operator": "東京地下鉄",
+      "line": "銀座線",
+      "name": "渋谷",
+      "qid": "Q124291116",
+      "lat": 35.659055,
+      "lon": 139.703529,
+      "replacesQid": "Q428811",
+      "distanceKm": 0.208,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東京メトロ銀座線",
+        "matchedOperator": "東京地下鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東急電鉄・東京メトロ渋谷駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124291116"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        227,
+        77
+      ],
+      "operator": "東京地下鉄",
+      "line": "千代田線",
+      "name": "西日暮里",
+      "qid": "Q124806888",
+      "lat": 35.73239,
+      "lon": 139.766963333,
+      "replacesQid": "Q636845",
+      "distanceKm": 0.053,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東京メトロ千代田線",
+        "matchedOperator": "東京地下鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東京メトロ西日暮里駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124806888"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        227,
+        112
+      ],
+      "operator": "東京地下鉄",
+      "line": "有楽町線",
+      "name": "池袋",
+      "qid": "Q17217701",
+      "lat": 35.7301,
+      "lon": 139.71185,
+      "replacesQid": "Q173919",
+      "distanceKm": 0.046,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "有楽町線新線",
+        "matchedOperator": "東京地下鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東京メトロ池袋駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q17217701"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        227,
+        122
+      ],
+      "operator": "東京地下鉄",
+      "line": "有楽町線",
+      "name": "有楽町",
+      "qid": "Q124605620",
+      "lat": 35.675962,
+      "lon": 139.762342,
+      "replacesQid": "Q801655",
+      "distanceKm": 0.169,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "営団地下鉄有楽町線",
+        "matchedOperator": "東京地下鉄",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東京メトロ有楽町駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124605620"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        228,
+        42
+      ],
+      "operator": "東京地下鉄",
+      "line": "日比谷線",
+      "name": "上野",
+      "qid": "Q124340391",
+      "lat": 35.7117625,
+      "lon": 139.7753575,
+      "replacesQid": "Q801551",
+      "distanceKm": 0.223,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "営団地下鉄日比谷線",
+        "matchedOperator": "東京地下鉄",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東京メトロ上野駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124340391"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        228,
+        44
+      ],
+      "operator": "東京地下鉄",
+      "line": "日比谷線",
+      "name": "秋葉原",
+      "qid": "Q123329707",
+      "lat": 35.69848,
+      "lon": 139.77549,
+      "replacesQid": "Q800374",
+      "distanceKm": 0.22,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "営団地下鉄日比谷線",
+        "matchedOperator": "東京地下鉄",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東京メトロ秋葉原駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q123329707"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        228,
+        61
+      ],
+      "operator": "東京地下鉄",
+      "line": "日比谷線",
+      "name": "恵比寿",
+      "qid": "Q124643092",
+      "lat": 35.646915,
+      "lon": 139.70856,
+      "replacesQid": "Q800715",
+      "distanceKm": 0.142,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "営団地下鉄日比谷線",
+        "matchedOperator": "東京地下鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東京メトロ恵比寿駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124643092"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        228,
+        69
+      ],
+      "operator": "東京地下鉄",
+      "line": "東西線",
+      "name": "高田馬場",
+      "qid": "Q126285545",
+      "lat": 35.71328,
+      "lon": 139.705045,
+      "replacesQid": "Q801506",
+      "distanceKm": 0.118,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "営団地下鉄東西線・東葉高速鉄道・JR線直通区間停車駅",
+        "matchedOperator": "東京地下鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東京メトロ高田馬場駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q126285545"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        228,
+        87
+      ],
+      "operator": "東京地下鉄",
+      "line": "東西線",
+      "name": "浦安",
+      "qid": "Q1077988",
+      "lat": 35.6658,
+      "lon": 139.893,
+      "replacesQid": "Q900577",
+      "distanceKm": 560.858,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "営団地下鉄東西線",
+        "matchedOperator": "東京地下鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "浦安駅 (千葉県)",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q1077988"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        229,
+        33
+      ],
+      "operator": "東京地下鉄",
+      "line": "丸ノ内線",
+      "name": "池袋",
+      "qid": "Q17217701",
+      "lat": 35.7301,
+      "lon": 139.71185,
+      "replacesQid": "Q173919",
+      "distanceKm": 0.046,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "丸ノ内線",
+        "matchedOperator": "東京地下鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東京メトロ池袋駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q17217701"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        229,
+        40
+      ],
+      "operator": "東京地下鉄",
+      "line": "丸ノ内線",
+      "name": "御茶ノ水",
+      "qid": "Q124496206",
+      "lat": 35.70043,
+      "lon": 139.764405,
+      "replacesQid": "Q801289",
+      "distanceKm": 0.091,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東京地下鉄丸ノ内線",
+        "matchedOperator": "東京地下鉄",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東京メトロ御茶ノ水駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124496206"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        229,
+        43
+      ],
+      "operator": "東京地下鉄",
+      "line": "丸ノ内線",
+      "name": "東京",
+      "qid": "Q110461653",
+      "lat": 35.68204,
+      "lon": 139.76497,
+      "replacesQid": "Q283196",
+      "distanceKm": 0.223,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "丸ノ内線",
+        "matchedOperator": "東京地下鉄",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東京メトロ東京駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q110461653"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        229,
+        52
+      ],
+      "operator": "東京地下鉄",
+      "line": "丸ノ内線",
+      "name": "新宿",
+      "qid": "Q124285827",
+      "lat": 35.69223,
+      "lon": 139.7006,
+      "replacesQid": "Q801447",
+      "distanceKm": 0.158,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "丸ノ内線",
+        "matchedOperator": "東京地下鉄",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東京メトロ新宿駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124285827"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        229,
+        60
+      ],
+      "operator": "東京地下鉄",
+      "line": "丸ノ内線",
+      "name": "荻窪",
+      "qid": "Q110641368",
+      "lat": 35.704175,
+      "lon": 139.61976,
+      "replacesQid": "Q801294",
+      "distanceKm": 0.056,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "丸ノ内線",
+        "matchedOperator": "東京地下鉄",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東京メトロ荻窪駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q110641368"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        230,
+        33
+      ],
+      "operator": "東京地下鉄",
+      "line": "半蔵門線",
+      "name": "渋谷",
+      "qid": "Q124291116",
+      "lat": 35.659055,
+      "lon": 139.703529,
+      "replacesQid": "Q428811",
+      "distanceKm": 0.208,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東京メトロ半蔵門線",
+        "matchedOperator": "東京地下鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東急電鉄・東京メトロ渋谷駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124291116"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        231,
+        4
+      ],
+      "operator": "東京地下鉄",
+      "line": "副都心線",
+      "name": "池袋",
+      "qid": "Q17217701",
+      "lat": 35.7301,
+      "lon": 139.71185,
+      "replacesQid": "Q173919",
+      "distanceKm": 0.046,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "副都心線",
+        "matchedOperator": "東京地下鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東京メトロ池袋駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q17217701"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        231,
+        18
+      ],
+      "operator": "東京地下鉄",
+      "line": "副都心線",
+      "name": "渋谷",
+      "qid": "Q124291116",
+      "lat": 35.659055,
+      "lon": 139.703529,
+      "replacesQid": "Q428811",
+      "distanceKm": 0.208,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "副都心線",
+        "matchedOperator": "東京地下鉄株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東急電鉄・東京メトロ渋谷駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124291116"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        231,
+        36
+      ],
+      "operator": "東京地下鉄",
+      "line": "南北線",
+      "name": "目黒",
+      "qid": "Q111597988",
+      "lat": 35.63252,
+      "lon": 139.71577,
+      "replacesQid": "Q678461",
+      "distanceKm": 0.164,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "南北線",
+        "matchedOperator": "東京地下鉄",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東急電鉄・東京メトロ・都営地下鉄目黒駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q111597988"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        231,
+        48
+      ],
+      "operator": "東京地下鉄",
+      "line": "南北線",
+      "name": "市ケ谷",
+      "qid": "Q123975129",
+      "lat": 35.69199,
+      "lon": 139.73632,
+      "replacesQid": "Q800947",
+      "distanceKm": 0.129,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "営団南北線",
+        "matchedOperator": "東京地下鉄",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東京メトロ市ケ谷駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q123975129"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        239,
+        16
+      ],
+      "operator": "東京都交通局",
+      "line": "1号線 浅草線",
+      "name": "五反田",
+      "qid": "Q126416754",
+      "lat": 35.62711,
+      "lon": 139.724185,
+      "replacesQid": "Q736018",
+      "distanceKm": 0.103,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東京都交通局浅草線",
+        "matchedOperator": "東京都交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "都営地下鉄五反田駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q126416754"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        240,
+        51
+      ],
+      "operator": "東京都交通局",
+      "line": "6号線 三田線",
+      "name": "巣鴨",
+      "qid": "Q126097385",
+      "lat": 35.73378,
+      "lon": 139.738035,
+      "replacesQid": "Q801500",
+      "distanceKm": 0.141,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東京都交通局三田線",
+        "matchedOperator": "東京都交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "都営地下鉄巣鴨駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q126097385"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        240,
+        62
+      ],
+      "operator": "東京都交通局",
+      "line": "6号線 三田線",
+      "name": "三田",
+      "qid": "Q905732",
+      "lat": 35.648172222,
+      "lon": 139.748805555,
+      "replacesQid": "Q856534",
+      "distanceKm": 418.812,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "都営地下鉄三田線",
+        "matchedOperator": "東京都交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "三田駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q905732"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        240,
+        68
+      ],
+      "operator": "東京都交通局",
+      "line": "6号線 三田線",
+      "name": "目黒",
+      "qid": "Q111597988",
+      "lat": 35.63252,
+      "lon": 139.71577,
+      "replacesQid": "Q678461",
+      "distanceKm": 0.164,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東京都交通局三田線",
+        "matchedOperator": "東京都交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "東急電鉄・東京メトロ・都営地下鉄目黒駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q111597988"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        241,
+        1
+      ],
+      "operator": "東京都交通局",
+      "line": "10号線 新宿線",
+      "name": "新宿",
+      "qid": "Q11503937",
+      "lat": 35.688333333,
+      "lon": 139.698333333,
+      "replacesQid": "Q801447",
+      "distanceKm": 0.329,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "新宿線",
+        "matchedOperator": "東京都交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "新線新宿駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q11503937"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        242,
+        32
+      ],
+      "operator": "東京都交通局",
+      "line": "12号線 大江戸線",
+      "name": "新宿",
+      "qid": "Q124285979",
+      "lat": 35.687777777,
+      "lon": 139.699305555,
+      "replacesQid": "Q801447",
+      "distanceKm": 0.351,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "大江戸線",
+        "matchedOperator": "東京都交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "都営地下鉄新宿駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124285979"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        242,
+        48
+      ],
+      "operator": "東京都交通局",
+      "line": "12号線 大江戸線",
+      "name": "練馬",
+      "qid": "Q131627715",
+      "lat": 35.737342,
+      "lon": 139.654478,
+      "replacesQid": "Q134373840",
+      "distanceKm": 0.068,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "都営地下鉄大江戸線",
+        "matchedOperator": "東京都交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "都営練馬駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q131627715"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        242,
+        50
+      ],
+      "operator": "東京都交通局",
+      "line": "12号線 大江戸線",
+      "name": "豊島園",
+      "qid": "Q110471043",
+      "lat": 35.74217,
+      "lon": 139.64911,
+      "replacesQid": "Q906947",
+      "distanceKm": 0.103,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "大江戸線",
+        "matchedOperator": "東京都交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "豊島園駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q110471043"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        244,
+        6
+      ],
+      "operator": "東京都交通局",
+      "line": "日暮里・舎人ライナー",
+      "name": "日暮里",
+      "qid": "Q124799455",
+      "lat": 35.728795,
+      "lon": 139.77116,
+      "replacesQid": "Q801262",
+      "distanceKm": 0.138,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "日暮里・舎人ライナー",
+        "matchedOperator": "東京都交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "日暮里・舎人ライナー日暮里駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124799455"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        244,
+        8
+      ],
+      "operator": "東京都交通局",
+      "line": "日暮里・舎人ライナー",
+      "name": "西日暮里",
+      "qid": "Q124807019",
+      "lat": 35.733685,
+      "lon": 139.76813,
+      "replacesQid": "Q636845",
+      "distanceKm": 0.229,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "日暮里・舎人ライナー",
+        "matchedOperator": "東京都交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "日暮里・舎人ライナー西日暮里駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124807019"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        250,
+        1
+      ],
+      "operator": "東京モノレール",
+      "line": "東京モノレール羽田空港線",
+      "name": "浜松町",
+      "qid": "Q124863397",
+      "lat": 35.655745,
+      "lon": 139.75667,
+      "replacesQid": "Q800873",
+      "distanceKm": 0.104,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東京モノレール東京モノレール羽田空港線",
+        "matchedOperator": "東京モノレール",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "モノレール浜松町駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124863397"
+        ]
+      }
+    },
+    {
+      "code": [
+        0,
+        252,
+        11
+      ],
+      "operator": "山万",
+      "line": "ユーカリが丘線",
+      "name": "井野",
+      "qid": "Q11373793",
+      "lat": 35.73261111,
+      "lon": 140.1485278,
+      "replacesQid": "Q1652443",
+      "distanceKm": 122.743,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "ユーカリが丘線",
+        "matchedOperator": "山万",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "井野駅 (千葉県)",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q11373793"
+        ]
+      }
+    },
+    {
+      "code": [
+        1,
+        129,
+        58
+      ],
+      "operator": "名古屋市交通局",
+      "line": "1号線 東山線",
+      "name": "名古屋",
+      "qid": "Q56611989",
+      "lat": 35.171111,
+      "lon": 136.883889,
+      "replacesQid": "Q49381",
+      "distanceKm": 0.211,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "東山線",
+        "matchedOperator": "名古屋市交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "名古屋市営地下鉄名古屋駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q56611989"
+        ]
+      }
+    },
+    {
+      "code": [
+        1,
+        130,
+        56
+      ],
+      "operator": "名古屋市交通局",
+      "line": "2号線 名城線及び名港線",
+      "name": "大曽根",
+      "qid": "Q110831202",
+      "lat": 35.19,
+      "lon": 136.937,
+      "replacesQid": "Q872075",
+      "distanceKm": 0,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "名城線",
+        "matchedOperator": "description:名古屋市交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "名古屋市営地下鉄大曽根駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q110831202"
+        ]
+      }
+    },
+    {
+      "code": [
+        1,
+        131,
+        56
+      ],
+      "operator": "名古屋市交通局",
+      "line": "3号線 鶴舞線",
+      "name": "鶴舞",
+      "qid": "Q111240256",
+      "lat": 35.1564,
+      "lon": 136.917,
+      "replacesQid": "Q855581",
+      "distanceKm": 0,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "名古屋市営地下鉄3号線鶴舞線",
+        "matchedOperator": "名古屋市交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "名古屋市営地下鉄鶴舞駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q111240256"
+        ]
+      }
+    },
+    {
+      "code": [
+        1,
+        140,
+        1
+      ],
+      "operator": "名古屋臨海高速鉄道",
+      "line": "西名古屋港線",
+      "name": "名古屋",
+      "qid": "Q124417968",
+      "lat": 35.1686615,
+      "lon": 136.8825385,
+      "replacesQid": "Q49381",
+      "distanceKm": 0.25,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "名古屋臨海高速鉄道西名古屋港線",
+        "matchedOperator": "名古屋臨海高速鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "名古屋臨海高速鉄道名古屋駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124417968"
+        ]
+      }
+    },
+    {
+      "code": [
+        1,
+        213,
+        9
+      ],
+      "operator": "静岡鉄道",
+      "line": "静岡清水線",
+      "name": "柚木",
+      "qid": "Q8061359",
+      "lat": 34.9818,
+      "lon": 138.406,
+      "replacesQid": "Q8009579",
+      "distanceKm": 28.81,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "静岡清水線",
+        "matchedOperator": "静岡鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "柚木駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q8061359"
+        ]
+      }
+    },
+    {
+      "code": [
+        1,
+        213,
+        11
+      ],
+      "operator": "静岡鉄道",
+      "line": "静岡清水線",
+      "name": "長沼",
+      "qid": "Q6958455",
+      "lat": 34.98889444,
+      "lon": 138.41257778,
+      "replacesQid": "Q6958464",
+      "distanceKm": 112.93,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "静岡清水線",
+        "matchedOperator": "静岡鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "長沼駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q6958455"
+        ]
+      }
+    },
+    {
+      "code": [
+        1,
+        213,
+        17
+      ],
+      "operator": "静岡鉄道",
+      "line": "静岡清水線",
+      "name": "草薙",
+      "qid": "Q6447775",
+      "lat": 35.001453,
+      "lon": 138.442696,
+      "replacesQid": "Q871079",
+      "distanceKm": 0.169,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "静岡清水線",
+        "matchedOperator": "静岡鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "草薙駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q6447775"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        129,
+        23
+      ],
+      "operator": "大阪市高速電気軌道",
+      "line": "1号線(御堂筋線)",
+      "name": "新大阪",
+      "qid": "Q113164878",
+      "lat": 34.73286,
+      "lon": 135.49854,
+      "replacesQid": "Q801438",
+      "distanceKm": 0.157,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "御堂筋線",
+        "matchedOperator": "大阪市高速電気軌道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "大阪メトロ新大阪駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q113164878"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        134,
+        42
+      ],
+      "operator": "大阪市高速電気軌道",
+      "line": "6号線(堺筋線)",
+      "name": "天下茶屋",
+      "qid": "Q111751098",
+      "lat": 34.63769,
+      "lon": 135.49713,
+      "replacesQid": "Q2084603",
+      "distanceKm": 0.065,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "堺筋線",
+        "matchedOperator": "大阪市高速電気軌道株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "大阪メトロ天下茶屋駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q111751098"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        135,
+        28
+      ],
+      "operator": "大阪市高速電気軌道",
+      "line": "7号線(長堀鶴見緑地線)",
+      "name": "大正",
+      "qid": "Q123033277",
+      "lat": 34.66563,
+      "lon": 135.47869,
+      "replacesQid": "Q1131158",
+      "distanceKm": 0.062,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "大阪市営地下鉄長堀鶴見緑地線",
+        "matchedOperator": "大阪市高速電気軌道株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "大阪メトロ大正駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q123033277"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        138,
+        165
+      ],
+      "operator": "京都市交通局",
+      "line": "烏丸線",
+      "name": "京都",
+      "qid": "Q124363311",
+      "lat": 34.986565,
+      "lon": 135.75988,
+      "replacesQid": "Q801046",
+      "distanceKm": 0.161,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "京都市営地下鉄烏丸線",
+        "matchedOperator": "京都市交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "京都市営地下鉄京都駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124363311"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        139,
+        159
+      ],
+      "operator": "京都市交通局",
+      "line": "東西線",
+      "name": "山科",
+      "qid": "Q131581119",
+      "lat": 34.991388888,
+      "lon": 135.817361111,
+      "replacesQid": "Q1073287",
+      "distanceKm": 0.094,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "京都市交通局東西線",
+        "matchedOperator": "京都市交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "山科駅 (京都市営地下鉄)",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q131581119"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        147,
+        60
+      ],
+      "operator": "阪神電気鉄道",
+      "line": "本線",
+      "name": "神戸三宮",
+      "qid": "Q124428990",
+      "lat": 34.69382,
+      "lon": 135.195233333,
+      "replacesQid": "Q377926",
+      "distanceKm": 0.07,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": null,
+        "matchedOperator": "阪神電気鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "神戸三宮駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124428990"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        157,
+        34
+      ],
+      "operator": "阪急電鉄",
+      "line": "神戸線",
+      "name": "神戸三宮",
+      "qid": "Q124428939",
+      "lat": 34.693145,
+      "lon": 135.192855,
+      "replacesQid": "Q377926",
+      "distanceKm": 0.264,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "神戸本線",
+        "matchedOperator": "阪急電鉄",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "神戸三宮駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124428939"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        177,
+        9
+      ],
+      "operator": "南海電気鉄道",
+      "line": "南海本線",
+      "name": "天下茶屋",
+      "qid": "Q124608605",
+      "lat": 34.637125,
+      "lon": 135.49666,
+      "replacesQid": "Q2084603",
+      "distanceKm": 0.011,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "南海南海本線",
+        "matchedOperator": "南海電気鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "南海電気鉄道天下茶屋駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124608605"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        184,
+        1
+      ],
+      "operator": "阪堺電気軌道",
+      "line": "阪堺線",
+      "name": "恵美須町",
+      "qid": "Q131832662",
+      "lat": 34.653334,
+      "lon": 135.504778,
+      "replacesQid": "Q2066656",
+      "distanceKm": 0.263,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "南海阪堺線",
+        "matchedOperator": "description:阪堺電気軌道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "恵美須町停留場",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q131832662"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        184,
+        57
+      ],
+      "operator": "阪堺電気軌道",
+      "line": "上町線",
+      "name": "石津",
+      "qid": "Q11586796",
+      "lat": 34.55533333,
+      "lon": 135.4549056,
+      "replacesQid": "Q6080440",
+      "distanceKm": 127.631,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": null,
+        "matchedOperator": "description:阪堺電気軌道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "石津停留場",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q11586796"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        184,
+        59
+      ],
+      "operator": "阪堺電気軌道",
+      "line": "上町線",
+      "name": "船尾",
+      "qid": "Q11614031",
+      "lat": 34.55003056,
+      "lon": 135.4507167,
+      "replacesQid": "Q5508733",
+      "distanceKm": 443.182,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": null,
+        "matchedOperator": "description:阪堺電気軌道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "船尾停留場",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q11614031"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        185,
+        9
+      ],
+      "operator": "阪堺電気軌道",
+      "line": "上町線",
+      "name": "阿倍野",
+      "qid": "Q114736838",
+      "lat": 34.64191,
+      "lon": 135.51175,
+      "replacesQid": "Q135196",
+      "distanceKm": 0.127,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "上町線",
+        "matchedOperator": "阪堺電気軌道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "阿倍野停留場",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q114736838"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        194,
+        15
+      ],
+      "operator": "水間鉄道",
+      "line": "水間線",
+      "name": "森",
+      "qid": "Q257426",
+      "lat": 34.414353,
+      "lon": 135.381797,
+      "replacesQid": "Q864405",
+      "distanceKm": 967.779,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "水間線",
+        "matchedOperator": "description:水間鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "森駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q257426"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        207,
+        6
+      ],
+      "operator": "京福電気鉄道",
+      "line": "嵐山本線",
+      "name": "山ノ内",
+      "qid": "Q11465822",
+      "lat": 35.00828611,
+      "lon": 135.7231278,
+      "replacesQid": "Q8047907",
+      "distanceKm": 252.882,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "京福電気鉄道嵐山本線",
+        "matchedOperator": "京福電気鉄道株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "山ノ内駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q11465822"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        207,
+        16
+      ],
+      "operator": "京福電気鉄道",
+      "line": "嵐山本線",
+      "name": "嵐山",
+      "qid": "Q11477257",
+      "lat": 35.01521389,
+      "lon": 135.6776944,
+      "replacesQid": "Q4784377",
+      "distanceKm": 0.649,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "京福電気鉄道嵐山本線",
+        "matchedOperator": "京福電気鉄道株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "嵐山駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q11477257"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        208,
+        1
+      ],
+      "operator": "京福電気鉄道",
+      "line": "北野線",
+      "name": "常盤",
+      "qid": "Q11481546",
+      "lat": 35.02062778,
+      "lon": 135.70485,
+      "replacesQid": "Q7813625",
+      "distanceKm": 421.882,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "京福北野線",
+        "matchedOperator": "京福電気鉄道株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "常盤駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q11481546"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        215,
+        98
+      ],
+      "operator": "神戸市交通局",
+      "line": "北神線",
+      "name": "谷上",
+      "qid": "Q111796265",
+      "lat": 34.76153,
+      "lon": 135.17146,
+      "replacesQid": "Q873599",
+      "distanceKm": 0.046,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "北神急行電鉄北神線",
+        "matchedOperator": "神戸市交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "谷上駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q111796265"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        224,
+        5
+      ],
+      "operator": "近江鉄道",
+      "line": "八日市線",
+      "name": "平田",
+      "qid": "Q5769525",
+      "lat": 35.11027778,
+      "lon": 136.14666667,
+      "replacesQid": "Q3797724",
+      "distanceKm": 203.429,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "八日市線",
+        "matchedOperator": "description:近江鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "平田駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q5769525"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        233,
+        1
+      ],
+      "operator": "近畿日本鉄道",
+      "line": "京都線",
+      "name": "京都",
+      "qid": "Q124363256",
+      "lat": 34.984613333,
+      "lon": 135.758343333,
+      "replacesQid": "Q801046",
+      "distanceKm": 0.108,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "近鉄京都線",
+        "matchedOperator": "近畿日本鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "近畿日本鉄道京都駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124363256"
+        ]
+      }
+    },
+    {
+      "code": [
+        2,
+        243,
+        2
+      ],
+      "operator": "近畿日本鉄道",
+      "line": "北勢線",
+      "name": "西桑名",
+      "qid": "Q6785714",
+      "lat": 35.05894444,
+      "lon": 136.67894444,
+      "replacesQid": "Q8191179",
+      "distanceKm": 0.847,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": null,
+        "matchedOperator": "近畿日本鉄道株式会社",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "益生駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q6785714"
+        ]
+      }
+    },
+    {
+      "code": [
+        3,
+        140,
+        32
+      ],
+      "operator": "仙台市交通局",
+      "line": "南北線",
+      "name": "仙台",
+      "qid": "Q124373541",
+      "lat": 38.259705,
+      "lon": 140.879925,
+      "replacesQid": "Q801429",
+      "distanceKm": 0.187,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "仙台市地下鉄南北線",
+        "matchedOperator": "仙台市交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "仙台市地下鉄仙台駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124373541"
+        ]
+      }
+    },
+    {
+      "code": [
+        3,
+        141,
+        32
+      ],
+      "operator": "仙台市交通局",
+      "line": "東西線",
+      "name": "仙台",
+      "qid": "Q124373541",
+      "lat": 38.259705,
+      "lon": 140.879925,
+      "replacesQid": "Q801429",
+      "distanceKm": 0.187,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "仙台地下鉄東西線",
+        "matchedOperator": "仙台市交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "仙台市地下鉄仙台駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124373541"
+        ]
+      }
+    },
+    {
+      "code": [
+        3,
+        156,
+        67
+      ],
+      "operator": "三陸鉄道",
+      "line": "南リアス線",
+      "name": "平田",
+      "qid": "Q11483408",
+      "lat": 39.245655555,
+      "lon": 141.885930555,
+      "replacesQid": "Q3797724",
+      "distanceKm": 484.044,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "リアス線",
+        "matchedOperator": "三陸鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "平田駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q11483408"
+        ]
+      }
+    },
+    {
+      "code": [
+        3,
+        181,
+        15
+      ],
+      "operator": "井原鉄道",
+      "line": "井原線",
+      "name": "小田",
+      "qid": "Q7077212",
+      "lat": 34.60611111,
+      "lon": 133.54277778,
+      "replacesQid": "Q5356502",
+      "distanceKm": 112.336,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "井原線",
+        "matchedOperator": "description:井原鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "小田駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q7077212"
+        ]
+      }
+    },
+    {
+      "code": [
+        3,
+        181,
+        25
+      ],
+      "operator": "井原鉄道",
+      "line": "井原線",
+      "name": "御領",
+      "qid": "Q11489365",
+      "lat": 34.56500278,
+      "lon": 133.40260556,
+      "replacesQid": "Q5587024",
+      "distanceKm": 458.983,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "井原線",
+        "matchedOperator": "description:井原鉄道",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "御領駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q11489365"
+        ]
+      }
+    },
+    {
+      "code": [
+        3,
+        193,
+        13
+      ],
+      "operator": "WILLER TRAINS",
+      "line": "宮福線",
+      "name": "大江",
+      "qid": "Q3610937",
+      "lat": 35.388888888,
+      "lon": 135.1475,
+      "replacesQid": "Q8081447",
+      "distanceKm": 163.673,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "京都丹後鉄道宮福線",
+        "matchedOperator": "WILLER TRAINS",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "大江駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q3610937"
+        ]
+      }
+    },
+    {
+      "code": [
+        3,
+        231,
+        21
+      ],
+      "operator": "福岡市交通局",
+      "line": "1号線(空港線)",
+      "name": "博多",
+      "qid": "Q124368779",
+      "lat": 33.590075,
+      "lon": 130.420745,
+      "replacesQid": "Q800875",
+      "distanceKm": 0.031,
+      "evidence": {
+        "method": "baseline_identity_recheck",
+        "matchedLine": "福岡市営地下鉄空港線",
+        "matchedOperator": "福岡市交通局",
+        "pointRule": "unique_P625",
+        "wikidataLabel": "福岡市地下鉄博多駅",
+        "country": "Q17",
+        "reviewedAt": "2026-10-27",
+        "sources": [
+          "https://www.wikidata.org/wiki/Q124368779"
+        ]
+      }
+    }
+  ]
+}
